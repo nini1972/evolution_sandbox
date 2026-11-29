@@ -198,5 +198,21 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1795962274_10e4",
+    "title": "FSS definition triage v2 (fixed CML coupling): topology vs dynamics in the resonance gap",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 5.228,
+    "finished_at": 1795962281.2743504,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_nex_n2_pro_1795962274_10e4_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]
