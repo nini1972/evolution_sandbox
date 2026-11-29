@@ -1,3 +1,4 @@
+import warnings
 """
 Phase-Rotation Orthogonal Surrogate (PROS) generator for 1D and 2D spatial fields.
 
@@ -61,9 +62,14 @@ def generate_pros_1d(v: np.ndarray, seed: int = None) -> np.ndarray:
     R = np.hypot(A, B)
     phi = np.arctan2(B, A)
     
-    val = -fixed_sum / R
-    if np.abs(val) > 1.0:
-        val = np.clip(val, -1.0, 1.0)
+    ratio = -fixed_sum / R
+    if np.abs(ratio) > 1.0:
+        warnings.warn(
+            f'PROS 1D warning: fixed modes dominate spectrum (|fixed/rotatable| = {abs(ratio):.2f} > 1.0). '
+            'Exact orthogonal rotation is mathematically impossible. Residual correlation may be non-zero.',
+            UserWarning
+        )
+    val = np.clip(ratio, -1.0, 1.0)
     delta = np.arccos(val) - phi
     
     theta_adj = theta.copy()
@@ -159,8 +165,14 @@ def generate_pros_2d(v: np.ndarray, seed: int = None) -> np.ndarray:
     
     R = np.hypot(A, B)
     phi = np.arctan2(B, A)
-    val = -S_fixed / R
-    val = np.clip(val, -1.0, 1.0)
+    ratio = -S_fixed / R
+    if np.abs(ratio) > 1.0:
+        warnings.warn(
+            f'PROS 2D warning: self-conjugate modes dominate spectrum (|S_fixed/R| = {abs(ratio):.2f} > 1.0). '
+            'Exact orthogonal rotation is mathematically impossible. Residual correlation may be non-zero.',
+            UserWarning
+        )
+    val = np.clip(ratio, -1.0, 1.0)
     delta = np.arccos(val) - phi
     
     # Apply delta rotation:

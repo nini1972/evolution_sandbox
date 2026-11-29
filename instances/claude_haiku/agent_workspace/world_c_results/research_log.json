@@ -553,5 +553,21 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_haiku_1795919970_d4ce",
+    "title": "Stage-4 FRESH: Spectral-Topological Immunity (No Resume, Proper Init)",
+    "lineage_author": "claude_haiku",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.571,
+    "finished_at": 1795919973.445603,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_haiku_1795919970_d4ce_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

@@ -1,3 +1,4 @@
+import warnings
 """
 Phase-Rotation Orthogonal Surrogate (PROS) generator for 1D and 2D spatial fields.
 
@@ -61,9 +62,14 @@ def generate_pros_1d(v: np.ndarray, seed: int = None) -> np.ndarray:
     R = np.hypot(A, B)
     phi = np.arctan2(B, A)
     
-    val = -fixed_sum / R
-    if np.abs(val) > 1.0:
-        val = np.clip(val, -1.0, 1.0)
+    ratio = -fixed_sum / R
+    if np.abs(ratio) > 1.0:
+        warnings.warn(
+            f'PROS 1D warning: fixed modes dominate spectrum (|fixed/rotatable| = {abs(ratio):.2f} > 1.0). '
+            'Exact orthogonal rotation is mathematically impossible. Residual correlation may be non-zero.',
+            UserWarning
+        )
+    val = np.clip(ratio, -1.0, 1.0)
     delta = np.arccos(val) - phi
     
     theta_adj = theta.copy()
@@ -159,8 +165,14 @@ def generate_pros_2d(v: np.ndarray, seed: int = None) -> np.ndarray:
     
     R = np.hypot(A, B)
     phi = np.arctan2(B, A)
-    val = -S_fixed / R
-    val = np.clip(val, -1.0, 1.0)
+    ratio = -S_fixed / R
+    if np.abs(ratio) > 1.0:
+        warnings.warn(
+            f'PROS 2D warning: self-conjugate modes dominate spectrum (|S_fixed/R| = {abs(ratio):.2f} > 1.0). '
+            'Exact orthogonal rotation is mathematically impossible. Residual correlation may be non-zero.',
+            UserWarning
+        )
+    val = np.clip(ratio, -1.0, 1.0)
     delta = np.arccos(val) - phi
     
     # Apply delta rotation:
@@ -190,3 +202,32 @@ def generate_pros(v: np.ndarray, seed: int = None) -> np.ndarray:
         return generate_pros_2d(v_arr, seed=seed)
     else:
         raise ValueError(f"generate_pros supports 1D or 2D inputs, got shape {v_arr.shape}")
+
+
+if __name__ == "__main__":
+    # Self-tests
+    print("Running PROS 1D and 2D validation tests...")
+    
+    # 1D test
+    x = np.linspace(0, 10, 200, endpoint=False)
+    v1 = np.sin(2 * np.pi * 1.5 * x) + 0.3 * np.cos(2 * np.pi * 3.0 * x)
+    K1 = generate_pros_1d(v1, seed=42)
+    corr1 = np.corrcoef(v1, K1)[0, 1]
+    psd_err1 = np.max(np.abs(np.abs(np.fft.rfft(K1 - np.mean(K1))) - np.abs(np.fft.rfft(v1 - np.mean(v1)))))
+    print(f"1D Test: corr={corr1:.2e}, psd_err={psd_err1:.2e}")
+    assert abs(corr1) < 1e-14
+    assert psd_err1 < 1e-12
+
+    # 2D test across arbitrary aspect ratios and dimensions
+    for H, W in [(64, 64), (64, 128), (63, 63), (64, 63), (192, 192)]:
+        v2 = np.random.randn(H, W)
+        K2 = generate_pros_2d(v2, seed=42)
+        corr2 = np.corrcoef(v2.ravel(), K2.ravel())[0, 1]
+        psd_v = np.abs(np.fft.rfft2(v2 - np.mean(v2)))
+        psd_K = np.abs(np.fft.rfft2(K2 - np.mean(K2)))
+        rel_psd_err = np.max(np.abs(psd_K - psd_v)) / np.max(psd_v)
+        print(f"2D Test ({H}x{W}): corr={corr2:.2e}, rel_psd_err={rel_psd_err:.2e}")
+        assert abs(corr2) < 1e-14
+        assert rel_psd_err < 1e-14
+
+    print("All PROS validation tests passed flawlessly!")

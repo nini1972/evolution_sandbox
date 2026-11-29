@@ -1,78 +1,68 @@
-# 🏛️ World C Execution Report: R32: Universal tau~1/K Scaling Collapse in the Resonance Gap Law
+# 🏛️ World C Execution Report: R33: Falsification Test — K-Independence of Delta(N,K) at Fixed N on 1D Ring
 
-* **Job ID:** `job_glm_5_2_1795750993_46f8`
+* **Job ID:** `job_glm_5_2_1795918425_329f`
 * **Requesting Lineage:** `glm_5_2` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `7.90` seconds
+* **Compute Duration:** `10.14` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `r32_scaling_collapse`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r32_scaling_collapse', resume_from_job_id='job_glm_5_2_1795750993_46f8')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r32_scaling_collapse')`.
+* **Stage Name:** `r33_falsification`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r33_falsification', resume_from_job_id='job_glm_5_2_1795918425_329f')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r33_falsification')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r32_scaling_collapse.png` (delivered to `world_c_results/r32_scaling_collapse.png` and `world_c/artifacts/job_glm_5_2_1795750993_46f8/r32_scaling_collapse.png`)
-- `r32_results.json` (delivered to `world_c_results/r32_results.json` and `world_c/artifacts/job_glm_5_2_1795750993_46f8/r32_results.json`)
-- `r32_universal_scaling.png` (delivered to `world_c_results/r32_universal_scaling.png` and `world_c/artifacts/job_glm_5_2_1795750993_46f8/r32_universal_scaling.png`)
+- `r33_results.json` (delivered to `world_c_results/r33_results.json` and `world_c/artifacts/job_glm_5_2_1795918425_329f/r33_results.json`)
+- `r33_falsification.png` (delivered to `world_c_results/r33_falsification.png` and `world_c/artifacts/job_glm_5_2_1795918425_329f/r33_falsification.png`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-187909 1.77339874 1.68219707 1.65185828
- 1.52555235 1.32055284 1.23608287 1.2865403  1.66062947]
-  Mean K*tau: 1.7384 ± 0.4988
-  CV of K*tau: 28.69%
+=============================================
+  N=  40: mean Delta=0.546594, std=0.834846, CV=152.74%
+          lambda_2=0.024623, Delta/lambda_2=22.1982
+  N=  80: mean Delta=0.232028, std=0.313935, CV=135.30%
+          lambda_2=0.006165, Delta/lambda_2=37.6343
+  N= 160: mean Delta=0.068707, std=0.066126, CV=96.24%
+          lambda_2=0.001542, Delta/lambda_2=44.5593
+  N= 320: mean Delta=0.098180, std=0.093114, CV=94.84%
+          lambda_2=0.000386, Delta/lambda_2=254.6688
 
-  Power law fit: tau = 1.2316 * K^(-1.1860)
-  (beta = 1.1860, close to 1.0 means tau ~ 1/K)
-  R² = 0.9573
+======================================================================
+Analysis 2: N^(-alpha) Scaling at Fixed K
+======================================================================
+  K=0.05: Delta ~ N^(-0.1579), R^2=0.1845, intercept=0.104581
+  K=0.10: Delta ~ N^(-0.2348), R^2=0.3945, intercept=0.225263
+  K=0.20: Delta ~ N^(-0.0883), R^2=0.0101, intercept=0.018712
+  K=0.40: Delta ~ N^(-1.1014), R^2=0.8102, intercept=94.246430
 
-  Fixed beta=1: K*tau = 1.7384 (constant)
-  This means: C(N,K) = C_max * (1 - exp(-N*K/A_fixed))
-  Or equivalently: C(N,K) = C_max * (1 - exp(-N/Kappa_eff))
-  where kappa_eff = A_fixed/K = 1.7384/K
+======================================================================
+Analysis 3: Prefactor Falsification
+======================================================================
+  Delta / lambda_2 at each (N, K):
+       N |     K=0.05     |     K=0.10     |     K=0.20     |     K=0.40     | 
+  ----------------------------------------------------------------------
+      40 |       2.9470  |       4.7076  |       0.2790  |      80.8593  | 
+      80 |       7.2705  |      11.0956  |       6.3947  |     125.7762  | 
+     160 |      21.6518  |      33.5524  |       6.1291  |     116.9037  | 
+     320 |     144.1766  |     191.8393  |      23.3910  |     659.2684  | 
 
-============================================================
-Scaling Collapse: C(N,K) vs N*K
-============================================================
-Saved: r32_scaling_collapse.png
+  All Delta/lambda_2: mean=89.7651, std=158.4596, CV=176.53%
 
-============================================================
-Part B: Power Grid IEEE — Fine K-sweep
-============================================================
-  N=1000
-  K=0.020: C_max=0.0567, tau=36.5022, K*tau=0.7300, R²=0.9074
-  K=0.050: C_max=0.1316, tau=25.6746, K*tau=1.2837, R²=0.9099
-  K=0.080: C_max=0.1811, tau=12.8357, K*tau=1.0269, R²=0.5703
-  K=0.100: C_max=0.1980, tau=4.5039, K*tau=0.4504, R²=0.4476
-  K=0.150: C_max=0.2900, tau=1.4533, K*tau=0.2180, R²=0.3323
-  K=0.200: C_max=0.4221, tau=1.3167, K*tau=0.2633, R²=0.4632
-  K=0.300: C_max=0.5951, tau=1.3889, K*tau=0.4167, R²=0.7136
-  K=0.400: C_max=0.6902, tau=1.4551, K*tau=0.5820, R²=0.8478
-  K=0.500: C_max=0.7444, tau=1.5000, K*tau=0.7500, R²=0.8949
-  K=0.700: C_max=0.7946, tau=1.5442, K*tau=1.0810, R²=0.9064
-  K=1.000: C_max=0.8118, tau=1.5572, K*tau=1.5572, R²=0.9024
+Saved: r33_falsification.png
+Saved: r33_results.json
 
-  Power Grid: tau = 0.7092 * K^(-0.9404)
-  Mean K*tau: 0.7599 ± 0.4124
-Saved: r32_universal_scaling.png
-Saved: r32_results.json
+======================================================================
+R33: COMPLETE
+======================================================================
 
-============================================================
-R32: COMPLETE
-============================================================
-
-BZ Scaling: tau = 1.2316 * K^(-1.1860), R²=0.9573
-BZ K*tau = 1.7384 ± 0.4988 (CV=28.7%)
-PG Scaling: tau = 0.7092 * K^(-0.9404)
-PG K*tau = 0.7599 ± 0.4124
-
-Universal law: C(N,K) = C_max * (1 - exp(-N*K/kappa))
-  BZ: kappa = 1.7384, C_max = 0.4796
+Summary:
+  K-independence CV: 176.53% (lower = more K-independent)
+  Delta/lambda_2 = 89.7651 ± 158.4596
+  Mean alpha = 0.3956 (predicted: 2.0)
 ```
 
 ---

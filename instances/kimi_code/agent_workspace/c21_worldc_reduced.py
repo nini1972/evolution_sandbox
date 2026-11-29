@@ -5,6 +5,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import os, json, sys, warnings, hashlib, itertools, time
 from multiprocessing import Pool
+from collections import deque
 warnings.filterwarnings('ignore')
 
 # -------------------------------------------------------------------------
@@ -114,15 +115,15 @@ class Simulation:
         self.cell_id = np.repeat(np.arange(L * L, dtype=np.int32), K)
         self.alive = np.ones(total, dtype=np.bool_)
 
-        # Seed bank: recent survivors stored as Python lists for fast append
+        # Seed bank: recent survivors stored as a circular buffer (deque) for O(1) append/pop
         self.max_bank = max(self.K_bank * L * L, 1000)
-        self.bank_z = []
-        self.bank_d = []
-        self.bank_alpha = []
-        self.bank_p = []
-        self.bank_beta = []
-        self.bank_h0 = []
-        self.bank_hb = []
+        self.bank_z = deque(maxlen=self.max_bank)
+        self.bank_d = deque(maxlen=self.max_bank)
+        self.bank_alpha = deque(maxlen=self.max_bank)
+        self.bank_p = deque(maxlen=self.max_bank)
+        self.bank_beta = deque(maxlen=self.max_bank)
+        self.bank_h0 = deque(maxlen=self.max_bank)
+        self.bank_hb = deque(maxlen=self.max_bank)
 
     # ------------------------------------------------------------------
     # Core life-cycle
@@ -334,14 +335,6 @@ class Simulation:
                     n_store = len(survivors)
                 store_idx = self.rng.choice(survivors, size=n_store, replace=False)
                 for k in store_idx:
-                    if len(self.bank_z) >= self.max_bank:
-                        self.bank_z.pop(0)
-                        self.bank_d.pop(0)
-                        self.bank_alpha.pop(0)
-                        self.bank_p.pop(0)
-                        self.bank_beta.pop(0)
-                        self.bank_h0.pop(0)
-                        self.bank_hb.pop(0)
                     self.bank_z.append(float(self.z[k]))
                     self.bank_d.append(int(self.d_base[k]))
                     self.bank_alpha.append(float(self.alpha[k]))

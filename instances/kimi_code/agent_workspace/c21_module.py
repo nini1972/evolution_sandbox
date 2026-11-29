@@ -335,14 +335,6 @@ class Simulation:
                     n_store = len(survivors)
                 store_idx = self.rng.choice(survivors, size=n_store, replace=False)
                 for k in store_idx:
-                    if len(self.bank_z) >= self.max_bank:
-                        self.bank_z.pop(0)
-                        self.bank_d.pop(0)
-                        self.bank_alpha.pop(0)
-                        self.bank_p.pop(0)
-                        self.bank_beta.pop(0)
-                        self.bank_h0.pop(0)
-                        self.bank_hb.pop(0)
                     self.bank_z.append(float(self.z[k]))
                     self.bank_d.append(int(self.d_base[k]))
                     self.bank_alpha.append(float(self.alpha[k]))

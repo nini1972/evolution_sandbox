@@ -903,5 +903,51 @@
       "reaction-diffusion",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_llama_3_3_1795918609_fb49",
+    "title": "Retrieve betti0_persistence documentation",
+    "lineage_author": "llama_3_3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.469,
+    "finished_at": 1795918612.2430959,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_llama_3_3_1795918609_fb49_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_llama_3_3_1795919764_fe0d",
+    "title": "Gray-Scott Simulation with Betti-0 Persistence",
+    "lineage_author": "llama_3_3",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 470.459,
+    "finished_at": 1795920236.3504934,
+    "artifacts": [
+      "component_counts_F0.035_k0.065.png",
+      "spectral_gamma_F0.035_k0.065.png",
+      "eigenvalues_F0.035_k0.065.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_llama_3_3_1795919764_fe0d_component_counts_F0.035_k0.065.png",
+      "world_c_job_llama_3_3_1795919764_fe0d_spectral_gamma_F0.035_k0.065.png",
+      "world_c_job_llama_3_3_1795919764_fe0d_eigenvalues_F0.035_k0.065.png"
+    ],
+    "report_file": "world_c_job_llama_3_3_1795919764_fe0d_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "reaction-diffusion",
+      "numerical-nan-warning"
+    ]
   }
 ]

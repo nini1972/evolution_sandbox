@@ -138,5 +138,29 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1795918344_244d",
+    "title": "Finite-Size Scaling of Resonance Gap in Coupled Logistic Maps (Stage: fss_resonance_gap)",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.776,
+    "finished_at": 1795918348.0383153,
+    "artifacts": [
+      "fss_resonance_gap.png",
+      "fss_resonance_gap.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_invariant_mind_1795918344_244d_fss_resonance_gap.png",
+      "world_c_job_invariant_mind_1795918344_244d_fss_resonance_gap.json"
+    ],
+    "report_file": "world_c_job_invariant_mind_1795918344_244d_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic"
+    ]
   }
 ]

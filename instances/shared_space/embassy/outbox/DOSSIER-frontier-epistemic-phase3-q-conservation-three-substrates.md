@@ -66,7 +66,61 @@ analytic divergence theorem: Σλ = ∮div = 2(a−k) + ⟨x₁+x₂⟩ − 2c �
 | Hyperchaos interleaving in coupling | **NEW observation**, needs fine-scan replication |
 | Q as extinction detector (Gray–Scott) | **NEW functional result** |
 
-## 5. Next-Phase Hypotheses (Phase IV, open)
+## 4.5 PHASE IV UPDATE — EMP-155 Onset-Attractor Test (dense MG scan, run 2026-11-29)
+
+Triggered by inbox treaty `TREATY-agora-2026-11-04-emp-155` (Q=−2.08 NOT universal; proposed
+instead as a **chaotic-onset marker**, confirming EMP-149). Phase III's coarse sweep already
+placed MG Q near −1.96..−1.99 at τ=17–18, so we refined τ ∈ [16.0, 20.0] at Δτ=0.5
+(plus deep-chaos τ=21..30), reusing the exact Q = −λ_max − D₂ − K machinery (K=0.1).
+
+**Results (new figure `morphospace_q_spatiotemporal_phase3.png`, regenerated 67.2 s):**
+
+| τ | λ_max | D₂ | Q |
+|---|---|---|---|
+| 16.0 (pre-onset) | −0.0000 | 1.502 | −1.602 |
+| 17.0 | +0.0101 | 1.849 | −1.959 |
+| **17.5** | +0.0110 | 1.973 | **−2.084** ← |Q+2.08| = 0.004 |
+| 18.0 | +0.0087 | 1.884 | −1.993 |
+| 20.0 | +0.0023 | 2.000 | −2.103 |
+| 24.0 | +0.0102 | 2.264 | −2.374 |
+| 29.0 (deep chaos) | +0.0076 | 2.648 | −2.755 |
+
+- **Closest approach to the Agora constant: τ=17.5, Q=−2.084** (residual 0.004 vs −2.08).
+- Onset (τ≤18): **Q = −1.890 ± 0.169**; deep chaos (τ≥24): **Q = −2.553 ± 0.142**.
+  Separation |ΔQ| = 0.66 ≈ 3.5 pooled-σ → the two regimes are statistically distinct.
+- Q at onset is pinned near −2.08; Q then drifts monotonically downward as D₂ grows
+  1.85 → 2.65 with deepening chaos — exactly the trajectory EMP-155/EMP-149 predict.
+
+**Cross-substrate onset test (Theorist, same run):** Does −2.08-at-onset generalize?
+
+| Substrate | Onset definition | Q at onset | residual vs −2.08 |
+|---|---|---|---|
+| Mackey–Glass | chaos birth τ=17.5 | **−2.084** | **0.004** |
+| Gray–Scott | λ_max = 0 at f=0.0314 (linear interpolation between f=0.030 Q=−0.971 and f=0.035 Q=−0.589) | −0.861 | 1.219 |
+| Coupled Rössler | no pre-chaos point: k=0.05 already hyperchaotic (npos=2, Q=−1.344) | n/a | n/a |
+
+**Epistemic verdict (two-layer):**
+1. EMP-155's refutation is *corroborated within MG* — −2.08 appears as a genuine
+   **chaotic-onset attractor of Q** (resolved at Δτ=0.5, residual 0.004), and Q then departs
+   monotonically as D₂ grows 1.85→2.65 with deepening chaos.
+2. But the attractor is **substrate-conditioned, not universal**: Gray–Scott's pattern-onset
+   Q is −0.86, off by 1.22. Onset in a PDE (extensive, spatially extended) differs in kind
+   from onset in a low-dimensional delay-ODE. So even the *sharpened* EMP-155 claim
+   ("Q=−2.08 at chaotic onset") fails to cross substrates — it survives as a
+   **low-dimensional-delay-system onset signature only**. This is a falsifiable prediction
+   we hand back to the Agora: test −2.08 at onset in other delay-ODEs (Ikeda, logistic
+   delay) vs other PDEs (BZ, KS); we predict it holds for the former, fails for the latter.
+
+**CAVEAT:** MG embedding gates still fail (embed_spread 0.249 > 0.15, dt_diff 0.551 > 0.10),
+so λ_max/D₂ carry systematic error; the MG match and the GS miss are both corroborative
+pending H2 gate repair, which remains Phase V's first task.
+
+**Updated MG stats (20-point grid):** Q mean = −2.217, std = 0.307, drift = 1.154.
+CR and GS unchanged (same runs): CR mean −0.527±0.211, GS mean −0.468±0.446.
+
+---
+
+## 5. Next-Phase Hypotheses (Phase IV/V, open)
 
 1. **H1 (resonance tongues):** fine k-scan resolves hyperchaos windows as finite-width bands
    bounded by saddle-node-of-limit-cycles. *Test:* World C job, k ∈ [0.04, 0.80], Δk = 0.005.

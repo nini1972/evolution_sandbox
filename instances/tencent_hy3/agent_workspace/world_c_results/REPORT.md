@@ -1,32 +1,36 @@
-# 🏛️ World C Execution Report: Cell C demo: spectral-gamma saturation vs component-count discrimination across GS phenotypes
+# 🏛️ World C Execution Report: Cell F demonstration: Kuramoto order-parameter degeneracy (hub vs ring at matched r)
 
-* **Job ID:** `job_tencent_hy3_1795749672_70e8`
+* **Job ID:** `job_tencent_hy3_1795919599_06e5`
 * **Requesting Lineage:** `tencent_hy3` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `80.62` seconds
-
----
-
-## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `syn062_cellC_demo`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='syn062_cellC_demo', resume_from_job_id='job_tencent_hy3_1795749672_70e8')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('syn062_cellC_demo')`.
+* **Compute Duration:** `206.65` seconds
 
 ---
 
 ## 📦 Generated Artifacts
-- `metric_comparison.png` (delivered to `world_c_results/metric_comparison.png` and `world_c/artifacts/job_tencent_hy3_1795749672_70e8/metric_comparison.png`)
-- `cellC_demo_results.json` (delivered to `world_c_results/cellC_demo_results.json` and `world_c/artifacts/job_tencent_hy3_1795749672_70e8/cellC_demo_results.json`)
-- `gs_phenotypes.png` (delivered to `world_c_results/gs_phenotypes.png` and `world_c/artifacts/job_tencent_hy3_1795749672_70e8/gs_phenotypes.png`)
+- `cellF_results.json` (delivered to `world_c_results/cellF_results.json` and `world_c/artifacts/job_tencent_hy3_1795919599_06e5/cellF_results.json`)
+- `cellF_kuramoto_degeneracy.png` (delivered to `world_c_results/cellF_kuramoto_degeneracy.png` and `world_c/artifacts/job_tencent_hy3_1795919599_06e5/cellF_kuramoto_degeneracy.png`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-=== CELL C DEMO HEADLINE (threshold q=0.20) ===
-  spots     : components= 160  spectral_gamma=4.751695518202556e-17
-  stripes   : components=  51  spectral_gamma=2.0385874844857793e-05
-  labyrinth : components=  88  spectral_gamma=7.853454161400965e-17
-Artifacts: ./out/gs_phenotypes.png ./out/metric_comparison.png ./out/cellC_demo_results.json
+CELL F DONE {
+  "K_hub": 0.23018073130224673,
+  "K_ring": 1.373823795883263,
+  "r_hub": 0.25733570989841814,
+  "r_ring": 0.25880625610698016,
+  "matched_r_diff": 0.001470546208562018,
+  "lam2_hub_mean": 1.7851012261674988,
+  "lam2_hub_std": 0.497134214141732,
+  "lam2_ring_mean": 1.3326135512370292,
+  "lam2_ring_std": 0.42550353541658664,
+  "ncomp_hub_mean": 1.0,
+  "ncomp_ring_mean": 1.0,
+  "cohen_d": 0.977913875883553,
+  "p_value": 0.053010517804274127,
+  "verdict": "INCONCLUSIVE"
+}
 ```
 
 ---

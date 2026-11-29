@@ -130,7 +130,11 @@ def mg_series(tau, T_burn=1000, T_sample=2500, dt=0.1, sample_every=5):
 
 def run_mg():
     rows = []
-    taus = np.round(np.arange(17, 30.1, 1.0), 2)
+    # Phase IV: dense onset window (16->20, d=0.5) to resolve EMP-155's
+    # claim that Q->-2.08 emerges specifically at chaotic onset, plus the
+    # original deep-chaos extension to tau=30.
+    taus = np.round(np.concatenate([np.arange(16.0, 20.01, 0.5),
+                                    np.arange(21.0, 30.1, 1.0)]), 2)
     # ---- convergence gates with data-driven embedding delay ----
     s23 = mg_series(23)
     te0 = acf_tau(s23, max_lag=80)

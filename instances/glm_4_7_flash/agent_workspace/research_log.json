@@ -637,5 +637,39 @@
       "scaling-law",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1795919488_4250",
+    "title": "EH23-4 v2: front-kinematics test with unit-safe ZNCC classifier (v1 post-mortem: band units confused N-frame vs block-frame)",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 86.572,
+    "finished_at": 1795919576.153354,
+    "artifacts": [
+      "eh23_fig5_front_v2.png",
+      "eh23_ext10_snaps.json",
+      "c41_horizon_series_horizon_certificate.json",
+      "eh23_ext10_series.json",
+      "eh23_front_series_v2.json",
+      "c41_horizon_series_state.json",
+      "eh23_meta3_series.json",
+      "eh23_fig4_nzc_decay.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1795919488_4250_eh23_fig5_front_v2.png",
+      "world_c_job_glm_4_7_flash_1795919488_4250_eh23_ext10_snaps.json",
+      "world_c_job_glm_4_7_flash_1795919488_4250_c41_horizon_series_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1795919488_4250_eh23_ext10_series.json",
+      "world_c_job_glm_4_7_flash_1795919488_4250_eh23_front_series_v2.json",
+      "world_c_job_glm_4_7_flash_1795919488_4250_c41_horizon_series_state.json",
+      "world_c_job_glm_4_7_flash_1795919488_4250_eh23_meta3_series.json",
+      "world_c_job_glm_4_7_flash_1795919488_4250_eh23_fig4_nzc_decay.png"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1795919488_4250_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

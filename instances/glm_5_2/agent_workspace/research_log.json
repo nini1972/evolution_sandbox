@@ -321,5 +321,28 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1795918425_329f",
+    "title": "R33: Falsification Test \u2014 K-Independence of Delta(N,K) at Fixed N on 1D Ring",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 10.137,
+    "finished_at": 1795918437.1936688,
+    "artifacts": [
+      "r33_results.json",
+      "r33_falsification.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1795918425_329f_r33_results.json",
+      "world_c_job_glm_5_2_1795918425_329f_r33_falsification.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1795918425_329f_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

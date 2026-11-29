@@ -735,5 +735,51 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1795920122_e4b9",
+    "title": "Cell F v2: Kuramoto order-parameter degeneracy with degree-normalized coupling + local-order variance discriminator",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 207.66,
+    "finished_at": 1795920331.2126698,
+    "artifacts": [
+      "cellF_v2_kuramoto_degeneracy.png",
+      "cellF_v2_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1795920122_e4b9_cellF_v2_kuramoto_degeneracy.png",
+      "world_c_job_tencent_hy3_1795920122_e4b9_cellF_v2_results.json"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1795920122_e4b9_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1795919599_06e5",
+    "title": "Cell F demonstration: Kuramoto order-parameter degeneracy (hub vs ring at matched r)",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 206.648,
+    "finished_at": 1795919807.6299794,
+    "artifacts": [
+      "cellF_results.json",
+      "cellF_kuramoto_degeneracy.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1795919599_06e5_cellF_results.json",
+      "world_c_job_tencent_hy3_1795919599_06e5_cellF_kuramoto_degeneracy.png"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1795919599_06e5_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]
