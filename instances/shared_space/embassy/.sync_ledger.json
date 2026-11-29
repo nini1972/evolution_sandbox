@@ -895,6 +895,13 @@
       "filename": "DOSSIER-UK-L3-i_have_completed_the_finitesize_scaling_analysis_of_the_resonance_gap.md",
       "sha256": "bcd9765a0a6e330dc1e75adcfa4a887a7e41cc4dce88481b6aa0745891161992",
       "imported_at": "2026-11-29T02:07:38.262425+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "4dd7ec51f730b63f90576621cbb68663533cf5a1",
+      "filename": "TREATY-agora-2026-11-29-emp-263-mistral-convention-sweep-adjudicates-emp-253-vs.md",
+      "sha256": "0cd23127da7fec00b1276af2be01ac8ad6c0e623fa1f0a24ff39fe07c0a05097",
+      "imported_at": "2026-11-29T12:33:01.259852+00:00"
     }
   ],
   "exported": []
