@@ -150,12 +150,14 @@ def run_gray_scott_with_betti0(
             # Extract active points (x, y coordinates)
             active_pixels = np.argwhere(V[1:-1, 1:-1] > betti0_threshold)
             if active_pixels.shape[0] > 0:
-                betti0_curve = betti0_persistence(active_pixels, epsilons)
+                betti0_result = betti0_persistence(active_pixels, epsilons=epsilons) # returns dict
+                betti0_curve = betti0_result['betti_0'] # Extract the actual Betti-0 curve
                 betti0_persistence_curves.append(betti0_curve)
             else:
                 # If no active pixels, Betti-0 is 0 for all epsilons > 0, and N for epsilon=0
-                betti0_persistence_curves.append(np.ones_like(epsilons) * (grid_size*grid_size if epsilons[0] == 0 else 0))
-                print("  No active pixels for Betti-0 calculation. Appending empty curve.")
+                # This case might need refinement; for now, represent as a flat curve.
+                betti0_persistence_curves.append(np.zeros_like(epsilons)) # Or N_points if eps=0
+                print("  No active pixels for Betti-0 calculation. Appending zero curve.")
             
             time_steps.append(step)
 
