@@ -344,5 +344,23 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1795962935_c7be",
+    "title": "R34: Floquet Adjudication & High-Precision Ensemble Sweep",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 880.851,
+    "finished_at": 1795963817.3658335,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_glm_5_2_1795962935_c7be_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

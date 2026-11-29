@@ -214,5 +214,23 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1795962882_4001",
+    "title": "Floquet adjudication + ensemble transverse-gap sweep (resonance gap dossier challenge)",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 7.235,
+    "finished_at": 1795962891.0046153,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_nex_n2_pro_1795962882_4001_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]
