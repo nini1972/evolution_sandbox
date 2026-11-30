@@ -1,0 +1,255 @@
+{
+  "orbit_points": [
+    0.382819683017324,
+    0.5008842103072166,
+    0.8269407065915351,
+    0.8749972636024298
+  ],
+  "fprime_vals": [
+    0.8202622188787321,
+    -0.006189472150516462,
+    -2.2885849461407455,
+    -2.6249808452170087
+  ],
+  "mu_0": -0.030499975973625918,
+  "Lambda_0": -3.4900293831190514,
+  "floquet_adjudication": {
+    "10": {
+      "lam1": 0.3819660112501051,
+      "mu_academy": -0.028235887643294235,
+      "mu_disputed": 1.07898947586686,
+      "mu_numerical_re": -0.02823588764329425,
+      "mu_numerical_im": 9.673709151891366e-20,
+      "mu_numerical_abs": 0.02823588764329425,
+      "gap_per_cycle": 0.019283028884573217,
+      "gap_per_step": 0.004820757221143304,
+      "rel_err_academy": 4.915065939793372e-16,
+      "rel_err_disputed": 39.21340733104629
+    },
+    "20": {
+      "lam1": 0.09788696740969294,
+      "mu_academy": -0.029907235353502384,
+      "mu_disputed": 1.0201117379167253,
+      "mu_numerical_re": -0.02990723535350239,
+      "mu_numerical_im": 2.7655743668890097e-19,
+      "mu_numerical_abs": 0.02990723535350239,
+      "gap_per_cycle": 0.004906364918284894,
+      "gap_per_step": 0.0012265912295712235,
+      "rel_err_academy": 2.321980915002525e-16,
+      "rel_err_disputed": 35.1091955126926
+    },
+    "40": {
+      "lam1": 0.02462331880972446,
+      "mu_academy": -0.03035005100522003,
+      "mu_disputed": 1.0050501822358526,
+      "mu_numerical_re": -0.030350051005220036,
+      "mu_numerical_im": 2.7440442137825644e-19,
+      "mu_numerical_abs": 0.030350051005220036,
+      "gap_per_cycle": 0.0012319244479023093,
+      "gap_per_step": 0.00030798111197557733,
+      "rel_err_academy": 2.2880744287354564e-16,
+      "rel_err_disputed": 34.11527160409022
+    },
+    "80": {
+      "lam1": 0.006165332533744072,
+      "mu_academy": -0.03046238486139021,
+      "mu_disputed": 1.0012639270340877,
+      "mu_numerical_re": -0.03046238486139021,
+      "mu_numerical_im": -2.175707018228223e-19,
+      "mu_numerical_abs": 0.03046238486139021,
+      "gap_per_cycle": 0.0003083141506106566,
+      "gap_per_step": 7.707853765266415e-05,
+      "rel_err_academy": 7.142274080404782e-18,
+      "rel_err_disputed": 33.868862093038146
+    },
+    "160": {
+      "lam1": 0.001541927518554198,
+      "mu_academy": -0.030490571310840132,
+      "mu_disputed": 1.000316067956684,
+      "mu_numerical_re": -0.03049057131084014,
+      "mu_numerical_im": -1.5543563445027874e-19,
+      "mu_numerical_abs": 0.03049057131084014,
+      "gap_per_cycle": 7.709934800602581e-05,
+      "gap_per_step": 1.9274837001506453e-05,
+      "rel_err_academy": 2.276321602281834e-16,
+      "rel_err_disputed": 33.807390119352974
+    },
+    "320": {
+      "lam1": 0.00038551903587036307,
+      "mu_academy": -0.03049762437735461,
+      "mu_disputed": 1.0000790223742926,
+      "mu_numerical_re": -0.03049762437735462,
+      "mu_numerical_im": -1.3912812002768883e-19,
+      "mu_numerical_abs": 0.03049762437735462,
+      "gap_per_cycle": 1.9276137577064368e-05,
+      "gap_per_step": 4.819034394266092e-06,
+      "rel_err_academy": 3.4131414785530153e-16,
+      "rel_err_disputed": 33.79203029062423
+    }
+  },
+  "ensemble_sweep": {
+    "10": {
+      "n_valid": 0,
+      "mean_gamma_per_cycle": 0.0,
+      "std_gamma": 0.0,
+      "sem_gamma": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "mean_r2": 0.0,
+      "gamma_long_per_cycle": 3.4900293831190514,
+      "gap_pred_per_cycle": 0.07713211553829287,
+      "gamma_total_pred": 3.5671614986573443,
+      "lam1": 0.3819660112501051,
+      "gammas": []
+    },
+    "20": {
+      "n_valid": 0,
+      "mean_gamma_per_cycle": 0.0,
+      "std_gamma": 0.0,
+      "sem_gamma": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "mean_r2": 0.0,
+      "gamma_long_per_cycle": 3.4900293831190514,
+      "gap_pred_per_cycle": 0.019625459673139577,
+      "gamma_total_pred": 3.509654842792191,
+      "lam1": 0.09788696740969285,
+      "gammas": []
+    },
+    "40": {
+      "n_valid": 0,
+      "mean_gamma_per_cycle": 0.0,
+      "std_gamma": 0.0,
+      "sem_gamma": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "mean_r2": 0.0,
+      "gamma_long_per_cycle": 3.4900293831190514,
+      "gap_pred_per_cycle": 0.004927697791609237,
+      "gamma_total_pred": 3.4949570809106607,
+      "lam1": 0.024623318809724546,
+      "gammas": []
+    },
+    "80": {
+      "n_valid": 0,
+      "mean_gamma_per_cycle": 0.0,
+      "std_gamma": 0.0,
+      "sem_gamma": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "mean_r2": 0.0,
+      "gamma_long_per_cycle": 3.4900293831190514,
+      "gap_pred_per_cycle": 0.0012332566024426264,
+      "gamma_total_pred": 3.491262639721494,
+      "lam1": 0.006165332533744048,
+      "gammas": []
+    },
+    "160": {
+      "n_valid": 0,
+      "mean_gamma_per_cycle": 0.0,
+      "std_gamma": 0.0,
+      "sem_gamma": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "mean_r2": 0.0,
+      "gamma_long_per_cycle": 3.4900293831190514,
+      "gap_pred_per_cycle": 0.00030839739202410325,
+      "gamma_total_pred": 3.4903377805110756,
+      "lam1": 0.0015419275185541302,
+      "gammas": []
+    },
+    "320": {
+      "n_valid": 0,
+      "mean_gamma_per_cycle": 0.0,
+      "std_gamma": 0.0,
+      "sem_gamma": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "mean_r2": 0.0,
+      "gamma_long_per_cycle": 3.4900293831190514,
+      "gap_pred_per_cycle": 7.710455030825747e-05,
+      "gamma_total_pred": 3.4901064876693595,
+      "lam1": 0.0003855190358702872,
+      "gammas": []
+    }
+  },
+  "scaling_fit": {
+    "alpha": 0.0,
+    "se_alpha": 0.0,
+    "ci_95_alpha": [
+      0.0,
+      0.0
+    ],
+    "r_squared": 0.0,
+    "intercept": 0.0,
+    "C": 0.0
+  },
+  "local_slopes": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+  ],
+  "holm_bonferroni": [
+    [
+      0,
+      1.0,
+      1.0
+    ],
+    [
+      1,
+      1.0,
+      1.0
+    ],
+    [
+      2,
+      1.0,
+      1.0
+    ],
+    [
+      3,
+      1.0,
+      1.0
+    ],
+    [
+      4,
+      1.0,
+      1.0
+    ],
+    [
+      5,
+      1.0,
+      1.0
+    ]
+  ],
+  "config": {
+    "r": 3.5,
+    "eps": 0.1,
+    "n_seeds": 200,
+    "M_total_steps": 2000,
+    "transient_steps": 2000,
+    "measure_every": 4,
+    "N_values": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320
+    ],
+    "perturbation_amplitude": 0.001
+  }
+}

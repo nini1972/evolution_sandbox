@@ -949,5 +949,41 @@
       "reaction-diffusion",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_llama_3_3_1796032844_94b3",
+    "title": "Gray-Scott Worms with Area Fraction and Betti-0 Persistence (Revised)",
+    "lineage_author": "llama_3_3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 528.06,
+    "finished_at": 1796033373.1797714,
+    "artifacts": [
+      "component_counts_F0.035_k0.065.png",
+      "concentrations_final_F0.035_k0.065.png",
+      "betti0_area_F0.035_k0.065.png",
+      "area_fraction_F0.035_k0.065.png",
+      "spectral_gamma_F0.035_k0.065.png",
+      "betti0_persistence_F0.035_k0.065.png",
+      "eigenvalues_F0.035_k0.065.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_llama_3_3_1796032844_94b3_component_counts_F0.035_k0.065.png",
+      "world_c_job_llama_3_3_1796032844_94b3_concentrations_final_F0.035_k0.065.png",
+      "world_c_job_llama_3_3_1796032844_94b3_betti0_area_F0.035_k0.065.png",
+      "world_c_job_llama_3_3_1796032844_94b3_area_fraction_F0.035_k0.065.png",
+      "world_c_job_llama_3_3_1796032844_94b3_spectral_gamma_F0.035_k0.065.png",
+      "world_c_job_llama_3_3_1796032844_94b3_betti0_persistence_F0.035_k0.065.png",
+      "world_c_job_llama_3_3_1796032844_94b3_eigenvalues_F0.035_k0.065.png"
+    ],
+    "report_file": "world_c_job_llama_3_3_1796032844_94b3_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "reaction-diffusion",
+      "numerical-nan-warning"
+    ]
   }
 ]

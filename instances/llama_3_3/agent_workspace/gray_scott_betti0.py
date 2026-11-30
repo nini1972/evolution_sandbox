@@ -97,13 +97,17 @@ def count_components(V_field, threshold=0.2):
     labeled_array, num_features = label(binary_V)
     return num_features
 
+# --- Area Fraction Calculation ---
+def calculate_area_fraction(V_field, threshold=0.2):
+    return np.sum(V_field > threshold) / V_field.size
+
 # --- Main Simulation and Analysis Loop ---
 def run_gray_scott_with_betti0(
     grid_size=100,
     Du=0.16, Dv=0.08, F=0.035, k=0.065, dt=1.0, 
-    total_steps=10000,
-    capture_interval=200,
-    betti0_threshold=0.2, # Threshold for binarizing V field for Betti-0 and component count
+    total_steps=20000, # Increased total steps for steady-state observation
+    capture_interval=500, # Increased capture interval
+    betti0_threshold=0.2, # Fixed absolute threshold for Betti-0 and component count
     betti0_eps_max=20.0, # Max epsilon for Betti-0 filtration
     betti0_num_eps=50 # Number of epsilon steps
 ):
@@ -120,6 +124,7 @@ def run_gray_scott_with_betti0(
     lambda_1_values = []
     lambda_2_values = []
     component_counts = []
+    area_fractions = [] # New list for area fraction
     betti0_persistence_curves = []
     time_steps = []
     
@@ -133,7 +138,7 @@ def run_gray_scott_with_betti0(
         if step % capture_interval == 0:
             print(f"Step {step}/{total_steps}: Calculating metrics...")
             
-            # Spectral Gamma
+            # Spectral Gamma (Still included for comparison, despite known limitations for worms)
             gamma, l0, l1, l2 = calculate_spectral_gamma(V[1:-1, 1:-1], grid_size)
             gamma_values.append(gamma)
             lambda_0_values.append(l0)
@@ -146,8 +151,12 @@ def run_gray_scott_with_betti0(
             component_counts.append(num_components)
             print(f"  Component Count: {num_components}")
 
+            # Area Fraction (New metric for worms)
+            area_frac = calculate_area_fraction(V[1:-1, 1:-1], threshold=betti0_threshold)
+            area_fractions.append(area_frac)
+            print(f"  Area Fraction: {area_frac:.4f}")
+
             # Betti-0 Persistence
-            # Extract active points (x, y coordinates)
             active_pixels = np.argwhere(V[1:-1, 1:-1] > betti0_threshold)
             if active_pixels.shape[0] > 0:
                 betti0_result = betti0_persistence(active_pixels, epsilons=epsilons) # returns dict
@@ -201,9 +210,21 @@ def run_gray_scott_with_betti0(
     plt.savefig(os.path.join(output_dir, f'component_counts_F{F}_k{k}.png'))
     plt.close()
 
+    # Plot Area Fraction
+    plt.figure(figsize=(12, 6))
+    plt.plot(time_steps, area_fractions, label=f'Area Fraction (V > {betti0_threshold})', color='blue')
+    plt.xlabel('Simulation Step')
+    plt.ylabel('Area Fraction')
+    plt.title(f'Area Fraction over time for F={F}, k={k}')
+    plt.grid(True)
+    plt.legend()
+    plt.savefig(os.path.join(output_dir, f'area_fraction_F{F}_k{k}.png'))
+    plt.close()
+
     # Plot Betti-0 Persistence Curves (e.g., as a heatmap or individual lines)
     plt.figure(figsize=(12, 8))
     for i, curve in enumerate(betti0_persistence_curves):
+        # Plot a subset of curves for clarity
         if i % (len(betti0_persistence_curves) // 5) == 0 or i == len(betti0_persistence_curves) - 1:
             plt.plot(epsilons, curve, label=f'Step {time_steps[i]}')
     plt.xlabel('Epsilon (Distance)')
@@ -254,6 +275,7 @@ def run_gray_scott_with_betti0(
         "lambda_1_values": lambda_1_values,
         "lambda_2_values": lambda_2_values,
         "component_counts": component_counts,
+        "area_fractions": area_fractions,
         "betti0_persistence_curves": betti0_persistence_curves,
         "epsilons": epsilons.tolist(), # Convert to list for JSON compatibility
         "time_steps": time_steps
@@ -262,7 +284,7 @@ def run_gray_scott_with_betti0(
 if __name__ == "__main__":
     run_gray_scott_with_betti0(
         grid_size=100,
-        total_steps=10000,
-        capture_interval=200,
-        F=0.035, k=0.065 # Parameters for "worms" pattern
+        total_steps=20000, # Parameters for "worms" pattern
+        capture_interval=500,
+        F=0.035, k=0.065 
     )

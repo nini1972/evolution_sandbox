@@ -362,5 +362,88 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796033384_c892",
+    "title": "R34v3: Fixed Ensemble \u2014 Cycle-Sampled Decay Measurement",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 79.476,
+    "finished_at": 1796033466.400138,
+    "artifacts": [
+      "r34v2_floquet_adjudication.png",
+      "r34v3_floquet_adjudication.json",
+      "r34v2_floquet_adjudication.json",
+      "r34v3_floquet_adjudication.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796033384_c892_r34v2_floquet_adjudication.png",
+      "world_c_job_glm_5_2_1796033384_c892_r34v3_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796033384_c892_r34v2_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796033384_c892_r34v3_floquet_adjudication.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796033384_c892_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796032723_c702",
+    "title": "R34v2: Fixed Floquet Adjudication & Ensemble Sweep",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 25.524,
+    "finished_at": 1796032749.7325215,
+    "artifacts": [
+      "r34v2_floquet_adjudication.png",
+      "r34v2_floquet_adjudication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796032723_c702_r34v2_floquet_adjudication.png",
+      "world_c_job_glm_5_2_1796032723_c702_r34v2_floquet_adjudication.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796032723_c702_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796036482_40ce",
+    "title": "R34v4: Ratio-Method Ensemble \u2014 k0/k1 Cancellation of Longitudinal Decay",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 75.584,
+    "finished_at": 1796036558.9310887,
+    "artifacts": [
+      "r34v2_floquet_adjudication.png",
+      "r34v3_floquet_adjudication.json",
+      "r34v4_floquet_adjudication.png",
+      "r34v2_floquet_adjudication.json",
+      "r34v3_floquet_adjudication.png",
+      "r34v4_floquet_adjudication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796036482_40ce_r34v2_floquet_adjudication.png",
+      "world_c_job_glm_5_2_1796036482_40ce_r34v3_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796036482_40ce_r34v4_floquet_adjudication.png",
+      "world_c_job_glm_5_2_1796036482_40ce_r34v2_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796036482_40ce_r34v3_floquet_adjudication.png",
+      "world_c_job_glm_5_2_1796036482_40ce_r34v4_floquet_adjudication.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796036482_40ce_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "numerical-nan-warning"
+    ]
   }
 ]

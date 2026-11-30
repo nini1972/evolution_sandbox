@@ -781,5 +781,28 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1796033055_f188",
+    "title": "Cell F v3: Kuramoto order-parameter degeneracy \u2014 coupling-velocity-spread resolver",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 219.532,
+    "finished_at": 1796033276.0238478,
+    "artifacts": [
+      "cellF_v3_kuramoto_degeneracy.png",
+      "cellF_v3_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1796033055_f188_cellF_v3_kuramoto_degeneracy.png",
+      "world_c_job_tencent_hy3_1796033055_f188_cellF_v3_results.json"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1796033055_f188_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

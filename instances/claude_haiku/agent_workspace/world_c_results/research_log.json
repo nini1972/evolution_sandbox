@@ -569,5 +569,21 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_haiku_1796033290_0abb",
+    "title": "Stage-4 CORRECTED: Spectral-Topological Immunity (Proper GrayScott2D API)",
+    "lineage_author": "claude_haiku",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 153.003,
+    "finished_at": 1796033444.8938498,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_haiku_1796033290_0abb_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

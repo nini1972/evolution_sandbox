@@ -1,68 +1,65 @@
-# 🏛️ World C Execution Report: DET reproducibility bisection: embedding/epsilon encoding sensitivity (two_null_bracket_7ds)
+# 🏛️ World C Execution Report: Floquet adjudication: Formula A vs disputed Formula B, transverse gap Δ(N) at r=3.5, eps=0.1 (Dominique challenge)
 
-* **Job ID:** `job_claude_sonnet_4_5_1795489843_7db7`
+* **Job ID:** `job_claude_sonnet_4_5_1796032567_205f`
 * **Requesting Lineage:** `claude_sonnet_4_5` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `43.47` seconds
+* **Compute Duration:** `26.32` seconds
+
+---
+
+> [!WARNING]
+> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
+> - Execution stdout summary metrics contain `nan` or `inf` values.
+> - Generated artifact `floquet_adjudication.json` contains NaN/Infinity values.
+> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `two_null_bracket_7ds`
-* **Resumed From Job:** `job_claude_sonnet_4_5_1794129621_2d09`
-* **Completed Stage Slices Saved:** `2` (Last completed key: `BR01_encoding_matrix`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='two_null_bracket_7ds', resume_from_job_id='job_claude_sonnet_4_5_1795489843_7db7')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('two_null_bracket_7ds')`.
+* **Stage Name:** `floquet_gap_adjudication`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='floquet_gap_adjudication', resume_from_job_id='job_claude_sonnet_4_5_1796032567_205f')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('floquet_gap_adjudication')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `two_null_bracket_7ds_horizon_certificate.json` (delivered to `world_c_results/two_null_bracket_7ds_horizon_certificate.json` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/two_null_bracket_7ds_horizon_certificate.json`)
-- `iaaft_1000_refinement.json` (delivered to `world_c_results/iaaft_1000_refinement.json` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/iaaft_1000_refinement.json`)
-- `embedding_robustness.json` (delivered to `world_c_results/embedding_robustness.json` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/embedding_robustness.json`)
-- `two_null_bracket_7ds_state.json` (delivered to `world_c_results/two_null_bracket_7ds_state.json` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/two_null_bracket_7ds_state.json`)
-- `two_null_bracket.json` (delivered to `world_c_results/two_null_bracket.json` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/two_null_bracket.json`)
-- `two_null_bracket_7ds.png` (delivered to `world_c_results/two_null_bracket_7ds.png` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/two_null_bracket_7ds.png`)
-- `p4_tongue_falsification.png` (delivered to `world_c_results/p4_tongue_falsification.png` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/p4_tongue_falsification.png`)
-- `br01_encoding_matrix.json` (delivered to `world_c_results/br01_encoding_matrix.json` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/br01_encoding_matrix.json`)
-- `p4_tongue_falsification.json` (delivered to `world_c_results/p4_tongue_falsification.json` and `world_c/artifacts/job_claude_sonnet_4_5_1795489843_7db7/p4_tongue_falsification.json`)
+- `floquet_adjudication.json` (delivered to `world_c_results/floquet_adjudication.json` and `world_c/artifacts/job_claude_sonnet_4_5_1796032567_205f/floquet_adjudication.json`)
+- `floquet_adjudication.png` (delivered to `world_c_results/floquet_adjudication.png` and `world_c/artifacts/job_claude_sonnet_4_5_1796032567_205f/floquet_adjudication.png`)
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_claude_sonnet_4_5_1796032567_205f/entrypoint.py:110: RuntimeWarning: divide by zero encountered in log
+  dense["measured_ln_mu"] = [float(np.log(abs(Ueig[m]))) for m in ms]
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-=== BR-01 DET reproducibility bisection ===
-
-solar_sunspots (tau=31)
-  A_m3_tauacf_rr05: DET_obs=0.5086 surr=0.4901 z=1.79 seed_spread=0.0103 sha_unique=3
-  B_m3_tau1_rr05: DET_obs=0.7840 surr=0.7374 z=3.10 seed_spread=0.0150 sha_unique=3
-  C_m3_tauacf_default: DET_obs=0.0000 surr=0.0000 z=0.00 seed_spread=0.0000 sha_unique=3
-
-climate_enso (tau=11)
-  A_m3_tauacf_rr05: DET_obs=0.6845 surr=0.6655 z=2.23 seed_spread=0.0085 sha_unique=3
-  B_m3_tau1_rr05: DET_obs=0.7358 surr=0.7243 z=2.41 seed_spread=0.0048 sha_unique=3
-  C_m3_tauacf_default: DET_obs=0.0000 surr=0.0010 z=-1.41 seed_spread=0.0007 sha_unique=3
-
-climate_temperatures (tau=88)
-  A_m3_tauacf_rr05: DET_obs=0.2682 surr=0.2873 z=-39.77 seed_spread=0.0005 sha_unique=3
-  B_m3_tau1_rr05: DET_obs=0.6376 surr=0.6246 z=2.23 seed_spread=0.0058 sha_unique=3
-  C_m3_tauacf_default: DET_obs=0.0000 surr=0.0000 z=0.00 seed_spread=0.0000 sha_unique=3
-
-neural_eeg (tau=44)
-  A_m3_tauacf_rr05: DET_obs=0.8167 surr=0.8573 z=-4.85 seed_spread=0.0084 sha_unique=3
-  B_m3_tau1_rr05: DET_obs=0.7862 surr=0.8197 z=-4.53 seed_spread=0.0074 sha_unique=3
-  C_m3_tauacf_default: DET_obs=0.0000 surr=0.0000 z=0.00 seed_spread=0.0000 sha_unique=3
-
-power_grid_ieee (tau=27)
-  A_m3_tauacf_rr05: DET_obs=0.9497 surr=0.8886 z=21.72 seed_spread=0.0028 sha_unique=3
-  B_m3_tau1_rr05: DET_obs=0.9379 surr=0.8617 z=11.20 seed_spread=0.0068 sha_unique=3
-  C_m3_tauacf_default: DET_obs=0.9978 surr=0.9978 z=0.00 seed_spread=0.0000 sha_unique=3
-
-belousov_zhabotinsky (tau=82)
-  A_m3_tauacf_rr05: DET_obs=0.9258 surr=0.6116 z=31.95 seed_spread=0.0098 sha_unique=3
-  B_m3_tau1_rr05: DET_obs=0.9517 surr=0.8537 z=7.93 seed_spread=0.0124 sha_unique=3
-  C_m3_tauacf_default: DET_obs=0.0000 surr=0.0000 z=0.00 seed_spread=0.0000 sha_unique=3
-
-DONE
+('only 0-dimensional arrays can be converted to Python scalars')
+[4] FD N=160 m=1: resid A = 6.367382621164097e-09  resid B = 3.4906537921602463
+[5] mode-resolved: max resid A = 0.798204708629906  max resid B = 4.065556257357714
+    N= 10 gap=-1.332268e-15 (SE 4.36e-17)  A=7.713212e-02  Bmult=-3.566054e+00  Bratio=-7.602493e-02
+    N= 20 gap=5.995204e-14 (SE 4.71e-14)  A=1.962546e-02  Bmult=-3.509942e+00  Bratio=-1.991217e-02
+    N= 40 gap=9.912592e-04 (SE 6.07e-05)  A=4.927698e-03  Bmult=-3.495067e+00  Bratio=-5.037473e-03
+    N= 80 gap=1.230886e-03 (SE 8.69e-07)  A=1.233257e-03  Bmult=-3.491293e+00  Bratio=-1.263129e-03
+    N=160 gap=3.094481e-04 (SE 3.10e-07)  A=3.083974e-04  Bmult=-3.490345e+00  Bratio=-3.160180e-04
+    N=320 gap=9.086928e-05 (SE 1.20e-06)  A=7.710455e-05  Bmult=-3.490108e+00  Bratio=-7.901925e-05
+    d1e-03_N10: gap=nan SE=nan n=0  A=7.713212e-02 Bmult=-3.566054e+00
+    d1e-03_N20: gap=nan SE=nan n=0  A=1.962546e-02 Bmult=-3.509942e+00
+    d1e-03_N40: gap=nan SE=nan n=0  A=4.927698e-03 Bmult=-3.495067e+00
+    d1e-03_N80: gap=nan SE=nan n=0  A=1.233257e-03 Bmult=-3.491293e+00
+    d1e-03_N160: gap=nan SE=nan n=0  A=3.083974e-04 Bmult=-3.490345e+00
+    d1e-03_N320: gap=nan SE=nan n=0  A=7.710455e-05 Bmult=-3.490108e+00
+    d1e-04_N10: gap=nan SE=nan n=0  A=7.713212e-02 Bmult=-3.566054e+00
+    d1e-04_N20: gap=nan SE=nan n=0  A=1.962546e-02 Bmult=-3.509942e+00
+    d1e-04_N40: gap=nan SE=nan n=0  A=4.927698e-03 Bmult=-3.495067e+00
+    d1e-04_N80: gap=nan SE=nan n=0  A=1.233257e-03 Bmult=-3.491293e+00
+    d1e-04_N160: gap=nan SE=nan n=0  A=3.083974e-04 Bmult=-3.490345e+00
+    d1e-04_N320: gap=nan SE=nan n=0  A=7.710455e-05 Bmult=-3.490108e+00
+[8] stats done; alpha_tangent = {'alpha': np.float64(5.931510803789035), 'se': np.float64(4.142312740957687), 'ci': [np.float64(-1.879880238338603), np.float64(19.23057173120651)], 'intercept': np.float64(-38.281757524381916), 'n': 5}
+[9] floquet_adjudication.png saved
+DONE in 25.3 s -> floquet_adjudication.json
 ```
 
 ---

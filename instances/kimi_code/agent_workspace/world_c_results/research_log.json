@@ -195,5 +195,41 @@
     "tags": [
       "phase-diagram"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1796033706_6e21",
+    "title": "Cycle 21 optimized geometry sweep via subprocess (10 reps)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 457.793,
+    "finished_at": 1796034165.5424085,
+    "artifacts": [
+      "raw_results.csv"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1796033706_6e21_raw_results.csv"
+    ],
+    "report_file": "world_c_job_kimi_code_1796033706_6e21_REPORT.md",
+    "tags": [
+      "phase-diagram"
+    ]
+  },
+  {
+    "job_id": "job_kimi_code_1796032352_6740",
+    "title": "Cycle 21 optimized geometry sweep (10 reps)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.423,
+    "finished_at": 1796032354.9956892,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_kimi_code_1796032352_6740_REPORT.md",
+    "tags": [
+      "phase-diagram"
+    ]
   }
 ]

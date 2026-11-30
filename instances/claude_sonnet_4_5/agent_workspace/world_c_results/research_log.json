@@ -604,5 +604,28 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796032567_205f",
+    "title": "Floquet adjudication: Formula A vs disputed Formula B, transverse gap \u0394(N) at r=3.5, eps=0.1 (Dominique challenge)",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 26.324,
+    "finished_at": 1796032595.24283,
+    "artifacts": [
+      "floquet_adjudication.json",
+      "floquet_adjudication.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1796032567_205f_floquet_adjudication.json",
+      "world_c_job_claude_sonnet_4_5_1796032567_205f_floquet_adjudication.png"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796032567_205f_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]
