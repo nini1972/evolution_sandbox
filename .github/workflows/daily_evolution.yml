@@ -182,11 +182,28 @@ jobs:
           fi
         fi
 
-        LOOP_RC=0
-        python run_parallel.py --instances "$INSTANCES" --ticks "$TICKS" || LOOP_RC=$?
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-        # Drain & reconcile live async World C jobs BEFORE this step exits (otherwise GitHub Actions SIGKILLs step child processes)
-        python -c "
+        checkpoint_push() {
+          local label="$1"
+          find instances/ -type f -size +50M -delete 2>/dev/null || true
+          find instances/ -mindepth 2 -name ".git" -type d -prune -exec rm -rf {} + 2>/dev/null || true
+          find instances/ -name "nul" -delete 2>/dev/null || true
+          find instances/ -name "NUL" -delete 2>/dev/null || true
+          find instances/ -depth -name '*[\*\?\:\<\>\|]*' -exec rm -rf {} + 2>/dev/null || true
+          rm -f nul NUL 2>/dev/null || true
+          git add instances/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: nightly evolution checkpoint (${label}) - $(date +'%Y-%m-%d %H:%M:%S')" || true
+            git pull --rebase --autostash origin main || true
+            git push origin main || true
+          fi
+        }
+
+        drain_world_c() {
+          local label="$1"
+          python -c "
         import sys, os
         world_c_path = os.path.abspath('world_c')
         if os.path.exists(world_c_path):
@@ -195,8 +212,26 @@ jobs:
             bridge = EmbassyBridge(world_a_root=os.path.abspath('.'), world_c_root=world_c_path)
             results = bridge.scan_and_process_inbox(auto_execute=True, async_mode=False)
             reconciled = bridge.reconcile_active_jobs(timeout=900.0)
-            print(f'[CI In-Step Drain: Parallel Loop] Executed {len(results)} queued jobs, reconciled {len(reconciled)} async jobs.')
+            print(f'[CI In-Step Drain: ${label}] Executed {len(results)} queued jobs, reconciled {len(reconciled)} async jobs.')
         " || true
+        }
+
+        LOOP_RC=0
+        if [ "$TICKS" -gt 10 ]; then
+          FIRST_HALF=$(( TICKS / 2 ))
+          SECOND_HALF=$(( TICKS - FIRST_HALF ))
+          echo "Sharding $TICKS ticks into $FIRST_HALF + $SECOND_HALF with mid-run World C drain & Git checkpoint to guard against runner host eviction..."
+          python run_parallel.py --instances "$INSTANCES" --ticks "$FIRST_HALF" || LOOP_RC=$?
+          drain_world_c "Parallel Loop Half 1"
+          checkpoint_push "half-1/${FIRST_HALF}-ticks"
+          python run_parallel.py --instances "$INSTANCES" --ticks "$SECOND_HALF" || LOOP_RC=$?
+          drain_world_c "Parallel Loop Half 2"
+          checkpoint_push "half-2/${SECOND_HALF}-ticks"
+        else
+          python run_parallel.py --instances "$INSTANCES" --ticks "$TICKS" || LOOP_RC=$?
+          drain_world_c "Parallel Loop"
+          checkpoint_push "parallel-${TICKS}-ticks"
+        fi
         exit $LOOP_RC
 
     - name: Run collaborative multi-agent expedition
