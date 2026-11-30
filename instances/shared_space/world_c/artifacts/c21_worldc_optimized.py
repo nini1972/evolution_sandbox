@@ -504,6 +504,10 @@ df.to_csv(os.path.join(OUT_DIR, 'raw_results.csv'), index=False)
 # Basic summary
 # ---------------------------------------------------------------------------
 df['spatial_share'] = df['spatial_ratio']
+df['total_plasticity'] = (
+    df['mean_alpha'].abs() + df['mean_p_base'].abs() + df['mean_beta'].abs() +
+    df['mean_h0'].abs() + df['mean_hb'].abs()
+)
 summary = df.groupby(['sigma_w', 'rho', 'c_plast']).agg(
     spatial_share_mean=('spatial_share', 'mean'),
     spatial_share_std=('spatial_share', 'std'),

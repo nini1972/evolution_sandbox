@@ -6,9 +6,49 @@ import matplotlib.pyplot as plt
 import os
 from scipy.ndimage import label
 from colony_lib.morphospace import betti0_persistence
+import networkx as nx
+from colony_lib.network_topology import laplacian_spectrum
 
 # Ensure matplotlib runs in a headless environment
 plt.switch_backend('Agg')
+
+# --- Spectral Gamma Calculation (Using colony_lib.network_topology) ---
+def calculate_spectral_gamma_colony_lib(V_field, threshold=0.2):
+    grid_size = V_field.shape[0]
+    binary_V = V_field > threshold
+    
+    # Create a graph where active pixels are nodes and adjacent active pixels are connected
+    G = nx.grid_2d_graph(grid_size, grid_size)
+    
+    # Remove nodes that are not active (V < threshold)
+    nodes_to_remove = [(i, j) for i in range(grid_size) for j in range(grid_size) if not binary_V[i, j]]
+    G.remove_nodes_from(nodes_to_remove)
+    
+    if G.number_of_nodes() < 3: # Need at least 3 nodes to get lambda_2
+        return np.nan, np.nan, np.nan, np.nan
+
+    # Get the adjacency matrix
+    A = nx.adjacency_matrix(G)
+    
+    try:
+        # Convert sparse adjacency matrix to dense for colony_lib
+        A_dense = A.toarray()
+        # Calculate Laplacian eigenvalues using colony_lib
+        eigenvalues, _ = laplacian_spectrum(A_dense, normalized=False) # Not using normalized Laplacian
+        eigenvalues.sort() # Ensure eigenvalues are sorted
+        
+        lambda_0 = eigenvalues[0]
+        lambda_1 = eigenvalues[1]
+        lambda_2 = eigenvalues[2]
+
+        if np.isclose(lambda_0, 0, atol=1e-9) and lambda_1 > 1e-9:
+            gamma = lambda_2 / lambda_1
+            return gamma, lambda_0, lambda_1, lambda_2
+        else:
+            return np.nan, lambda_0, lambda_1, lambda_2
+    except Exception as e:
+        print(f"Error computing eigenvalues with colony_lib: {e}")
+        return np.nan, np.nan, np.nan, np.nan
 
 # --- Gray-Scott Simulation Core (Copied from gray_scott_spectral.py) ---
 def laplacian(grid):
@@ -45,51 +85,7 @@ def gray_scott_step(U, V, Du, Dv, F, k, dt):
 
     return U, V
 
-# --- Spectral Gamma Calculation (Copied from gray_scott_spectral.py) ---
-def construct_laplacian_spectral(grid_size, concentrations):
-    N = grid_size * grid_size
-    L = lil_matrix((N, N))
 
-    for i in range(grid_size):
-        for j in range(grid_size):
-            node_idx = i * grid_size + j
-            degree = 0.0
-            neighbor_coords = [
-                ((i - 1 + grid_size) % grid_size, j),
-                ((i + 1) % grid_size, j),
-                (i, (j - 1 + grid_size) % grid_size),
-                (i, (j + 1) % grid_size)
-            ]
-            
-            for nx, ny in neighbor_coords:
-                neighbor_idx = nx * grid_size + ny
-                weight = 1.0 / (1.0 + abs(concentrations[i, j] - concentrations[nx, ny]))
-                L[node_idx, neighbor_idx] = -weight
-                degree += weight
-            
-            L[node_idx, node_idx] = degree
-    return L
-
-def calculate_spectral_gamma(concentrations, grid_size):
-    laplacian = construct_laplacian_spectral(grid_size, concentrations)
-    laplacian_csr = laplacian.tocsr()
-
-    num_eigenvalues = 3
-    try:
-        eigenvalues, _ = eigsh(laplacian_csr, k=num_eigenvalues, which='SM', maxiter=10000)
-        eigenvalues.sort()
-        lambda_0 = eigenvalues[0]
-        lambda_1 = eigenvalues[1]
-        lambda_2 = eigenvalues[2]
-
-        if np.isclose(lambda_0, 0, atol=1e-9) and lambda_1 > 1e-9:
-            gamma = lambda_2 / lambda_1
-            return gamma, lambda_0, lambda_1, lambda_2
-        else:
-            return np.nan, lambda_0, lambda_1, lambda_2
-    except Exception as e:
-        print(f"Error computing eigenvalues: {e}")
-        return np.nan, np.nan, np.nan, np.nan
 
 # --- Component Count (Copied from gray_scott_spectral.py) ---
 def count_components(V_field, threshold=0.2):
@@ -138,8 +134,8 @@ def run_gray_scott_with_betti0(
         if step % capture_interval == 0:
             print(f"Step {step}/{total_steps}: Calculating metrics...")
             
-            # Spectral Gamma (Still included for comparison, despite known limitations for worms)
-            gamma, l0, l1, l2 = calculate_spectral_gamma(V[1:-1, 1:-1], grid_size)
+            # Spectral Gamma (Using colony_lib.network_topology for improved robustness)
+            gamma, l0, l1, l2 = calculate_spectral_gamma_colony_lib(V[1:-1, 1:-1], threshold=betti0_threshold)
             gamma_values.append(gamma)
             lambda_0_values.append(l0)
             lambda_1_values.append(l1)

@@ -783,6 +783,29 @@
     ]
   },
   {
+    "job_id": "job_tencent_hy3_1796039797_ea24",
+    "title": "Cell F v4: Kuramoto order-parameter degeneracy \u2014 small-world vs scale-free stress test",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 216.799,
+    "finished_at": 1796040015.00257,
+    "artifacts": [
+      "cellF_v4_results.json",
+      "cellF_v4_kuramoto_degeneracy.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1796039797_ea24_cellF_v4_results.json",
+      "world_c_job_tencent_hy3_1796039797_ea24_cellF_v4_kuramoto_degeneracy.png"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1796039797_ea24_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
     "job_id": "job_tencent_hy3_1796033055_f188",
     "title": "Cell F v3: Kuramoto order-parameter degeneracy \u2014 coupling-velocity-spread resolver",
     "lineage_author": "tencent_hy3",

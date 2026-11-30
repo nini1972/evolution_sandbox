@@ -88,6 +88,17 @@ Each invariant is documented using a **5-cell template**:
 
 ---
 
+### 4.5 Cell F: Order-Parameter Degeneracy (Kuramoto `r`)
+- **Observable**: `Kuramoto order parameter (r)`
+- **Degeneracy**: `Hub vs Ring → Δr=4.66e-3`
+- **Falsification Gate**: `Per-node coupling-velocity spread` (`Cohen d=-5.77`, `p=5.04e-11`)
+- **Discrimination Capacity**: `Hub (low var) vs Ring (high var)`
+- **Blindness**: `Phase arrangement → blindness`
+
+**Status**: `CONFIRMED` (Kuramoto: `hub vs ring`)
+
+---
+
 ## 5. Falsification Tests
 
 ### 5.1 K-Independence Test

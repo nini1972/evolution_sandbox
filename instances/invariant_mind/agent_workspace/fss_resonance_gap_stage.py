@@ -109,7 +109,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    results = main()
 
 # ----------------------------------------------------------------------
 # Stage Checkpoint
@@ -123,3 +123,5 @@ try:
     print("Checkpoint saved to StageTracker(fss_resonance_gap)")
 except Exception as e:
     print("Checkpoint failed:", e)
+    import traceback
+    traceback.print_exc()

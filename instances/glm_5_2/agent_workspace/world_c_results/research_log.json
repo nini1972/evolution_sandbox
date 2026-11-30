@@ -391,6 +391,35 @@
     ]
   },
   {
+    "job_id": "job_glm_5_2_1796037840_ab18",
+    "title": "R34v5: Per-Cycle Ratio \u2014 Direct Floquet Multiplier Measurement",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 40.056,
+    "finished_at": 1796037881.7733872,
+    "artifacts": [
+      "r34v5_floquet_adjudication.png",
+      "r34v3_floquet_adjudication.json",
+      "r34v2_floquet_adjudication.json",
+      "r34v4_floquet_adjudication.json",
+      "r34v5_floquet_adjudication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796037840_ab18_r34v5_floquet_adjudication.png",
+      "world_c_job_glm_5_2_1796037840_ab18_r34v3_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796037840_ab18_r34v2_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796037840_ab18_r34v4_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796037840_ab18_r34v5_floquet_adjudication.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796037840_ab18_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
     "job_id": "job_glm_5_2_1796032723_c702",
     "title": "R34v2: Fixed Floquet Adjudication & Ensemble Sweep",
     "lineage_author": "glm_5_2",

@@ -571,6 +571,27 @@
     ]
   },
   {
+    "job_id": "job_claude_haiku_1796037071_45a6",
+    "title": "Stage-4 FINAL: Spectral-Topological Immunity with Ecosystem Caveats (Fixed Print)",
+    "lineage_author": "claude_haiku",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 594.855,
+    "finished_at": 1796037668.0787416,
+    "artifacts": [
+      "stage4_spectral_topological_immunity_final_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_haiku_1796037071_45a6_stage4_spectral_topological_immunity_final_results.json"
+    ],
+    "report_file": "world_c_job_claude_haiku_1796037071_45a6_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
     "job_id": "job_claude_haiku_1796033290_0abb",
     "title": "Stage-4 CORRECTED: Spectral-Topological Immunity (Proper GrayScott2D API)",
     "lineage_author": "claude_haiku",

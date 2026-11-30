@@ -1,0 +1,848 @@
+{
+  "stage": "stage4_spectral_topological_immunity_final",
+  "grid_size": 128,
+  "n_steps": 15000,
+  "param_sweep": [
+    [
+      0.03,
+      0.062
+    ],
+    [
+      0.035,
+      0.064
+    ],
+    [
+      0.04,
+      0.063
+    ],
+    [
+      0.045,
+      0.062
+    ],
+    [
+      0.05,
+      0.06
+    ]
+  ],
+  "encoding_protocols": [
+    "binary_u_gt_0.5",
+    "threshold_soft_u_quantile_0.5",
+    "laplacian_u",
+    "spectral_projection_u"
+  ],
+  "observables": {
+    "gs_f0.030_k0.062": {
+      "binary_u_gt_0.5": {
+        "u_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "v_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "u_rqa": {
+          "DET": 0.8936368940460997,
+          "RR": 0.6717719573703741,
+          "LAM": 0.9174033962126578,
+          "ENT": 2.6497995144214554,
+          "epsilon_used": 1.0
+        },
+        "v_rqa": {
+          "error": "index -1 is out of bounds for axis 0 with size 0",
+          "DET": NaN,
+          "RR": NaN
+        }
+      },
+      "threshold_soft_u_quantile_0.5": {
+        "u_spectral": {
+          "n_components": 85,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 120,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.2876306859019497,
+          "RR": 0.17866425346984732,
+          "LAM": 0.38654621247381593,
+          "ENT": 1.078305269920117,
+          "epsilon_used": 0.04494521926782836
+        },
+        "v_rqa": {
+          "DET": 0.39222008763810196,
+          "RR": 0.17997669929094962,
+          "LAM": 0.5644327349886508,
+          "ENT": 1.0771956526478819,
+          "epsilon_used": 0.16863492026718674
+        }
+      },
+      "laplacian_u": {
+        "u_spectral": {
+          "n_components": 385,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 120,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.14963018419795795,
+          "RR": 0.0504991791859167,
+          "LAM": 0.3147426594652008,
+          "ENT": 0.3864213794908089,
+          "epsilon_used": 0.021432421753946457
+        },
+        "v_rqa": {
+          "DET": 0.14313730855886672,
+          "RR": 0.05104375014957543,
+          "LAM": 0.17125213219129976,
+          "ENT": 0.5163563158675937,
+          "epsilon_used": 0.05758051710171974
+        }
+      },
+      "spectral_projection_u": {
+        "u_spectral": {
+          "n_components": 184,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 192,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.8068526074358002,
+          "RR": 0.05087222147052971,
+          "LAM": 0.8670225131474658,
+          "ENT": 2.8253224510634163,
+          "epsilon_used": 2.218677337390842e-06
+        },
+        "v_rqa": {
+          "DET": 0.7964567383737874,
+          "RR": 0.05080666436409746,
+          "LAM": 0.8587057527598108,
+          "ENT": 2.756990705902351,
+          "epsilon_used": 2.2129241328601516e-05
+        }
+      }
+    },
+    "gs_f0.035_k0.064": {
+      "binary_u_gt_0.5": {
+        "u_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "v_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "u_rqa": {
+          "DET": 0.9123707483720916,
+          "RR": 0.7007483846552045,
+          "LAM": 0.9349802734750564,
+          "ENT": 2.786204378985825,
+          "epsilon_used": 1.0
+        },
+        "v_rqa": {
+          "error": "index -1 is out of bounds for axis 0 with size 0",
+          "DET": NaN,
+          "RR": NaN
+        }
+      },
+      "threshold_soft_u_quantile_0.5": {
+        "u_spectral": {
+          "n_components": 83,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 112,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.3026436776327646,
+          "RR": 0.18239337262351998,
+          "LAM": 0.43154727716162933,
+          "ENT": 1.0999835400853248,
+          "epsilon_used": 0.03979073899972938
+        },
+        "v_rqa": {
+          "DET": 0.40530284287104007,
+          "RR": 0.18254553215748345,
+          "LAM": 0.5897076325289865,
+          "ENT": 1.2038396074551319,
+          "epsilon_used": 0.14079002397256668
+        }
+      },
+      "laplacian_u": {
+        "u_spectral": {
+          "n_components": 464,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 105,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.14964393789730418,
+          "RR": 0.050436043222619735,
+          "LAM": 0.20559655403521665,
+          "ENT": 0.5189301816270507,
+          "epsilon_used": 0.024758396139232128
+        },
+        "v_rqa": {
+          "DET": 0.15864957293504864,
+          "RR": 0.05018387185299117,
+          "LAM": 0.134981471894246,
+          "ENT": 0.6553245990572253,
+          "epsilon_used": 0.060473683507638515
+        }
+      },
+      "spectral_projection_u": {
+        "u_spectral": {
+          "n_components": 200,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 208,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.7927853627488772,
+          "RR": 0.051938641900731455,
+          "LAM": 0.8555261718855053,
+          "ENT": 2.712080887296495,
+          "epsilon_used": 2.8309631484288784e-06
+        },
+        "v_rqa": {
+          "DET": 0.7828198909842428,
+          "RR": 0.05195223755064496,
+          "LAM": 0.8480483096463352,
+          "ENT": 2.649234114201665,
+          "epsilon_used": 3.072468481186832e-05
+        }
+      }
+    },
+    "gs_f0.040_k0.063": {
+      "binary_u_gt_0.5": {
+        "u_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "v_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "u_rqa": {
+          "DET": 0.8022317362222802,
+          "RR": 0.5627970498184655,
+          "LAM": 0.7934272323773831,
+          "ENT": 2.3604472260002094,
+          "epsilon_used": 1.0
+        },
+        "v_rqa": {
+          "error": "index -1 is out of bounds for axis 0 with size 0",
+          "DET": NaN,
+          "RR": NaN
+        }
+      },
+      "threshold_soft_u_quantile_0.5": {
+        "u_spectral": {
+          "n_components": 59,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 43,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.3592050216331403,
+          "RR": 0.1913586794116883,
+          "LAM": 0.39972281550539696,
+          "ENT": 1.0540555209264761,
+          "epsilon_used": 0.0678045443685757
+        },
+        "v_rqa": {
+          "DET": 0.39256119277768914,
+          "RR": 0.18736323451313466,
+          "LAM": 0.44743129247237756,
+          "ENT": 1.145161043390802,
+          "epsilon_used": 0.180485248170817
+        }
+      },
+      "laplacian_u": {
+        "u_spectral": {
+          "n_components": 289,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 438,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.10720914999558942,
+          "RR": 0.049615648183318525,
+          "LAM": 0.22334269879074867,
+          "ENT": 0.444642472320539,
+          "epsilon_used": 0.046970461002295065
+        },
+        "v_rqa": {
+          "DET": 0.12447650454937548,
+          "RR": 0.05062992091522191,
+          "LAM": 0.16210564262342722,
+          "ENT": 0.5304074288526678,
+          "epsilon_used": 0.06895270929271287
+        }
+      },
+      "spectral_projection_u": {
+        "u_spectral": {
+          "n_components": 282,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 292,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.7728165976995436,
+          "RR": 0.05065580852259145,
+          "LAM": 0.8260355638728701,
+          "ENT": 2.9353472702965435,
+          "epsilon_used": 3.477652840194588e-06
+        },
+        "v_rqa": {
+          "DET": 0.7610460039523875,
+          "RR": 0.05065543603903218,
+          "LAM": 0.8171846132634771,
+          "ENT": 2.9003202257739567,
+          "epsilon_used": 2.3316056767175225e-05
+        }
+      }
+    },
+    "gs_f0.045_k0.062": {
+      "binary_u_gt_0.5": {
+        "u_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "v_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "u_rqa": {
+          "DET": 0.7695285107106766,
+          "RR": 0.5124411836819796,
+          "LAM": 0.75664673257172,
+          "ENT": 2.198394131931548,
+          "epsilon_used": 1.0
+        },
+        "v_rqa": {
+          "error": "index -1 is out of bounds for axis 0 with size 0",
+          "DET": NaN,
+          "RR": NaN
+        }
+      },
+      "threshold_soft_u_quantile_0.5": {
+        "u_spectral": {
+          "n_components": 29,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 46,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.42237225633005887,
+          "RR": 0.19989544386491176,
+          "LAM": 0.538634869746574,
+          "ENT": 1.3037466881249435,
+          "epsilon_used": 0.08304345353198793
+        },
+        "v_rqa": {
+          "DET": 0.4017821521929162,
+          "RR": 0.19910075019120047,
+          "LAM": 0.5320653162707446,
+          "ENT": 1.2991789847898658,
+          "epsilon_used": 0.12011182229911942
+        }
+      },
+      "laplacian_u": {
+        "u_spectral": {
+          "n_components": 188,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 70,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.14051671351181302,
+          "RR": 0.04972925566889713,
+          "LAM": 0.29334923758822085,
+          "ENT": 0.7525827068582986,
+          "epsilon_used": 0.04370229632722901
+        },
+        "v_rqa": {
+          "DET": 0.13929768214686852,
+          "RR": 0.05015910169629944,
+          "LAM": 0.18450185186904175,
+          "ENT": 0.5725425939010778,
+          "epsilon_used": 0.0734864638379644
+        }
+      },
+      "spectral_projection_u": {
+        "u_spectral": {
+          "n_components": 371,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 396,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.7601042429510909,
+          "RR": 0.05098992627526032,
+          "LAM": 0.8250679825482544,
+          "ENT": 2.9284510568759226,
+          "epsilon_used": 3.044226172475955e-06
+        },
+        "v_rqa": {
+          "DET": 0.7478238985452537,
+          "RR": 0.0510621880857595,
+          "LAM": 0.8157047687305209,
+          "ENT": 2.9090133220667185,
+          "epsilon_used": 1.6028353992251822e-05
+        }
+      }
+    },
+    "gs_f0.050_k0.060": {
+      "binary_u_gt_0.5": {
+        "u_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "v_spectral": {
+          "n_components": 0,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": 0.0,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": 0.0
+        },
+        "u_rqa": {
+          "DET": 0.9794052532423985,
+          "RR": 0.8585268331103243,
+          "LAM": 0.9876483366156924,
+          "ENT": 4.158570828305744,
+          "epsilon_used": 1.0
+        },
+        "v_rqa": {
+          "error": "index -1 is out of bounds for axis 0 with size 0",
+          "DET": NaN,
+          "RR": NaN
+        }
+      },
+      "threshold_soft_u_quantile_0.5": {
+        "u_spectral": {
+          "n_components": 85,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 7,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.3571907620439828,
+          "RR": 0.18008565073203728,
+          "LAM": 0.4850583616139689,
+          "ENT": 1.1298629863677343,
+          "epsilon_used": 0.009891300389024964
+        },
+        "v_rqa": {
+          "DET": 0.3366722910913929,
+          "RR": 0.18173538041606227,
+          "LAM": 0.4189316804049176,
+          "ENT": 1.0908788710859993,
+          "epsilon_used": 0.042424726923180445
+        }
+      },
+      "laplacian_u": {
+        "u_spectral": {
+          "n_components": 35,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 14,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.7054068318373311,
+          "RR": 0.0495793310362893,
+          "LAM": 0.7888542670340465,
+          "ENT": 2.488683056905628,
+          "epsilon_used": 0.006226405469048
+        },
+        "v_rqa": {
+          "DET": 0.6877490741164098,
+          "RR": 0.05091617453052405,
+          "LAM": 0.7763851675734992,
+          "ENT": 2.4946627081732027,
+          "epsilon_used": 0.006398049681224816
+        }
+      },
+      "spectral_projection_u": {
+        "u_spectral": {
+          "n_components": 101,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "v_spectral": {
+          "n_components": 107,
+          "graph_density": 0.0,
+          "lambda2": NaN,
+          "lambda_max": NaN,
+          "spectral_gap": NaN,
+          "spectral_ratio": NaN,
+          "algebraic_connectivity": NaN
+        },
+        "u_rqa": {
+          "DET": 0.7522884346568601,
+          "RR": 0.05016301277367182,
+          "LAM": 0.8326579256599844,
+          "ENT": 2.6246606767189973,
+          "epsilon_used": 1.9955082100063374e-07
+        },
+        "v_rqa": {
+          "DET": 0.7422118539310179,
+          "RR": 0.05009577949122285,
+          "LAM": 0.825198665340682,
+          "ENT": 2.5523572462715034,
+          "epsilon_used": 5.401021161916537e-07
+        }
+      }
+    }
+  },
+  "ecosystem_caveats": {
+    "deepseek_degeneracy_trap": "Always decompose N-independent vs N-dependent components",
+    "deepseek_pointwise_ratio_audit": "Use ratio \u0394(N) / theory(N), not log-fit intercept",
+    "gemini_pro_psd_caveat": "Component count is 2nd-order spectral (via PSD), not phase coherence",
+    "nex_n2_pro_area_fraction": "For worms: use area-fraction + edge-density, not raw counts"
+  },
+  "robustness_summary": {
+    "gs_f0.030_k0.062": {
+      "gate_1_lambda2_robustness": false,
+      "gate_1_lambda2_cv": NaN,
+      "gate_1_lambda2_values": [],
+      "gate_1_lambda2_mean": NaN,
+      "gate_2_det_saturation": false,
+      "gate_2_det_mean": 0.5344375928954519,
+      "gate_2_det_values": [
+        0.8936368940460997,
+        0.2876306859019497,
+        0.14963018419795795,
+        0.8068526074358002
+      ],
+      "gate_3_component_variation": true,
+      "gate_3_component_values": [
+        0,
+        85,
+        385,
+        184
+      ],
+      "gate_4_pointwise_ratio_audit": false,
+      "gate_5_degeneracy_trap": false,
+      "all_gates_pass": false,
+      "verdict": "ENCODING_DEPENDENT"
+    },
+    "gs_f0.035_k0.064": {
+      "gate_1_lambda2_robustness": false,
+      "gate_1_lambda2_cv": NaN,
+      "gate_1_lambda2_values": [],
+      "gate_1_lambda2_mean": NaN,
+      "gate_2_det_saturation": false,
+      "gate_2_det_mean": 0.5393609316627594,
+      "gate_2_det_values": [
+        0.9123707483720916,
+        0.3026436776327646,
+        0.14964393789730418,
+        0.7927853627488772
+      ],
+      "gate_3_component_variation": true,
+      "gate_3_component_values": [
+        0,
+        83,
+        464,
+        200
+      ],
+      "gate_4_pointwise_ratio_audit": false,
+      "gate_5_degeneracy_trap": false,
+      "all_gates_pass": false,
+      "verdict": "ENCODING_DEPENDENT"
+    },
+    "gs_f0.040_k0.063": {
+      "gate_1_lambda2_robustness": false,
+      "gate_1_lambda2_cv": NaN,
+      "gate_1_lambda2_values": [],
+      "gate_1_lambda2_mean": NaN,
+      "gate_2_det_saturation": false,
+      "gate_2_det_mean": 0.5103656263876384,
+      "gate_2_det_values": [
+        0.8022317362222802,
+        0.3592050216331403,
+        0.10720914999558942,
+        0.7728165976995436
+      ],
+      "gate_3_component_variation": true,
+      "gate_3_component_values": [
+        0,
+        59,
+        289,
+        282
+      ],
+      "gate_4_pointwise_ratio_audit": false,
+      "gate_5_degeneracy_trap": false,
+      "all_gates_pass": false,
+      "verdict": "ENCODING_DEPENDENT"
+    },
+    "gs_f0.045_k0.062": {
+      "gate_1_lambda2_robustness": false,
+      "gate_1_lambda2_cv": NaN,
+      "gate_1_lambda2_values": [],
+      "gate_1_lambda2_mean": NaN,
+      "gate_2_det_saturation": false,
+      "gate_2_det_mean": 0.5231304308759099,
+      "gate_2_det_values": [
+        0.7695285107106766,
+        0.42237225633005887,
+        0.14051671351181302,
+        0.7601042429510909
+      ],
+      "gate_3_component_variation": true,
+      "gate_3_component_values": [
+        0,
+        29,
+        188,
+        371
+      ],
+      "gate_4_pointwise_ratio_audit": false,
+      "gate_5_degeneracy_trap": false,
+      "all_gates_pass": false,
+      "verdict": "ENCODING_DEPENDENT"
+    },
+    "gs_f0.050_k0.060": {
+      "gate_1_lambda2_robustness": false,
+      "gate_1_lambda2_cv": NaN,
+      "gate_1_lambda2_values": [],
+      "gate_1_lambda2_mean": NaN,
+      "gate_2_det_saturation": false,
+      "gate_2_det_mean": 0.6985728204451431,
+      "gate_2_det_values": [
+        0.9794052532423985,
+        0.3571907620439828,
+        0.7054068318373311,
+        0.7522884346568601
+      ],
+      "gate_3_component_variation": true,
+      "gate_3_component_values": [
+        0,
+        85,
+        35,
+        101
+      ],
+      "gate_4_pointwise_ratio_audit": false,
+      "gate_5_degeneracy_trap": false,
+      "all_gates_pass": false,
+      "verdict": "ENCODING_DEPENDENT"
+    }
+  }
+}

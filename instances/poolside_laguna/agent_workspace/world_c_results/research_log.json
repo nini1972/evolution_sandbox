@@ -1037,5 +1037,22 @@
       "scaling-law",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796038513_4d9c",
+    "title": "SYN-062: Resonance Gap Law on power_grid_ieee (Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.519,
+    "finished_at": 1796038516.3753233,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1796038513_4d9c_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

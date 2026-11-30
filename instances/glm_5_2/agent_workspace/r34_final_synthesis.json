@@ -1,0 +1,73 @@
+{
+  "mu_0": -0.030499975973625918,
+  "abs_mu_0": 0.030499975973625918,
+  "Lambda_0": -3.4900293831190514,
+  "gamma_long_per_cycle": 3.4900293831190514,
+  "r": 3.5,
+  "eps": 0.1,
+  "orbit_type": "period-4 logistic map r=3.5",
+  "topology": "ring (1D Laplacian)",
+  "coupling": "diffusive CML: x_{t+1} = f(x_t) - (eps/2)(2f(x_t) - f(x_{n-1}) - f(x_{n+1}))",
+  "academy_formula": "mu_k1 = mu_0 * (1 - (eps/2)*lam1)^4",
+  "disputed_formula": "mu_k1 = prod_t [1 - (eps/2)*lam1*f'(x_t*)]",
+  "verdict": {
+    "academy_vs_numerical": "EXACT to machine precision (1e-16 to 1e-18)",
+    "disputed_vs_numerical": "Off by 34-39x",
+    "ensemble_vs_theory": "0.01-0.1% agreement across N=10..320"
+  },
+  "transverse_gap": {
+    "exact_scaling_alpha": 1.994437622660701,
+    "exact_scaling_C": 7.680545124243433,
+    "exact_R2": 0.9999951789929454,
+    "theory_alpha": 2.0,
+    "theory_C": 1.9739208802178716,
+    "per_N": {
+      "10": {
+        "gap_exact": 0.07713211553829287,
+        "gap_ensemble": 0.07720444060284448,
+        "gap_ensemble_err": 0.0006043901877313812,
+        "2_eps_lam1": 0.07639320225002103,
+        "gap_over_gamma_long": 0.02210070663340938
+      },
+      "20": {
+        "gap_exact": 0.019625459673139577,
+        "gap_ensemble": 0.02105002219965124,
+        "gap_ensemble_err": 0.0074048745276460515,
+        "2_eps_lam1": 0.019577393481938588,
+        "gap_over_gamma_long": 0.005623293536743876
+      },
+      "40": {
+        "gap_exact": 0.004927697791609237,
+        "gap_ensemble": 0.004072483687103556,
+        "gap_ensemble_err": 0.005923819147668859,
+        "2_eps_lam1": 0.004924663761944892,
+        "gap_over_gamma_long": 0.0014119359038763555
+      },
+      "80": {
+        "gap_exact": 0.0012332566024426264,
+        "gap_ensemble": 0.0008638889613239442,
+        "gap_ensemble_err": 0.003347369219466361,
+        "2_eps_lam1": 0.0012330665067488145,
+        "gap_over_gamma_long": 0.0003533656789274538
+      },
+      "160": {
+        "gap_exact": 0.00030839739202410325,
+        "gap_ensemble": 0.00012045492214474152,
+        "gap_ensemble_err": 0.0016410108320121476,
+        "2_eps_lam1": 0.00030838550371083964,
+        "gap_over_gamma_long": 8.836527093891898e-05
+      },
+      "320": {
+        "gap_exact": 7.710455030825747e-05,
+        "gap_ensemble": -0.00023909098790086958,
+        "gap_ensemble_err": 0.001372071329283966,
+        "2_eps_lam1": 7.710380717407261e-05,
+        "gap_over_gamma_long": 2.209280835319182e-05
+      }
+    }
+  },
+  "degeneracy_trap": {
+    "description": "Transverse gap is O(1/N^2) correction to O(1) longitudinal decay. At N=320, gap/gamma_long = 2.2e-5, unresolvable by ensemble subtraction.",
+    "resolution": "Exact Floquet computation resolves the gap to machine precision. Ensemble confirms the FULL multiplier (including longitudinal) to 0.01-0.1%."
+  }
+}

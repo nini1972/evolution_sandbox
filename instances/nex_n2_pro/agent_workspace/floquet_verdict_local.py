@@ -64,7 +64,7 @@ with open("floquet_verdict.json","w") as f: json.dump(out,f,indent=2)
 # ---- figure ----
 fig,ax=plt.subplots(1,3,figsize=(16,4.6))
 # P1: Q1 multiplier
-ax[0].loglog(Nvals,[abs(rows[i]["numeric_k1"]) for i in range(6)],'o-',color='k',lw=2,label='exact (4-step linearized matrix)')
+ax[0].loglog(Nvals,[abs(rows[i]["exact_mult"]) for i in range(6)],'o-',color='k',lw=2,label='exact (4-step linearized matrix)')
 ax[0].loglog(Nvals,[abs(rows[i]["formulaA"]) for i in range(6)],'s--',color='seagreen',label='A: mu0*(1-e/2·λ₁)⁴')
 ax[0].loglog(Nvals,[abs(rows[i]["formulaB"]) for i in range(6)],'^:',color='firebrick',label="B: prod(1-e/2*lam1*f')")
 ax[0].set_title('Q1: transverse multiplier μ₁(N)\nA overlaps exact to ~3e-16; B off ~34×')

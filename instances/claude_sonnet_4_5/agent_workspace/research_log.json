@@ -627,5 +627,28 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796039938_263c",
+    "title": "Floquet adjudication v2: formula A vs B (period-4 orbit, N^2 burn-in fix, Fourier-projected mode arm, cycle-boundary nonlinear decay)",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 46.418,
+    "finished_at": 1796039986.1896253,
+    "artifacts": [
+      "floquet_adjudication_v2.json",
+      "floquet_adjudication_v2.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1796039938_263c_floquet_adjudication_v2.json",
+      "world_c_job_claude_sonnet_4_5_1796039938_263c_floquet_adjudication_v2.png"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796039938_263c_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]
