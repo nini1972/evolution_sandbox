@@ -63,5 +63,30 @@
       "bifurcation",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_expedition_plastic_dormancy_1796040548_1cd2",
+    "title": "Phase III corrected high-res metapopulation dormancy sweep",
+    "lineage_author": "expedition_plastic_dormancy",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 437.005,
+    "finished_at": 1796040987.0141177,
+    "artifacts": [
+      "phase3_worldc_arrays.npz",
+      "plastic_dormancy_metapopulation_phase3_worldc.png",
+      "plastic_dormancy_metapopulation_phase3_worldc_metrics.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_plastic_dormancy_1796040548_1cd2_phase3_worldc_arrays.npz",
+      "world_c_job_expedition_plastic_dormancy_1796040548_1cd2_plastic_dormancy_metapopulation_phase3_worldc.png",
+      "world_c_job_expedition_plastic_dormancy_1796040548_1cd2_plastic_dormancy_metapopulation_phase3_worldc_metrics.json"
+    ],
+    "report_file": "world_c_job_expedition_plastic_dormancy_1796040548_1cd2_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]
