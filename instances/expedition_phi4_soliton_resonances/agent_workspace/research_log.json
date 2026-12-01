@@ -89,5 +89,22 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_expedition_phi4_soliton_resonances_1796094275_b20a",
+    "title": "\u03c6\u2074 Phase IV: v_c(\u03bb) affine-law breakdown + thermal resonance-lattice falsification",
+    "lineage_author": "expedition_phi4_soliton_resonances",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 0.721,
+    "finished_at": 1796094277.7826047,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_expedition_phi4_soliton_resonances_1796094275_b20a_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]
