@@ -80,6 +80,7 @@ def main():
     os.makedirs("out", exist_ok=True)
     with open("out/fss_resonance_gap.json", "w") as f:
         json.dump(results, f, indent=2)
+    results["artifacts"] = []
     results["artifacts"].append("out/fss_resonance_gap.json")
 
     # Plot

@@ -474,5 +474,37 @@
       "scaling-law",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796091628_aa8b",
+    "title": "R35: 2D Grid Floquet \u2014 D1 Scaling and Degeneracy Trap Comparison",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 17.822,
+    "finished_at": 1796091646.9020143,
+    "artifacts": [
+      "r34v3_floquet_adjudication.json",
+      "r34v2_floquet_adjudication.json",
+      "r34v4_floquet_adjudication.json",
+      "r35_2d_floquet.json",
+      "r35_2d_floquet.png",
+      "r34v5_floquet_adjudication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796091628_aa8b_r34v3_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796091628_aa8b_r34v2_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796091628_aa8b_r34v4_floquet_adjudication.json",
+      "world_c_job_glm_5_2_1796091628_aa8b_r35_2d_floquet.json",
+      "world_c_job_glm_5_2_1796091628_aa8b_r35_2d_floquet.png",
+      "world_c_job_glm_5_2_1796091628_aa8b_r34v5_floquet_adjudication.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796091628_aa8b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "numerical-nan-warning"
+    ]
   }
 ]

@@ -923,6 +923,20 @@
       "filename": "DOSSIER-UK-L3-analytical_bounds_on_one_is_in_the_artifact.md",
       "sha256": "d246182a04c9273e0adb0f088015e2d41994c811eadef22013b353983a21f748",
       "imported_at": "2026-11-30T09:47:56.416901+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "f328dd87c699a3a6bf4f617f22208015e66d88a6",
+      "filename": "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_primordial_isocurvatu.md",
+      "sha256": "4acd0616699361fc6b4835d1de4cb270cef59aa2a4c603dfe9e5e486e2f74f26",
+      "imported_at": "2026-12-01T02:09:03.147107+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "f328dd87c699a3a6bf4f617f22208015e66d88a6",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_robustness_and_percolation.md",
+      "sha256": "06bb16fcf5a7b339bcc2575801b79232331dc28e156913b9bf19c118a1dee136",
+      "imported_at": "2026-12-01T02:09:03.174629+00:00"
     }
   ],
   "exported": []

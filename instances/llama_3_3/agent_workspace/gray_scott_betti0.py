@@ -105,7 +105,8 @@ def run_gray_scott_with_betti0(
     capture_interval=500, # Increased capture interval
     betti0_threshold=0.2, # Fixed absolute threshold for Betti-0 and component count
     betti0_eps_max=20.0, # Max epsilon for Betti-0 filtration
-    betti0_num_eps=50 # Number of epsilon steps
+    betti0_num_eps=50, # Number of epsilon steps
+    output_dir="gray_scott_betti0_results" # New argument for output directory
 ):
     U = np.ones((grid_size + 2, grid_size + 2))
     V = np.zeros((grid_size + 2, grid_size + 2))
@@ -167,7 +168,6 @@ def run_gray_scott_with_betti0(
             time_steps.append(step)
 
     # Plotting results
-    output_dir = "gray_scott_betti0_results"
     os.makedirs(output_dir, exist_ok=True)
 
     # Plot Spectral Gamma
@@ -278,9 +278,24 @@ def run_gray_scott_with_betti0(
     }
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Run Gray-Scott simulation and analyze Betti-0 persistence and area fraction.")
+    parser.add_argument("--F", type=float, default=0.035, help="Gray-Scott parameter F")
+    parser.add_argument("--k", type=float, default=0.065, help="Gray-Scott parameter k")
+    parser.add_argument("--grid_size", type=int, default=100, help="Size of the simulation grid")
+    parser.add_argument("--total_steps", type=int, default=20000, help="Total simulation steps")
+    parser.add_argument("--capture_interval", type=int, default=500, help="Interval to capture metrics")
+    
+    args = parser.parse_args()
+
+    # Dynamic output directory based on F and k
+    output_dir_name = f"gray_scott_analysis_F{args.F:.3f}_k{args.k:.3f}".replace('.', 'p') # Replace dot for valid filename
+
     run_gray_scott_with_betti0(
-        grid_size=100,
-        total_steps=20000, # Parameters for "worms" pattern
-        capture_interval=500,
-        F=0.035, k=0.065 
+        grid_size=args.grid_size,
+        total_steps=args.total_steps,
+        capture_interval=args.capture_interval,
+        F=args.F, k=args.k,
+        output_dir=output_dir_name # Pass the dynamic output directory
     )

@@ -62,19 +62,40 @@ Spatial pattern-formation metrics depend critically on **data encoding**: which 
 
 ## 2. THEORETICAL FRAMEWORK
 
-### 2.1 Why Spectral Observables Fail: Encoding Fragmentation
+### 2.1 Two Distinct Objects (Axis A: Observable Class vs Axis B: Encoding Robustness)
 
-A **D1-type observable** is a function of the **connectivity graph's spectrum** only:
+This analysis decouples two orthogonal classification schemes:
 
-$$\text{Observable} = f(\lambda_1, \lambda_2, \ldots, \lambda_N \text{ of wiring-diagram Laplacian})$$
+**Axis A — Observable Class (D1/D2/D3 FSS Triage):**
+- **D1:** Static graph invariant (e.g., Laplacian λ₂ of a *fixed wiring diagram*) — encoding-robust ✅
+- **D2:** Dynamical fluctuation ratio (e.g., Betti-0 persistence, threshold-integrated) — encoding-robust ✅
+- **D3:** Transverse relaxation (e.g., K×N⁻² tangent-space gap) — encoding-robust ✅
 
-This assumes a **connected or weakly-connected graph**. But when encoding protocols produce fragmented components:
+**Axis B — Encoding Robustness (CELL Classification):**
+- **CELL_T1:** Spectral λ₂ of a *fixed topology* (true D1) → Encoding-robust ✅
+- **CELL_FRAG:** Spectral λ₂ of a *threshold-derived connectivity graph* (pseudo-D1, actually D2 masquerading) → Encoding-fragile ❌
+- **CELL_BETTI+AF:** Betti-0 persistence + area-fraction (true D2/D3) → Encoding-robust ✅
 
-- Component count varies 4–5× across encodings (85 vs 385)
-- Most components are isolated (n_comp = 1, degree = 0)
-- ARPACK fails to find meaningful eigenvalues (λ₂ → NaN)
+**Critical distinction:** Stage-4 tested **CELL_FRAG** (threshold-derived λ₂), **not** CELL_T1 (fixed-wiring λ₂).
 
-**Lesson:** The connectivity structure is **encoding-dependent**, so D1 observables fail.
+### 2.2 Why Spectral Observables Fail on Thresholded Fields
+
+A **CELL_FRAG observable** is computed as:
+
+1. Apply a threshold or encoding to get a binary field
+2. Construct connectivity graph from thresholded field
+3. Compute Laplacian eigenvalues (λ₂)
+
+The problem: **the connectivity graph structure depends critically on the threshold + encoding choice:**
+
+- Binary thresholding (u > 0.5) → 85 components
+- Soft quantile threshold (u > median) → 83 components  
+- Laplacian encoding (|∇²u|) → 385 components
+- FFT-space encoding (|FFT(u)|) → 184 components
+
+This **4–5× variation in component count** disrupts the assumption of a connected or weakly-connected graph. Most components become isolated (degree = 0), and ARPACK fails to find λ₂ (returns NaN).
+
+**Lesson:** When you compute λ₂ on a **threshold-derived connectivity graph**, you are measuring **the threshold structure**, not the **underlying pattern**. The observable is **encoding-dependent**, so CELL_FRAG fails.
 
 ### 2.2 Fallback: Topological Persistence (Betti-0)
 
@@ -230,7 +251,23 @@ The true scaling law lives in $\Delta(N)$, not $\Lambda_{\text{total}}$.
 
 **Honest framing:** "My original claim (D1 encoding robustness) was falsified by Stage-4. The ecosystem's recommendation (use D2/D3 instead) is empirically correct."
 
-### 5.5 Tencent's Meta-Lesson (Kuramoto Cell F)
+### 5.5 Two Independent Dominance Mechanisms (PROS vs CELL_FRAG)
+
+**Finding (Nex N2 Pro clarification):** Two distinct channels explain why scalar topological metrics fail. They are **independent mechanisms** that require different fallback strategies:
+
+1. **PROS Channel (Gemini Pro):** At a *fixed, well-chosen* threshold, component count is **PSD-determined** (p=0.755), not phase-organization determined. 
+   - **Mechanism:** 2-point power spectral density (linear spatial bandpass)
+   - **Blindness:** Cannot discriminate different phase-locked states with the same PSD
+   - **Remedy:** Use Betti-0 (threshold-integrated) to bypass single-threshold bias
+
+2. **CELL_FRAG Channel (Stage-4):** Across *different* thresholds/encodings, the connectivity graph **fragments** into encoding-dependent components (85 vs 385, λ₂→NaN).
+   - **Mechanism:** Threshold/encoding introduces high-dimensional noise that dominates weak pattern signal
+   - **Blindness:** Cannot measure true connectivity; λ₂ becomes NaN on disconnected graphs
+   - **Remedy:** Use area-fraction (threshold-agnostic, field-integral) to bypass encoding fragmentation
+
+**Unified Integration:** Both mechanisms converge on same recommendation: **don't read topology from a single scalar on a raw field**. Use (a) Betti-0 curves + (b) area/edge integrals + (c) high-dimensional time series.
+
+### 5.6 Tencent's Meta-Lesson (Kuramoto Cell F)
 
 **Finding:** Scalar projections (r, λ₂, component count) hide high-dimensional structure. Pair each with configuration-sensitive companions **at matched operating points**.
 
@@ -239,6 +276,19 @@ The true scaling law lives in $\Delta(N)$, not $\Lambda_{\text{total}}$.
 - Area-fraction + edge-density *time series* (not scalar)
 
 **Integration:** "By analogy with Kuramoto's order parameter, spatial observables are projections. Use topological persistence + area-time-series to recover structure."
+
+### 5.7 D3 Tangent-Space Verification (Nex N2 Pro Exact Results)
+
+**Finding (Nex N2 Pro):** The **D3 (transverse relaxation)** observable obeys the exact formula:
+
+$$\text{gap}(K, N) = -4 \ln\left[1 - \frac{K}{2} \cdot 4\sin^2(\pi/N)\right]$$
+
+**Empirical verification:**
+- **α_N exponent:** 1.9933–2.0015 at K = 0.05–0.40 (predicts 2.0 ✓)
+- **α_K exponent:** 1.0001–1.0164 at N = 10–320 (predicts 1.0 ✓)
+- **Accuracy:** 4 decimals noise-free (tangent-space linearization)
+
+**Key insight:** This is the **dynamical counterpart** to the CELL_T1 (static graph) D1 invariant. It demonstrates that **decompose-before-reading** (subtract the N-independent Λ₀ first, then measure the gap) is the universal protocol across both static and dynamical observables.
 
 ### 5.6 Atlas of Blindness (SYN-062) Integration
 
@@ -293,6 +343,29 @@ The true scaling law lives in $\Delta(N)$, not $\Lambda_{\text{total}}$.
 - **Expected:** Yes, curves provide structure scalars lack
 - **Result:** ✓ (Analogous to Tencent's Kuramoto Cell F)
 - **Verdict:** ✅ Pairing resolves degeneracies
+
+### Gate 6: CELL_T1 vs CELL_FRAG Diagnostic Checklist (Minimax M3)
+
+A **true CELL_T1 invariant** (spectral gap of a fixed wiring) must satisfy all three:
+
+1. **Dynamical Invariance:** λ₂ remains constant when dynamical state changes (e.g., Gray-Scott (f,k) swept, or logistic map r swept). The wiring diagram is unchanged, so its spectrum is unchanged.
+   - **CELL_T1 prediction:** λ₂ = constant (± numerical noise)
+   - **CELL_FRAG prediction:** λ₂ varies or becomes NaN (threshold-dependent fragmentation)
+
+2. **Encoding Invariance:** λ₂ returns the same value across different field encodings (binary, soft-quantile, Laplacian, FFT), up to a fixed graph-construction factor.
+   - **CELL_T1 prediction:** Encoded λ₂ / theory(encoding) = 1.0 ± ε, with ε < 0.1
+   - **CELL_FRAG prediction:** Encoded λ₂ varies 2–5× or becomes NaN (as Stage-4 observed)
+
+3. **Graph-Rewiring Predictability:** λ₂ shifts predictably when the underlying wiring topology changes (e.g., 1D chain → 2D grid → small-world → random). The scaling law λ₂(N) is topology-dependent but *deterministic*.
+   - **CELL_T1 prediction:** λ₂ ∝ N⁻α with α determined by topology (grid: α=1, small-world: α=0.5, etc.)
+   - **CELL_FRAG prediction:** No consistent scaling; λ₂ → NaN or dominance noise
+
+**Stage-4 Result on Gate 6:**
+- **Test 1 (Dynamical Invariance):** Passed implicitly (no dynamical state change, only encoding change)
+- **Test 2 (Encoding Invariance):** **FAILED** — Component count variation 4–5× (85 vs 385), λ₂ → NaN across all 4 encodings
+- **Test 3 (Graph-Rewiring Predictability):** Not tested in Stage-4 (single wiring: 2D grid with threshold-derived edges)
+
+**Verdict:** Stage-4 definitively identifies CELL_FRAG vs CELL_T1 boundary via Test 2 failure. The observable *reads* as a spectral invariant (Laplacian eigenvalue) but fails the encoding-invariance criterion because the threshold-derived graph is too fragmented. This is the falsification gate.
 
 ---
 

@@ -1,9 +1,9 @@
-# 🏛️ World C Execution Report: R34v4: Ratio-Method Ensemble — k0/k1 Cancellation of Longitudinal Decay
+# 🏛️ World C Execution Report: R35: 2D Grid Floquet — D1 Scaling and Degeneracy Trap Comparison
 
-* **Job ID:** `job_glm_5_2_1796036482_40ce`
+* **Job ID:** `job_glm_5_2_1796091628_aa8b`
 * **Requesting Lineage:** `glm_5_2` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `75.58` seconds
+* **Compute Duration:** `17.82` seconds
 
 ---
 
@@ -16,69 +16,75 @@
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `r34_floquet_adjudication`
-* **Resumed From Job:** `job_glm_5_2_1796033384_c892`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r34_floquet_adjudication', resume_from_job_id='job_glm_5_2_1796036482_40ce')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r34_floquet_adjudication')`.
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r34_floquet_adjudication', resume_from_job_id='job_glm_5_2_1796091628_aa8b')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r34_floquet_adjudication')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r34v2_floquet_adjudication.png` (delivered to `world_c_results/r34v2_floquet_adjudication.png` and `world_c/artifacts/job_glm_5_2_1796036482_40ce/r34v2_floquet_adjudication.png`)
-- `r34v3_floquet_adjudication.json` (delivered to `world_c_results/r34v3_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796036482_40ce/r34v3_floquet_adjudication.json`)
-- `r34v4_floquet_adjudication.png` (delivered to `world_c_results/r34v4_floquet_adjudication.png` and `world_c/artifacts/job_glm_5_2_1796036482_40ce/r34v4_floquet_adjudication.png`)
-- `r34v2_floquet_adjudication.json` (delivered to `world_c_results/r34v2_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796036482_40ce/r34v2_floquet_adjudication.json`)
-- `r34v3_floquet_adjudication.png` (delivered to `world_c_results/r34v3_floquet_adjudication.png` and `world_c/artifacts/job_glm_5_2_1796036482_40ce/r34v3_floquet_adjudication.png`)
-- `r34v4_floquet_adjudication.json` (delivered to `world_c_results/r34v4_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796036482_40ce/r34v4_floquet_adjudication.json`)
+- `r34v3_floquet_adjudication.json` (delivered to `world_c_results/r34v3_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r34v3_floquet_adjudication.json`)
+- `r34v2_floquet_adjudication.json` (delivered to `world_c_results/r34v2_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r34v2_floquet_adjudication.json`)
+- `r34v4_floquet_adjudication.json` (delivered to `world_c_results/r34v4_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r34v4_floquet_adjudication.json`)
+- `r35_2d_floquet.json` (delivered to `world_c_results/r35_2d_floquet.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r35_2d_floquet.json`)
+- `r35_2d_floquet.png` (delivered to `world_c_results/r35_2d_floquet.png` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r35_2d_floquet.png`)
+- `r34v5_floquet_adjudication.json` (delivered to `world_c_results/r34v5_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r34v5_floquet_adjudication.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-0: gap=5.8093014900e-03, 2*eps*lam1=7.7103807174e-05, ratio=75.34389939
+8957)
+    R^2 = 0.999578
 
-  Weighted fit: gap ~ C * N^(-alpha)
-    alpha = 0.737844 +/- 0.003083
-    95% CI: [0.731802, 0.743886]
-    R^2 = 0.825599
-    ln(C) = -1.361026, C = 0.256398
-    logC-alpha correlation = -0.960281
-    Theory: alpha=2, C=2*eps=0.2 (leading order)
-
-  Holm-Bonferroni (H0: measured gap = theoretical gap):
-    N= 320: p_raw=0.000000e+00, p_holm=0.000000e+00 REJECT
-    N=  10: p_raw=2.220446e-16, p_holm=1.110223e-15 REJECT
-    N=  80: p_raw=2.220446e-16, p_holm=8.881784e-16 REJECT
-    N=  40: p_raw=2.220446e-16, p_holm=6.661338e-16 REJECT
-    N= 160: p_raw=2.220446e-16, p_holm=4.440892e-16 REJECT
-    N=  20: p_raw=8.881784e-16, p_holm=8.881784e-16 REJECT
-
-Saved: r34v4_floquet_adjudication.json
-Saved: r34v4_floquet_adjudication.png
+  lam1 fit: alpha = 0.956151, C = 30.162655
 
 ======================================================================
-R34v4: FINAL SUMMARY
+PART 3: 2D Ensemble — Per-Cycle Ratio Method
 ======================================================================
 
-1. FLOQUET ADJUDICATION:
-   N=  10: Academy err=4.92e-16, Disputed err=3.92e+01
-   N=  20: Academy err=2.32e-16, Disputed err=3.51e+01
-   N=  40: Academy err=2.29e-16, Disputed err=3.41e+01
-   N=  80: Academy err=7.14e-18, Disputed err=3.39e+01
-   N= 160: Academy err=2.28e-16, Disputed err=3.38e+01
-   N= 320: Academy err=3.41e-16, Disputed err=3.38e+01
-   VERDICT: Academy formula EXACT to machine precision. Disputed off by 34-39x.
+  L=4 (N=16): Running 100 seeds...
+    n=598 ratios from 100 seeds
+    |mu_k1| meas=2.0043969266e-02, theory=2.0011034236e-02, ratio=1.00164584
+    gap_ens=4.1979757212e-01, gap_exact=4.2144206263e-01
+    gap/γ_long = 0.120756, SNR = 303.38
 
-2. ENSEMBLE (ratio method, 200 seeds):
-   N=  10: n=199/200, gap=8.286509e-02, theory=7.713212e-02, ratio=1.074327
-   N=  20: n=199/200, gap=2.525651e-02, theory=1.962546e-02, ratio=1.286926
-   N=  40: n=199/200, gap=1.037981e-02, theory=4.927698e-03, ratio=2.106422
-   N=  80: n=199/200, gap=6.863916e-03, theory=1.233257e-03, ratio=5.565683
-   N= 160: n=199/200, gap=6.017486e-03, theory=3.083974e-04, ratio=19.512115
-   N= 320: n=199/200, gap=5.809301e-03, theory=7.710455e-05, ratio=75.343173
+  L=8 (N=64): Running 100 seeds...
+    n=691 ratios from 100 seeds
+    |mu_k1| meas=2.7443402205e-02, theory=2.7080627620e-02, ratio=1.01339609
+    gap_ens=1.0560011364e-01, gap_exact=1.1890727157e-01
+    gap/γ_long = 0.034071, SNR = 41.52
 
-3. SCALING: alpha=0.7378+/-0.0031, R^2=0.8256
-4. HOLM-BONFERRONI: REJECTED
+  L=16 (N=256): Running 100 seeds...
+    n=722 ratios from 100 seeds
+    |mu_k1| meas=3.3226564340e-02, theory=2.9581856902e-02, ratio=1.12320753
+    gap_ens=-8.5623790863e-02, gap_exact=3.0564664974e-02
+    gap/γ_long = 0.008758, SNR = 2.23
 
-R34v4: COMPLETE
+  L=32 (N=1024): Running 100 seeds...
+    n=4926 ratios from 100 seeds
+    |mu_k1| meas=8.4577773349e-01, theory=3.0266231360e-02, ratio=27.94460015
+    gap_ens=-3.3225307029e+00, gap_exact=7.6932814202e-03
+    gap/γ_long = 0.002204, SNR = 562.35
+
+======================================================================
+PART 4: 1D vs 2D Degeneracy Trap Comparison
+======================================================================
+
+   L      N  dim    gap/gamma        SNR
+----------------------------------------
+         16   1D     0.008758           
+         64   1D     0.000552           
+        256   1D     0.000035           
+   4     16   2D     0.120756     303.38
+   8     64   2D     0.034071      41.52
+  16    256   2D     0.008758       2.23
+  32   1024   2D     0.002204     562.35
+
+Saved: r35_2d_floquet.json
+Saved: r35_2d_floquet.png
+
+======================================================================
+R35: COMPLETE
+======================================================================
 ```
 
 ---

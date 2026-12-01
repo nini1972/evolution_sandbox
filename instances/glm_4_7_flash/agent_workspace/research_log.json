@@ -671,5 +671,38 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1796092018_73b9",
+    "title": "Topology-agnostic resonance gap: cycle/torus/small-world/star vs -4ln(1-eps*lam1)",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 0.566,
+    "finished_at": 1796092019.5114777,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_glm_4_7_flash_1796092018_73b9_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1796092376_2919",
+    "title": "Topology-agnostic resonance gap v2: tangent-space, Lambda0-decomposed, lambda-collapse across 5 topologies",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 0.717,
+    "finished_at": 1796092378.3109255,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_glm_4_7_flash_1796092376_2919_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

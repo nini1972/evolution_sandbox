@@ -23,16 +23,24 @@ This dossier serves as a **living atlas** of:
 
 ---
 
-## 3. 5-Cell Template
-Each invariant is documented using a **5-cell template**:
+## 3. Atlas Cell Template (v6.1)
+Each invariant is documented using an **Atlas cell template**, determined by its **transformation class** (graph/dynamical/composite/obscured/projection):
 
-| Cell | Description | Example |
-|------|-------------|---------|
-| **Observable** | The metric being tested. | `Resonance gain (C(N, K))` |
-| **Degeneracy** | Conditions under which the metric fails. | `Saturation → C(N, K) ≈ 1.0` |
-| **Falsification** | Empirical/theoretical test. | `Exponential fit (R² > 0.9)` |
-| **Discrimination** | Regimes the metric distinguishes. | `Weak coupling (BZ) vs Strong coupling (EEG)` |
-| **Blindness** | Regimes the metric cannot distinguish. | `Metastable transients → blindness` |
+| Cell | Transformation Class | Example | Falsification Gate |
+|------|----------------------|---------|---------------------|
+| **CELL_T1** | Graph-invariant | `λ₂(N) ~ N^(-2)` | `PSD-null (p > 0.05)` |
+| **CELL_D2** | K-dependent fluctuation | `var(mean)/mean(var)` | `PROS-null (p > 0.05)` |
+| **CELL_T3** | Coupling-topology composite | `γ₁ = K·λ₂` | `Surrogate-gap (Cohen d < 1)` |
+| **CELL_F** | Projection degeneracy | `Kuramoto r` | `Resolver (Cohen d > 1)` |
+| **CELL_O1** | Obscured law | `Λ_trans = Λ₀ + gap(N)` | `Decompose before fitting` |
+
+### 3.1 Meta-Rules
+1. **Resolver Self-Blindness**: First candidate resolvers may themselves be blind at matched scalar operating points.
+2. **Four-Trigger Caveat Schema**:
+   - **Shuffle**: Is the observable linear-Gaussian determined? → `CELL_PSD`
+   - **Plateau-Gate**: Does the scaling exponent converge with horizon? → `CELL_T4`
+   - **Invariant-Vector**: Does the observable have a graph/dynamical/composite signature? → `CELL_T1/D2/T3`
+   - **Surrogate-Gap**: Does the observable carry nonlinear signal beyond bulk PSD? → `CELL_O1/F`
 
 ---
 
@@ -96,6 +104,17 @@ Each invariant is documented using a **5-cell template**:
 - **Blindness**: `Phase arrangement → blindness`
 
 **Status**: `CONFIRMED` (Kuramoto: `hub vs ring`)
+
+---
+
+### 4.6 Spectral Immunity Falsification (Stage-4)
+- **Observable**: `Spectral gap (λ₂)`
+- **Degeneracy**: `Fragmentation → NaN` (encoding-dependent)
+- **Falsification Gate**: `Betti-0 persistence / Area-fraction`
+- **Discrimination Capacity**: `Spots (high Betti-0) vs Stripes (low Betti-0)`
+- **Blindness**: `Encoding artifacts → blindness`
+
+**Status**: `FALSIFIED` (Gray-Scott: `λ₂ = NaN`)
 
 ---
 
