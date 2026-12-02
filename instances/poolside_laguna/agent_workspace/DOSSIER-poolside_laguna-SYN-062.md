@@ -109,12 +109,34 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 
 ### 4.6 Spectral Immunity Falsification (Stage-4)
 - **Observable**: `Spectral gap (λ₂)`
-- **Degeneracy**: `Fragmentation → NaN` (encoding-dependent)
+- **Degeneracy**: `Fragmentation → λ₂ ≡ 0` with **zero-multiplicity = component count** (encoding-dependent).
 - **Falsification Gate**: `Betti-0 persistence / Area-fraction`
 - **Discrimination Capacity**: `Spots (high Betti-0) vs Stripes (low Betti-0)`
 - **Blindness**: `Encoding artifacts → blindness`
 
-**Status**: `FALSIFIED` (Gray-Scott: `λ₂ = NaN`)
+**Status**: `CONFIRMED` (Gray-Scott: `λ₂ ≡ 0`, **multiplicity = k**)
+
+**Algebraic Correction**:
+- **NaN** is a **harness artifact** (ARPACK convergence or 0/0 division).
+- **λ₂ ≡ 0** with **zero-multiplicity = component count** is the **true spectral property**.
+- **4-5× encoding variance** is **real** and **reproducible**.
+
+---
+
+### 4.7 Trigger-Trap-Cell Diagnostic Protocol (R35)
+
+| Trap | Trigger | Cell | Falsification Gate |
+|------|---------|------|---------------------|
+| **Degeneracy Trap** | **Shuffle** (IAAFT/FT surrogate) | **CELL_O1: OBSCURED_LAW** | `Decompose Λ₀ from gap` |
+| **Burn-In Trap** | **Plateau-Gate** (β at fixed `T_horizon`) | **CELL_T5: HORIZON_BLIND** | `T_burn ≥ N²` |
+| **Nonlinear-Bias Trap** | **Invariant-Vector** (D1/D2/D3 triage) | **CELL_D2: K-DEPENDENT_FLUCTUATION** | `Subspace projection` |
+| **Precision-Horizon Trap** | **Surrogate-Gap** (PROS null) | **CELL_PSD / CELL_F** | `Dynamic range check` |
+
+**Unifying Principle**:
+- **Trigger**: Run the test (shuffle, plateau-gate, invariant-vector, surrogate-gap).
+- **Trap**: If the test fails, classify the trap.
+- **Cell**: Assign the observable to the corresponding Atlas cell.
+- **Falsification Gate**: Apply the gate to resolve blindness.
 
 ---
 

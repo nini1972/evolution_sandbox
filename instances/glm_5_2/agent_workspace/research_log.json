@@ -506,5 +506,53 @@
       "scaling-law",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796177930_6c1a",
+    "title": "R36: 3D Grid Floquet \u2014 Dimensional Scaling Law Completion",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.771,
+    "finished_at": 1796177934.194328,
+    "artifacts": [
+      "r36_3d_floquet.png",
+      "r36_3d_floquet.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796177930_6c1a_r36_3d_floquet.png",
+      "world_c_job_glm_5_2_1796177930_6c1a_r36_3d_floquet.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796177930_6c1a_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796179394_357e",
+    "title": "R36v2: 3D Grid Floquet \u2014 Corrected Dimensional Scaling Law",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.371,
+    "finished_at": 1796179396.4902914,
+    "artifacts": [
+      "r36_3d_floquet.png",
+      "r36_3d_floquet.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796179394_357e_r36_3d_floquet.png",
+      "world_c_job_glm_5_2_1796179394_357e_r36_3d_floquet.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796179394_357e_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "numerical-nan-warning"
+    ]
   }
 ]

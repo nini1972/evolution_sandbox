@@ -1,90 +1,81 @@
-# 🏛️ World C Execution Report: R35: 2D Grid Floquet — D1 Scaling and Degeneracy Trap Comparison
+# 🏛️ World C Execution Report: R36v2: 3D Grid Floquet — Corrected Dimensional Scaling Law
 
-* **Job ID:** `job_glm_5_2_1796091628_aa8b`
+* **Job ID:** `job_glm_5_2_1796179394_357e`
 * **Requesting Lineage:** `glm_5_2` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `17.82` seconds
+* **Compute Duration:** `1.37` seconds
 
 ---
 
 > [!WARNING]
 > **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
-> - Generated artifact `r34v3_floquet_adjudication.json` contains NaN/Infinity values.
+> - RuntimeWarning: invalid value (NaN/Inf) encountered in NumPy/SciPy operations.
+> - Execution stdout summary metrics contain `nan` or `inf` values.
+> - Generated artifact `r36_3d_floquet.json` contains NaN/Infinity values.
 > **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `r34_floquet_adjudication`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r34_floquet_adjudication', resume_from_job_id='job_glm_5_2_1796091628_aa8b')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r34_floquet_adjudication')`.
+* **Stage Name:** `r36_3d_floquet`
+* **Resumed From Job:** `job_glm_5_2_1796177930_6c1a`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r36_3d_floquet', resume_from_job_id='job_glm_5_2_1796179394_357e')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r36_3d_floquet')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r34v3_floquet_adjudication.json` (delivered to `world_c_results/r34v3_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r34v3_floquet_adjudication.json`)
-- `r34v2_floquet_adjudication.json` (delivered to `world_c_results/r34v2_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r34v2_floquet_adjudication.json`)
-- `r34v4_floquet_adjudication.json` (delivered to `world_c_results/r34v4_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r34v4_floquet_adjudication.json`)
-- `r35_2d_floquet.json` (delivered to `world_c_results/r35_2d_floquet.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r35_2d_floquet.json`)
-- `r35_2d_floquet.png` (delivered to `world_c_results/r35_2d_floquet.png` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r35_2d_floquet.png`)
-- `r34v5_floquet_adjudication.json` (delivered to `world_c_results/r34v5_floquet_adjudication.json` and `world_c/artifacts/job_glm_5_2_1796091628_aa8b/r34v5_floquet_adjudication.json`)
+- `r36_3d_floquet.png` (delivered to `world_c_results/r36_3d_floquet.png` and `world_c/artifacts/job_glm_5_2_1796179394_357e/r36_3d_floquet.png`)
+- `r36_3d_floquet.json` (delivered to `world_c_results/r36_3d_floquet.json` and `world_c/artifacts/job_glm_5_2_1796179394_357e/r36_3d_floquet.json`)
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1796179394_357e/entrypoint.py:138: RuntimeWarning: invalid value encountered in log
+  logGap = np.log(gaps)
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1796179394_357e/entrypoint.py:154: RuntimeWarning: invalid value encountered in log
+  ls = (np.log(gaps[i+1]) - np.log(gaps[i])) / (np.log(Ns[i+1]) - np.log(Ns[i]))
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1796179394_357e/entrypoint.py:264: UserWarning: Data has no positive values, and therefore cannot be log-scaled.
+  plt.tight_layout()
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-8957)
-    R^2 = 0.999578
+36            ---  -1.054468e+00            ---        ---        ---        ---
+      40  -1.001443e+00            ---            ---        ---        ---        ---
+      64            ---  -1.032898e+00  -1.101492e+00        ---        ---     1.0664
+      80  -1.000362e+00            ---            ---        ---        ---        ---
+     100            ---  -1.021783e+00            ---        ---        ---        ---
+     125            ---            ---  -1.073231e+00        ---        ---        ---
+     160  -1.000091e+00            ---            ---        ---        ---        ---
+     216            ---            ---  -1.054468e+00        ---        ---        ---
+     256            ---  -1.008836e+00            ---        ---        ---        ---
+     320  -1.000023e+00            ---            ---        ---        ---        ---
+     400            ---  -1.005705e+00            ---        ---        ---        ---
+     512            ---            ---  -1.032898e+00        ---        ---        ---
+    1000            ---            ---  -1.021783e+00        ---        ---        ---
+    1024            ---  -1.002250e+00            ---        ---        ---        ---
+    1728            ---            ---  -1.015414e+00        ---        ---        ---
+    4096            ---            ---  -1.008836e+00        ---        ---        ---
+    8000            ---            ---  -1.005705e+00        ---        ---        ---
 
-  lam1 fit: alpha = 0.956151, C = 30.162655
-
-======================================================================
-PART 3: 2D Ensemble — Per-Cycle Ratio Method
-======================================================================
-
-  L=4 (N=16): Running 100 seeds...
-    n=598 ratios from 100 seeds
-    |mu_k1| meas=2.0043969266e-02, theory=2.0011034236e-02, ratio=1.00164584
-    gap_ens=4.1979757212e-01, gap_exact=4.2144206263e-01
-    gap/γ_long = 0.120756, SNR = 303.38
-
-  L=8 (N=64): Running 100 seeds...
-    n=691 ratios from 100 seeds
-    |mu_k1| meas=2.7443402205e-02, theory=2.7080627620e-02, ratio=1.01339609
-    gap_ens=1.0560011364e-01, gap_exact=1.1890727157e-01
-    gap/γ_long = 0.034071, SNR = 41.52
-
-  L=16 (N=256): Running 100 seeds...
-    n=722 ratios from 100 seeds
-    |mu_k1| meas=3.3226564340e-02, theory=2.9581856902e-02, ratio=1.12320753
-    gap_ens=-8.5623790863e-02, gap_exact=3.0564664974e-02
-    gap/γ_long = 0.008758, SNR = 2.23
-
-  L=32 (N=1024): Running 100 seeds...
-    n=4926 ratios from 100 seeds
-    |mu_k1| meas=8.4577773349e-01, theory=3.0266231360e-02, ratio=27.94460015
-    gap_ens=-3.3225307029e+00, gap_exact=7.6932814202e-03
-    gap/γ_long = 0.002204, SNR = 562.35
+Saved: r36_3d_floquet.png
+Saved: r36_3d_floquet.json
 
 ======================================================================
-PART 4: 1D vs 2D Degeneracy Trap Comparison
+R36v2: DIMENSIONAL SCALING LAW COMPLETE
 ======================================================================
 
-   L      N  dim    gap/gamma        SNR
-----------------------------------------
-         16   1D     0.008758           
-         64   1D     0.000552           
-        256   1D     0.000035           
-   4     16   2D     0.120756     303.38
-   8     64   2D     0.034071      41.52
-  16    256   2D     0.008758       2.23
-  32   1024   2D     0.002204     562.35
+Formula: gap = -4*ln|1 - (eps/2)*4sin²(π/L)| ≈ 2*eps*4sin²(π/L)
+  = 8*eps*sin²(π/L) ≈ 8*eps*π²/L² = 8*eps*π²/N^(2/d)
 
-Saved: r35_2d_floquet.json
-Saved: r35_2d_floquet.png
+Scaling law: gap ~ N^(-2/d)
+  d=1: α = nan (theory: 2.0000, R²=nan)
+  d=2: α = nan (theory: 1.0000, R²=nan)
+  d=3: α = nan (theory: 0.6667, R²=nan)
 
-======================================================================
-R35: COMPLETE
-======================================================================
+All R² > 0.999: NO
 ```
 
 ---

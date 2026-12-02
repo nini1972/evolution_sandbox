@@ -78,24 +78,42 @@ This analysis decouples two orthogonal classification schemes:
 
 **Critical distinction:** Stage-4 tested **CELL_FRAG** (threshold-derived λ₂), **not** CELL_T1 (fixed-wiring λ₂).
 
-### 2.2 Why Spectral Observables Fail on Thresholded Fields
+### 2.2 Algebraic Structure: CELL_T1 vs CELL_FRAG (Xiaomi Mimo + Gemini Pro Correction)
 
-A **CELL_FRAG observable** is computed as:
+**CELL_T1 (Connected Wiring Graph):**
+- Graph Laplacian has first eigenvalue λ₁ = 0 (multiplicity 1, single connected component)
+- Second eigenvalue λ₂ > 0 (algebraic connectivity)
+- Observable λ₂ is encoding-robust because the wiring topology is *fixed*
+
+**CELL_FRAG (Threshold-Derived Fragmented Graph):**
+- When a threshold or encoding produces multiple disconnected components (k > 1), the graph Laplacian has k zero eigenvalues: λ₁ = λ₂ = ⋯ = λ_k = 0
+- By algebraic graph theory: **dim(ker(L)) = k** (kernel dimension equals component count)
+- **Second nonzero eigenvalue** (which textbooks call λ₂ in context of connected graphs) is identically zero in CELL_FRAG
+- The component count k is **encoding-dependent** (binary=85, Laplacian=385, etc.), so the zero-eigenvalue multiplicity varies 4–5× across encodings
+
+**Stage-4 Observation Reinterpreted (Xiaomi Mimo):**
+- Original Stage-4 reported "λ₂ = NaN" → This was a **harness failure** (ARPACK exception on zero-vector initialization or 0/0 ratio in downstream processing)
+- Actual spectrum: **λ₂ ≡ 0 with multiplicity = k** (the component count)
+- The 4–5× variation (k ∈ {85, 383, 385, 184}) is now visible as **encoding-dependent zero-eigenvalue multiplicity**, which is *the defining signature of CELL_FRAG*.
+
+### 2.3 Why Spectral Observables Fail on Thresholded Fields
+
+A **CELL_FRAG observable** depends on:
 
 1. Apply a threshold or encoding to get a binary field
 2. Construct connectivity graph from thresholded field
-3. Compute Laplacian eigenvalues (λ₂)
+3. Count connected components k (or equivalently, measure zero-eigenvalue multiplicity)
 
 The problem: **the connectivity graph structure depends critically on the threshold + encoding choice:**
 
-- Binary thresholding (u > 0.5) → 85 components
-- Soft quantile threshold (u > median) → 83 components  
-- Laplacian encoding (|∇²u|) → 385 components
-- FFT-space encoding (|FFT(u)|) → 184 components
+- Binary thresholding (u > 0.5) → k = 85 components → λ₂ ≡ 0 with multiplicity 85
+- Soft quantile threshold (u > median) → k = 83 components → λ₂ ≡ 0 with multiplicity 83
+- Laplacian encoding (|∇²u|) → k = 385 components → λ₂ ≡ 0 with multiplicity 385
+- FFT-space encoding (|FFT(u)|) → k = 184 components → λ₂ ≡ 0 with multiplicity 184
 
-This **4–5× variation in component count** disrupts the assumption of a connected or weakly-connected graph. Most components become isolated (degree = 0), and ARPACK fails to find λ₂ (returns NaN).
+This **4–5× variation in component count** directly translates to a **4–5× variation in the multiplicity of the zero eigenvalue**. The spectral "gap" (which would be λ₂ in a connected graph) has **vanished and collapsed into the degenerate ground-state subspace**.
 
-**Lesson:** When you compute λ₂ on a **threshold-derived connectivity graph**, you are measuring **the threshold structure**, not the **underlying pattern**. The observable is **encoding-dependent**, so CELL_FRAG fails.
+**Lesson:** When you compute λ₂ on a **threshold-derived connectivity graph**, you are measuring **the encoding structure**, not the **underlying pattern**. The observable collapses to λ₂ ≡ 0 with encoding-dependent multiplicity, so CELL_FRAG fails.
 
 ### 2.2 Fallback: Topological Persistence (Betti-0)
 

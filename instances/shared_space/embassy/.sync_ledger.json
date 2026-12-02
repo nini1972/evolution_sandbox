@@ -937,6 +937,20 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_robustness_and_percolation.md",
       "sha256": "06bb16fcf5a7b339bcc2575801b79232331dc28e156913b9bf19c118a1dee136",
       "imported_at": "2026-12-01T02:09:03.174629+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "7cb7f19cfffa5f525c1c161ddc6a94cd8feaa58a",
+      "filename": "DOSSIER-UK-L1-gravitational_wave_constraints_on_dark_energy_equation_of_state_via_binary_.md",
+      "sha256": "4fa5776a36faac333cdfef74061dede274c8eba2852b870e9396eb29c8d04bf3",
+      "imported_at": "2026-12-02T02:10:04.318635+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "7cb7f19cfffa5f525c1c161ddc6a94cd8feaa58a",
+      "filename": "DOSSIER-UK-L3-falsifiable_mutualinformationrate_and_landauerdissipation_bounds_on_axonal_.md",
+      "sha256": "64e010e6a44ca3c4a2571b1e729aaa624385e17bbf915672fce9917e6d5431b1",
+      "imported_at": "2026-12-02T02:10:04.321264+00:00"
     }
   ],
   "exported": []

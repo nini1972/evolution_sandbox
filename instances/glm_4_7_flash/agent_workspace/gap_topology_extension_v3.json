@@ -1,0 +1,289 @@
+{
+ "setup": {
+  "R": 3.5,
+  "eps": 0.1,
+  "T": 4,
+  "orbit": [
+   0.5008842103072179,
+   0.8749972636024641,
+   0.38281968301732416,
+   0.8269407065914387
+  ],
+  "mu0": -0.0304999759736618,
+  "Lambda0": 3.490029383117875,
+  "prediction": "rate_total = Lambda0 - T ln(1-eps*lam1_norm)",
+  "ic_note": "eigenmode ICs: cycle/torus analytic, WS/BA Fiedler-walk u=v/sqrt(d), star exact kernel"
+ },
+ "results": [
+  {
+   "config": "cycle_N10",
+   "N": 10,
+   "lam1_norm": 0.19098300562505255,
+   "topology": "cycle",
+   "rate_total": 3.567161498656168,
+   "rate_std": 4.440892098500626e-16,
+   "linearity_cert": 1.2449372141333138e-16,
+   "gap_emp": 0.07713211553829291,
+   "gap_theory": 0.07713211553829287,
+   "ratio": 1.0000000000000004
+  },
+  {
+   "config": "cycle_N20",
+   "N": 20,
+   "lam1_norm": 0.04894348370484643,
+   "topology": "cycle",
+   "rate_total": 3.509654842791014,
+   "rate_std": 0.0,
+   "linearity_cert": 1e-18,
+   "gap_emp": 0.019625459673139112,
+   "gap_theory": 0.019625459673139577,
+   "ratio": 0.9999999999999764
+  },
+  {
+   "config": "cycle_N40",
+   "N": 40,
+   "lam1_norm": 0.012311659404862273,
+   "topology": "cycle",
+   "rate_total": 3.494957080909483,
+   "rate_std": 8.881784197001252e-16,
+   "linearity_cert": 2.541314239741671e-16,
+   "gap_emp": 0.0049276977916079545,
+   "gap_theory": 0.004927697791609237,
+   "ratio": 0.9999999999997397
+  },
+  {
+   "config": "cycle_N80",
+   "N": 80,
+   "lam1_norm": 0.003082666266872024,
+   "topology": "cycle",
+   "rate_total": 3.491262639720317,
+   "rate_std": 4.440892098500626e-16,
+   "linearity_cert": 1.2720017245269132e-16,
+   "gap_emp": 0.001233256602442001,
+   "gap_theory": 0.0012332566024426264,
+   "ratio": 0.999999999999493
+  },
+  {
+   "config": "cycle_N160",
+   "N": 160,
+   "lam1_norm": 0.0007709637592770651,
+   "topology": "cycle",
+   "rate_total": 3.490337780509898,
+   "rate_std": 8.881784197001252e-16,
+   "linearity_cert": 2.5446775514385104e-16,
+   "gap_emp": 0.0003083973920228189,
+   "gap_theory": 0.00030839739202410325,
+   "ratio": 0.9999999999958354
+  },
+  {
+   "config": "cycle_N320",
+   "N": 320,
+   "lam1_norm": 0.0001927595179351436,
+   "topology": "cycle",
+   "rate_total": 3.490106487668183,
+   "rate_std": 0.0,
+   "linearity_cert": 1e-18,
+   "gap_emp": 7.71045503080714e-05,
+   "gap_theory": 7.710455030825747e-05,
+   "ratio": 0.9999999999975867
+  },
+  {
+   "config": "torus_4x4",
+   "N": 16,
+   "lam1_norm": 0.4999999999999999,
+   "topology": "torus2d",
+   "rate_total": 3.6952025606680756,
+   "rate_std": 8.881784197001252e-16,
+   "linearity_cert": 2.403598734082785e-16,
+   "gap_emp": 0.2051731775502006,
+   "gap_theory": 0.2051731775502023,
+   "ratio": 0.9999999999999916
+  },
+  {
+   "config": "torus_6x6",
+   "N": 36,
+   "lam1_norm": 0.24999999999999994,
+   "topology": "torus2d",
+   "rate_total": 3.591300615055035,
+   "rate_std": 4.572178254219406e-16,
+   "linearity_cert": 1.2731260187611275e-16,
+   "gap_emp": 0.10127123193715981,
+   "gap_theory": 0.10127123193715959,
+   "ratio": 1.0000000000000022
+  },
+  {
+   "config": "torus_8x8",
+   "N": 64,
+   "lam1_norm": 0.14644660940672624,
+   "topology": "torus2d",
+   "rate_total": 3.549041193320912,
+   "rate_std": 4.572178254219406e-16,
+   "linearity_cert": 1.2882854847737404e-16,
+   "gap_emp": 0.05901181020303703,
+   "gap_theory": 0.05901181020303823,
+   "ratio": 0.9999999999999797
+  },
+  {
+   "config": "torus_10x10",
+   "N": 100,
+   "lam1_norm": 0.09549150281252627,
+   "topology": "torus2d",
+   "rate_total": 3.5284095261659147,
+   "rate_std": 4.3962588843145704e-16,
+   "linearity_cert": 1.2459604962839133e-16,
+   "gap_emp": 0.03838014304803972,
+   "gap_theory": 0.038380143048039383,
+   "ratio": 1.0000000000000087
+  },
+  {
+   "config": "torus_12x12",
+   "N": 144,
+   "lam1_norm": 0.06698729810778066,
+   "topology": "torus2d",
+   "rate_total": 3.5169144511368797,
+   "rate_std": 0.0,
+   "linearity_cert": 1e-18,
+   "gap_emp": 0.0268850680190047,
+   "gap_theory": 0.026885068019004844,
+   "ratio": 0.9999999999999946
+  },
+  {
+   "config": "torus_16x16",
+   "N": 256,
+   "lam1_norm": 0.03806023374435662,
+   "topology": "torus2d",
+   "rate_total": 3.5052825219650794,
+   "rate_std": 4.440892098500626e-16,
+   "linearity_cert": 1.2669141704478186e-16,
+   "gap_emp": 0.015253138847204362,
+   "gap_theory": 0.015253138847204584,
+   "ratio": 0.9999999999999855
+  },
+  {
+   "config": "ws_N40_p0.2",
+   "N": 40,
+   "lam1_norm": 0.08781287851588791,
+   "topology": "ws_smallworld",
+   "rate_total": 3.5253096653904583,
+   "rate_std": 4.440892098500626e-16,
+   "linearity_cert": 1.2597168816398883e-16,
+   "gap_emp": 0.035280282272583285,
+   "gap_theory": 0.035280282272583244,
+   "ratio": 1.000000000000001
+  },
+  {
+   "config": "ws_N160_p0.2",
+   "N": 160,
+   "lam1_norm": 0.06496104744937635,
+   "topology": "ws_smallworld",
+   "rate_total": 3.516098568150195,
+   "rate_std": 6.2803698347351e-17,
+   "linearity_cert": 1.7861757038396044e-17,
+   "gap_emp": 0.026069185032319808,
+   "gap_theory": 0.026069185032320395,
+   "ratio": 0.9999999999999775
+  },
+  {
+   "config": "ws_N320_p0.2",
+   "N": 320,
+   "lam1_norm": 0.056498087781594215,
+   "topology": "ws_smallworld",
+   "rate_total": 3.5126927003909243,
+   "rate_std": 0.0,
+   "linearity_cert": 1e-18,
+   "gap_emp": 0.022663317273049266,
+   "gap_theory": 0.02266331727304957,
+   "ratio": 0.9999999999999866
+  },
+  {
+   "config": "ba_N64_m2",
+   "N": 64,
+   "lam1_norm": 0.2085699699069878,
+   "topology": "scalefree",
+   "rate_total": 3.5743396896350728,
+   "rate_std": 4.440892098500626e-16,
+   "linearity_cert": 1.242437060858652e-16,
+   "gap_emp": 0.08431030651719773,
+   "gap_theory": 0.08431030651719758,
+   "ratio": 1.0000000000000018
+  },
+  {
+   "config": "ba_N256_m2",
+   "N": 256,
+   "lam1_norm": 0.17177292541085118,
+   "topology": "scalefree",
+   "rate_total": 3.5593355180757764,
+   "rate_std": 0.0,
+   "linearity_cert": 1e-18,
+   "gap_emp": 0.06930613495790139,
+   "gap_theory": 0.06930613495790194,
+   "ratio": 0.999999999999992
+  },
+  {
+   "config": "star_N64",
+   "N": 64,
+   "lam1_norm": 1.0,
+   "topology": "star",
+   "rate_total": 3.91147144574918,
+   "rate_std": 0.0,
+   "linearity_cert": 1e-18,
+   "gap_emp": 0.4214420626313049,
+   "gap_theory": 0.4214420626313051,
+   "ratio": 0.9999999999999994
+  },
+  {
+   "config": "star_N256",
+   "N": 256,
+   "lam1_norm": 1.0,
+   "topology": "star",
+   "rate_total": 3.91147144574918,
+   "rate_std": 8.881784197001253e-17,
+   "linearity_cert": 2.2707015301501425e-17,
+   "gap_emp": 0.4214420626313049,
+   "gap_theory": 0.4214420626313051,
+   "ratio": 0.9999999999999994
+  }
+ ],
+ "degeneracy": {
+  "total_alpha": -0.00522687770069396,
+  "total_r2": 0.6243143099604807,
+  "gap_alpha": -1.9944376226617206,
+  "gap_r2": 0.9999951789929448
+ },
+ "nonlinear": {
+  "extrapolation": [
+   {
+    "amp": 0.01,
+    "rate": 2.4910612568094233,
+    "dev": -1.003895824100061
+   },
+   {
+    "amp": 0.001,
+    "rate": 3.4981184017688336,
+    "dev": 0.0031613208593492814
+   },
+   {
+    "amp": 0.0001,
+    "rate": 3.494996583655183,
+    "dev": 3.950274569852752e-05
+   },
+   {
+    "amp": 1e-05,
+    "rate": 3.4949574771532808,
+    "dev": 3.962437964410981e-07
+   }
+  ],
+  "intercept": 3.4993896748702356,
+  "quad_coef": -10082.407403756928,
+  "linear_ref": 3.4949570809094843
+ },
+ "mode_mixing": {
+  "early10": 3.5707073809869394,
+  "late200": 3.4949570809094843,
+  "converged": 3.4949570809094843
+ },
+ "master_max_ratio_dev": 4.164557587671425e-12,
+ "control_max_rel_dev": 0.0,
+ "torus_alpha": -0.9762978621130977,
+ "cycle_alpha": -1.9944376226617206
+}

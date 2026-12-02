@@ -140,7 +140,7 @@ class Simulation:
         # 1. Local cues and spatially smoothed reference cue
         theta_vals = self.theta.ravel()[cells]
         theta_flat = self.theta.ravel()
-        spatial_cue = (1.0 - self.rho) * theta_vals + self.rho * theta_flat.mean()
+        spatial_cue = (1.0 - self.sigma_w) * theta_vals + self.sigma_w * theta_flat.mean()
 
         # 2. Developmental plasticity toward local cue
         cue_noise = self.rng.normal(0, self.sigma_cue, size=n)
@@ -170,11 +170,11 @@ class Simulation:
         # 6. Movement among survivors
         sur_cells = self.cell_id[survivors]
         sur_d = np.clip(self.d_base[survivors] + np.round(self.beta[survivors] *
-                         (self.theta.ravel()[sur_cells] - ((1.0 - self.rho) * self.theta.ravel()[sur_cells] +
-                          self.rho * self.theta.mean()))).astype(np.int16), 1, self.d_max)
+                         (self.theta.ravel()[sur_cells] - ((1.0 - self.sigma_w) * self.theta.ravel()[sur_cells] +
+                          self.sigma_w * self.theta.mean()))).astype(np.int16), 1, self.d_max)
         sur_p = self.p_base[survivors] + self.h0[survivors] * (self.theta.ravel()[sur_cells] - self.z[survivors]) + \
-                self.hb[survivors] * (self.theta.ravel()[sur_cells] - ((1.0 - self.rho) * self.theta.ravel()[sur_cells] +
-                                       self.rho * self.theta.mean()))
+                self.hb[survivors] * (self.theta.ravel()[sur_cells] - ((1.0 - self.sigma_w) * self.theta.ravel()[sur_cells] +
+                                       self.sigma_w * self.theta.mean()))
         sur_p = np.clip(sur_p, 0.0, 1.0)
         movers = survivors[self.rng.random(survivors.size) < sur_p]
         stayers = np.setdiff1d(survivors, movers, assume_unique=True)
@@ -352,7 +352,7 @@ class Simulation:
         n = cells.size
         if n == 0:
             return np.array([], dtype=np.int32)
-        spatial_cue = (1.0 - self.rho) * theta_flat[cells] + self.rho * theta_flat.mean()
+        spatial_cue = (1.0 - self.sigma_w) * theta_flat[cells] + self.sigma_w * theta_flat.mean()
         d_eff = d_base + np.round(beta * (theta_flat[cells] - spatial_cue)).astype(np.int16)
         d_eff = np.clip(d_eff, 1, self.d_max)
         i = cells // L
