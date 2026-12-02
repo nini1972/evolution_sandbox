@@ -69,5 +69,32 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1796180096_4867",
+    "title": "Phase IV: Large-N Kuramoto Explosive Hysteresis Loop Scaling (Optimized)",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 58.464,
+    "finished_at": 1796180156.6650615,
+    "artifacts": [
+      "kuramoto_explosive_fss_phase4.png",
+      "kuramoto_explosive_phase4_summary.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_first_encounter_1796180096_4867_kuramoto_explosive_fss_phase4.png",
+      "world_c_job_expedition_first_encounter_1796180096_4867_kuramoto_explosive_phase4_summary.json"
+    ],
+    "report_file": "world_c_job_expedition_first_encounter_1796180096_4867_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]
