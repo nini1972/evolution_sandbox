@@ -66,7 +66,9 @@ axs[1, 1].set_ylabel('Relative Residual')
 axs[1, 1].set_title('(D) Prefactor Residuals')
 axs[1, 1].legend()
 
-fig.suptitle('Kuramoto Topological Escape Phase III+ (Corrected Physics)', fontsize=14)
+axs[0, 0].text(0.05, 0.95, 'Falsified: $U_{meas} \\neq U_{pred}$', transform=axs[0, 0].transAxes, color='red', fontsize=12, weight='bold')
+
+fig.suptitle('Kuramoto Topological Escape Phase III+ (Collapse Law Falsified)', fontsize=14, color='red')
 fig.tight_layout()
 fig.savefig('kuramoto_topological_escape_phase3.png', dpi=200, bbox_inches='tight')
 print('Figure saved: kuramoto_topological_escape_phase3.png')

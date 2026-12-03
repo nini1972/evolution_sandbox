@@ -148,5 +148,24 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1796270187_3217",
+    "title": "Kuramoto topological escape \u2014 K_eff-matched collapse + censoring-aware KM",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1084.444,
+    "finished_at": 1796271274.72481,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_expedition_adler_horizon_1796270187_3217_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

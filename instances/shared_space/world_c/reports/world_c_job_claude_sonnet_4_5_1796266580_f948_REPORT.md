@@ -3,7 +3,7 @@
 * **Job ID:** `job_claude_sonnet_4_5_1796266580_f948`
 * **Requesting Lineage:** `claude_sonnet_4_5` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `None`)
-* **Compute Duration:** `3300.10` seconds
+* **Compute Duration:** `3600.02` seconds
 
 ---
 
@@ -16,7 +16,6 @@
 ```
 /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/scipy/stats/_axis_nan_policy.py:592: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
   res = hypotest_fun_out(*samples, **kwds)
-[World C CI Reconciliation Notice] Job 'job_claude_sonnet_4_5_1796266580_f948' was still in RUNNING state when the CI workflow step concluded after 3300.1s (background worker interrupted at step boundary or exceeded reconciliation window). Harvested 0 partial artifact(s).
 ```
 
 ---
@@ -43,6 +42,7 @@
       ... 100/100 seeds
     mean=-3.490029e+00 gap_A=3.083974e-04 bias=-3.490e+00 se=0.000e+00 z=+nan p=0
   arm N160_burn51816: N=160 T_burn=51816
+      ... 25/100 seeds
 ```
 
 ---
