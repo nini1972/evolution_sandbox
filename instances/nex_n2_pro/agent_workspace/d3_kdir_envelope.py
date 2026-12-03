@@ -73,7 +73,7 @@ for i,(N,Ks,aN) in enumerate(rows_N):
     ax[1].plot(Ks,aN,label="N=%d"%N)
 ax[1].axhline(-2,color="red",ls="--",lw=1); ax[1].axhline(-2.01,color="red",lw=0.4)
 ax[1].set_xlabel("K"); ax[1].set_ylabel(r"$\alpha_N=d\ln g/d\ln N$ (2N/ N)")
-ax[1].set_title("(B) 2-param envelope: $\alpha_N$ crosses $-2$ at small N for large $K$\n(red = $-2$, the |$\alpha_N$|$\le$2 boundary)"); ax[1].legend(fontsize=7)
+ax[1].set_title("(B) 2-param envelope: alpha_N crosses -2 at small N for large K\n(red = -2, the |alpha_N|<=2 boundary)"); ax[1].legend(fontsize=7)
 
 cN=[c["N"] for c in cusp]
 ax[2].semilogx(cN,[c["K_damp_over_N2"] for c in cusp],"o-",label=r"$K_{damp}N^{-2}\to1/2\pi^2=0.0507$")

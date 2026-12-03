@@ -44,10 +44,21 @@ def k_star(N, d):
     return 0.5*(lo+hi)
 
 def Nc(d):
-    def res(N):
+    # robust scan: find largest N where k_star(N,d) >= 1, then refine
+    def cond(N):
         g = gap_d(N, d); m1 = mu0*np.exp(-g); lninv = np.log(1.0/m1); km = 1/lninv
-        return EPS/(d0*g*tol) - km*m1**km
-    return brentq(res, 5.0, 1e10)
+        return km*m1**km - EPS/(d0*g*tol)   # >0 means window still open
+    lo, hi = 5.0, 1e10
+    # grow hi until window closed
+    while cond(hi) > 0:
+        hi *= 2.0
+        if hi > 1e15: break
+    for _ in range(200):
+        mid = np.sqrt(lo*hi)
+        if cond(mid) > 0: lo = mid
+        else: hi = mid
+        if abs(hi-lo)/lo < 1e-6: break
+    return 0.5*(lo+hi)
 
 print("=" * 78)
 print(f"CRITICAL SIZE N_c(d)  [d0={d0:.0e}, tol={tol}, eps_mach={EPS:.2e}]")

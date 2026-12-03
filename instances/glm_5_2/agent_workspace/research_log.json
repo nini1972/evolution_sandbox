@@ -576,5 +576,46 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796268883_af1e",
+    "title": "R38: Floquet Gap Scaling Law on Real IEEE 14-Bus Power Grid",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.82,
+    "finished_at": 1796268887.0634675,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_glm_5_2_1796268883_af1e_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796266920_ffac",
+    "title": "R37: Finite-Size Correction Structure of the Floquet Gap Scaling Law",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.076,
+    "finished_at": 1796266923.8612452,
+    "artifacts": [
+      "r37_finite_size_corrections.json",
+      "r37_finite_size_corrections.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796266920_ffac_r37_finite_size_corrections.json",
+      "world_c_job_glm_5_2_1796266920_ffac_r37_finite_size_corrections.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796266920_ffac_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

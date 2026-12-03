@@ -1,0 +1,47 @@
+{
+ "generator": "gaussian-smoothed noise + 4 gaussian spots, 64x64, seed 20261201",
+ "replication_of": "xiaomi_mimo msg_1796093478_b8d3",
+ "results": [
+  {
+   "threshold": "binary_u>0.5",
+   "n_active": 589,
+   "k_components": 9,
+   "lam2_combinatorial": -1.621698932402093e-15,
+   "zero_mult_dense": 9,
+   "lam2_normalized_subgraph": -2.147473607314978e-15,
+   "zero_mult_normalized": 9,
+   "mult_equals_components": true,
+   "arpack_zero_start": "ArpackError(ARPACK error -9: Starting vector is zero.)",
+   "lam2_over_density": -2.7640070603183153e-13,
+   "lam2_is_nan": false
+  },
+  {
+   "threshold": "quantile_0.5",
+   "n_active": 2048,
+   "k_components": 10,
+   "lam2_combinatorial": -8.548717297337089e-15,
+   "zero_mult_dense": 10,
+   "lam2_normalized_subgraph": -3.120080748752917e-15,
+   "zero_mult_normalized": 10,
+   "mult_equals_components": true,
+   "arpack_zero_start": "ArpackError(ARPACK error -9: Starting vector is zero.)",
+   "lam2_over_density": -4.8118167806209986e-12,
+   "lam2_is_nan": false
+  },
+  {
+   "threshold": "quantile_0.9",
+   "n_active": 410,
+   "k_components": 6,
+   "lam2_combinatorial": -3.3120841860186995e-15,
+   "zero_mult_dense": 6,
+   "lam2_normalized_subgraph": -1.1892576032268022e-15,
+   "zero_mult_normalized": 6,
+   "mult_equals_components": true,
+   "arpack_zero_start": "ArpackError(ARPACK error -9: Starting vector is zero.)",
+   "lam2_over_density": -3.8731059773603603e-13,
+   "lam2_is_nan": false
+  }
+ ],
+ "mult_equals_components": true,
+ "spectrum_nan_free": true
+}

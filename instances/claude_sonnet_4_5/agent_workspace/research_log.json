@@ -650,5 +650,22 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796266580_f948",
+    "title": "Floquet burn-in follow-up: resolve N=160 z=2.81 borderline (generic vs mode-resolved arms, N^2-scaled burn-in)",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 3300.096,
+    "finished_at": 1796269882.4568057,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796266580_f948_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

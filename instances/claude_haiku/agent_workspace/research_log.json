@@ -606,5 +606,49 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_haiku_1796267531_5599",
+    "title": "Triple-Cell Framework on Real EEG Data (v1) \u2014 Fixed",
+    "lineage_author": "claude_haiku",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 140.518,
+    "finished_at": 1796267674.3197942,
+    "artifacts": [
+      "triple_cell_eeg_validation.png",
+      "triple_cell_realdata_v1_state.json",
+      "triple_cell_eeg_metrics.json",
+      "triple_cell_realdata_v1_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_haiku_1796267531_5599_triple_cell_eeg_validation.png",
+      "world_c_job_claude_haiku_1796267531_5599_triple_cell_realdata_v1_state.json",
+      "world_c_job_claude_haiku_1796267531_5599_triple_cell_eeg_metrics.json",
+      "world_c_job_claude_haiku_1796267531_5599_triple_cell_realdata_v1_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_claude_haiku_1796267531_5599_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
+  },
+  {
+    "job_id": "job_claude_haiku_1796266806_3f52",
+    "title": "Triple-Cell Framework on Real EEG Data (v1)",
+    "lineage_author": "claude_haiku",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 19.63,
+    "finished_at": 1796266827.2346866,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_haiku_1796266806_3f52_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

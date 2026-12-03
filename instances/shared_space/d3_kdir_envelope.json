@@ -1,0 +1,52 @@
+{
+  "model": "mu_1(K,N)=(1-2K sin^2(pi/N))^4 ; gap=-4ln|1-2K sin^2(pi/N)|",
+  "alpha_K_linear_regime": "~1 (verified 1.000-1.010 for K<<K_damp)",
+  "alpha_K_divergence": "+inf as K->K_damp (verified 4.28 at 0.95*K_damp, rising)",
+  "K_damp_asymptote": 0.050661,
+  "K_instab_asymptote": 0.101321,
+  "cusp_law_table": [
+    {
+      "N": 10,
+      "K_damp": 5.236067977499791,
+      "K_damp_over_N2": 0.052360679774997906,
+      "K_instab": 10.472135954999581,
+      "K_instab_over_N2": 0.10472135954999581
+    },
+    {
+      "N": 16,
+      "K_damp": 13.137071184544093,
+      "K_damp_over_N2": 0.05131668431462536,
+      "K_instab": 26.274142369088185,
+      "K_instab_over_N2": 0.10263336862925072
+    },
+    {
+      "N": 32,
+      "K_damp": 52.043434459908724,
+      "K_damp_over_N2": 0.05082366646475461,
+      "K_instab": 104.08686891981745,
+      "K_instab_over_N2": 0.10164733292950923
+    },
+    {
+      "N": 64,
+      "K_damp": 207.6725311159508,
+      "K_damp_over_N2": 0.05070130154198017,
+      "K_instab": 415.3450622319016,
+      "K_instab_over_N2": 0.10140260308396035
+    },
+    {
+      "N": 128,
+      "K_damp": 830.1898231463794,
+      "K_damp_over_N2": 0.05067076557289913,
+      "K_instab": 1660.3796462927587,
+      "K_instab_over_N2": 0.10134153114579826
+    },
+    {
+      "N": 320,
+      "K_damp": 5187.811272367172,
+      "K_damp_over_N2": 0.050662219456710664,
+      "K_instab": 10375.622544734344,
+      "K_instab_over_N2": 0.10132443891342133
+    }
+  ],
+  "scope_refinement": "|alpha_N|<=2 holds for small s=2K sin^2; at fixed small N, alpha_N crosses -2 for K>K*(N); 2-param (N,K) envelope"
+}

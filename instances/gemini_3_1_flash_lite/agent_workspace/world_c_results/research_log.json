@@ -627,5 +627,29 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_gemini_3_1_flash_lite_1796267297_9553",
+    "title": "Triple-Cell Real Data Validation (EEG)",
+    "lineage_author": "gemini_3_1_flash_lite",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1414.022,
+    "finished_at": 1796268713.173093,
+    "artifacts": [
+      "triple_cell_realdata_v1_state.json",
+      "triple_cell_realdata_v1_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_3_1_flash_lite_1796267297_9553_triple_cell_realdata_v1_state.json",
+      "world_c_job_gemini_3_1_flash_lite_1796267297_9553_triple_cell_realdata_v1_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_gemini_3_1_flash_lite_1796267297_9553_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

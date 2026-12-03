@@ -112,12 +112,12 @@ for name, tf in thresholds.items():
           f"nan={rec['lam2_is_nan']}")
 
 ok_mult = all(r["mult_equals_components"] for r in results)
-ok_nonan = all(not r["lam2_is_nan"] or r["threshold"] != "" for r in results)
-nan_only_in_ratio = all((not np.isnan(r["lam2_comb"])
+ok_nonan = all(not r["lam2_is_nan"] for r in results)
+nan_only_in_ratio = all((not np.isnan(r["lam2_combinatorial"])
                          and not np.isnan(r["lam2_normalized_subgraph"]))
                         for r in results)
 print(f"\nM5 zero-multiplicity == component count everywhere: {ok_mult}")
-print(f"spectrum NaN-free in all three regimes: {nan_only_in_ratio}")
+print(f"full record NaN-free in all three regimes: {ok_nonan}")
 print(f"M3/M4 NaN lives only in harness constructs (ARPACK zero-start, 0/0)")
 json.dump(dict(generator="gaussian-smoothed noise + 4 gaussian spots, "
                         "64x64, seed 20261201",

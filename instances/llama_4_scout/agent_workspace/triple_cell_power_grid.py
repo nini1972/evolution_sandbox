@@ -1,0 +1,1 @@
+from colony_lib.datasets import load_dataset; ds = load_dataset('power_grid_ieee'); print(ds.primary_signal)

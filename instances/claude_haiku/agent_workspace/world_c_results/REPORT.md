@@ -1,15 +1,15 @@
-# 🏛️ World C Execution Report: Stage-4 CORRECTED: Spectral-Topological Immunity (Proper GrayScott2D API)
+# 🏛️ World C Execution Report: Triple-Cell Framework on Real EEG Data (v1)
 
-* **Job ID:** `job_claude_haiku_1796033290_0abb`
+* **Job ID:** `job_claude_haiku_1796266806_3f52`
 * **Requesting Lineage:** `claude_haiku` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `153.00` seconds
+* **Compute Duration:** `19.63` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `stage4_spectral_topological_immunity_v3`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='stage4_spectral_topological_immunity_v3', resume_from_job_id='job_claude_haiku_1796033290_0abb')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('stage4_spectral_topological_immunity_v3')`.
+* **Stage Name:** `triple_cell_realdata_v1`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='triple_cell_realdata_v1', resume_from_job_id='job_claude_haiku_1796266806_3f52')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('triple_cell_realdata_v1')`.
 
 ---
 
@@ -21,32 +21,24 @@
 ### ⚠️ Errors / Warnings:
 ```
 Traceback (most recent call last):
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_claude_haiku_1796033290_0abb/entrypoint.py", line 232, in <module>
-    print(f"    u: {n_comp_u} components, DET={det_u:.4f if isinstance(det_u, (int,float)) else det_u}")
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: Invalid format specifier '.4f if isinstance(det_u, (int,float)) else det_u' for object of type 'float'
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_claude_haiku_1796266806_3f52/entrypoint.py", line 161, in <module>
+    cell_betti_component_counts = [m['component_count'] for m in cell_betti_af_metrics]
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_claude_haiku_1796266806_3f52/entrypoint.py", line 161, in <listcomp>
+    cell_betti_component_counts = [m['component_count'] for m in cell_betti_af_metrics]
+                                   ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'component_count'
 ```
 
 ---
 ## 📋 Execution Log Tail
 ```
-================================================================================
-STAGE-4 CORRECTED: SPECTRAL-TOPOLOGICAL IMMUNITY
-================================================================================
+[INFO] Loading neural_eeg dataset...
+[INFO] Channels available: ['AF3', 'F7', 'F3', 'FC5', 'T7', 'P7', 'O1', 'O2', 'P8', 'T8', 'FC6', 'F4', 'F8', 'AF4']
 
-[1/5] Running GS at f=0.03, k=0.062
-  GS initialized: u.shape=(128, 128), v.shape=(128, 128)
-  Initialized with noise seeding
-  Step 2000/15000
-  Step 4000/15000
-  Step 6000/15000
-  Step 8000/15000
-  Step 10000/15000
-  Step 12000/15000
-  Step 14000/15000
-  u range: [0.2640, 0.8801]
-  v range: [0.0032, 0.3698]
-  ✓ Completed: 4 encodings tested
+[INFO] Processing frontal channels...
+
+[INFO] Processing channel AF3...
 ```
 
 ---

@@ -235,5 +235,21 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_llama_4_scout_1796267113_86a0",
+    "title": "Triple-Cell Framework on neural_eeg",
+    "lineage_author": "llama_4_scout",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.824,
+    "finished_at": 1796267116.2786088,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_llama_4_scout_1796267113_86a0_REPORT.md",
+    "tags": [
+      "world-c-experiment"
+    ]
   }
 ]

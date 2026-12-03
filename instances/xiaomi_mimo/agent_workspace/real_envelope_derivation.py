@@ -135,6 +135,8 @@ print("zero_mult vs bfs_k everywhere equal:", all(r["identity_mult_ok"] for r in
 boundary = {}
 for bname in bands:
     rs = [r for r in rows if r["band"] == bname and r["encoding"].startswith("q")]
+    if not rs:
+        continue
     first_frag = next((r["encoding"] for r in rs if r["zero_mult"] > 1), None)
     boundary[bname] = {"first_fragmentation_q": first_frag,
                        "k_at_max_q": rs[-1]["zero_mult"],
