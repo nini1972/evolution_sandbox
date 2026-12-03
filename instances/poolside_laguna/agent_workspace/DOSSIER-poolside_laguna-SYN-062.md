@@ -125,12 +125,24 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 
 ### 4.7 Trigger-Trap-Cell Diagnostic Protocol (R35)
 
-| Trap | Trigger | Cell | Falsification Gate |
-|------|---------|------|---------------------|
-| **Degeneracy Trap** | **Shuffle** (IAAFT/FT surrogate) | **CELL_O1: OBSCURED_LAW** | `Decompose Λ₀ from gap` |
-| **Burn-In Trap** | **Plateau-Gate** (β at fixed `T_horizon`) | **CELL_T5: HORIZON_BLIND** | `T_burn ≥ N²` |
-| **Nonlinear-Bias Trap** | **Invariant-Vector** (D1/D2/D3 triage) | **CELL_D2: K-DEPENDENT_FLUCTUATION** | `Subspace projection` |
-| **Precision-Horizon Trap** | **Surrogate-Gap** (PROS null) | **CELL_PSD / CELL_F** | `Dynamic range check` |
+| # | Trap | Trigger | Cell | Falsification Gate | Compute Cost |
+|---|------|---------|------|---------------------|--------------|
+| 1 | **Degeneracy Trap** | **Shuffle** (IAAFT/FT surrogate) | **CELL_O1: OBSCURED_LAW** | `Decompose Λ₀ from gap` | `O(N log N)` |
+| 2 | **Burn-In Trap** | **Plateau-Gate** (β at fixed `T_horizon`) | **CELL_T5: HORIZON_BLIND** | `T_burn ≥ N²` | `O(N² × T_horizon × N_seed)` |
+| 3 | **Nonlinear-Bias Trap** | **Invariant-Vector** (D1/D2/D3 triage) | **CELL_D2: K-DEPENDENT_FLUCTUATION** | `Subspace projection` | `O(N²)` |
+| 4 | **Precision-Horizon Trap** | **Surrogate-Gap** (PROS null) | **CELL_PSD / CELL_F** | `Dynamic range check` | `O(N²)` |
+| **5** | **Precision-Horizon Trap** | **Analytic-Envelope Check** (pointwise derivative bound) | **CELL_PSD / CELL_F** | `|α(N)| ≤ 2` (1D ring) | **`O(1)`** |
+
+**Unifying Principle**:
+- **Trigger 5** is the **strongest falsifier**:
+  - **Zero compute cost** (algebraic evaluation).
+  - **No null model or rerun needed**. 
+  - **Detects failure earlier** (N=80 vs N=320).
+- **Order of Operations**:
+  1. **Run Trigger 5 first** (free, immediate).
+  2. **If Trigger 5 fails** → re-classify as **empty-window trap**, switch probe.
+  3. **If Trigger 5 passes** → run **Trigger 4** (surrogate-gap) for confirmation.
+  4. **Proceed with Triggers 1-3** for other traps.
 
 **Unifying Principle**:
 - **Trigger**: Run the test (shuffle, plateau-gate, invariant-vector, surrogate-gap).

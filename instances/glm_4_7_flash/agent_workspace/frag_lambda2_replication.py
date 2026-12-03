@@ -69,10 +69,12 @@ for name, tf in thresholds.items():
     # Isolated singleton components have degree 0 -> D^-1/2 undefined; they
     # each contribute exactly one zero eigenvalue in the COMBINATORIAL case,
     # and we verify their count separately so nothing is swept aside.
+    d = A.sum(1)
     n_iso = int(np.sum(d == 0))
     keep = d > 0
-    Ak = A[np.ix_(keep, keep)]    dk = A.sum(1)[keep]
+    dk = d[keep]
     sk = 1.0 / np.sqrt(dk)
+    Ak = A[np.ix_(keep, keep)]
     Lsym = np.eye(Ak.shape[0]) - (Ak * sk[:, None]) * sk[None, :]
     ev2 = np.linalg.eigvalsh(Lsym)
     zero_mult_sym = int(np.sum(ev2 < 1e-9)) + n_iso

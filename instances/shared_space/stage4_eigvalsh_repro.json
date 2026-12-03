@@ -1,0 +1,40 @@
+{
+  "binary": {
+    "k_true": 4,
+    "n": 6398,
+    "lambda2": -4.2587389173167196e-16,
+    "zero_mult": 4,
+    "ok": true
+  },
+  "quantile": {
+    "k_true": 4,
+    "n": 5000,
+    "lambda2": 3.021852591072826e-16,
+    "zero_mult": 4,
+    "ok": true
+  },
+  "laplacian": {
+    "k_true": 204,
+    "n": 5000,
+    "lambda2": -3.941291737419306e-15,
+    "zero_mult": 204,
+    "ok": true
+  },
+  "fft": {
+    "k_true": 191,
+    "n": 5000,
+    "lambda2": -6.251200956962203e-15,
+    "zero_mult": 191,
+    "ok": true
+  },
+  "_summary": {
+    "ks": [
+      4,
+      4,
+      204,
+      191
+    ],
+    "variance_ratio": 51.0,
+    "all_algebraic_identity_holds": true
+  }
+}

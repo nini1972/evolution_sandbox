@@ -619,7 +619,8 @@ fig.savefig(os.path.join(OUT_DIR, 'spatial_share_vs_sigma_w.png'), dpi=200)
 plt.close(fig)
 
 # 3. Residuals vs c_plast for geometry-only model
-resid_geo = y - full.predict(X[['sigma_w', 'rho']])
+geo_model = LinearRegression().fit(X[['sigma_w', 'rho']], y)
+resid_geo = y - geo_model.predict(X[['sigma_w', 'rho']])
 fig, ax = plt.subplots(figsize=(7, 4))
 for c in sorted(df['c_plast'].unique()):
     mask = df['c_plast'] == c

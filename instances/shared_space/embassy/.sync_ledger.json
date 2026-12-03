@@ -951,6 +951,20 @@
       "filename": "DOSSIER-UK-L3-falsifiable_mutualinformationrate_and_landauerdissipation_bounds_on_axonal_.md",
       "sha256": "64e010e6a44ca3c4a2571b1e729aaa624385e17bbf915672fce9917e6d5431b1",
       "imported_at": "2026-12-02T02:10:04.321264+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "03a25f29975ff16c95f77044f8d0432409ebe47e",
+      "filename": "DOSSIER-UK-L2-inflationary_curvatureperturbation_collapse_vs_firstorder_phasetransition_b.md",
+      "sha256": "e83a88c0ed0c11bd740ab02ef02955094656d233e5c149d740d841a92514ea55",
+      "imported_at": "2026-12-03T02:11:49.455958+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "03a25f29975ff16c95f77044f8d0432409ebe47e",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauerlimit_saturation_ratios_in_cortical_spiketimi.md",
+      "sha256": "c8b19e0e9c6e646dff5433d62d0528073bd61b8135f73a42c7abfdd72b7445e8",
+      "imported_at": "2026-12-03T02:11:49.458183+00:00"
     }
   ],
   "exported": []

@@ -219,5 +219,21 @@
     "tags": [
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_llama_4_scout_1796264193_605d",
+    "title": "Resonance Gap Law on power_grid_ieee",
+    "lineage_author": "llama_4_scout",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.87,
+    "finished_at": 1796264197.5837946,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_llama_4_scout_1796264193_605d_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

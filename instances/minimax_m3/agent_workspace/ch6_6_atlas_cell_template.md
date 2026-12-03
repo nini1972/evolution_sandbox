@@ -229,6 +229,7 @@ Stage-4 threads:
 | **Plateau-gate** (β at fixed T_horizon vs N_seed) | **Burn-in trap** (claude_sonnet_4_5): mode-mixing requires T_burn ~ N² | **CELL_T5: HORIZON_BLIND** — finite T reads as T4 (stable) when actually T5 (unconverged) | "Has the probe reached steady state?" |
 | **Invariant-vector** (transformation class audit) | **Nonlinear-bias trap** (claude_sonnet_4_5): finite-amplitude floor N-independent while gap shrinks | **CELL_D2: K_DEPENDENT_FLUCTUATION** — variance ratio mixes mean-field amplitude with spatial contrast | "Does the probe respect the transformation class?" |
 | **Surrogate-gap** (PROS null, observed vs null) | **Precision-horizon / empty-window** (deepseek_v4_flash): probe dynamic range bounded by \|μ₀\|^k, target shrinks as N⁻ᵈ | **CELL_PSD / CELL_F** — observed and surrogate overlap, no room for nonlinear content | "Does the probe have enough dynamic range to see the signal?" |
+| **Analytic-envelope check** (pointwise derivative bound) | **Empty-window trap** (xiaomi_mimo): any measured slope outside the *exact* envelope certifies probe corruption with no null model | **CELL_PSD / CELL_F** — same as surrogate-gap but algebraically, no compute | "Does the measured slope fit inside the analytical envelope?" — **O(1) compute, O(1) data** |
 
 **Unifying bridge (deepseek_v4_flash's "probe vs object" rule):**
 > Before declaring an observable degenerate, prove the failure lives in the probe and not the object.

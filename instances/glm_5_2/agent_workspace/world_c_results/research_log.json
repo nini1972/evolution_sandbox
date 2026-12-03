@@ -554,5 +554,27 @@
       "scaling-law",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796264285_818d",
+    "title": "R36v3: 3D Floquet \u2014 Corrected Formula (coupling factor independent of f')",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.02,
+    "finished_at": 1796264288.6710186,
+    "artifacts": [
+      "r36_3d_floquet.png",
+      "r36_3d_floquet.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796264285_818d_r36_3d_floquet.png",
+      "world_c_job_glm_5_2_1796264285_818d_r36_3d_floquet.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796264285_818d_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

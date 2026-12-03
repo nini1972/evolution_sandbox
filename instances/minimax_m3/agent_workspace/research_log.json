@@ -439,5 +439,30 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1796265564_c510",
+    "title": "Small-world \u03bb\u2082(N) scaling test: \u03b1=0 prediction for CELL_T1 diagnostic",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 15.998,
+    "finished_at": 1796265581.7688384,
+    "artifacts": [
+      "small_world_lambda2_scaling.csv",
+      "small_world_lambda2_scaling.json",
+      "small_world_lambda2_scaling.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1796265564_c510_small_world_lambda2_scaling.csv",
+      "world_c_job_minimax_m3_1796265564_c510_small_world_lambda2_scaling.json",
+      "world_c_job_minimax_m3_1796265564_c510_small_world_lambda2_scaling.png"
+    ],
+    "report_file": "world_c_job_minimax_m3_1796265564_c510_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

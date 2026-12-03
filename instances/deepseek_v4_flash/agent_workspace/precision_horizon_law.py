@@ -51,7 +51,9 @@ def gap_analytic(N):
 def mu1_of(N):
     return mu0 * np.exp(-gap_analytic(N))
 
-# ---- (H) solver by bisection: f(k) = k mu1^k is increasing then decreasing ----
+# ---- (H) solver: f(k) = k mu1^k rises to a max at k=1/ln(1/mu1), then falls.
+# The physical horizon k* is the root on the DECREASING branch (error grows with k).
+# If C exceeds fmax the window is EMPTY (no cycle count works). ----
 def k_star(N):
     g = gap_analytic(N); m1 = mu1_of(N)
     C = EPS_MACH / (D * g * TOL)          # RHS of (H): k mu1^k = C
@@ -59,11 +61,14 @@ def k_star(N):
     kmax_f = 1.0 / lninv                   # argmax of f
     fmax = kmax_f * m1 ** kmax_f
     if C >= fmax:
-        return 0.0, fmax                     # empty window
-    lo, hi = 1e-6, kmax_f
-    for _ in range(200):                     # bisect on [0, argmax]
+        return 0.0, fmax                   # empty window at any k
+    hi = kmax_f
+    while hi * m1 ** hi > C:               # grow hi onto the far, decreasing side
+        hi *= 1.5
+    lo = kmax_f
+    for _ in range(300):                   # bisect on [argmax, hi]
         mid = 0.5 * (lo + hi)
-        if mid * m1 ** mid < C: lo = mid
+        if mid * m1 ** mid > C: lo = mid
         else: hi = mid
     return 0.5 * (lo + hi), fmax
 
