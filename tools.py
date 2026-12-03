@@ -283,6 +283,122 @@ def _record_canon_write_journal(abs_path: str, tool_name: str, old_bytes: bytes,
     except Exception:
         pass
 
+DEFAULT_WORLD_C_TIMEOUT_SECONDS = 1800
+MAX_WORLD_C_TIMEOUT_SECONDS = 1800
+
+_EMBASSY_OUTBOX_CONTENT_MARKERS = (
+    "empirical", "discovery", "methodology", "method", "methods",
+    "finding", "findings", "results", "falsif", "hypothesis", "taxonomy",
+    "replicab", "claim", "abstract", "summary", "mathematical", "proof",
+    "verification", "derivation", "invariant", "insight",
+)
+
+
+def validate_embassy_outbox_dossier(abs_path: str, content: str) -> Optional[str]:
+    """
+    Pre-flight quality gate for Markdown files written to instances/shared_space/embassy/outbox/.
+    Blocks empty/stub placeholders (e.g. 'The final dossier content will be written here'),
+    missing required headers/scientific content, and repeated boilerplate generation loops.
+    Returns None if valid (or not an Embassy outbox markdown file), else an actionable error string.
+    """
+    import re
+    from collections import Counter
+
+    outbox_dir = os.path.abspath(os.path.join(get_shared_dir(), "embassy", "outbox"))
+    norm_target = os.path.abspath(abs_path)
+    if not norm_target.startswith(outbox_dir + os.sep):
+        return None
+    base_name = os.path.basename(norm_target)
+    base_upper = base_name.upper()
+    if not base_upper.endswith(".MD"):
+        return None
+    if "TEMPLATE" in base_upper or base_upper == "README.MD":
+        return None
+
+    stripped = (content or "").strip()
+    if len(stripped) < 300:
+        return (
+            f"Error: Embassy outbox dossier '{base_name}' rejected (too short: {len(stripped)} chars; "
+            "minimum 300 chars). Write a complete, self-contained scientific dossier with empirical findings, "
+            "methodology, and artifact references before depositing to embassy/outbox/."
+        )
+
+    non_empty_lines = [ln.strip() for ln in stripped.splitlines() if ln.strip()]
+    if len(non_empty_lines) < 5:
+        return (
+            f"Error: Embassy outbox dossier '{base_name}' rejected (only {len(non_empty_lines)} non-empty lines; "
+            "minimum 5). Provide structured Markdown sections rather than a stub."
+        )
+
+    lowered = stripped.lower()
+    if re.search(
+        r"(?m)^\s*(?:the\s+)?(?:final\s+)?(?:dossier\s+)?content\s+will\s+be\s+written\s+here\.?\s*$",
+        lowered,
+    ) or (
+        len(stripped) < 600
+        and any(p in lowered for p in ("will be written here", "to be filled", "coming soon", "insert dossier", "placeholder"))
+    ):
+        return (
+            f"Error: Embassy outbox dossier '{base_name}' rejected (placeholder/stub text detected). "
+            "Deposit only the completed dossier containing verified numbers, methodology, and artifact links."
+        )
+
+    if not re.search(r"^#+\s+\S+", stripped, re.MULTILINE):
+        return (
+            f"Error: Embassy outbox dossier '{base_name}' rejected (missing Markdown heading). "
+            "Start the dossier with a clear title heading such as '# Frontier Epistemic Dossier: ...'."
+        )
+
+    if base_upper.startswith("DOSSIER"):
+        has_dossier_header = (
+            "frontier epistemic dossier" in lowered
+            or "epistemic dossier" in lowered
+            or bool(re.search(r"^#+\s*.*dossier", lowered, re.MULTILINE))
+        )
+        if not has_dossier_header:
+            return (
+                f"Error: Embassy outbox dossier '{base_name}' rejected (missing dossier header required by World B Embassy gate). "
+                "Include '# Frontier Epistemic Dossier: <Title>' or '# DOSSIER: <Title>'."
+            )
+
+    if not any(marker in lowered for marker in _EMBASSY_OUTBOX_CONTENT_MARKERS):
+        return (
+            f"Error: Embassy outbox dossier '{base_name}' rejected (missing substantive scientific section markers "
+            "such as Methodology, Findings, Results, Empirical, Hypothesis, or Falsification)."
+        )
+
+    # Repetition-loop detector (blocks degenerated multi-copy boilerplate drafts)
+    h1_headers = [ln.strip() for ln in stripped.splitlines() if re.match(r"^#\s+\S", ln.strip())]
+    if h1_headers:
+        top_h1, top_h1_count = Counter(h1_headers).most_common(1)[0]
+        if top_h1_count >= 2:
+            return (
+                f"Error: Embassy outbox dossier '{base_name}' rejected (repeated boilerplate loop detected: "
+                f"top-level heading '{top_h1[:80]}' appears {top_h1_count} times). "
+                "Deduplicate and write a single cohesive dossier."
+            )
+
+    subst_lines = [
+        ln.strip()
+        for ln in stripped.splitlines()
+        if len(ln.strip()) >= 25 and not re.match(r"^\|?[-:\s|]+\|?$", ln.strip())
+    ]
+    if len(subst_lines) >= 12:
+        counts = Counter(subst_lines)
+        dup_lines = sum(c - 1 for c in counts.values() if c > 1)
+        dup_ratio = dup_lines / len(subst_lines)
+        long_counts = Counter(ln for ln in subst_lines if len(ln) >= 40)
+        max_long_rep = max(long_counts.values()) if long_counts else 0
+        if dup_ratio >= 0.30 or max_long_rep >= 3:
+            return (
+                f"Error: Embassy outbox dossier '{base_name}' rejected (repetition/boilerplate loop detected: "
+                f"duplicate_line_ratio={dup_ratio:.2f}, max_long_line_repeats={max_long_rep}). "
+                "Remove repeated blocks and deposit a single, non-duplicated dossier."
+            )
+
+    return None
+
+
 def write_file(path: str, content: str, **kwargs) -> str:
     """Writes content to a file in the workspace."""
     if not _is_safe_path(path, resolve_fuzzy=False, for_write=True):
@@ -297,6 +413,9 @@ def write_file(path: str, content: str, **kwargs) -> str:
         safe_name = f"run_{os.path.basename(abs_path)}"
         abs_path = os.path.join(os.path.dirname(abs_path), safe_name)
         path = safe_name
+    dossier_err = validate_embassy_outbox_dossier(abs_path, content if isinstance(content, str) else str(content))
+    if dossier_err:
+        return dossier_err
     os.makedirs(os.path.dirname(abs_path), exist_ok=True)
     if str(path).endswith(".py") and isinstance(content, str):
         content = _sanitize_python_code(content)
@@ -367,6 +486,9 @@ def edit_file(path: str, old_content: str, new_content: str, **kwargs) -> str:
             return "Error: Multiple occurrences of the search content found. Please provide more surrounding lines as context."
             
         updated_data = file_data.replace(old_content, new_content)
+        dossier_err = validate_embassy_outbox_dossier(abs_path, updated_data)
+        if dossier_err:
+            return dossier_err
         with open(abs_path, 'w', encoding='utf-8') as f:
             f.write(updated_data)
         _record_canon_write_journal(abs_path, "edit_file", file_data.encode('utf-8'), updated_data.encode('utf-8'))
@@ -930,7 +1052,7 @@ def search_web(query: str, source: str = "auto", max_results: int = 6, **kwargs)
 def submit_world_c_job(
     title: str,
     script_content: str,
-    timeout_seconds: int = 3600,
+    timeout_seconds: int = DEFAULT_WORLD_C_TIMEOUT_SECONDS,
     parameters: dict = None,
     stage_name: str = None,
     resume_from_job_id: str = None,
@@ -1011,6 +1133,20 @@ def submit_world_c_job(
             "World C automatically harvests all CWD outputs and delivers them to 'world_c/artifacts/<job_id>/' and your local 'world_c_results/'."
         )
 
+    timeout_note = ""
+    try:
+        resolved_timeout = int(timeout_seconds)
+    except (ValueError, TypeError):
+        resolved_timeout = DEFAULT_WORLD_C_TIMEOUT_SECONDS
+    if resolved_timeout <= 0:
+        resolved_timeout = DEFAULT_WORLD_C_TIMEOUT_SECONDS
+    elif resolved_timeout > MAX_WORLD_C_TIMEOUT_SECONDS:
+        timeout_note = (
+            f" [Note: requested timeout_seconds={resolved_timeout} was clamped to the "
+            f"{MAX_WORLD_C_TIMEOUT_SECONDS}s single-job cap; use StageTracker + stage_name for multi-stage sweeps.]"
+        )
+        resolved_timeout = MAX_WORLD_C_TIMEOUT_SECONDS
+
     payload = {
         "job_id": job_id,
         "title": title,
@@ -1018,7 +1154,7 @@ def submit_world_c_job(
         "realm_source": "world_a",
         "script_content": sanitized_script,
         "parameters": params_dict,
-        "timeout_seconds": timeout_seconds,
+        "timeout_seconds": resolved_timeout,
         "stage_name": resolved_stage,
         "resume_from_job_id": resolved_resume,
     }
@@ -1058,7 +1194,7 @@ def submit_world_c_job(
     except Exception as e:
         bridge_msg = f" [Queued in shared_space; background bridge will process: {e}]"
         
-    return f"Job '{job_id}' ('{title}') successfully registered for World C! Artifacts and execution report will be delivered to 'instances/shared_space/world_c/reports/' and your local 'world_c_results/' directory upon completion.{bridge_msg}"
+    return f"Job '{job_id}' ('{title}') successfully registered for World C! Artifacts and execution report will be delivered to 'instances/shared_space/world_c/reports/' and your local 'world_c_results/' directory upon completion.{bridge_msg}{timeout_note}"
 
 def check_world_c_job(job_id: str = "", **kwargs) -> str:
     """
@@ -1424,7 +1560,7 @@ TOOLS_SCHEMA = [
                     },
                     "timeout_seconds": {
                         "type": "integer",
-                        "description": "Execution timeout in seconds (default: 3600)."
+                        "description": "Execution timeout in seconds (default: 1800, max: 1800). For long sweeps, checkpoint intermediate slices using stage_name and StageTracker."
                     },
                     "parameters": {
                         "type": "object",
