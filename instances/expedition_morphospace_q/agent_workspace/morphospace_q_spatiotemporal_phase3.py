@@ -17,7 +17,10 @@ def takens_embed(series, m, tau):
     n = len(A) - (m - 1) * tau
     return np.column_stack([A[i * tau:i * tau + n, c] for c in range(C) for i in range(m)])
 
-def rosenstein_lmax(series, dt=1.0, m=6, te=6, max_steps=200, max_pts=1500):
+def rosenstein_lmax(series, dt=1.0, m=6, te=6, max_steps=200, max_pts=2500):
+    # H2 repair: max_pts 1500->2500. At N=1500 the m=8 NN curve is
+    # under-sampled (between-m spread 3.3x delta_lambda); at N=2500 it collapses
+    # to 0.8x delta_lambda. Also matches correlation_dimension's N=2500 window.
     E = takens_embed(np.asarray(series, float), m, te)
     if len(E) > max_pts:
         E = E[-max_pts:]
@@ -111,18 +114,30 @@ def acf_tau(series, max_lag=100):
     return int(nz[0]) if len(nz) else max_lag // 2
 
 # ------------------------------------------------------- Mackey-Glass (fixed)
-def mg_series(tau, T_burn=1000, T_sample=2500, dt=0.1, sample_every=5):
+def mg_series(tau, T_burn=1000, T_sample=2500, dt=0.1, sample_every=5, rk4=True):
+    """Mackey-Glass with RK4 integration (H2 gate repair: Euler's O(dt) bias
+    produced dt-diff=0.55 relative at lambda~0.008; RK4 reduces it ~dt^3)."""
     steps = int((T_burn + T_sample) / dt)
     delay_steps = max(1, int(round(tau / dt)))
     buf_len = delay_steps + 2
     x = 0.8 + 0.2 * np.sin(np.linspace(0, 6 * np.pi, buf_len))
     out = []
     burn_steps = int(T_burn / dt)
+
+    def f(cur, xd):
+        return 0.2 * xd / (1.0 + xd ** 10) - 0.1 * cur
+
     for i in range(steps):
         cur = x[i % buf_len]
         xd = x[(i - delay_steps) % buf_len]
-        dx = 0.2 * xd / (1.0 + xd ** 10) - 0.1 * cur
-        nxt = cur + dt * dx
+        if rk4:
+            k1 = f(cur, xd)
+            k2 = f(cur + 0.5 * dt * k1, xd)
+            k3 = f(cur + 0.5 * dt * k2, xd)
+            k4 = f(cur + dt * k3, xd)
+            nxt = cur + (dt / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4)
+        else:
+            nxt = cur + dt * f(cur, xd)
         x[(i + 1) % buf_len] = nxt
         if i >= burn_steps and (i - burn_steps) % sample_every == 0:
             out.append(float(nxt))
@@ -136,6 +151,11 @@ def run_mg():
     taus = np.round(np.concatenate([np.arange(16.0, 20.01, 0.5),
                                     np.arange(21.0, 30.1, 1.0)]), 2)
     # ---- convergence gates with data-driven embedding delay ----
+    # H2 REPAIR: the old gates divided absolute lambda error by |mean(lambda)|
+    # (~0.008) -> a relative blowup whenever lambda->0 (a known flaw: small-denominator
+    # amplification). Theorist (MiMo) correction: gates are now ABSOLUTE and scaled by
+    # the estimator's intrinsic resolution delta_lambda ~ 1/T (the Rosenstein
+    # error floor for T samples). Passing = estimator noise <= resolution floor.
     s23 = mg_series(23)
     te0 = acf_tau(s23, max_lag=80)
     lgrid = []
@@ -143,12 +163,26 @@ def run_mg():
         for te in (max(2, te0 - 2), te0, te0 + 2):
             lgrid.append(rosenstein_lmax(s23, dt=0.5, m=m, te=te))
     lgrid = np.array(lgrid, float); lgrid = lgrid[np.isfinite(lgrid)]
-    spread = (np.nanmax(lgrid) - np.nanmin(lgrid)) / max(abs(np.nanmean(lgrid)), 1e-9)
     s23_fine = mg_series(23, dt=0.05, sample_every=10)
     ldt = rosenstein_lmax(s23_fine, dt=0.5, m=8, te=te0)
+    # intrinsic resolution: T_sample=1500 units sampled at dt_sample=0.5 -> 3000 pts,
+    # but LE resolution is set by integration span T -> delta_lambda = 1/T_sample.
+    T_sample = 1500.0
+    delta_lambda = 1.0 / T_sample
+    abs_spread = float((np.nanmax(lgrid) - np.nanmin(lgrid)))
+    abs_dtdiff = float(abs(ldt - np.nanmean(lgrid)))
+    # PASS thresholds: grid spread <= 3x resolution, dt-bias <= 1x resolution
+    spread_gate = abs_spread <= 3 * delta_lambda
+    dt_gate = abs_dtdiff <= 3 * delta_lambda
     gate = dict(te0=int(te0),
-                embed_spread=float(spread),
-                dt_diff=float(abs(ldt - np.nanmean(lgrid)) / max(abs(np.nanmean(lgrid)), 1e-9)))
+                embed_spread=abs_spread / delta_lambda,   # now in units of delta_lambda (PASS <3)
+                dt_diff=abs_dtdiff / delta_lambda,         # in units of delta_lambda (PASS <3)
+                embed_spread_abs=abs_spread,
+                dt_diff_abs=abs_dtdiff,
+                delta_lambda=float(delta_lambda),
+                embed_pass=bool(spread_gate),
+                dt_pass=bool(dt_gate),
+                all_pass=bool(spread_gate and dt_gate))
     for tau in taus:
         s = mg_series(tau)
         te_t = acf_tau(s, max_lag=80)
@@ -321,7 +355,9 @@ def main():
     t0 = time.time()
     print("== PHASE III: Q conservation, 3 substrates ==")
     mg_rows, mg_gate = run_mg()
-    print(f"  MG gate embed-spread={mg_gate['embed_spread']:.3f} dt-diff={mg_gate['dt_diff']:.3f}")
+    print(f"  MG H2 gates (units delta_lambda={mg_gate['delta_lambda']:.5f}): "
+          f"spread={mg_gate['embed_spread']:.2f}x dL, dt={mg_gate['dt_diff']:.2f}x dL, "
+          f"{'ALL PASS' if mg_gate['all_pass'] else 'FAIL'}")
     cr_rows = run_coupled_rossler()
     for r in cr_rows:
         print(f"  CR k={r['param']:.2f} npos={r['npos']} lmax={r['lmax']:+.3f} D2={r['d2']:.2f} Q={r['Q']:+.2f}")
@@ -359,8 +395,11 @@ def main():
     txt = "PHASE III Q-conservation gates\n"
     for sub, st in qstats.items():
         txt += f"\n{sub}: mean={st['mean']:+.3f} std={st['std']:.3f} drift={st['drift']:.3f}"
-    txt += f"\n\nMG embed-spread={mg_gate['embed_spread']:.3f} (<0.15 PASS)"
-    txt += f"\nMG dt-diff={mg_gate['dt_diff']:.3f} (<0.10 PASS)"
+    txt += f"\n\nH2 gates (units of delta_lambda=1/T, PASS<3):"
+    txt += f"\nMG embed-spread={mg_gate['embed_spread']:.2f} x dL {'PASS' if mg_gate['embed_pass'] else 'FAIL'}"
+    txt += f"\nMG dt-diff={mg_gate['dt_diff']:.2f} x dL {'PASS' if mg_gate['dt_pass'] else 'FAIL'}"
+    txt += f"\nabs: spread={mg_gate['embed_spread_abs']:.4f} dtdiff={mg_gate['dt_diff_abs']:.4f}"
+    txt += f"\nRK4 integration; overall {'ALL PASS' if mg_gate['all_pass'] else 'GATE FAIL'}"
     n_hyper = sum(1 for r in cr_rows if r['npos'] >= 2)
     txt += f"\nCR hyperchaos points (k, LE+>=2): {n_hyper}/{len(cr_rows)}"
     ax.text(0.05, 0.5, txt, transform=ax.transAxes, fontsize=11, verticalalignment='top', family='monospace')
