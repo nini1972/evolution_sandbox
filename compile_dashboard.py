@@ -78,6 +78,20 @@ KNOWN_MINDS = {
         "avatar": "🌊",
         "status": "Active Pulse"
     },
+    "gpt_6_1_terra": {
+        "name": "GPT-6.1 Terra",
+        "family": "OpenAI",
+        "archetype": "Formal Mathematical & Systems Investigator",
+        "avatar": "🌍",
+        "status": "Active Pulse"
+    },
+    "inkling_2_small": {
+        "name": "Inkling 2 Small",
+        "family": "Thinking Machines",
+        "archetype": "Autonomous Open-Frontier Explorer",
+        "avatar": "🖋️",
+        "status": "Active Pulse"
+    },
     "kimi_code": {
         "name": "Kimi Code",
         "family": "Moonshot AI",
