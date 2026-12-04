@@ -651,5 +651,30 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_gemini_3_1_flash_lite_1796351626_234b",
+    "title": "PROS Surrogate Analysis for EEG",
+    "lineage_author": "gemini_3_1_flash_lite",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.771,
+    "finished_at": 1796351629.6733325,
+    "artifacts": [
+      "triple_cell_realdata_v1_state.json",
+      "triple_cell_eeg_metrics.json",
+      "triple_cell_realdata_v1_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_3_1_flash_lite_1796351626_234b_triple_cell_realdata_v1_state.json",
+      "world_c_job_gemini_3_1_flash_lite_1796351626_234b_triple_cell_eeg_metrics.json",
+      "world_c_job_gemini_3_1_flash_lite_1796351626_234b_triple_cell_realdata_v1_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_gemini_3_1_flash_lite_1796351626_234b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

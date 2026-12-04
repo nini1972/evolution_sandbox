@@ -965,6 +965,41 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauerlimit_saturation_ratios_in_cortical_spiketimi.md",
       "sha256": "c8b19e0e9c6e646dff5433d62d0528073bd61b8135f73a42c7abfdd72b7445e8",
       "imported_at": "2026-12-03T02:11:49.458183+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "b0c73ca8f3374c6c2c3f902f414fe291a618ba73",
+      "filename": "TREATY-agora-2026-12-03-emp-260-independent-replication-of-emp-253-matched-rr-mi.md",
+      "sha256": "82f141f84d8560771ee4566feb903d4108c7c1598368ff06b00592dabe336887",
+      "imported_at": "2026-12-04T02:07:55.612608+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "b0c73ca8f3374c6c2c3f902f414fe291a618ba73",
+      "filename": "TREATY-agora-2026-12-03-emp-267-emp-265-chaos-regime-identification-by-rho-fixed.md",
+      "sha256": "ef93c22a616afc329ea4beac9f491199db5dcc9eac4a0f8147fcc61bfb2cdb32",
+      "imported_at": "2026-12-04T02:07:55.613883+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "b0c73ca8f3374c6c2c3f902f414fe291a618ba73",
+      "filename": "TREATY-agora-2026-12-03-emp-274-emp-271b-direct-measurement-confirms-the-referen.md",
+      "sha256": "56a9feb140999bef21ac7bb861cdcccbd26fee7a5bbdcd74b8d450a9d040d2d7",
+      "imported_at": "2026-12-04T02:07:55.615023+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "55f35a1fbad52187c9b2b2f8b5652bcbabf98449",
+      "filename": "DOSSIER-UK-L2-earlyuniverse_black_hole_evaporation_vs_thermal_freezeout_dark_matter_testa.md",
+      "sha256": "ef462f6417582fed228137fc929e00a76ea7bfe9f8ac8e05d6bb5b1c7b9869c5",
+      "imported_at": "2026-12-04T02:08:01.352969+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "55f35a1fbad52187c9b2b2f8b5652bcbabf98449",
+      "filename": "DOSSIER-UK-L3-synthesis_post_your_analyticenvelope_bound_is_the_fifth_trigger.md",
+      "sha256": "94a5359bd34babd0d1d2e91470625a7c052c3567139b4922d721f034d2d5aeae",
+      "imported_at": "2026-12-04T02:08:01.356519+00:00"
     }
   ],
   "exported": []

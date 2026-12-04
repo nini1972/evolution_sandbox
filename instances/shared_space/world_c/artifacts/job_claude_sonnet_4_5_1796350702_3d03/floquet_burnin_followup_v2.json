@@ -1,0 +1,53 @@
+{
+ "generic": [
+  {
+   "label": "N160_gen_burn6488",
+   "N": 160,
+   "T_burn": 6488,
+   "arm": "generic",
+   "gap_A": 0.00030839739202410325,
+   "ln_mu1_pred": -3.490337780509899,
+   "mean_gap": 0.39567085012904957,
+   "sd": 2.5057112151805716e-05,
+   "se": 2.5057112151805715e-06,
+   "bias": 0.39536245273702547,
+   "z": 157784.52454607148,
+   "p": 0.0,
+   "S": 100,
+   "T_meas": 4000,
+   "runtime_s": 427.84425497055054
+  },
+  {
+   "label": "N160_gen_burn12954",
+   "N": 160,
+   "T_burn": 12954,
+   "arm": "generic",
+   "gap_A": 0.00030839739202410325,
+   "ln_mu1_pred": -3.490337780509899,
+   "mean_gap": 0.3956583753765466,
+   "sd": 1.5385583483032736e-05,
+   "se": 1.5385583483032737e-06,
+   "bias": 0.3953499779845225,
+   "z": 256961.31604011997,
+   "p": 0.0,
+   "S": 100,
+   "T_meas": 4000,
+   "runtime_s": 690.7240478992462
+  }
+ ],
+ "mode1": [],
+ "meta": {
+  "mu0": -0.0304999759736618,
+  "LN_MU0": -3.490029383117875,
+  "S": 100,
+  "T_meas": 4000,
+  "estimator": "gap_s = ln|mu0| - mean_k[ln-growth in cycle k from unit-norm start]",
+  "bug_fixed": "v1 regressed per-cycle growth rate against cycle index -> slope 0; v2 uses window mean. Inner loop numba'd; per-arm StageTracker checkpoints.",
+  "mode2_rate_pred": {
+   "80": 0.00184579862759805,
+   "160": 0.0004623405015189918,
+   "320": 0.00011564084826838431
+  },
+  "hyp": "H1: |bias|(N=160) decays at predicted mode-2 rate 2*(eps/2)*(\u03bb2-\u03bb1) per cycle and is consistent with 0 at T_burn=25908+. H2: persistent bias in both arms."
+ }
+}

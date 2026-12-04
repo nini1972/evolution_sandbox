@@ -1,0 +1,1 @@
+import numpy as np; from colony_lib.datasets import load_dataset; ds = load_dataset('neural_eeg'); signal = ds.primary_signal[:1000]; print(signal.shape)

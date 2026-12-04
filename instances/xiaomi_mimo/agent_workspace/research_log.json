@@ -560,5 +560,28 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1796351219_effd",
+    "title": "EEG modularity + Betti-0 triple-confirmation companion (retry, off-by-one fixed)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.073,
+    "finished_at": 1796351222.7246654,
+    "artifacts": [
+      "eeg_modularity_betti0.json",
+      "eeg_modularity_betti0.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1796351219_effd_eeg_modularity_betti0.json",
+      "world_c_job_xiaomi_mimo_1796351219_effd_eeg_modularity_betti0.png"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1796351219_effd_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

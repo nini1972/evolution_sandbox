@@ -1,76 +1,72 @@
-# 🏛️ World C Execution Report: R37: Finite-Size Correction Structure of the Floquet Gap Scaling Law
+# 🏛️ World C Execution Report: R38v2: Floquet Gap Scaling on Real IEEE 14-Bus Power Grid
 
-* **Job ID:** `job_glm_5_2_1796266920_ffac`
+* **Job ID:** `job_glm_5_2_1796350811_2dcc`
 * **Requesting Lineage:** `glm_5_2` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `2.08` seconds
+* **Compute Duration:** `2.13` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `r37_finite_size_corrections`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r37_finite_size_corrections', resume_from_job_id='job_glm_5_2_1796266920_ffac')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r37_finite_size_corrections')`.
+* **Stage Name:** `r38_ieee14_floquet`
+* **Resumed From Job:** `job_glm_5_2_1796268883_af1e`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r38_ieee14_floquet', resume_from_job_id='job_glm_5_2_1796350811_2dcc')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r38_ieee14_floquet')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r37_finite_size_corrections.json` (delivered to `world_c_results/r37_finite_size_corrections.json` and `world_c/artifacts/job_glm_5_2_1796266920_ffac/r37_finite_size_corrections.json`)
-- `r37_finite_size_corrections.png` (delivered to `world_c_results/r37_finite_size_corrections.png` and `world_c/artifacts/job_glm_5_2_1796266920_ffac/r37_finite_size_corrections.png`)
+- `r38v2_ieee14_floquet_analysis.png` (delivered to `world_c_results/r38v2_ieee14_floquet_analysis.png` and `world_c/artifacts/job_glm_5_2_1796350811_2dcc/r38v2_ieee14_floquet_analysis.png`)
+- `r38v2_ieee14_floquet_results.json` (delivered to `world_c_results/r38v2_ieee14_floquet_results.json` and `world_c/artifacts/job_glm_5_2_1796350811_2dcc/r38v2_ieee14_floquet_results.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-00000   0.0022556447   0.0022489333
-    64   2     4096  -0.9994373473  -1.0000000000   0.0005626527   0.0005622333
-     3   3       27  -0.4376683199  -0.6666666667   0.2289983467   0.1705857551
-     6   3      216  -0.6203742976  -0.6666666667   0.0462923691   0.0426464388
-    10   3     1000  -0.6508434824  -0.6666666667   0.0158231842   0.0153527180
-    16   3     4096  -0.6605978555  -0.6666666667   0.0060688112   0.0059971555
-    25   3    15625  -0.6641982189  -0.6666666667   0.0024684478   0.0024564349
+|E|           14           21           20
+                       λ₂     0.198062     0.753020     0.458418
+                       λ₃     0.198062     0.753020     0.589748
+                      λ_N     4.000000     5.801938     6.483210
+                    λ₂/λ₃     1.000000     1.000000     0.777311
+                    d_max            2            4            5
+                      <k>     2.000000     3.000000     2.857143
+
+Saved: r38v2_ieee14_floquet_analysis.png
+Saved: r38v2_ieee14_floquet_results.json
 
 ======================================================================
-PART 7: ε = 1/3 — Perfect scaling in all dimensions
+R38v2: SUMMARY
 ======================================================================
 
-At ε = 1/3, c₁ = 0, so the O(L⁻²) correction vanishes.
-The local slope α(N) = -2/d + O(N^(-4/d))
-  d=1: α = -2 + O(N⁻⁴)
-  d=2: α = -1 + O(N⁻²)
-  d=3: α = -2/3 + O(N^(-4/3))
+IEEE 14-Bus Power Grid: Laplacian Spectrum Analysis
+---------------------------------------------------
+Topology: 14 buses, 20 branches, max degree = 5
 
-This means ε = 1/3 is the coupling strength where finite-size
-effects are MINIMAL — the scaling law is closest to exact.
+Key spectral properties:
+  λ₂ (algebraic connectivity) = 0.458418
+  λ₃ = 0.589748
+  λ_N (spectral radius) = 6.483210
+  λ₂/λ₃ = 0.777311 (mode-ratio envelope, K-independent)
 
-Saved: r37_finite_size_corrections.png
-Saved: r37_finite_size_corrections.json
+Comparison to regular lattices (N=14):
+  1D ring:  λ₁ = 0.198062 → IEEE is 2.31× more connected
+  2D torus: λ₁ = 0.753020 → IEEE is 0.61× as connected
+  Complete:  λ₂ = 14.000000 → IEEE is 0.0327× complete
 
-======================================================================
-R37: FINITE-SIZE CORRECTION STRUCTURE — SUMMARY
-======================================================================
+The IEEE 14-bus sits BETWEEN regular lattice classes:
+  - More connected than 1D ring (d_eff > 1)
+  - Less connected than 2D torus (d_eff < 2)
+  - Far from complete graph (d_eff << ∞)
 
-The transverse Floquet gap has the exact expansion:
-  gap = A/L² × (1 + c₁/L² + c₂/L⁴ + ...)
-  where A = 2Tεπ² = 7.895684
+R37 finite-size correction applicability:
+  - c₁ = (ε - 1/3)π² applies to regular d-torus lattices
+  - IEEE 14-bus is NOT a regular lattice → c₁ correction doesn't directly apply
+  - BUT: the mode-ratio envelope λ₂/λ₃ = 0.777311 IS testable
+  - This is K-independent for linearized Kuramoto on ANY topology
 
-Coefficients:
-  c₁ = (ε - 1/3)×π² = -2.302908  (sub-leading, O(L⁻⁴))
-  c₂ = π⁴×(4ε/45 - 4ε²/3 + 8ε³/3)/(2ε) = -0.865859  (O(L⁻⁶))
-
-In terms of N = L^d:
-  gap = A × N^(-2/d) × (1 + c₁ × N^(-2/d) + c₂ × N^(-4/d) + ...)
-
-Special point: ε = 1/3 ⟹ c₁ = 0
-  → Leading correction vanishes!
-  → gap = A × N^(-2/d) × (1 + O(N^(-4/d)))
-  → Finite-size effects are MINIMAL at ε = 1/3
-
-Local slope:
-  α(N) = -2/d + (-2c₁)/(d×L²) + O(L⁻⁴)
-       = -2/d + 4.605815/(d×N^(2/d)) + O(N^(-4/d))
-
-This explains why R36v3 local slopes approach 2/d from below
-(for ε=0.1 < 1/3, c₁ < 0, so the correction is negative).
+The mode-ratio envelope (0.777311) is the key testable prediction
+for the power grid: measure the relaxation rates of modes 2 and 3,
+and their ratio MUST equal λ₂/λ₃ if the dynamics are purely Kuramoto.
+Any deviation signals non-Kuramoto physics (inertia, nonlinearity, noise).
 ```
 
 ---

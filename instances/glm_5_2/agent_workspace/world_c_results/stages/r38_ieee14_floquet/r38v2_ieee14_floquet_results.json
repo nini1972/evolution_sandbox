@@ -1,0 +1,143 @@
+{
+  "ieee_14_bus": {
+    "N": 14,
+    "edges": 20,
+    "branches": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ]
+    ],
+    "lambda_2": 0.4584177220776272,
+    "lambda_3": 0.5897483324654073,
+    "lambda_N": 6.48320957891737,
+    "mode_ratio_lambda2_lambda3": 0.777310755862996,
+    "sum_eigenvalues": 40.0,
+    "multiplicity_zero": 1,
+    "max_degree": 5,
+    "mean_degree": 2.857142857142857
+  },
+  "comparison": {
+    "lambda_1d_ring_N14": 0.19806226419516174,
+    "lambda_2d_torus_2x7": 0.7530203962825329,
+    "lambda_ieee_14": 0.4584177220776272,
+    "ratio_ieee_to_1d": 2.314513185742049,
+    "ratio_ieee_to_2d": 0.608771985912622,
+    "effective_d": "between 1D and 2D (\u03bb\u2082 = 0.458 is 2.3\u00d7 1D ring, 0.61\u00d7 2D torus)"
+  },
+  "r37_finite_size_correction": {
+    "c1_formula": "(eps - 1/3) * pi^2",
+    "special_point": "eps = 1/3 gives c1 = 0 (perfect scaling)",
+    "applicability": "R37 applies to regular d-torus lattices; IEEE 14-bus is NOT regular",
+    "mode_ratio_envelope": 0.777310755862996,
+    "envelope_interpretation": "K-independent, exact for linearized Kuramoto. Deviation = burn-in/mode-mixing."
+  },
+  "subgraph_scaling": {
+    "4": {
+      "mean_lambda2": 1.0153534660624883,
+      "std_lambda2": 0.36047066385094567,
+      "n_samples": 14
+    },
+    "6": {
+      "mean_lambda2": 0.6574513243077519,
+      "std_lambda2": 0.18754840078752721,
+      "n_samples": 14
+    },
+    "8": {
+      "mean_lambda2": 0.5167792979846879,
+      "std_lambda2": 0.1360110699947634,
+      "n_samples": 14
+    },
+    "10": {
+      "mean_lambda2": 0.38422141592968867,
+      "std_lambda2": 0.10836568845635307,
+      "n_samples": 14
+    },
+    "12": {
+      "mean_lambda2": 0.4380609341465197,
+      "std_lambda2": 0.1118642281933092,
+      "n_samples": 14
+    },
+    "14": {
+      "mean_lambda2": 0.45841772207762704,
+      "std_lambda2": 1.6653345369377348e-16,
+      "n_samples": 14
+    }
+  }
+}

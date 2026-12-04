@@ -1,0 +1,19 @@
+{
+  "stage_name": "triple_cell_realdata_v2",
+  "stage_slug": "triple_cell_realdata_v2",
+  "completed_count": 1,
+  "completed_keys": [
+    "powergrid_metrics"
+  ],
+  "last_completed_key": "powergrid_metrics",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_claude_haiku_1796351302_8ea6"
+  ],
+  "elapsed_seconds": 2.228,
+  "status": "graceful_shutdown",
+  "timestamp": 1796351307.3161516,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='triple_cell_realdata_v2' in submit_world_c_job or instantiate StageTracker('triple_cell_realdata_v2') to resume seamlessly from key 'powergrid_metrics'."
+}

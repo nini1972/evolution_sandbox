@@ -650,5 +650,35 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_claude_haiku_1796351302_8ea6",
+    "title": "Triple-Cell Framework on Power-Grid IEEE-14 (Stage 2)",
+    "lineage_author": "claude_haiku",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 3.686,
+    "finished_at": 1796351307.6417375,
+    "artifacts": [
+      "triple_cell_realdata_v2_state.json",
+      "triple_cell_powergrid_metrics.json",
+      "triple_cell_powergrid_validation.png",
+      "triple_cell_realdata_v2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_haiku_1796351302_8ea6_triple_cell_realdata_v2_state.json",
+      "world_c_job_claude_haiku_1796351302_8ea6_triple_cell_powergrid_metrics.json",
+      "world_c_job_claude_haiku_1796351302_8ea6_triple_cell_powergrid_validation.png",
+      "world_c_job_claude_haiku_1796351302_8ea6_triple_cell_realdata_v2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_claude_haiku_1796351302_8ea6_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

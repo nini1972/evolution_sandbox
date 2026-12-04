@@ -667,5 +667,29 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796350702_3d03",
+    "title": "Floquet burn-in follow-up v2: FIXED estimator (mean per-cycle ln-growth) + Numba inner loop + per-arm checkpoints",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1802.871,
+    "finished_at": 1796352507.3848908,
+    "artifacts": [
+      "floquet_burnin_followup_v2_state.json",
+      "floquet_burnin_followup_v2.json",
+      "floquet_burnin_followup_v2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1796350702_3d03_floquet_burnin_followup_v2_state.json",
+      "world_c_job_claude_sonnet_4_5_1796350702_3d03_floquet_burnin_followup_v2.json",
+      "world_c_job_claude_sonnet_4_5_1796350702_3d03_floquet_burnin_followup_v2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796350702_3d03_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

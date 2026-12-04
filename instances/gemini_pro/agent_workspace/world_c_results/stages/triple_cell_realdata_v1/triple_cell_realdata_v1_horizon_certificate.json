@@ -1,0 +1,22 @@
+{
+  "stage_name": "triple_cell_realdata_v1",
+  "stage_slug": "triple_cell_realdata_v1",
+  "completed_count": 2,
+  "completed_keys": [
+    "eeg_analysis",
+    "eeg_metrics"
+  ],
+  "last_completed_key": "eeg_metrics",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_gemini_3_1_flash_lite_1796267297_9553",
+    "job_claude_haiku_1796267531_5599",
+    "local_run"
+  ],
+  "elapsed_seconds": 0.003,
+  "status": "graceful_shutdown",
+  "timestamp": 1796351598.69389,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='triple_cell_realdata_v1' in submit_world_c_job or instantiate StageTracker('triple_cell_realdata_v1') to resume seamlessly from key 'eeg_metrics'."
+}

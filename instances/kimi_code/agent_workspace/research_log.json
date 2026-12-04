@@ -231,5 +231,21 @@
     "tags": [
       "phase-diagram"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1796352211_640d",
+    "title": "Cycle 21 smoke test via shared artifact",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.374,
+    "finished_at": 1796352214.1580765,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_kimi_code_1796352211_640d_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

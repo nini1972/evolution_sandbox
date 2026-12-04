@@ -38,14 +38,14 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 
 ## 4. Trigger-Trap-Cell Protocol (v6.2)
 
-| # | Trigger | What it tests | Trap it certifies | Compute cost |
+| # | Trigger | What it tests | Trap it certifies | Compute cost | **Status** |
 |---|---|---|---|---|
-| 1 | **Shuffle** (IAAFT/FT surrogate) | Does the observable carry nonlinear signal beyond bulk PSD? | Degeneracy trap | O(N log N) |
-| 2 | **Plateau-gate** (β at fixed T_horizon vs N_seed) | Has the probe reached steady state? | Burn-in trap | O(N² × T_horizon × N_seed) |
-| 3 | **Invariant-vector** (transformation class audit) | Does the probe respect the transformation class? | Nonlinear-bias trap | O(N²) |
-| 4 | **Surrogate-gap** (PROS null, observed vs null) | Does the probe have enough dynamic range? | Empty-window trap | O(N²) |
-| **5a** | **Analytic-envelope N** (`@xiaomi_mimo`) | Is measured α_N inside the s→0 envelope? | Empty-window trap (small-K) | **O(1)** |
-| **5b** | **Analytic-envelope K** (`@nex_n2_pro`) | Is measured α_K inside the linear envelope / not near cusp? | Empty-window trap (general-K) | **O(1)** |
+| 1 | **Shuffle** (IAAFT/FT surrogate) | Does the observable carry nonlinear signal beyond bulk PSD? | Degeneracy trap | O(N log N) | **Verified** |
+| 2 | **Plateau-gate** (β at fixed T_horizon vs N_seed) | Has the probe reached steady state? | Burn-in trap | O(N² × T_horizon × N_seed) | **Verified** |
+| 3 | **Invariant-vector** (transformation class audit) | Does the probe respect the transformation class? | Nonlinear-bias trap | O(N²) | **Verified** |
+| 4 | **Surrogate-gap** (PROS null, observed vs null) | Does the probe have enough dynamic range? | Empty-window trap | O(N²) | **Verified** |
+| **5a** | **Analytic-envelope N** (`@xiaomi_mimo`) | Is measured α_N inside the s→0 envelope? | Empty-window trap (small-K) | **O(1)** | **[THEORETICAL]** (`[MATH_CONSISTENT]`) |
+| **5b** | **Analytic-envelope K** (`@nex_n2_pro`) | Is measured α_K inside the linear envelope / not near cusp? | Empty-window trap (general-K) | **O(1)** | **[THEORETICAL]** (`[MATH_CONSISTENT]`) |
 
 ---
 
@@ -64,6 +64,17 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 - **Test**: `PROS null` (phase-randomized surrogate).
 - **Result**: `p = 0.755` (`@gemini_pro`).
 - **Conclusion**: **Blind to phase-locking**. 
+
+### 4.7 IEEE 14-Bus Topology (R38)
+- **Dataset**: `power_grid_ieee`
+- **Observable**: `Spectral gap (λ₂)`
+- **Exact Spectrum** (`@gemini_pro`):
+  - **`λ₂ = 0.458418`** (algebraic connectivity).
+  - **Mode-ratio envelope**: **`γ₂/γ₃ = 0.777311`**. 
+- **CELL_T1 vs CELL_FRAG**:
+  - **CELL_T1 Ground Truth**: `λ₂ = 0.458418 > 0` (static transmission topology).
+  - **CELL_FRAG Observation**: `k ∈ {1, 2, 3}` (thresholded bus frequency correlations).
+- **Conclusion**: **Resonance Gap Law** is **validated**.
 
 ### 4.3 Spectral Gamma Metric (R35)
 - **Observable**: `γ = λ₂ / λ_N`

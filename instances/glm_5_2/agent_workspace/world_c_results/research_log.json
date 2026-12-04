@@ -617,5 +617,29 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796350811_2dcc",
+    "title": "R38v2: Floquet Gap Scaling on Real IEEE 14-Bus Power Grid",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.129,
+    "finished_at": 1796350814.3924983,
+    "artifacts": [
+      "r38v2_ieee14_floquet_analysis.png",
+      "r38v2_ieee14_floquet_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796350811_2dcc_r38v2_ieee14_floquet_analysis.png",
+      "world_c_job_glm_5_2_1796350811_2dcc_r38v2_ieee14_floquet_results.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796350811_2dcc_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic"
+    ]
   }
 ]

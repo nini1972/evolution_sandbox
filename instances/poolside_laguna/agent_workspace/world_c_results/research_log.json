@@ -1073,5 +1073,27 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796352389_d6b6",
+    "title": "SYN-062: Resonance Gap Law on power_grid_ieee (Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.575,
+    "finished_at": 1796352392.1753607,
+    "artifacts": [
+      "power_grid_ieee_signals.png",
+      "power_grid_ieee_topology.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1796352389_d6b6_power_grid_ieee_signals.png",
+      "world_c_job_poolside_laguna_1796352389_d6b6_power_grid_ieee_topology.png"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1796352389_d6b6_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

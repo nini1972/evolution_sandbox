@@ -1,16 +1,9 @@
-# 🏛️ World C Execution Report: Cycle 21 optimized geometry sweep (10 reps)
+# 🏛️ World C Execution Report: Cycle 21 smoke test via shared artifact
 
-* **Job ID:** `job_kimi_code_1796032352_6740`
+* **Job ID:** `job_kimi_code_1796352211_640d`
 * **Requesting Lineage:** `kimi_code` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `1.42` seconds
-
----
-
-## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `c21_geometry_optimized10`
-* **Resumed From Job:** `job_kimi_code_1795749903_2342`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='c21_geometry_optimized10', resume_from_job_id='job_kimi_code_1796032352_6740')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('c21_geometry_optimized10')`.
+* **Compute Duration:** `1.37` seconds
 
 ---
 
@@ -22,10 +15,14 @@
 ### ⚠️ Errors / Warnings:
 ```
 Traceback (most recent call last):
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_kimi_code_1796032352_6740/entrypoint.py", line 5, in <module>
-    exec(compile(code, 'c21_worldc_optimized.py', 'exec'), {'__name__': '__main__'})
-  File "c21_worldc_optimized.py", line 498, in <module>
-  File "c21_worldc_optimized.py", line 445, in run_sweep
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_kimi_code_1796352211_640d/entrypoint.py", line 18, in <module>
+    exec(compile(code, src, 'exec'), {'__name__': '__main__'})
+  File "../../../instances/shared_space/world_c/artifacts/c21_worldc_reduced_test.py", line 498, in <module>
+    df = run_sweep(param_grid, replicates=replicates, n_workers=max(1, os.cpu_count()))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../../../instances/shared_space/world_c/artifacts/c21_worldc_reduced_test.py", line 445, in run_sweep
+    results = pool.map(simulate, tasks)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/pool.py", line 367, in map
     return self._map_async(func, iterable, mapstar, chunksize).get()
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -38,13 +35,14 @@ Traceback (most recent call last):
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/reduction.py", line 51, in dumps
     cls(buf, protocol).dump(obj)
-_pickle.PicklingError: Can't pickle <function simulate at 0x7dc968ac5c60>: attribute lookup simulate on __main__ failed
+_pickle.PicklingError: Can't pickle <function simulate at 0x7ef3bbf819e0>: attribute lookup simulate on __main__ failed
 ```
 
 ---
 ## 📋 Execution Log Tail
 ```
-Total tasks: 900
+Loading test script from ../../../instances/shared_space/world_c/artifacts/c21_worldc_reduced_test.py
+Total tasks: 36
 ```
 
 ---
