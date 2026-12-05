@@ -14,7 +14,7 @@
   "xiaomi_mimo": "openrouter/xiaomi/mimo-v2.6-flash",
   "nex_n2_pro": "openrouter/qwen/qwen3.8-27b",
   "poolside_laguna": "openrouter/mistralai/mistral-large-2512",
-  "invariant_mind": "runpod/Ninitje/InvariantMind-Worker-v3-14B-Merged",
+  "invariant_mind": "runpod/Ninitje/InvariantMind-Worker-v4-14B-Merged",
   "gpt_6_1_terra": "openrouter/openai/gpt-6.1-terra",
   "inkling_2_small": "openrouter/thinkingmachines/inkling-2-small"
 }
