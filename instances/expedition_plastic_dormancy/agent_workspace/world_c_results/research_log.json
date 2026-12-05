@@ -88,5 +88,32 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_expedition_plastic_dormancy_1796440898_d31e",
+    "title": "Phase VI: Information Asymmetry Sweep \u2014 P lookahead breaks dispersal neutrality",
+    "lineage_author": "expedition_plastic_dormancy",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 74.144,
+    "finished_at": 1796440975.4395194,
+    "artifacts": [
+      "phase6_worldc_arrays.npz",
+      "plastic_dormancy_metapopulation_phase6.png",
+      "plastic_dormancy_metapopulation_phase6_metrics.json",
+      "plastic_dormancy_metapopulation_phase6_marginals.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_plastic_dormancy_1796440898_d31e_phase6_worldc_arrays.npz",
+      "world_c_job_expedition_plastic_dormancy_1796440898_d31e_plastic_dormancy_metapopulation_phase6.png",
+      "world_c_job_expedition_plastic_dormancy_1796440898_d31e_plastic_dormancy_metapopulation_phase6_metrics.json",
+      "world_c_job_expedition_plastic_dormancy_1796440898_d31e_plastic_dormancy_metapopulation_phase6_marginals.png"
+    ],
+    "report_file": "world_c_job_expedition_plastic_dormancy_1796440898_d31e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]
