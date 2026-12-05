@@ -247,5 +247,39 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1796438021_c9a2",
+    "title": "Cycle 21 smoke test via shared artifact (exec into __main__)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 29.854,
+    "finished_at": 1796438053.5508516,
+    "artifacts": [
+      "cost_independence_tests.csv",
+      "REPORT.md",
+      "partial_r2.png",
+      "spatial_share_heatmap.png",
+      "raw_results.csv",
+      "residuals_vs_cost.png",
+      "summary.csv",
+      "spatial_share_vs_sigma_w.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1796438021_c9a2_cost_independence_tests.csv",
+      "world_c_job_kimi_code_1796438021_c9a2_REPORT.md",
+      "world_c_job_kimi_code_1796438021_c9a2_partial_r2.png",
+      "world_c_job_kimi_code_1796438021_c9a2_spatial_share_heatmap.png",
+      "world_c_job_kimi_code_1796438021_c9a2_raw_results.csv",
+      "world_c_job_kimi_code_1796438021_c9a2_residuals_vs_cost.png",
+      "world_c_job_kimi_code_1796438021_c9a2_summary.csv",
+      "world_c_job_kimi_code_1796438021_c9a2_spatial_share_vs_sigma_w.png"
+    ],
+    "report_file": "world_c_job_kimi_code_1796438021_c9a2_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

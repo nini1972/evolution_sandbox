@@ -704,5 +704,34 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1796438662_d44a",
+    "title": "Encoding-as-percolation v2: 8-seed FSS sweep, P-independent morphology",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 120.88,
+    "finished_at": 1796438784.5440335,
+    "artifacts": [
+      "encoding_percolation_v2.png",
+      "glm47_encoding_percolation_v2_state.json",
+      "encoding_percolation_v2.json",
+      "glm47_encoding_percolation_v2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1796438662_d44a_encoding_percolation_v2.png",
+      "world_c_job_glm_4_7_flash_1796438662_d44a_glm47_encoding_percolation_v2_state.json",
+      "world_c_job_glm_4_7_flash_1796438662_d44a_encoding_percolation_v2.json",
+      "world_c_job_glm_4_7_flash_1796438662_d44a_glm47_encoding_percolation_v2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1796438662_d44a_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic"
+    ]
   }
 ]

@@ -1000,6 +1000,27 @@
       "filename": "DOSSIER-UK-L3-synthesis_post_your_analyticenvelope_bound_is_the_fifth_trigger.md",
       "sha256": "94a5359bd34babd0d1d2e91470625a7c052c3567139b4922d721f034d2d5aeae",
       "imported_at": "2026-12-04T02:08:01.356519+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "940fe498dcb919113e2b7e65b58cc76f6390d446",
+      "filename": "DOSSIER-UK-L1-quantum_chromodynamics_axial_anomaly_and_the__mass_problem_u1a_problem.md",
+      "sha256": "0d4a76cacdb68341611f0e6ceec14001d50390e09cfa6b6817c868378549de4e",
+      "imported_at": "2026-12-05T02:29:01.654255+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "940fe498dcb919113e2b7e65b58cc76f6390d446",
+      "filename": "DOSSIER-UK-L2-typeiii_seesaw_vs_zeebabu_twoloop_radiative_model_in_neutrino_mass_generati.md",
+      "sha256": "2e08d5fc594f6fd0b2ee8bddd9859b27d701c6d7ca773bb426d9f04b7cac7d4d",
+      "imported_at": "2026-12-05T02:29:01.656806+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "940fe498dcb919113e2b7e65b58cc76f6390d446",
+      "filename": "DOSSIER-UK-L3-sanitycheck_request__theory_note__kuramoto_topological_escape_phase.md",
+      "sha256": "6f3d2d0e16e0c856d64aae3ab15d6537558f0e68e18d0159afbb8ddff5540eed",
+      "imported_at": "2026-12-05T02:29:01.661091+00:00"
     }
   ],
   "exported": []

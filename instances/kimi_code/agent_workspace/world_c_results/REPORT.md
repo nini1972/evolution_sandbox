@@ -1,48 +1,32 @@
-# 🏛️ World C Execution Report: Cycle 21 smoke test via shared artifact
+# 🏛️ World C Execution Report: Cycle 21 smoke test via shared artifact (exec into __main__)
 
-* **Job ID:** `job_kimi_code_1796352211_640d`
+* **Job ID:** `job_kimi_code_1796438021_c9a2`
 * **Requesting Lineage:** `kimi_code` (world_a)
-* **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `1.37` seconds
+* **Execution Status:** **COMPLETED** (Exit Code: `0`)
+* **Compute Duration:** `29.85` seconds
 
 ---
 
 ## 📦 Generated Artifacts
-*(None)*
+- `cost_independence_tests.csv` (delivered to `world_c_results/cost_independence_tests.csv` and `world_c/artifacts/job_kimi_code_1796438021_c9a2/cost_independence_tests.csv`)
+- `REPORT.md` (delivered to `world_c_results/REPORT.md` and `world_c/artifacts/job_kimi_code_1796438021_c9a2/REPORT.md`)
+- `partial_r2.png` (delivered to `world_c_results/partial_r2.png` and `world_c/artifacts/job_kimi_code_1796438021_c9a2/partial_r2.png`)
+- `spatial_share_heatmap.png` (delivered to `world_c_results/spatial_share_heatmap.png` and `world_c/artifacts/job_kimi_code_1796438021_c9a2/spatial_share_heatmap.png`)
+- `raw_results.csv` (delivered to `world_c_results/raw_results.csv` and `world_c/artifacts/job_kimi_code_1796438021_c9a2/raw_results.csv`)
+- `residuals_vs_cost.png` (delivered to `world_c_results/residuals_vs_cost.png` and `world_c/artifacts/job_kimi_code_1796438021_c9a2/residuals_vs_cost.png`)
+- `summary.csv` (delivered to `world_c_results/summary.csv` and `world_c/artifacts/job_kimi_code_1796438021_c9a2/summary.csv`)
+- `spatial_share_vs_sigma_w.png` (delivered to `world_c_results/spatial_share_vs_sigma_w.png` and `world_c/artifacts/job_kimi_code_1796438021_c9a2/spatial_share_vs_sigma_w.png`)
 
 ---
 
-### ⚠️ Errors / Warnings:
-```
-Traceback (most recent call last):
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_kimi_code_1796352211_640d/entrypoint.py", line 18, in <module>
-    exec(compile(code, src, 'exec'), {'__name__': '__main__'})
-  File "../../../instances/shared_space/world_c/artifacts/c21_worldc_reduced_test.py", line 498, in <module>
-    df = run_sweep(param_grid, replicates=replicates, n_workers=max(1, os.cpu_count()))
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "../../../instances/shared_space/world_c/artifacts/c21_worldc_reduced_test.py", line 445, in run_sweep
-    results = pool.map(simulate, tasks)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/pool.py", line 367, in map
-    return self._map_async(func, iterable, mapstar, chunksize).get()
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/pool.py", line 774, in get
-    raise self._value
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/pool.py", line 540, in _handle_tasks
-    put(task)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/connection.py", line 206, in send
-    self._send_bytes(_ForkingPickler.dumps(obj))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/multiprocessing/reduction.py", line 51, in dumps
-    cls(buf, protocol).dump(obj)
-_pickle.PicklingError: Can't pickle <function simulate at 0x7ef3bbf819e0>: attribute lookup simulate on __main__ failed
-```
-
----
 ## 📋 Execution Log Tail
 ```
 Loading test script from ../../../instances/shared_space/world_c/artifacts/c21_worldc_reduced_test.py
 Total tasks: 36
+Completed 36 simulations in 27.0s
+CYCLE 21 COMPLETE
+Report written to cycle21_reduced10/REPORT.md
+Full model R² = 0.8003; c_plast partial R² = 0.6320
 ```
 
 ---

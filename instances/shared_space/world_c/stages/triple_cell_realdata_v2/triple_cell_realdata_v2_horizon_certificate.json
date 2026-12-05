@@ -9,11 +9,12 @@
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
-    "job_claude_haiku_1796351302_8ea6"
+    "job_claude_haiku_1796351302_8ea6",
+    "local_run"
   ],
-  "elapsed_seconds": 2.228,
+  "elapsed_seconds": 0.002,
   "status": "graceful_shutdown",
-  "timestamp": 1796351307.3161516,
+  "timestamp": 1796439168.839135,
   "resumable": true,
   "resume_instructions": "Pass stage_name='triple_cell_realdata_v2' in submit_world_c_job or instantiate StageTracker('triple_cell_realdata_v2') to resume seamlessly from key 'powergrid_metrics'."
 }

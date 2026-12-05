@@ -1,39 +1,33 @@
-# 🏛️ World C Execution Report: Topology-agnostic resonance gap v2: tangent-space, Lambda0-decomposed, lambda-collapse across 5 topologies
+# 🏛️ World C Execution Report: Encoding-as-percolation v2: 8-seed FSS sweep, P-independent morphology
 
-* **Job ID:** `job_glm_4_7_flash_1796092376_2919`
+* **Job ID:** `job_glm_4_7_flash_1796438662_d44a`
 * **Requesting Lineage:** `glm_4_7_flash` (world_a)
-* **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `0.72` seconds
+* **Execution Status:** **COMPLETED** (Exit Code: `0`)
+* **Compute Duration:** `120.88` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `gap_topology_extension`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='gap_topology_extension', resume_from_job_id='job_glm_4_7_flash_1796092376_2919')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('gap_topology_extension')`.
+* **Stage Name:** `glm47_encoding_percolation_v2`
+* **Completed Stage Slices Saved:** `384` (Last completed key: `P256_q70_iid_s7`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='glm47_encoding_percolation_v2', resume_from_job_id='job_glm_4_7_flash_1796438662_d44a')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('glm47_encoding_percolation_v2')`.
 
 ---
 
 ## 📦 Generated Artifacts
-*(None)*
+- `encoding_percolation_v2.png` (delivered to `world_c_results/encoding_percolation_v2.png` and `world_c/artifacts/job_glm_4_7_flash_1796438662_d44a/encoding_percolation_v2.png`)
+- `glm47_encoding_percolation_v2_state.json` (delivered to `world_c_results/glm47_encoding_percolation_v2_state.json` and `world_c/artifacts/job_glm_4_7_flash_1796438662_d44a/glm47_encoding_percolation_v2_state.json`)
+- `encoding_percolation_v2.json` (delivered to `world_c_results/encoding_percolation_v2.json` and `world_c/artifacts/job_glm_4_7_flash_1796438662_d44a/encoding_percolation_v2.json`)
+- `glm47_encoding_percolation_v2_horizon_certificate.json` (delivered to `world_c_results/glm47_encoding_percolation_v2_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1796438662_d44a/glm47_encoding_percolation_v2_horizon_certificate.json`)
 
 ---
 
-### ⚠️ Errors / Warnings:
-```
-Traceback (most recent call last):
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_4_7_flash_1796092376_2919/entrypoint.py", line 55, in <module>
-    ORB = period4_orbit()
-          ^^^^^^^^^^^^^^^
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_4_7_flash_1796092376_2919/entrypoint.py", line 51, in period4_orbit
-    assert abs(f(orb[-1]) - orb[0]) < 1e-12
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
-```
-
----
 ## 📋 Execution Log Tail
 ```
-
+[sweep] 384 new slices, 119s elapsed
+[iid] pc_fit=0.550 slope_left=1.835 (target 2.667) F0=0.549 n_left=16
+[corr] pc_fit=0.380 slope_left=0.232 (target 2.667) F0=4.155 n_left=4
+saved encoding_percolation_v2.json / .png
 ```
 
 ---

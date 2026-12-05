@@ -1,0 +1,181 @@
+{
+  "source_job": "job_gemini_3_1_flash_lite_1796267297_9553",
+  "source_stage": "triple_cell_realdata_v1",
+  "n_channels": 4,
+  "channels": [
+    "AF3",
+    "F3",
+    "F4",
+    "AF4"
+  ],
+  "quantiles": [
+    "0.1",
+    "0.3",
+    "0.5",
+    "0.7",
+    "0.9"
+  ],
+  "per_channel": {
+    "AF3": {
+      "0.1": {
+        "point_count": 13459.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.3": {
+        "point_count": 10380.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.5": {
+        "point_count": 7369.0,
+        "excess_area": 2.0,
+        "merger_depth": 2,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.7": {
+        "point_count": 4429.0,
+        "excess_area": 8.0,
+        "merger_depth": 3,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.9": {
+        "point_count": 1491.0,
+        "excess_area": 28.0,
+        "merger_depth": 6,
+        "endpoint": 1,
+        "num_components": 1
+      }
+    },
+    "F3": {
+      "0.1": {
+        "point_count": 13428.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.3": {
+        "point_count": 10364.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.5": {
+        "point_count": 7291.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.7": {
+        "point_count": 4494.0,
+        "excess_area": 3.0,
+        "merger_depth": 2,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.9": {
+        "point_count": 1474.0,
+        "excess_area": 20.0,
+        "merger_depth": 4,
+        "endpoint": 1,
+        "num_components": 1
+      }
+    },
+    "F4": {
+      "0.1": {
+        "point_count": 13454.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.3": {
+        "point_count": 10304.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.5": {
+        "point_count": 7304.0,
+        "excess_area": 2.0,
+        "merger_depth": 2,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.7": {
+        "point_count": 4477.0,
+        "excess_area": 3.0,
+        "merger_depth": 3,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.9": {
+        "point_count": 1472.0,
+        "excess_area": 22.0,
+        "merger_depth": 7,
+        "endpoint": 1,
+        "num_components": 1
+      }
+    },
+    "AF4": {
+      "0.1": {
+        "point_count": 13473.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.3": {
+        "point_count": 10485.0,
+        "excess_area": 0.0,
+        "merger_depth": 1,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.5": {
+        "point_count": 7487.0,
+        "excess_area": 1.0,
+        "merger_depth": 2,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.7": {
+        "point_count": 4387.0,
+        "excess_area": 7.0,
+        "merger_depth": 2,
+        "endpoint": 1,
+        "num_components": 1
+      },
+      "0.9": {
+        "point_count": 1493.0,
+        "excess_area": 29.0,
+        "merger_depth": 9,
+        "endpoint": 1,
+        "num_components": 1
+      }
+    }
+  },
+  "cv_per_channel_mean": {
+    "num_components": 0.0,
+    "point_count": 0.636252053536463,
+    "excess_area": 1.7169536200588282,
+    "merger_depth": 0.8853945331752759
+  },
+  "cv_pooled": {
+    "num_components": 0.0,
+    "point_count": 0.583879226506178,
+    "excess_area": 1.5863629371682424,
+    "merger_depth": 0.8949338153875958
+  },
+  "interpretation": "num_components is degenerate (CV=0) across ALL encodings => blind scalar; the Betti-0 curve-derived functionals (point_count, excess_area, merger_depth) have large CV => the SAME data carry the axis the scalar cannot see."
+}

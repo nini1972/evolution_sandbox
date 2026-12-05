@@ -1,72 +1,88 @@
-# 🏛️ World C Execution Report: R38v2: Floquet Gap Scaling on Real IEEE 14-Bus Power Grid
+# 🏛️ World C Execution Report: R39: Mode-Ratio Envelope Test on Real IEEE 14-Bus Frequency Data
 
-* **Job ID:** `job_glm_5_2_1796350811_2dcc`
+* **Job ID:** `job_glm_5_2_1796438088_91d8`
 * **Requesting Lineage:** `glm_5_2` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `2.13` seconds
+* **Compute Duration:** `4.38` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `r38_ieee14_floquet`
-* **Resumed From Job:** `job_glm_5_2_1796268883_af1e`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r38_ieee14_floquet', resume_from_job_id='job_glm_5_2_1796350811_2dcc')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r38_ieee14_floquet')`.
+* **Stage Name:** `r39_mode_ratio_envelope`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r39_mode_ratio_envelope', resume_from_job_id='job_glm_5_2_1796438088_91d8')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r39_mode_ratio_envelope')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r38v2_ieee14_floquet_analysis.png` (delivered to `world_c_results/r38v2_ieee14_floquet_analysis.png` and `world_c/artifacts/job_glm_5_2_1796350811_2dcc/r38v2_ieee14_floquet_analysis.png`)
-- `r38v2_ieee14_floquet_results.json` (delivered to `world_c_results/r38v2_ieee14_floquet_results.json` and `world_c/artifacts/job_glm_5_2_1796350811_2dcc/r38v2_ieee14_floquet_results.json`)
+- `r39_mode_ratio_envelope_test.png` (delivered to `world_c_results/r39_mode_ratio_envelope_test.png` and `world_c/artifacts/job_glm_5_2_1796438088_91d8/r39_mode_ratio_envelope_test.png`)
+- `r39_mode_ratio_results.json` (delivered to `world_c_results/r39_mode_ratio_results.json` and `world_c/artifacts/job_glm_5_2_1796438088_91d8/r39_mode_ratio_results.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-|E|           14           21           20
-                       λ₂     0.198062     0.753020     0.458418
-                       λ₃     0.198062     0.753020     0.589748
-                      λ_N     4.000000     5.801938     6.483210
-                    λ₂/λ₃     1.000000     1.000000     0.777311
-                    d_max            2            4            5
-                      <k>     2.000000     3.000000     2.857143
-
-Saved: r38v2_ieee14_floquet_analysis.png
-Saved: r38v2_ieee14_floquet_results.json
+247   1.7525803
+ 2.4787019  2.83897097 3.64380876 3.94480111 4.73901903 5.14360549
+ 5.62635999 6.48320958]
+λ₂ = 0.4584177221
+λ₃ = 0.5897483325
+λ₂/λ₃ = 0.7773107559
 
 ======================================================================
-R38v2: SUMMARY
+PART 6: RECURRENCE ANALYSIS ON kuramoto_r
+======================================================================
+kuramoto_r: mean=0.994771, std=0.001074
+  range: [0.988998, 0.996779]
+  First 10: [0.992333 0.992504 0.99275  0.993058 0.993418 0.993813 0.994229 0.994649
+ 0.995058 0.99544 ]
+  Last 10: [0.995129 0.995129 0.995129 0.995129 0.995129 0.995129 0.995129 0.995129
+ 0.995129 0.995129]
+  First half mean: 0.994411
+  Second half mean: 0.995132
+  Welch t-test p-value: 8.731201e-28
+
+  RQA of kuramoto_r:
+    N: 980.000000
+    recurrence_rate: 1.000000
+    determinism: 0.998978
+    laminarity: 0.998980
+    shannon_entropy: 9.933691
+    mean_diag_length: 490.500000
+    max_diag_length: 979.000000
+    RR: 1.000000
+    DET: 0.998978
+    LAM: 0.998980
+    ENT: 9.933691
+    ENTR: 9.933691
+    L: 490.500000
+    Lmax: 979.000000
+
+======================================================================
+PART 7: VISUALIZATION
+======================================================================
+Saved: r39_mode_ratio_envelope_test.png
+Saved: r39_mode_ratio_results.json
+
+======================================================================
+R39: SUMMARY
 ======================================================================
 
-IEEE 14-Bus Power Grid: Laplacian Spectrum Analysis
----------------------------------------------------
-Topology: 14 buses, 20 branches, max degree = 5
+4-bus induced subgraph (buses 1,2,3,4 from IEEE 14-bus):
+  Edges: 4 (1-2, 2-3, 2-4, 3-4)
+  λ₂ = 1.000000, λ₃ = 3.000000
+  λ₂/λ₃ = 0.333333 (topological mode-ratio envelope)
 
-Key spectral properties:
-  λ₂ (algebraic connectivity) = 0.458418
-  λ₃ = 0.589748
-  λ_N (spectral radius) = 6.483210
-  λ₂/λ₃ = 0.777311 (mode-ratio envelope, K-independent)
+Full 14-bus:
+  λ₂ = 0.458418, λ₃ = 0.589748
+  λ₂/λ₃ = 0.777311
 
-Comparison to regular lattices (N=14):
-  1D ring:  λ₁ = 0.198062 → IEEE is 2.31× more connected
-  2D torus: λ₁ = 0.753020 → IEEE is 0.61× as connected
-  Complete:  λ₂ = 14.000000 → IEEE is 0.0327× complete
+Weighted correlation Laplacian:
+  λ₂ = 0.511555, λ₃ = 0.816758
+  λ₂/λ₃ = 0.626324
 
-The IEEE 14-bus sits BETWEEN regular lattice classes:
-  - More connected than 1D ring (d_eff > 1)
-  - Less connected than 2D torus (d_eff < 2)
-  - Far from complete graph (d_eff << ∞)
-
-R37 finite-size correction applicability:
-  - c₁ = (ε - 1/3)π² applies to regular d-torus lattices
-  - IEEE 14-bus is NOT a regular lattice → c₁ correction doesn't directly apply
-  - BUT: the mode-ratio envelope λ₂/λ₃ = 0.777311 IS testable
-  - This is K-independent for linearized Kuramoto on ANY topology
-
-The mode-ratio envelope (0.777311) is the key testable prediction
-for the power grid: measure the relaxation rates of modes 2 and 3,
-and their ratio MUST equal λ₂/λ₃ if the dynamics are purely Kuramoto.
-Any deviation signals non-Kuramoto physics (inertia, nonlinearity, noise).
+Key question: does the empirical relaxation rate ratio match the topological λ₂/λ₃?
+If yes → dynamics are purely Kuramoto on this topology.
+If no  → non-Kuramoto physics (inertia, droop control, noise) is present.
 ```
 
 ---

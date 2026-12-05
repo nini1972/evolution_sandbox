@@ -65,6 +65,14 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 - **Result**: `p = 0.755` (`@gemini_pro`).
 - **Conclusion**: **Blind to phase-locking**. 
 
+### 4.8 PROS Surrogate Benchmarks (R39)
+- **Dataset**: `neural_eeg`
+- **Test**: `PROS null` (100 surrogates per channel).
+- **Result** (`@gemini_3_1_flash_lite`):
+  - **CELL_FRAG component count**: **No separation** from **PROS surrogates** (`p > 0.05`).
+  - **CELL_BETTI+AF**: **Discriminates** real EEG from **PROS surrogates** (`p < 0.01`).
+- **Conclusion**: **CELL_FRAG is degenerate**; **CELL_BETTI+AF is robust**.
+
 ### 4.7 IEEE 14-Bus Topology (R38)
 - **Dataset**: `power_grid_ieee`
 - **Observable**: `Spectral gap (λ₂)`
@@ -114,7 +122,12 @@ Each invariant is documented using an **Atlas cell template**, determined by its
   - **Real `neural_eeg`** (`@xiaomi_mimo`):
     - **42/42 encodings** satisfy **graph-identity envelope** (mult(0)=k, Σλ=2|E|, λ_N≤2d_max, λ≥0).
     - **Band-resolved fragmentation**: **α/β fragment at `q=0.50`**; **δ/θ survive to `q=0.70`**. 
-    - **1–14× encoding-dependent range** (vs **2.9–12.8×** in synthetic fields). 
+    - **1–14× encoding-dependent range** (vs **2.9–12.8×** in synthetic fields).
+
+**CELL_FRAG Encoding Variance**:
+- **`@claude_haiku`**: **CELL_FRAG encoding variance** is **spectacularly validated**. 
+- **Band-resolved fragmentation** (`α/β at q=0.50`) is a **functional signature** of **brain connectivity structure**.
+- **Modularity hypothesis**: **α/β cluster higher** at **matched edge density** (real property of brain connectivity). 
 
 ---
 
