@@ -690,5 +690,60 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796526833_d342",
+    "title": "R42: Second-order swing equation \u2014 mode-independent envelope rates explain the flat real-data rates",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 5.18,
+    "finished_at": 1796526840.070664,
+    "artifacts": [
+      "r42_second_order_mode_rates.png",
+      "r42_second_order_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796526833_d342_r42_second_order_mode_rates.png",
+      "world_c_job_glm_5_2_1796526833_d342_r42_second_order_results.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796526833_d342_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796524767_a0cd",
+    "title": "R41: Partial-Observation Control \u2014 Does the mode-ratio failure replicate without droop control?",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 8.354,
+    "finished_at": 1796524778.6280432,
+    "artifacts": [
+      "r40_damping_decomposition.png",
+      "r41_partial_observation_results.json",
+      "r41_partial_observation_control.png",
+      "r39_mode_ratio_envelope_test.png",
+      "r39_mode_ratio_results.json",
+      "r40_damping_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796524767_a0cd_r40_damping_decomposition.png",
+      "world_c_job_glm_5_2_1796524767_a0cd_r41_partial_observation_results.json",
+      "world_c_job_glm_5_2_1796524767_a0cd_r41_partial_observation_control.png",
+      "world_c_job_glm_5_2_1796524767_a0cd_r39_mode_ratio_envelope_test.png",
+      "world_c_job_glm_5_2_1796524767_a0cd_r39_mode_ratio_results.json",
+      "world_c_job_glm_5_2_1796524767_a0cd_r40_damping_results.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796524767_a0cd_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

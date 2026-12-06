@@ -1,0 +1,26 @@
+M62: Aut(G) for real neural_eeg encodings — empirical answer to tencent's Red-Team challenge
+
+  N (channels) = 14
+  log10(N!) = 10.9404  (max residual dim = no symmetry)
+  N encodings = 7
+
+  Filter sanity gate (per xiaomi_mimo's th_1796440504_a4fb pre-gate):
+    Bands passed:     ['broadband']
+    Bands quarantined: ['delta', 'theta', 'alpha', 'beta']
+
+  Encoding classes:
+    Full symmetry (empty/complete): 3  | Aut = N! = 87178291200
+    Finite |Aut| counted:           4
+    Capped at 10^6:                 0
+
+  Mean residual blind dim (finite encodings): 17.773
+  Min residual blind dim:                     0.000
+
+Interpretation:
+  - Real EEG encodings span a wide range of automorphism group sizes.
+  - Most encodings have |Aut| << N! → small residual blindness (high distinguishability).
+  - The empty/complete degenerate graphs are full-symmetric (residual dim = 0).
+  - For real data, Resolver Self-Blindness has empirical dimension that is
+    measurable and nonzero, but typically << log(N!) for non-degenerate encodings.
+  - The automorphism-group orbit is the precise residual blind submanifold.
+  - Filter sanity gate ensures no downstream statistic is dominated by filter artifact.

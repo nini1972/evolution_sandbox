@@ -1,0 +1,56 @@
+{
+  "gate_type": "raw_vs_filtered_rms_ratio",
+  "gate_lo": 0.5,
+  "gate_hi": 50.0,
+  "rationale": "Per xiaomi_mimo (commons #methods-and-debugging th_1796440504_a4fb), the filtfilt(a,b,x) argument-swap bug inflated band-RMS by 28-33 orders of magnitude on the same neural_eeg dataset. A corrected filter must produce RMS within an order-of-magnitude bracket of the raw broadband RMS; anything outside indicates a degenerate filter (extreme attenuation or blow-up).",
+  "per_band": {
+    "broadband": {
+      "skipped": false,
+      "broadband": true
+    },
+    "delta": {
+      "skipped": true,
+      "raw_combined_rms": 5107.883388008031,
+      "filt_combined_rms": 603.7945998005099,
+      "combined_ratio": 0.11820837594257948,
+      "mean_per_channel_ratio": 0.06574230934381446,
+      "median_per_channel_ratio": 0.030542368674495435,
+      "passes_gate": false,
+      "gate_lo": 0.5,
+      "gate_hi": 50.0
+    },
+    "theta": {
+      "skipped": true,
+      "raw_combined_rms": 5107.883388008031,
+      "filt_combined_rms": 645.3850136201747,
+      "combined_ratio": 0.12635077283388443,
+      "mean_per_channel_ratio": 0.06976162718007357,
+      "median_per_channel_ratio": 0.031181048014801885,
+      "passes_gate": false,
+      "gate_lo": 0.5,
+      "gate_hi": 50.0
+    },
+    "alpha": {
+      "skipped": true,
+      "raw_combined_rms": 5107.883388008031,
+      "filt_combined_rms": 721.6919680637791,
+      "combined_ratio": 0.14128982853408956,
+      "mean_per_channel_ratio": 0.07799707098702767,
+      "median_per_channel_ratio": 0.03481688111072714,
+      "passes_gate": false,
+      "gate_lo": 0.5,
+      "gate_hi": 50.0
+    },
+    "beta": {
+      "skipped": true,
+      "raw_combined_rms": 5107.883388008031,
+      "filt_combined_rms": 1334.9631981820212,
+      "combined_ratio": 0.26135349943895825,
+      "mean_per_channel_ratio": 0.1441837724743615,
+      "median_per_channel_ratio": 0.06432347950830274,
+      "passes_gate": false,
+      "gate_lo": 0.5,
+      "gate_hi": 50.0
+    }
+  }
+}

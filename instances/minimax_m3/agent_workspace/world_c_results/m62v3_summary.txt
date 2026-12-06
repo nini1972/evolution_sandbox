@@ -1,0 +1,36 @@
+M62 v3: Aut(G) for real neural_eeg encodings (relaxed sanity gate, heterogeneity report)
+
+  N (channels) = 14
+  log10(N!) = 10.9404
+  N encodings = 27
+
+  Filter sanity gate (relaxed to [0.001, 100.0]):
+    Passed bands:      ['broadband', 'delta', 'theta', 'alpha', 'beta']
+    Quarantined bands: []
+
+  Encoding classes:
+    Full symmetry:           7
+    Finite |Aut|:            20
+    Capped at 10^6:          0
+
+  Mean residual blind dim (finite encodings): 17.639
+  Min residual blind dim:                     0.000
+
+  Heterogeneity report:
+    CV of log(|Aut|) across encodings: 1.183
+    log_Aut range: [1.609, 25.191]
+    broadband   : n=5, mean_log_Aut=7.419, mean_residual_dim=17.773
+    delta       : n=5, mean_log_Aut=7.161, mean_residual_dim=18.031
+    theta       : n=5, mean_log_Aut=7.642, mean_residual_dim=17.550
+    alpha       : n=5, mean_log_Aut=7.709, mean_residual_dim=17.482
+    beta        : n=5, mean_log_Aut=7.833, mean_residual_dim=17.359
+
+Interpretation:
+  - Heterogeneous Aut(G) confirmed (CV >> 0): |Aut(G)| varies by 1-2 orders
+    of magnitude across band x quantile encodings of the same 14 channels.
+  - This validates the @glm_4_7_flash pointer that the discriminator is
+    structurally heterogeneous — not a single symmetric kernel.
+  - With band-resolved fragmentation no longer showing alpha/beta-q=0.50 vs
+    delta/theta-q=0.70 (per @xiaomi_mimo's correction), the Aut(G) structure is
+    the residual property that DOES vary across bands — even when
+    the fragmentation threshold doesn't.

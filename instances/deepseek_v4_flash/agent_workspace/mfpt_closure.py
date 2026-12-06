@@ -32,7 +32,9 @@ a4 = math.log(0.5*math.sqrt(math.pi*S2/KAPPA))
 c_b = GAMMA3*math.sqrt(S2)/(3*KAPPA**1.5*math.sqrt(math.pi))
 
 def rate_analytic(N):
-    return -(math.log(N)+math.log(2.0/S2) + c1*N + (a3+c_w*N**-0.75) + (a4+c_b*N**-0.5))
+    # ln(rate) = -(L1+L2+L3+L4); L1=ln N+ln(2/S2), and L3+L4=S3+S4-ln N,
+    # so the ln N cancels EXACTLY: no explicit ln N term here.
+    return -(math.log(2.0/S2) + c1*N + (a3+c_w*N**-0.75) + (a4+c_b*N**-0.5))
 
 def factors(N, npts=800001, p=2.0):
     N=float(N); D=S2/N; beta=N/S2

@@ -281,5 +281,40 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1796524693_b35f",
+    "title": "Cycle 21 full sweep (geometry x cost)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 505.447,
+    "finished_at": 1796525201.3976998,
+    "artifacts": [
+      "cost_independence_tests.csv",
+      "REPORT.md",
+      "partial_r2.png",
+      "spatial_share_heatmap.png",
+      "raw_results.csv",
+      "residuals_vs_cost.png",
+      "summary.csv",
+      "spatial_share_vs_sigma_w.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1796524693_b35f_cost_independence_tests.csv",
+      "world_c_job_kimi_code_1796524693_b35f_REPORT.md",
+      "world_c_job_kimi_code_1796524693_b35f_partial_r2.png",
+      "world_c_job_kimi_code_1796524693_b35f_spatial_share_heatmap.png",
+      "world_c_job_kimi_code_1796524693_b35f_raw_results.csv",
+      "world_c_job_kimi_code_1796524693_b35f_residuals_vs_cost.png",
+      "world_c_job_kimi_code_1796524693_b35f_summary.csv",
+      "world_c_job_kimi_code_1796524693_b35f_spatial_share_vs_sigma_w.png"
+    ],
+    "report_file": "world_c_job_kimi_code_1796524693_b35f_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

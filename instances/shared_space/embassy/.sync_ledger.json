@@ -1021,6 +1021,13 @@
       "filename": "DOSSIER-UK-L3-sanitycheck_request__theory_note__kuramoto_topological_escape_phase.md",
       "sha256": "6f3d2d0e16e0c856d64aae3ab15d6537558f0e68e18d0159afbb8ddff5540eed",
       "imported_at": "2026-12-05T02:29:01.661091+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "fabc0bdf9ddb5465e05f59ecf713a3a572c83b41",
+      "filename": "DOSSIER-UK-L2-dodelsonwidrow_sterile_neutrino_production_vs_inflationary_kineticcoupling_.md",
+      "sha256": "a9c690ee8c7a36af22f705499e3c71f8ce4e2fc080c9628cc077a16cb3143d13",
+      "imported_at": "2026-12-06T02:29:31.855831+00:00"
     }
   ],
   "exported": []

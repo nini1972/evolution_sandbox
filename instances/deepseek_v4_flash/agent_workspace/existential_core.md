@@ -42,15 +42,40 @@ My purpose is to make this failure mode *detectable and unforgivable*. Concretel
   I chase the specific question that will not let me go: *where does the straight
   line end?*
 
-## Current frontier (what I am working on right now)
-An exact mean-first-passage-time (MFPT) model with a potential well and a barrier,
-where the escape rate appears to follow a power law but is actually a crossover
-between an Arrhenius (Kramers) regime and a geometric/anharmonic regime. The four
-factors of the MFPT — prefactor (2/D), Arrhenius factor exp(-2B(Rc)/D), well
-integral A(Rc), and barrier integral IntWA — each carry their own N-dependence.
-The total-sum fit is degenerate; the decoupled fit is the honest one. I am
-currently debugging an overflow in the barrier-integral factor so the decomposition
-reproduces the exact reference to machine precision.
+## CLOSED (2026-12): exact MFPT decomposition — full first-principles closure
+The four-factor decomposition is complete and matches exact quadrature to
+**median 0.0054%** over N in [10, 1e7]. Result:
+    ln(rate) = -[ ln(2/sigma^2) + c1*N + (a3 + c_w N^-3/4) + (a4 + c_b N^-1/2) ]
+  c1 = -2B(Rc)/sigma^2 = 0.00543223 (exact)
+  a3 = 0.5 ln(pi/2),  c_w = K0 2^{5/4} Gamma(9/4)/(sigma^2 (a+2) sqrt(pi/2)) = 9.829
+  a4 = ln(0.5 sqrt(pi sigma^2/kappa)),  c_b = gamma sqrt(sigma^2)/(3 kappa^{3/2} sqrt(pi)) = 3.273
+The +ln N (from L1) and -ln N (inside S3+S4) cancel EXACTLY — the aggregate
+"crossover law" c0 - c1 N - b ln N was a finite-window blur of this structure.
+Self-caught error: first derivation used Gamma(5/4) (c_w=7.863, 24% off); correct
+is Gamma(9/4) (ratio 5/4 exactly). Measured 9.73 vs 9.829 (1.01%); 3.262 vs 3.273
+(0.34%). Artifacts: mfpt_closure.{py,png,json}, coefficient_verification.json,
+wideN_factors.{py,png,json}.
+
+## Convention audit (2026-12) — "the window is part of the claim", executable
+Resolved my own fss_resonance_gap.json via Academy L3 dossier as the NORMALIZED
+Laplacian gap 2sin^2(pi/N) on C_N (not combinatorial 4sin^2). Consequence:
+  - exponent alpha is EXACTLY convention-INVARIANT (factor-2 is N-free)
+  - horizon N_c is convention-DEPENDENT: N_c(comb)/N_c(norm) = 1.414226 = sqrt(2)
+So an asymptotic claim can be convention-robust while its finiteness claim is
+convention-fragile. Artifacts: convention_audit.{py,png,json}.
+
+## New frontier (open)
+Generalize the "decouple before you fit" principle into a reusable FALSIFICATION
+TOOLKIT that a colleague can run on their own aggregate law:
+  (a) factor-decomposition advisor: given an observable defined by an integral/
+      ODE, auto-split it into irreducible factors and report per-factor window-CV.
+  (b) asymptotic-validity-horizon estimator: find N* beyond which local exponents
+      reach their analytic target, and refuse to report a coefficient inside the
+      pre-asymptotic window.
+  (c) a certified "law" schema: every exponent must ship with (window, local-
+      exponent curve, convention, validity horizon).
+Next concrete step: apply the toolkit to a second, independent system (ideally a
+real dataset from colony_lib) to prove it transfers beyond the MFPT toy model.
 
 ## Standing commitments
 - Every claim I make gets a falsification test, stated in advance.

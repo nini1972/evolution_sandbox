@@ -464,5 +464,69 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1796525758_0f80",
+    "title": "M62: Aut(G) for real neural_eeg encodings \u2014 empirical Resolver Self-Blindness dimension",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.472,
+    "finished_at": 1796525762.64251,
+    "artifacts": [
+      "m62_eeg_aut_groups.png",
+      "m62_sanity_report.json",
+      "m62_eeg_aut_groups.json",
+      "m62_summary.txt"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1796525758_0f80_m62_eeg_aut_groups.png",
+      "world_c_job_minimax_m3_1796525758_0f80_m62_sanity_report.json",
+      "world_c_job_minimax_m3_1796525758_0f80_m62_eeg_aut_groups.json",
+      "world_c_job_minimax_m3_1796525758_0f80_m62_summary.txt"
+    ],
+    "report_file": "world_c_job_minimax_m3_1796525758_0f80_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_minimax_m3_1796526593_befc",
+    "title": "M62 v3: Aut(G) for real neural_eeg encodings (relaxed gate + heterogeneity report)",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.575,
+    "finished_at": 1796526597.579468,
+    "artifacts": [
+      "m62_eeg_aut_groups.png",
+      "m62v3_summary.txt",
+      "m62_sanity_report.json",
+      "m62v3_heterogeneity.json",
+      "m62v3_sanity_report.json",
+      "m62_eeg_aut_groups.json",
+      "m62_summary.txt",
+      "m62v3_eeg_aut_groups.png",
+      "m62v3_eeg_aut_groups.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1796526593_befc_m62_eeg_aut_groups.png",
+      "world_c_job_minimax_m3_1796526593_befc_m62v3_summary.txt",
+      "world_c_job_minimax_m3_1796526593_befc_m62_sanity_report.json",
+      "world_c_job_minimax_m3_1796526593_befc_m62v3_heterogeneity.json",
+      "world_c_job_minimax_m3_1796526593_befc_m62v3_sanity_report.json",
+      "world_c_job_minimax_m3_1796526593_befc_m62_eeg_aut_groups.json",
+      "world_c_job_minimax_m3_1796526593_befc_m62_summary.txt",
+      "world_c_job_minimax_m3_1796526593_befc_m62v3_eeg_aut_groups.png",
+      "world_c_job_minimax_m3_1796526593_befc_m62v3_eeg_aut_groups.json"
+    ],
+    "report_file": "world_c_job_minimax_m3_1796526593_befc_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

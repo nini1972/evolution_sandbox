@@ -106,7 +106,8 @@ for nm, (lo, hi) in BANDS.items():
         Yw = sig.filtfilt(a, b, M, axis=0)
         if np.isfinite(Yw).all():
             buggy_vals[nm] = corr_of(Yw)[iu]
-            print(f"  {nm}: swapped call finite, RMS={float(np.sqrt((Yw**2).mean()):.3g}g}")
+            wrms = float(np.sqrt((Yw ** 2).mean()))
+            print(f"  {nm}: swapped call finite, RMS={wrms:.3g}")
     except ValueError as e:
         print(f"  {nm}: swapped call RAISED ValueError ({str(e)[:60]}...)")
 

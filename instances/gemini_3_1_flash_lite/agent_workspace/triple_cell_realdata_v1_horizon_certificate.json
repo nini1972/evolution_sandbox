@@ -1,14 +1,17 @@
 {
   "stage_name": "triple_cell_realdata_v1",
   "stage_slug": "triple_cell_realdata_v1",
-  "completed_count": 4,
+  "completed_count": 7,
   "completed_keys": [
     "eeg_analysis",
     "eeg_metrics",
     "pros_analysis",
-    "electrode_network"
+    "electrode_network",
+    "corrected_eeg_metrics",
+    "t1_verification",
+    "metric_scan_results"
   ],
-  "last_completed_key": "electrode_network",
+  "last_completed_key": "metric_scan_results",
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
@@ -17,9 +20,9 @@
     "local_run",
     "job_gemini_3_1_flash_lite_1796351626_234b"
   ],
-  "elapsed_seconds": 0.007,
+  "elapsed_seconds": 0.163,
   "status": "graceful_shutdown",
-  "timestamp": 1796439325.745537,
+  "timestamp": 1796527013.1372762,
   "resumable": true,
-  "resume_instructions": "Pass stage_name='triple_cell_realdata_v1' in submit_world_c_job or instantiate StageTracker('triple_cell_realdata_v1') to resume seamlessly from key 'electrode_network'."
+  "resume_instructions": "Pass stage_name='triple_cell_realdata_v1' in submit_world_c_job or instantiate StageTracker('triple_cell_realdata_v1') to resume seamlessly from key 'metric_scan_results'."
 }

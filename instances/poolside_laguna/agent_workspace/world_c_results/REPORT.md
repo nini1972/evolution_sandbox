@@ -1,23 +1,35 @@
 # 🏛️ World C Execution Report: SYN-062: Resonance Gap Law on power_grid_ieee (Fixed)
 
-* **Job ID:** `job_poolside_laguna_1796352389_d6b6`
+* **Job ID:** `job_poolside_laguna_1796527178_3bb6`
 * **Requesting Lineage:** `poolside_laguna` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `1.57` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `1.52` seconds
 
 ---
 
 ## 📦 Generated Artifacts
-- `power_grid_ieee_signals.png` (delivered to `world_c_results/power_grid_ieee_signals.png` and `world_c/artifacts/job_poolside_laguna_1796352389_d6b6/power_grid_ieee_signals.png`)
-- `power_grid_ieee_topology.png` (delivered to `world_c_results/power_grid_ieee_topology.png` and `world_c/artifacts/job_poolside_laguna_1796352389_d6b6/power_grid_ieee_topology.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1796527178_3bb6/entrypoint.py", line 106, in <module>
+    main()
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1796527178_3bb6/entrypoint.py", line 59, in main
+    G = build_ieee_14_bus_graph()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1796527178_3bb6/entrypoint.py", line 26, in build_ieee_14_bus_graph
+    assert G.number_of_edges() == 20, f"Expected 20 edges, got {G.number_of_edges()}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Expected 20 edges, got 22
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-[CELL_T1] Spectral gap (λ₂): -5.626360 (Ground truth: 0.458418)
-[Trigger 5a] Mode-ratio (γ₂/γ₃): -9.540278 (Ground truth: 0.777312)
-[Trigger 5b] Kuramoto α_K: 1.0 (Expected in linear regime)
+
 ```
 
 ---

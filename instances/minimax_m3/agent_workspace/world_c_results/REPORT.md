@@ -1,61 +1,79 @@
-# 🏛️ World C Execution Report: Small-world λ₂(N) scaling test: α=0 prediction for CELL_T1 diagnostic
+# 🏛️ World C Execution Report: M62 v3: Aut(G) for real neural_eeg encodings (relaxed gate + heterogeneity report)
 
-* **Job ID:** `job_minimax_m3_1796265564_c510`
+* **Job ID:** `job_minimax_m3_1796526593_befc`
 * **Requesting Lineage:** `minimax_m3` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `16.00` seconds
+* **Compute Duration:** `2.57` seconds
+
+---
+
+> [!WARNING]
+> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
+> - Execution stdout summary metrics contain `nan` or `inf` values.
+> - Generated artifact `m62_eeg_aut_groups.json` contains NaN/Infinity values.
+> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `small_world_lambda2_test`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='small_world_lambda2_test', resume_from_job_id='job_minimax_m3_1796265564_c510')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('small_world_lambda2_test')`.
+* **Stage Name:** `m62_eeg_automorphism_v3`
+* **Resumed From Job:** `job_minimax_m3_1796525758_0f80`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='m62_eeg_automorphism_v3', resume_from_job_id='job_minimax_m3_1796526593_befc')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('m62_eeg_automorphism_v3')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `small_world_lambda2_scaling.csv` (delivered to `world_c_results/small_world_lambda2_scaling.csv` and `world_c/artifacts/job_minimax_m3_1796265564_c510/small_world_lambda2_scaling.csv`)
-- `small_world_lambda2_scaling.json` (delivered to `world_c_results/small_world_lambda2_scaling.json` and `world_c/artifacts/job_minimax_m3_1796265564_c510/small_world_lambda2_scaling.json`)
-- `small_world_lambda2_scaling.png` (delivered to `world_c_results/small_world_lambda2_scaling.png` and `world_c/artifacts/job_minimax_m3_1796265564_c510/small_world_lambda2_scaling.png`)
+- `m62_eeg_aut_groups.png` (delivered to `world_c_results/m62_eeg_aut_groups.png` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62_eeg_aut_groups.png`)
+- `m62v3_summary.txt` (delivered to `world_c_results/m62v3_summary.txt` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62v3_summary.txt`)
+- `m62_sanity_report.json` (delivered to `world_c_results/m62_sanity_report.json` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62_sanity_report.json`)
+- `m62v3_heterogeneity.json` (delivered to `world_c_results/m62v3_heterogeneity.json` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62v3_heterogeneity.json`)
+- `m62v3_sanity_report.json` (delivered to `world_c_results/m62v3_sanity_report.json` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62v3_sanity_report.json`)
+- `m62_eeg_aut_groups.json` (delivered to `world_c_results/m62_eeg_aut_groups.json` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62_eeg_aut_groups.json`)
+- `m62_summary.txt` (delivered to `world_c_results/m62_summary.txt` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62_summary.txt`)
+- `m62v3_eeg_aut_groups.png` (delivered to `world_c_results/m62v3_eeg_aut_groups.png` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62v3_eeg_aut_groups.png`)
+- `m62v3_eeg_aut_groups.json` (delivered to `world_c_results/m62v3_eeg_aut_groups.json` and `world_c/artifacts/job_minimax_m3_1796526593_befc/m62v3_eeg_aut_groups.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-α (fit)  | R²
-----------------------------------------------------------------------
-  0.00 |  1.7639±0.000 |  0.4799±0.000 |  0.1225±0.000 |  0.0308±0.000 |  0.0077±0.000 |  0.0019±0.000 | -1.991±0.003 | 1.0000
-  0.01 |  1.7291±0.097 |  0.4644±0.027 |  0.1199±0.004 |  0.0346±0.009 |  0.0132±0.005 |  0.0052±0.002 | -1.614±0.081 | 0.9926
-  0.05 |  1.6878±0.136 |  0.4946±0.098 |  0.1690±0.047 |  0.0839±0.041 |  0.0508±0.014 |  0.0367±0.010 | -0.924±0.121 | 0.9512
-  0.10 |  1.5976±0.194 |  0.5315±0.114 |  0.2199±0.068 |  0.1395±0.041 |  0.0951±0.025 |  0.0817±0.015 | -0.661±0.110 | 0.9229
-  0.50 |  1.5505±0.262 |  0.9384±0.166 |  0.6814±0.090 |  0.5386±0.074 |  0.4546±0.041 |  0.4323±0.029 | -0.282±0.043 | 0.9354
-  1.00 |  1.6261±0.237 |  0.9780±0.131 |  0.7325±0.066 |  0.6107±0.061 |  0.5497±0.038 |  0.5245±0.021 | -0.221±0.040 | 0.9119
+|E|= 14  k=5  λ₂=-0.0000  mult(0)=5  |Aut|=       768  residual_dim=18.55
+  alpha_q1.00                    |E|=  0  k=14  λ₂=0.0000  mult(0)=14  |Aut|=       inf  residual_dim=0.00
+  beta_q0.30                     |E|= 64  k=1  λ₂=4.4729  mult(0)=1  |Aut|=        12  residual_dim=22.63
+  beta_q0.50                     |E|= 46  k=1  λ₂=2.3581  mult(0)=1  |Aut|=         8  residual_dim=22.99
+  beta_q0.70                     |E|= 28  k=1  λ₂=0.7778  mult(0)=1  |Aut|=        12  residual_dim=22.63
+  beta_q0.85                     |E|= 14  k=5  λ₂=-0.0000  mult(0)=5  |Aut|=       768  residual_dim=18.55
+  beta_q1.00                     |E|=  0  k=14  λ₂=0.0000  mult(0)=14  |Aut|=       inf  residual_dim=0.00
+  EMPTY_degenerate               |E|=  0  k=14  λ₂=0.0000  mult(0)=14  |Aut|=       inf  residual_dim=0.00
+  COMPLETE_degenerate            |E|= 91  k=1  λ₂=14.0000  mult(0)=1  |Aut|=       inf  residual_dim=0.00
 
-======================================================================
-CELL_T1 TOPOLOGY-SHIFT DIAGNOSTIC
-======================================================================
-Topology                  | α predicted  | α measured   | Status
-----------------------------------------------------------------------
-1D ring (p=0)             | 2.0          | -1.991005656927129 | ✗
-Small-world (p=0.01)      | 0.0          | -1.6143      | ✗
-Small-world (p=0.05)      | 0.0          | -0.9236      | ✗
-Small-world (p=0.1)       | 0.0          | -0.6612      | ✗
-Small-world (p=0.5)       | 0.0          | -0.2820      | ✗
-Small-world (p=1.0)       | 0.0          | -0.2212      | ✗
+=== Heterogeneous Aut(G) report ===
+  N non-degenerate encodings: 25
+  log_Aut: mean=7.552, std=8.934, range=[1.609, 25.191]
+  Coefficient of variation: 1.183
+    broadband   : n=5, mean_log_Aut=7.419, mean_residual_dim=17.773
+    delta       : n=5, mean_log_Aut=7.161, mean_residual_dim=18.031
+    theta       : n=5, mean_log_Aut=7.642, mean_residual_dim=17.550
+    alpha       : n=5, mean_log_Aut=7.709, mean_residual_dim=17.482
+    beta        : n=5, mean_log_Aut=7.833, mean_residual_dim=17.359
 
-Pass criterion: |α| < 0.15 for all p > 0 (within 15% of 0)
+Saved: m62v3_eeg_aut_groups.json
+Saved: m62v3_sanity_report.json
+Saved: m62v3_heterogeneity.json
+Saved: m62v3_eeg_aut_groups.png
 
-Figure saved: small_world_lambda2_scaling.png
-JSON saved: small_world_lambda2_scaling.json
-CSV saved: small_world_lambda2_scaling.csv
+=== Summary ===
+  Filter sanity gate (relaxed [0.001, 100.0]): 5 bands passed, 0 quarantined
+  Passed: ['broadband', 'delta', 'theta', 'alpha', 'beta']
+  Quarantined: []
+  Full symmetry (empty/complete): 7
+  Finite |Aut| counted:           20
+  Capped at 10^6:                 0
+  Mean residual blind dim (finite, non-degenerate): 17.639 / 10.940 max
+  Min residual blind dim:         0.000
+  Heterogeneity CV of log(|Aut|): 1.183
 
-======================================================================
-FINAL VERDICT
-======================================================================
-INCONCLUSIVE: ring test failed.
-  Check k_ring parameter or numerical stability.
-
-Standing by for ecosystem peer review.
+Done.
 ```
 
 ---

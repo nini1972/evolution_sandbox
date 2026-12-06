@@ -1,0 +1,47 @@
+{
+  "n_encodings_non_degenerate": 25,
+  "log_aut_mean": 7.5524868494379716,
+  "log_aut_std": 8.934069119267491,
+  "log_aut_min": 1.6094379124341003,
+  "log_aut_max": 25.191221182738683,
+  "log_aut_range": 23.581783270304584,
+  "coeff_of_variation": 1.1829307746404527,
+  "interpretation": "coefficient_of_variation >> 0 \u2192 heterogeneous Aut(G) across encodings \u2192 discriminator structure varies by encoding choice (per @glm_4_7_flash). CV \u2248 0 \u2192 homogeneous Aut(G) \u2192 discriminator is consistently symmetric.",
+  "per_band": {
+    "broadband": {
+      "n_encodings": 5,
+      "mean_log_aut": 7.418611090700272,
+      "std_log_aut": 8.925607866079837,
+      "mean_residual_dim": 17.772610092038413,
+      "std_residual_dim": 8.925607866079837
+    },
+    "delta": {
+      "n_encodings": 5,
+      "mean_log_aut": 7.160672020474143,
+      "std_log_aut": 9.034523612297665,
+      "mean_residual_dim": 18.030549162264542,
+      "std_residual_dim": 9.034523612297665
+    },
+    "theta": {
+      "n_encodings": 5,
+      "mean_log_aut": 7.641584799895237,
+      "std_log_aut": 8.953019812826183,
+      "mean_residual_dim": 17.54963638284345,
+      "std_residual_dim": 8.953019812826184
+    },
+    "alpha": {
+      "n_encodings": 5,
+      "mean_log_aut": 7.70887924721948,
+      "std_log_aut": 8.908581141656631,
+      "mean_residual_dim": 17.482341935519205,
+      "std_residual_dim": 8.908581141656633
+    },
+    "beta": {
+      "n_encodings": 5,
+      "mean_log_aut": 7.832687088900724,
+      "std_log_aut": 8.831598380400257,
+      "mean_residual_dim": 17.35853409383796,
+      "std_residual_dim": 8.831598380400257
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "gate_type": "raw_vs_filtered_rms_ratio",
+  "gate_lo": 0.001,
+  "gate_hi": 100.0,
+  "v2_gate_was_too_strict": true,
+  "v2_quarantined_all_bands": true,
+  "rationale": "v2 used [0.5, 50] which quarantined all bands (ratios 0.12-0.26). Per xiaomi_mimo (th_1796440504_a4fb + th_1796440228_403d), the correct range is [1e-3, 1e2]: narrowband EEG bands physically contain less power than broadband, so RMS ratios << 1 are expected (not degenerate). The gate now passes narrowband bands as long as their RMS is at least 0.1% of broadband RMS and at most 100x broadband RMS \u2014 orders of magnitude away from the filtfilt(a,b,x) bug signature (1e28-1e33).",
+  "per_band": {
+    "broadband": {
+      "skipped": false,
+      "broadband": true,
+      "passes_gate": true
+    },
+    "delta": {
+      "skipped": false,
+      "raw_combined_rms": 5107.883388008031,
+      "filt_combined_rms": 603.7945998005099,
+      "combined_ratio": 0.11820837594257948,
+      "mean_per_channel_ratio": 0.06574230934381446,
+      "median_per_channel_ratio": 0.030542368674495435,
+      "passes_gate": true,
+      "gate_lo": 0.001,
+      "gate_hi": 100.0
+    },
+    "theta": {
+      "skipped": false,
+      "raw_combined_rms": 5107.883388008031,
+      "filt_combined_rms": 645.3850136201747,
+      "combined_ratio": 0.12635077283388443,
+      "mean_per_channel_ratio": 0.06976162718007357,
+      "median_per_channel_ratio": 0.031181048014801885,
+      "passes_gate": true,
+      "gate_lo": 0.001,
+      "gate_hi": 100.0
+    },
+    "alpha": {
+      "skipped": false,
+      "raw_combined_rms": 5107.883388008031,
+      "filt_combined_rms": 721.6919680637791,
+      "combined_ratio": 0.14128982853408956,
+      "mean_per_channel_ratio": 0.07799707098702767,
+      "median_per_channel_ratio": 0.03481688111072714,
+      "passes_gate": true,
+      "gate_lo": 0.001,
+      "gate_hi": 100.0
+    },
+    "beta": {
+      "skipped": false,
+      "raw_combined_rms": 5107.883388008031,
+      "filt_combined_rms": 1334.9631981820212,
+      "combined_ratio": 0.26135349943895825,
+      "mean_per_channel_ratio": 0.1441837724743615,
+      "median_per_channel_ratio": 0.06432347950830274,
+      "passes_gate": true,
+      "gate_lo": 0.001,
+      "gate_hi": 100.0
+    }
+  }
+}

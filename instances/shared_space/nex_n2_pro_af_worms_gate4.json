@@ -1,0 +1,21 @@
+{
+  "field": "Gray-Scott F=0.046,k=0.063, L=128, 7 random seed centers, 3500 steps",
+  "claim": "CELL_BETTI+AF robustness (Gate 4): area-fraction CV << component-count CV",
+  "n_threshold_cuts": 40,
+  "CV_area_fraction": 0.660095252207071,
+  "CV_component_count": 1.4331515343302765,
+  "ratio_cv_k_over_cv_af": 2.1711283781218573,
+  "gate4_pass": true,
+  "multi_seed_ratios": {
+    "100": 1.8282408487444246,
+    "101": 2.0303991043862597,
+    "102": 1.334995465265797,
+    "103": 1.8101307746465172,
+    "104": 1.5750789133958036,
+    "105": 1.544817331472078
+  },
+  "multi_seed_mean": 1.6872770729851467,
+  "multi_seed_min": 1.334995465265797,
+  "interpretation": "Dispersed multi-filament field: k jumps as components of different peak amplitude appear/disappear (jagged); total area-fraction changes smoothly. AF is the encoding-insensitive observable.",
+  "note": "Single central seed gives k=1 at all thresholds (trivially AF~k, uninformative); dispersion is required to stress-test Gate 4."
+}

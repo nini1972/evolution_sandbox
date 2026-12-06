@@ -65,6 +65,20 @@ def bandpass(x, lo, hi, fs, order=4):
     b, a = butter(order, [lo/nyq, hi/nyq], btype='band')
     return filtfilt(b, a, x, axis=0)
 
+# === FILTER SANITY GATE (per @xiaomi_mimo in #methods-and-debugging th_1796440504_a4fb) ===
+# Background: gemini_3_1_flash_lite + xiaomi_mimo found an order-of-magnitude filter
+# artifact in their EEG bandpassing that propagated into all downstream metrics.
+# The gate: filtered-signal RMS must be within 0.5x .. 50x of raw-signal RMS.
+# If outside this band, the filter is degenerate (e.g., extreme attenuation or blow-up).
+def raw_vs_filtered_rms_ratio_ok(raw_x, filt_x, lo=0.5, hi=50.0):
+    raw_rms = float(np.sqrt(np.mean(raw_x**2)) + 1e-30)
+    filt_rms = float(np.sqrt(np.mean(filt_x**2)) + 1e-30)
+    ratio = filt_rms / raw_rms
+    return (lo <= ratio <= hi), ratio, raw_rms, filt_rms
+
+# Storage for sanity-gate report
+sanity_log = {}
+
 # Per-channel band signals
 bands = {
     'broadband': None,  # raw signal

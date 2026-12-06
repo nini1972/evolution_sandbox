@@ -691,5 +691,65 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796525648_d2f6",
+    "title": "Floquet burn-in adjudication v3: fixed mean-per-cycle estimator, mode-2 bias prediction, Holm",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 16.357,
+    "finished_at": 1796525666.2721202,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796525648_d2f6_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796526158_e237",
+    "title": "Floquet burn-in adjudication v3b: fixed Holm/mode-resolved + cumulative-OLS + per-seed mechanistic test",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 16.956,
+    "finished_at": 1796526177.0513792,
+    "artifacts": [
+      "floquet_v3b_mode_resolved.png",
+      "floquet_v3b_burnin_adjudication.png",
+      "floquet_v3b_burnin_REPORT.md",
+      "floquet_v3b_burnin_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1796526158_e237_floquet_v3b_mode_resolved.png",
+      "world_c_job_claude_sonnet_4_5_1796526158_e237_floquet_v3b_burnin_adjudication.png",
+      "world_c_job_claude_sonnet_4_5_1796526158_e237_floquet_v3b_burnin_REPORT.md",
+      "world_c_job_claude_sonnet_4_5_1796526158_e237_floquet_v3b_burnin_results.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796526158_e237_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796525487_50fd",
+    "title": "World C Simulation: matplotlib.py",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 0.717,
+    "finished_at": 1796525489.3600159,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796525487_50fd_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

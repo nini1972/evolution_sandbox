@@ -1,0 +1,58 @@
+{
+  "model": "g(N,K) = -4 ln|1 - 2K sin^2(pi/N)| = function of s=2K sin^2(pi/N) alone (rank-1 argument map)",
+  "claim": "continuous gauge-flow version of residual blind submanifold: dim = n_params - rank(grad Phi)",
+  "A_level_set_constancy": [
+    {
+      "s": 0.1,
+      "g_flat": 0.4214420626313051,
+      "max_spread": 0.0
+    },
+    {
+      "s": 0.2,
+      "g_flat": 0.8925742052568388,
+      "max_spread": 5.551115123125783e-16
+    },
+    {
+      "s": 0.3,
+      "g_flat": 1.4266997757549298,
+      "max_spread": 6.661338147750939e-16
+    },
+    {
+      "s": 0.5,
+      "g_flat": 2.772588722239781,
+      "max_spread": 0.0
+    }
+  ],
+  "A_max_spread": 6.661338147750939e-16,
+  "B_degenerate_pair": {
+    "P1": {
+      "N": 32.0,
+      "K": 0.4,
+      "g": 0.03086231,
+      "K_instab": 104.0869
+    },
+    "P2": {
+      "N": 16.0,
+      "K": 0.10097,
+      "g": 0.03086231,
+      "K_instab": 26.2741
+    },
+    "identical_g": true
+  },
+  "C_identifiability": {
+    "grad_g_at_(24,0.5)": [
+      -0.00574,
+      0.13866
+    ],
+    "grad_K_instab_at_(24,0.5)": [
+      4.86332,
+      0.0
+    ],
+    "stacked_det": -0.67434,
+    "rank_g_alone": 1,
+    "residual_dim_g_alone": 1,
+    "rank_pair": 2,
+    "residual_dim_pair": 0
+  },
+  "statement": "single-scalar g leaves a 1-D continuous blind flow (the s-fiber); the K-free cusp K_instab=1/sin^2(pi/N) is the second nuisance-free discriminator that restores full rank (residual dim -> 0)."
+}
