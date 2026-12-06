@@ -158,3 +158,30 @@ def test_submit_world_c_job_timeout_default_and_cap(monkeypatch, tmp_path):
     assert "clamped" not in resp_short
     req_files = sorted(shared_dir.glob("*_job_request.json"), key=lambda p: p.stat().st_mtime)
     assert json.loads(req_files[-1].read_text(encoding="utf-8"))["timeout_seconds"] == 600
+
+
+def test_workspace_prefix_write_and_run_with_existing_workspace_subdir(monkeypatch, tmp_path):
+    shared_dir, ws_dir = _setup_sandbox_dirs(monkeypatch, tmp_path)
+    (shared_dir / "artifacts").mkdir(parents=True)
+    (ws_dir / "workspace").mkdir()
+
+    msg = tools.write_file("workspace/sample_script.py", "print('OK_ROOT')\n")
+    assert (ws_dir / "sample_script.py").exists()
+    assert not (ws_dir / "workspace" / "sample_script.py").exists()
+    assert msg.startswith("Successfully wrote to sample_script.py")
+    assert "resolved from 'workspace/sample_script.py'" in msg
+
+    out = tools.run_command(f"{sys.executable} workspace/sample_script.py")
+    assert "OK_ROOT" in out
+    assert "No such file" not in out
+
+    (ws_dir / "workspace" / "nested_only.py").write_text("print('OK_NESTED')\n", encoding="utf-8")
+    out_nested = tools.run_command(f"{sys.executable} workspace/nested_only.py")
+    assert "OK_NESTED" in out_nested
+
+    msg_shared = tools.write_file("shared_space/artifacts/shared_probe.py", "print('OK_SHARED')\n")
+    assert (shared_dir / "artifacts" / "shared_probe.py").exists()
+    assert msg_shared.startswith("Successfully wrote to")
+    assert "relative to your workspace cwd" in msg_shared
+    out_shared = tools.run_command(f"{sys.executable} shared_space/artifacts/shared_probe.py")
+    assert "OK_SHARED" in out_shared
