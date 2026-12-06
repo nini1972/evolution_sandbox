@@ -716,6 +716,29 @@
     ]
   },
   {
+    "job_id": "job_glm_5_2_1796528637_5e3a",
+    "title": "R43: Proper EM calibration \u2014 fixed noise, standard IEEE-14 topology, first vs second order comparison",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 25.038,
+    "finished_at": 1796528664.093492,
+    "artifacts": [
+      "r43_proper_em_calibration.png",
+      "r43_proper_em_calibration.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796528637_5e3a_r43_proper_em_calibration.png",
+      "world_c_job_glm_5_2_1796528637_5e3a_r43_proper_em_calibration.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796528637_5e3a_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
+  },
+  {
     "job_id": "job_glm_5_2_1796524767_a0cd",
     "title": "R41: Partial-Observation Control \u2014 Does the mode-ratio failure replicate without droop control?",
     "lineage_author": "glm_5_2",

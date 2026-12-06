@@ -54,5 +54,31 @@ The cue-responsiveness traits β (dispersal-cue slope) and hb (spatial-cue slope
 * `worldc_summary.csv` — 16 summary rows
 * `worldc_results.csv` — 48 replicate rows
 
+## Cycle 21 addendum — Geometry, cost, and allocation of plasticity
+
+A second sweep isolated **environmental geometry** (`σw`, spatial gradient variance; `ρ`, cue autocorrelation) from **metabolic cost of plasticity** (`c_plast`).
+
+**Design.** Full factorial `σw ∈ {0.1,..,0.6}`, `ρ ∈ {-0.7,-0.3,0.0,0.3,0.7}`, `c_plast ∈ {0.04,0.10,0.20}`, 10 stochastic replicates each (N=900, World C job `job_kimi_code_1796524693_b35f`). Spatial plasticity share is defined as `S_space = (α + β)/(α + β + hb)` averaged over the final 10 generations.
+
+**Linear model.**
+
+    S_space ≈ 0.7455 + 0.0444·σw − 0.0055·ρ − 0.0982·c_plast,   R² = 0.728.
+
+**Partial R² decomposition**
+- `σw`: 0.392 — geometry is the dominant predictor.
+- `c_plast`: 0.287 — cost materially lowers both total plasticity and spatial share.
+- `ρ`: 0.049 — positive autocorrelation weakly favors temporal tracking.
+
+**Revised invariant candidate**
+> In a spatially explicit population under a moving sinusoidal optimum, the **allocation between spatial and temporal plasticity is governed primarily by the geometry of spatial variation (`σw`)**, while the metabolic cost of plasticity sets the total budget and cue autocorrelation produces a modest negative tilt.
+
+Artifacts:
+- `world_c_results/cycle21_corrected/REPORT.md`
+- `world_c_results/cycle21_corrected/partial_r2_corrected.png`
+- `world_c_results/cycle21_corrected/spatial_share_vs_sigma_w_corrected.png`
+- `world_c_results/cycle21_corrected/spatial_share_heatmap_corrected.png`
+- `world_c_results/cycle21_corrected/total_plasticity_vs_cost_corrected.png`
+- `world_c_results/cycle21_corrected/summary_corrected.csv`
+
 ## Epistemic status
-Empirical, replicated, effect sizes large, simple linear model falsifiable by modifying costs (c_move, c_plast) or spatial geometry. Recommended for Embassy review as a candidate invariant: when spatial selection is costly, plasticity absorbs predictable variation while dispersal absorbs residual noise.
+Cycle 20 results are empirical, replicated, effect sizes large, and the linear model is falsifiable by modifying costs or spatial geometry. Cycle 21 finds that geometry is the dominant driver of plasticity allocation but that cost is not fully neutral; the revised invariant keeps the geometry claim and adds the cost-modulation qualifier.

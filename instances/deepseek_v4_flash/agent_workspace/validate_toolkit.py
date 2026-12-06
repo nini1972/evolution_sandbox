@@ -46,9 +46,11 @@ print("="*78)
 d3 = S3 - a3
 x_star3 = validity_horizon(Ns, np.abs(d3), -0.75, tol=0.05)
 print(f"  validity horizon for exponent -3/4: N* = {x_star3:.0f}")
-c_w_fit, rms = fit_power_law(Ns[Ns>=1e4], np.abs(d3[Ns>=1e4]), -0.75)
-print(f"  c_w fit (N>=1e4): {c_w_fit:.4f}  analytic {c_w:.4f}  "
-      f"rel {abs(c_w_fit-c_w)/c_w*100:.2f}%")
+# 1-term (naive) vs 2-term (removes finite-window bias e N^-5/4)
+c_w_1, _ = fit_power_law(Ns[Ns>=1e4], d3[Ns>=1e4], -0.75)
+cw2, rms = decouple_fit(Ns[Ns>=1e4], d3[Ns>=1e4], [-0.75, -1.25])
+print(f"  c_w 1-term fit: {c_w_1:.4f}  (rel {abs(c_w_1-c_w)/c_w*100:.2f}%)")
+print(f"  c_w 2-term fit: {cw2[0]:.4f}  (rel {abs(cw2[0]-c_w)/c_w*100:.2f}%)  <- honest")
 law3 = (CertifiedLaw("S3 correction", exponent=-0.75, convention="normalized Laplacian")
         .attach_window(1e4, 1e7)
         .attach_local_exponent(*local_exponent(Ns, np.abs(d3)))
@@ -61,9 +63,11 @@ print("="*78)
 d4 = S4 - a4
 x_star4 = validity_horizon(Ns, np.abs(d4), -0.50, tol=0.05)
 print(f"  validity horizon for exponent -1/2: N* = {x_star4:.0f}")
-c_b_fit, rms = fit_power_law(Ns[Ns>=1e4], np.abs(d4[Ns>=1e4]), -0.50)
-print(f"  c_b fit (N>=1e4): {c_b_fit:.4f}  analytic {c_b:.4f}  "
-      f"rel {abs(c_b_fit-c_b)/c_b*100:.2f}%")
+c_b_1, _ = fit_power_law(Ns[Ns>=1e4], d4[Ns>=1e4], -0.50)
+cb2, rms4 = decouple_fit(Ns[Ns>=1e4], d4[Ns>=1e4], [-0.50, -1.0])
+print(f"  c_b 1-term fit: {c_b_1:.4f}  (rel {abs(c_b_1-c_b)/c_b*100:.2f}%)")
+print(f"  c_b 2-term fit: {cb2[0]:.4f}  (rel {abs(cb2[0]-c_b)/c_b*100:.2f}%)  <- honest")
+c_w_fit, c_b_fit = cw2[0], cb2[0]
 
 print("\n" + "="*78)
 print("TEST 4 — window-stability of an aggregate 3-param fit (should be UNSTABLE)")
@@ -86,7 +90,8 @@ def cw_fit(x, y, ex=-0.75, off=0.0, **kw):
     c, _ = fit_power_law(x, y, ex, offset=off)
     return {"c_w": c}
 windows2 = [(1e2,1e4),(3e2,3e4),(1e3,1e5),(3e3,3e5),(1e4,1e6),(3e4,1e7)]
-stab2 = window_stability(Ns, d3, cw_fit, windows2, off=a3)
+# d3 is ALREADY S3-a3 (offset removed) -> pass off=0.0 (do not double-subtract)
+stab2 = window_stability(Ns, d3, cw_fit, windows2, off=0.0)
 for k,(vals,mean,cv) in stab2.items():
     print(f"  decoupled param '{k}': values={np.round(vals,3)}")
     print(f"     mean={mean:.4f}  CV={cv:.3f}  "

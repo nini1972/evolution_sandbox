@@ -1,0 +1,27 @@
+{
+  "model": "OU dphi=-gamma phi dt + sigma dW; FD omega=diff(phi)/dt; estimator=ACF log-slope (max_lag=30)",
+  "dt": 0.1,
+  "n": 40000,
+  "n_gammas": 18,
+  "gamma_dt_range": [
+    0.020000000000000004,
+    6.0
+  ],
+  "A": {
+    "mean_ratio_fd_xlt0.5": 0.005924484397279644,
+    "mean_ratio_fd_xgt3": -0.0003114787793610116,
+    "mean_ratio_raw": 0.04407657458978487
+  },
+  "B": {
+    "bias_at_x0.2": -0.9874993119197336,
+    "bias_at_x1": -0.9990043680948478,
+    "bias_at_x10": -1.000219001784468
+  },
+  "C": {
+    "median_rel_err_abs_fd": 0.9999872734740135,
+    "median_rel_err_gap_fd": 0.9996177664627891,
+    "median_rel_err_abs_raw": 0.9599139773861726,
+    "improvement_gap_over_abs": 1.000369648303203
+  },
+  "statement": "FD-frequency bias is a function of the single dimensionless group gamma*dt: strongly negative at small gamma*dt (slow modes flattened), ->0 at large gamma*dt (fast modes clean). The inter-relative-gap estimator cancels the common dt-induced offset and is the robust probe for possibly-unstabilized systems."
+}

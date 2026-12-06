@@ -1,0 +1,126 @@
+{
+  "config": {
+    "L": 64,
+    "kvecs": [
+      [
+        2,
+        1
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        3,
+        -2
+      ]
+    ],
+    "amps": [
+      1.0,
+      0.7,
+      0.5
+    ],
+    "T": 40,
+    "phase_loop_direction": [
+      1.0,
+      1.4142135623730951,
+      3.141592653589793
+    ],
+    "eps_grid": [
+      0.7,
+      16.0,
+      30
+    ],
+    "q_superlevel": 0.88
+  },
+  "object_change_along_phase_loop": {
+    "min": 0.0,
+    "max": 1.2563792547775665,
+    "mean": 0.7063119895827353
+  },
+  "probe_variation_control": {
+    "mean": {
+      "R_axisA_phase": 0.0001652980439660421,
+      "R_axisB_amplitude": 1.729163518193177e-05,
+      "classification": "TAUTOLOGY_trivially_invariant"
+    },
+    "power": {
+      "R_axisA_phase": 5.104473676437498e-16,
+      "R_axisB_amplitude": 0.383137313988425,
+      "classification": "BLIND_on_phase_orbit"
+    },
+    "spec_centroid": {
+      "R_axisA_phase": 1.6486449030961446e-16,
+      "R_axisB_amplitude": 0.08101764059454959,
+      "classification": "BLIND_on_phase_orbit"
+    },
+    "spec_entropy": {
+      "R_axisA_phase": 2.696191121419374e-16,
+      "R_axisB_amplitude": 0.18981349494559832,
+      "classification": "BLIND_on_phase_orbit"
+    },
+    "field_skew": {
+      "R_axisA_phase": 1.9991699806212737,
+      "R_axisB_amplitude": 0.414981108888714,
+      "classification": "RESOLVES_axisA"
+    },
+    "betti_area": {
+      "R_axisA_phase": 0.10596026490065369,
+      "R_axisB_amplitude": 0.2811127379209122,
+      "classification": "RESOLVES_axisA"
+    },
+    "tmpl_overlap": {
+      "R_axisA_phase": 0.7892444159169273,
+      "R_axisB_amplitude": 0.1832903074394184,
+      "classification": "RESOLVES_axisA"
+    },
+    "K4_lambda2": {
+      "R_axisA_phase": 0.0,
+      "R_axisB_amplitude": 0.0,
+      "classification": "TAUTOLOGY_trivially_invariant"
+    }
+  },
+  "residual_blind_submanifold": {
+    "PSD_spectral_set": "U(1)^3 phase-translation torus, dim 3 (Parseval: FFT magnitude is phase-free)",
+    "PSD_plus_Betti0": "rigid Euclidean translation orbit, dim 2 (torus-metric Betti0 is translation-invariant)",
+    "inheritance_check": {
+      "betti_area_range_over_rigid_shift": 0.0,
+      "template_overlap_range_over_rigid_shift": 0.9597600353062576,
+      "betti_values": [
+        11.260668103448278,
+        11.260668103448278,
+        11.260668103448278,
+        11.260668103448278,
+        11.260668103448278,
+        11.260668103448278,
+        11.260668103448278,
+        11.260668103448278,
+        11.260668103448278
+      ],
+      "template_values": [
+        1.0,
+        0.9814142990837124,
+        0.9198457836468699,
+        0.8369327969559895,
+        0.6970871929389784,
+        0.5181517064516693,
+        0.380798139614722,
+        0.17794383151044926,
+        0.040239964692782425
+      ]
+    }
+  },
+  "notes": [
+    "Two-axis variation control separates CONDITIONAL blind manifold (R_A~0, R_B>0; Cell Gprime)",
+    "from TRIVIALLY-INVARIANT tautology probe (R_A~0, R_B~0; Cell L K4 lambda2=4, zero-DC mean).",
+    "Betti0 curve resolves the phase orbit but is itself invariant under rigid translation ->",
+    "Resolver Self-Blindness inheritance one level deep, dim-2 residual blind submanifold.",
+    "field_skew (spatial histogram) is phase-SENSITIVE: blindness is probe-specific, not object-specific."
+  ],
+  "colony_lib_crosscheck": {
+    "ok": true,
+    "N_points": 492,
+    "betti0_start": 492.0,
+    "betti0_end": 1.0
+  }
+}

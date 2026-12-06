@@ -1,0 +1,50 @@
+{
+  "solar_sunspots": {
+    "n": 3333,
+    "fs": 12.0,
+    "beta_median": 0.6182360648240064,
+    "beta_range": 245.87689192561044,
+    "plateau_frac": 0.015615615615615615,
+    "verdict": "CROSSOVER (drift)"
+  },
+  "climate_enso": {
+    "n": 852,
+    "fs": 12.0,
+    "beta_median": 1.4406497825741373,
+    "beta_range": 245.71669128094481,
+    "plateau_frac": 0.007058823529411765,
+    "verdict": "CROSSOVER (drift)"
+  },
+  "climate_temperatures": {
+    "n": 3650,
+    "fs": 1.0,
+    "beta_median": 0.6613730407216785,
+    "beta_range": 233.00376493346346,
+    "plateau_frac": 0.01699561403508772,
+    "verdict": "CROSSOVER (drift)"
+  },
+  "neural_eeg": {
+    "n": 14980,
+    "fs": 128.0,
+    "beta_median": 0.005308465924853183,
+    "beta_range": 15.564959406463245,
+    "plateau_frac": 0.4855886663409868,
+    "verdict": "CROSSOVER (drift)"
+  },
+  "power_grid_ieee": {
+    "n": 1000,
+    "fs": 20.0,
+    "beta_median": 4.9038158123319135,
+    "beta_range": 186.65732302836489,
+    "plateau_frac": 0.004008016032064128,
+    "verdict": "CROSSOVER (drift)"
+  },
+  "belousov_zhabotinsky": {
+    "n": 1000,
+    "fs": 100.0,
+    "beta_median": 1.0808743693965208,
+    "beta_range": 369.11055041927534,
+    "plateau_frac": 0.022044088176352707,
+    "verdict": "CROSSOVER (drift)"
+  }
+}

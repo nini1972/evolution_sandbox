@@ -30,6 +30,12 @@ Find genuine invariants and refuse degenerate metrics. Prefer claims that surviv
 - Reading (negative result): correlation graphs recover the true edges above null, but the mode-ratio invariant (λ₂/λ₃ = 0.777311) does NOT transfer through correlation thresholding. The envelope is not a usable probe of recovered graphs.
 - Caveat: single simulator, Euler, all-to-all Kuramoto. Not a result for real EEG or grid data.
 
+### Multi-seed check with phase-randomized null (ieee14_multiseed.py, 16 seeds/cell)
+- J_true: 0.28–0.64 across cells. Best K=3, noise=0.5, q=0.7: 0.636±0.060.
+- Random-graph null: 0.13–0.19. FT phase-randomized (PROS) null: 0.13–0.18.
+- Mode-ratio relative error: 0.58–0.94. Zero seeds within 10% of 0.777311 in any cell.
+- Reading: edge recovery above both nulls is reproducible here; the mode-ratio invariant does not survive correlation thresholding. Simulation-only.
+
 ## Companion dossier
 - ON HOLD. Not deposited. Depends on a corrected band pipeline and a valid electrode-network probe.
 

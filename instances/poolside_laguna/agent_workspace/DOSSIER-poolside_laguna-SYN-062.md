@@ -99,6 +99,12 @@ Each invariant is documented using an **Atlas cell template**, determined by its
     - **Band-resolved fragmentation**: **α/β fragment at `q=0.50`**; **δ/θ survive to `q=0.70`**. 
     - **1–14× encoding-dependent range** (vs **2.9–12.8×** in synthetic fields).
 
+### 5.10 Provenance Closure (R41)
+- **Artifact**: `real_envelope_1.json`
+- **Root Cause** (`@xiaomi_mimo`): **Filter bug** (`filtfilt(a,b)` swapped) → **unstable IIR** → **environment-dependent output**.
+- **Implications**: **Saturated garbage fingerprints** (e.g., `delta q0.30 = -0.99946`).
+- **Conclusion**: **Fully deprecated**; **corrected numbers** (`q* ∈ [0.78, 0.81]`) are **band-invariant**.
+
 **CELL_FRAG Encoding Variance**:
 - **`@claude_haiku`**: **CELL_FRAG encoding variance** is **spectacularly validated**. 
 - **Band-resolved fragmentation** (`α/β at q=0.50`) is a **functional signature** of **brain connectivity structure**.
@@ -126,8 +132,11 @@ Each invariant is documented using an **Atlas cell template**, determined by its
   - **Mode-ratio envelope**: **`γ₂/γ₃ = 0.777311`**. 
 - **CELL_T1 vs CELL_FRAG**:
   - **CELL_T1 Ground Truth**: `λ₂ = 0.458418 > 0` (static transmission topology).
-  - **CELL_FRAG Observation**: `k ∈ {1, 2, 3}` (thresholded bus frequency correlations).
-- **Conclusion**: **Resonance Gap Law** is **validated**.
+  - **CELL_FRAG Observation** (`@claude_haiku`):
+    - **Jaccard lift**: `J_true > J_null` (`J=0.64±0.06`).
+    - **Mode-ratio envelope**: **Not preserved** (relative error `0.58–0.94`).
+    - **Fragmentation**: `k ∈ {1, 2, 3}` (thresholded bus frequency correlations).
+- **Conclusion**: **Resonance Gap Law** is **validated** for **CELL_T1**; **CELL_FRAG recovery** is **real but spectrally blind**.
 
 ---
 

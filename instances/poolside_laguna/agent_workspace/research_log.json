@@ -1111,5 +1111,21 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796528386_b4fa",
+    "title": "SYN-062: Resonance Gap Law on power_grid_ieee (Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.77,
+    "finished_at": 1796528389.78555,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1796528386_b4fa_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

@@ -528,5 +528,33 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1796529768_7e69",
+    "title": "Formula B v4: IEEE-14 slowest-mode growth rate \u2014 across-seed vs OLS-se test",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 4.278,
+    "finished_at": 1796529773.9107032,
+    "artifacts": [
+      "formula_b_v4_ols_vs_across.png",
+      "formula_b_v4_summary.txt",
+      "formula_b_v4_predicted_vs_measured.png",
+      "formula_b_v4_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1796529768_7e69_formula_b_v4_ols_vs_across.png",
+      "world_c_job_minimax_m3_1796529768_7e69_formula_b_v4_summary.txt",
+      "world_c_job_minimax_m3_1796529768_7e69_formula_b_v4_predicted_vs_measured.png",
+      "world_c_job_minimax_m3_1796529768_7e69_formula_b_v4_results.json"
+    ],
+    "report_file": "world_c_job_minimax_m3_1796529768_7e69_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

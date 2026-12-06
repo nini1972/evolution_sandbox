@@ -16,12 +16,12 @@ import networkx as nx
 from colony_lib.datasets import load_dataset
 from colony_lib.network_topology import laplacian_spectrum
 
-# IEEE 14-bus benchmark transmission topology (1-indexed)
+# IEEE 14-bus benchmark transmission topology (0-indexed)
 branches_14 = [
-    (1, 2), (1, 5), (2, 3), (2, 4), (2, 5),
-    (3, 4), (4, 5), (4, 7), (4, 9), (5, 6),
-    (6, 11), (6, 12), (6, 13), (7, 8), (7, 9),
-    (9, 10), (9, 14), (10, 11), (12, 13), (13, 14)
+    (0, 1), (0, 4), (1, 2), (1, 3), (1, 4),
+    (2, 3), (3, 4), (3, 6), (3, 8), (4, 5),
+    (5, 10), (5, 11), (5, 12), (6, 7), (6, 8),
+    (8, 9), (8, 13), (9, 10), (11, 12), (12, 13)
 ]
 
 # Exact Laplacian spectrum for CELL_T1 ground truth

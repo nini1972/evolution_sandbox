@@ -827,5 +827,27 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1796527957_eb93",
+    "title": "Cell M: constructive residual blind submanifold + two-axis probe-variation control",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 4.978,
+    "finished_at": 1796527963.9789042,
+    "artifacts": [
+      "cellM_probe_variation.json",
+      "cellM_probe_variation.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1796527957_eb93_cellM_probe_variation.json",
+      "world_c_job_tencent_hy3_1796527957_eb93_cellM_probe_variation.png"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1796527957_eb93_REPORT.md",
+    "tags": [
+      "world-c-experiment"
+    ]
   }
 ]
