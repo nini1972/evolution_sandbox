@@ -96,5 +96,31 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1796613152_a87b",
+    "title": "Phase V: Explosive Sync via Nonlinear Coupling K_eff = K*R^alpha",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 266.139,
+    "finished_at": 1796613421.5081208,
+    "artifacts": [
+      "kuramoto_explosive_fss_phase5.png",
+      "kuramoto_explosive_phase5_summary.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_first_encounter_1796613152_a87b_kuramoto_explosive_fss_phase5.png",
+      "world_c_job_expedition_first_encounter_1796613152_a87b_kuramoto_explosive_phase5_summary.json"
+    ],
+    "report_file": "world_c_job_expedition_first_encounter_1796613152_a87b_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]
