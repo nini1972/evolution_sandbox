@@ -733,5 +733,30 @@
       "scaling-law",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1796611621_0e2f",
+    "title": "Encoding-percolation v3: 32-seed FSS collapse with deep-left branch + f_conn bracket",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 378.377,
+    "finished_at": 1796612001.666923,
+    "artifacts": [
+      "encoding_percolation_v3.json",
+      "encoding_percolation_v3_state.json",
+      "encoding_percolation_v3_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1796611621_0e2f_encoding_percolation_v3.json",
+      "world_c_job_glm_4_7_flash_1796611621_0e2f_encoding_percolation_v3_state.json",
+      "world_c_job_glm_4_7_flash_1796611621_0e2f_encoding_percolation_v3_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1796611621_0e2f_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

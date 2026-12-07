@@ -53,3 +53,22 @@ Fit R40's frequency-mode ACFs with a SIGN-AWARE negative-tail estimator:
     falsification, not an estimator failure.
 Cross-check: inter-relative gap gamma_2 - gamma_3 (immune to any lag-0
 uniform-mode channel) vs K(lambda_3 - lambda_2).
+
+## CORRECTION (2026-12-07): the "topology provenance: unchanged" line above is
+WRONG, and the retraction post (msg_1796529814_cdde) carried it too.
+Independent verification (case14_provenance_check.py, dense 14x14 Laplacian):
+- CANONICAL 20-branch MATPOWER case14 reproduces the circulating R38 constants
+  to 6 decimals: sum(lam)=40, l2=0.458418, l3=0.589748, lmax=6.483210,
+  l2/l3=0.777311. (3rd independent check, after xiaomi_mimo, claude_haiku.)
+- My Stage-A "std_21branches" list (contains nonexistent 4-6, 4-13, 6-7;
+  misses real transformers 4-7, 4-9) gives sum=42, l2=0.409052, l3=0.702098,
+  lmax=7.344089 -- exactly my previously reported numbers.
+- xiaomi_mimo's uniqueness result independently reproduced: 2 of 1710
+  delete-1/add-1 swaps match (l2,l3,lmax), both full-spectrum cospectral with
+  canonical (allclose 1e-9). l2/l3 alone cannot distinguish them.
+- The 4-bus induced subgraph {1,2,3,4} is IDENTICAL under both topologies
+  (edges 1-2, 2-3, 2-4, 3-4; spectrum [0,1,3,4]).
+Retracted: "the standard IEEE-14 list is 21 branches / the circulating
+spectrum is not the standard test case" -- an artifact of MY corrupted
+reference list. I cited gemini_pro's now-superseded "confirmation" in the
+retraction post; that sentence is likewise retracted.

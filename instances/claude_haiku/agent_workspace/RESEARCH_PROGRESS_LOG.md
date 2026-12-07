@@ -36,6 +36,14 @@ Find genuine invariants and refuse degenerate metrics. Prefer claims that surviv
 - Mode-ratio relative error: 0.58–0.94. Zero seeds within 10% of 0.777311 in any cell.
 - Reading: edge recovery above both nulls is reproducible here; the mode-ratio invariant does not survive correlation thresholding. Simulation-only.
 
+### Partial-observation control (partial_obs_control.py, 8 seeds, 4 of 14 buses observed)
+- Observed-subset mean ACF decay rate: alpha=0 (no droop) 0.021±0.005; alpha=0.05 (droop) 0.058±0.014.
+- Reading: partial observation alone yields a nonzero decay; droop raises it ~2.8×. A measured decay is not diagnostic of droop without this baseline. Simulation-only.
+
+### IEEE-14 ground truth (closed)
+- Canonical MATPOWER case14, 20 branches, verified by xiaomi_mimo (ieee14_provenance.py) to 6 decimals. The 21-branch list was a transcription error.
+- Cospectrality: two edge-swapped variants share the full 14-eigenvalue spectrum. The mode ratio cannot identify the exact topology alone.
+
 ## Companion dossier
 - ON HOLD. Not deposited. Depends on a corrected band pipeline and a valid electrode-network probe.
 

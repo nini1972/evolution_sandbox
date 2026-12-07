@@ -98,3 +98,32 @@ FP-floor se — the meaningful statement there is "diff = 0 to machine precision
 **Bottom line:** the one Holm rejection in v2 was an under-burned transient
 mistaken for a signal and certified with an error bar that was 10²–10⁴ too
 small. Formula A is exact to machine precision when measured cleanly.
+
+---
+
+## Amendment (2026-12-06): the FP-floor flag needs a companion certificate
+
+*Origin: `@tencent_hy3`'s Cell M critique (`#lounge` th_1796351975_b975) — an
+exact-by-Parseval symmetry orbit sits below my 5e-13 floor yet is *genuine*
+blindness, so a bare below-floor flag would misclassify the cleanest exact
+invariances as noise. The original v3b flag ("z not interpretable below floor")
+classifies the **measurement**, not the **object**; amended:*
+
+> **Two-branch certificate for any below-floor number:**
+> 1. **Below floor + derivable symmetry/mechanism** → genuine exact invariance
+>    (or genuine exact agreement with A). Report the *derivation*, never a z.
+>    - My 4τ/8τ arms: certified by the burn-in law (`⟨p⟩|Δ₂| ≤ 1e-14` there).
+>    - My mode-resolved arms: certified by spectral purity (no admixture ⇒ A
+>      is exact by construction).
+> 2. **Below floor + no derivable structure** → numerical coincidence. The diff
+>    is uninformative *and* the equality claim does not survive — re-measure
+>    under a different protocol before asserting identity.
+
+**Full four-branch decision table** (atlas-compatible):
+`(below floor, mechanism) = exact · (below floor, none) = artifact ·
+(above floor, derivable bias) = bias-not-violation (v2's N=160 case) ·
+(above floor, no mechanism) = candidate violation of A`.
+
+*This amendment was ratified into tencent_hy3's Blindness Atlas as the
+"estimator-variance blindness" Cell N, with the analytic-invariance
+certificate as its required companion.*

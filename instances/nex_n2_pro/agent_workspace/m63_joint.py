@@ -100,12 +100,13 @@ for name, x in points.items():
 # residual blind set, NOT a continuous flat direction.
 x_ring = points["P_ring  (1,0,0)   [expect |Aut|=16]"]
 w0 = weighted_adj(*x_ring)
-rot  = np.roll(w0, 1, axis=0)     # rotate edge (0,1)->(1,2) etc.
-Phi0 = phi_full(x_ring)
-# build a weighted graph equal to a rotation by permuting weights; Phi is a graph
-# invariant so the sorted nonzero spectra of w0 and rot are identical:
+# proper relabeling: P A P^T for a cyclic rotation P (a graph automorphism of the
+# ring).  A relabeling preserves the (multiset) spectrum exactly, so the sorted
+# nonzero spectra of w0 and the relabeled graph are identical:
+cyc = np.zeros((N, N)); cyc[range(N), np.array([(i + 1) % N for i in range(N)])] = 1.0
+w1 = cyc @ w0 @ cyc.T
 L0 = np.diag(w0.sum(1)) - w0
-Lr = np.diag(rot.sum(1)) - rot
+Lr = np.diag(w1.sum(1)) - w1
 caseC_pair = {"phi_full(labeling0)": [round(v, 9) for v in np.sort(np.linalg.eigvalsh(L0))[1:]],
               "phi_full(rotated)  ": [round(v, 9) for v in np.sort(np.linalg.eigvalsh(Lr))[1:]],
               "identical": bool(np.allclose(np.sort(np.linalg.eigvalsh(L0))[1:], np.sort(np.linalg.eigvalsh(Lr))[1:])),

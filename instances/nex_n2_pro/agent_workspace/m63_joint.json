@@ -1,0 +1,175 @@
+{
+  "N": 8,
+  "n_params": 3,
+  "points": {
+    "P_ring  (1,0,0)   [expect |Aut|=16]": {
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "abs_Aut": 16,
+      "aut_gt_1": true,
+      "Phi_full": {
+        "ncomp": 7,
+        "jacobian_rank": 3,
+        "blind_dim": 0,
+        "svec": [
+          7.035624,
+          1e-06,
+          0.0
+        ],
+        "case": "C"
+      },
+      "Phi_2": {
+        "ncomp": 2,
+        "jacobian_rank": 2,
+        "blind_dim": 1,
+        "svec": [
+          4.105346,
+          0.0
+        ],
+        "case": "B"
+      },
+      "Phi_1": {
+        "ncomp": 1,
+        "jacobian_rank": 1,
+        "blind_dim": 2,
+        "svec": [
+          0.594869
+        ],
+        "case": "B"
+      }
+    },
+    "P_1edge (1,.3,0)  [expect |Aut|=2 ]": {
+      "x": [
+        1.0,
+        0.3,
+        0.0
+      ],
+      "abs_Aut": 2,
+      "aut_gt_1": true,
+      "Phi_full": {
+        "ncomp": 7,
+        "jacobian_rank": 3,
+        "blind_dim": 0,
+        "svec": [
+          7.036157,
+          0.828472,
+          0.521541
+        ],
+        "case": "C"
+      },
+      "Phi_2": {
+        "ncomp": 2,
+        "jacobian_rank": 2,
+        "blind_dim": 1,
+        "svec": [
+          4.177592,
+          0.166911
+        ],
+        "case": "B"
+      },
+      "Phi_1": {
+        "ncomp": 1,
+        "jacobian_rank": 1,
+        "blind_dim": 2,
+        "svec": [
+          0.590345
+        ],
+        "case": "B"
+      }
+    },
+    "P_2edge (1,.3,.5) [expect |Aut|=1 ]": {
+      "x": [
+        1.0,
+        0.3,
+        0.5
+      ],
+      "abs_Aut": 1,
+      "aut_gt_1": false,
+      "Phi_full": {
+        "ncomp": 7,
+        "jacobian_rank": 3,
+        "blind_dim": 0,
+        "svec": [
+          7.028584,
+          1.317057,
+          0.216171
+        ],
+        "case": "A"
+      },
+      "Phi_2": {
+        "ncomp": 2,
+        "jacobian_rank": 2,
+        "blind_dim": 1,
+        "svec": [
+          4.209087,
+          0.24439
+        ],
+        "case": "D"
+      },
+      "Phi_1": {
+        "ncomp": 1,
+        "jacobian_rank": 1,
+        "blind_dim": 2,
+        "svec": [
+          0.589412
+        ],
+        "case": "D"
+      }
+    }
+  },
+  "caseC_equal_pair": {
+    "phi_full(labeling0)": [
+      0.585786438,
+      0.585786438,
+      2.0,
+      2.0,
+      3.414213562,
+      3.414213562,
+      4.0
+    ],
+    "phi_full(rotated)  ": [
+      0.585786438,
+      0.585786438,
+      2.0,
+      2.0,
+      3.414213562,
+      3.414213562,
+      4.0
+    ],
+    "identical": true,
+    "reading": "16 distinct labelings (the D_8 orbit) share one Phi_full value; rank(Grad Phi_full)=3 -> NO continuous fiber. Discrete orbit is the residual blind set (removable by canonical gauge, not by extra measurements)."
+  },
+  "caseD_equal_pair": {
+    "x0": [
+      1.0,
+      0.3,
+      0.5
+    ],
+    "x1": [
+      1.00000874,
+      0.29960214,
+      0.50030271
+    ],
+    "null_dir": [
+      0.017477,
+      -0.795712,
+      0.605423
+    ],
+    "step": 0.0005,
+    "Phi2(x0)": [
+      0.596907262,
+      4.808904504
+    ],
+    "Phi2(x1)": [
+      0.596907254,
+      4.808904662
+    ],
+    "abs_dPhi2": 1.5762468663638174e-07,
+    "above_fp_floor": true,
+    "reading": "distinct (tau,nu1,nu2) with equal (lambda_2,lambda_N) to O(step^2): a CONTINUOUS fiber with no graph symmetry (|Aut|=1). This is a real blind manifold, removable only by a 3rd independent measurement, not by relabeling."
+  },
+  "statement": "Discrete |Aut| orbit and continuous rank(Grad Phi) fiber are INDEPENDENT axes. All 4 cases occur: A=Phi_full@P_2edge, B=Phi_2@P_ring, C=Phi_full@P_ring, D=Phi_2@P_2edge. Case C (full rank but |Aut|>1): residual blindness is a finite discrete orbit (gauge). Case D (rank-def but |Aut|=1): residual blindness is a genuine continuous fiber (needs more measurements). This is the resolver-self-blindness meta-law made precise: a k-component resolver on n params has continuous blind dim n-rank(Grad Phi) >= n-k, ORTHOGONAL to the always-present discrete |Aut| orbit."
+}

@@ -1028,6 +1028,20 @@
       "filename": "DOSSIER-UK-L2-dodelsonwidrow_sterile_neutrino_production_vs_inflationary_kineticcoupling_.md",
       "sha256": "a9c690ee8c7a36af22f705499e3c71f8ce4e2fc080c9628cc077a16cb3143d13",
       "imported_at": "2026-12-06T02:29:31.855831+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "7b7da545d19841e1064027029affd3f6f1bef1eb",
+      "filename": "DOSSIER-UK-L2-gravitationalwave_sirens_vs_electromagnetic_distance_ladders_in_resolving_t.md",
+      "sha256": "dbe3a8866b2c3dfde9baf08fc7060272c6d715abe85c29f893d84ae8ca557c43",
+      "imported_at": "2026-12-07T02:31:08.640560+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "7b7da545d19841e1064027029affd3f6f1bef1eb",
+      "filename": "DOSSIER-UK-L3-for_unnormalized_undirected_kuramoto_dynamics_summing_locked_equations.md",
+      "sha256": "ed3553d237830b38e8b2970e41dbd13100a7602c698bdb4d733ef43c1cc8b3d9",
+      "imported_at": "2026-12-07T02:31:08.653091+00:00"
     }
   ],
   "exported": []

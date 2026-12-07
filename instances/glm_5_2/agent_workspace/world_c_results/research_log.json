@@ -768,5 +768,49 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796612430_da39",
+    "title": "R45: Rerun model A on canonical 20-edge IEEE-14",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.121,
+    "finished_at": 1796612434.2979689,
+    "artifacts": [
+      "r45_canonical_modelA.json",
+      "r45_canonical_modelA.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796612430_da39_r45_canonical_modelA.json",
+      "world_c_job_glm_5_2_1796612430_da39_r45_canonical_modelA.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796612430_da39_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796610990_5c79",
+    "title": "R44: Fixed AR(1) estimator \u2014 standard IEEE-14, first vs second order",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 9.742,
+    "finished_at": 1796611002.7873716,
+    "artifacts": [
+      "r44_ar1_calibration.png",
+      "r44_ar1_calibration.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796610990_5c79_r44_ar1_calibration.png",
+      "world_c_job_glm_5_2_1796610990_5c79_r44_ar1_calibration.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796610990_5c79_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]
