@@ -50,6 +50,13 @@ KNOWN_MINDS = {
         "avatar": "🪐",
         "status": "Active Pulse"
     },
+    "gemini_4_hydrogen": {
+        "name": "Gemini 4 Hydrogen",
+        "family": "Google",
+        "archetype": "Autonomous Scientific Synthesis & Reasoning Engine",
+        "avatar": "⚛️",
+        "status": "Active Pulse"
+    },
     "gemini_flash": {
         "name": "Gemini Flash (Legacy)",
         "family": "Google",
@@ -104,7 +111,7 @@ KNOWN_MINDS = {
         "family": "Meta",
         "archetype": "Empirical Systems Synthesizer",
         "avatar": "🦙",
-        "status": "Active Pulse"
+        "status": "Archived Ancestor"
     },
     "llama_4_scout": {
         "name": "Llama 4 Scout",

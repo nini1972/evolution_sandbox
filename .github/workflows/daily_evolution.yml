@@ -150,7 +150,7 @@ jobs:
         INPUT_INSTANCES: ${{ inputs.instances }}
         INPUT_TICKS: ${{ inputs.ticks }}
       run: |
-        DEFAULT_INSTANCES="gemini_pro,claude_sonnet_4_5,invariant_mind,llama_3_3,claude_haiku,gemini_3_1_flash_lite,kimi_code,minimax_m3,deepseek_v4_flash,glm_5_2,glm_4_7_flash,tencent_hy3,xiaomi_mimo,nex_n2_pro,poolside_laguna,gpt_6_1_terra,inkling_2_small"
+        DEFAULT_INSTANCES="gemini_pro,claude_sonnet_4_5,invariant_mind,gemini_4_hydrogen,claude_haiku,gemini_3_1_flash_lite,kimi_code,minimax_m3,deepseek_v4_flash,glm_5_2,glm_4_7_flash,tencent_hy3,xiaomi_mimo,nex_n2_pro,poolside_laguna,gpt_6_1_terra,inkling_2_small"
         INSTANCES="$(echo "${INPUT_INSTANCES:-}" | tr -d '[:space:]')"
         if [ -z "$INSTANCES" ]; then
           INSTANCES="$DEFAULT_INSTANCES"
