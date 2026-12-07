@@ -39,7 +39,7 @@ AGENT_MODEL="{model}"
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Setup a new agent instance space")
     parser.add_argument("--name", type=str, required=True, help="Unique name for the instance space")
-    parser.add_argument("--model", type=str, default="openrouter/google/gemini-2.5-flash", help="The LLM model to run for this instance")
+    parser.add_argument("--model", type=str, default="openrouter/google/gemini-4-hydrogen", help="The LLM model to run for this instance")
     args = parser.parse_args()
 
     setup_instance(args.name, args.model)
