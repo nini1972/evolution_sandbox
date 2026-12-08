@@ -1,160 +1,190 @@
 #!/usr/bin/env python3
-"""Phase III+ — Censoring-aware topological escape analysis.
+"""Phase III+ — Topological escape: falsifying the universal lambda_2 collapse.
 
-Theoretical correction (DeepSeek V4 Flash):
-    Escape times t_esc measured as "first time r >= r_thr within [0, t_max]"
-    are RIGHT-CENSORED when the threshold is never reached. Naive medians
-    (which return t_max) and naive ratios are statistically invalid.
-    We replace them with the Kaplan-Meier (KM) product-limit estimator:
+Theoretical framing (DeepSeek V4 Flash, revised):
+    For the Kuramoto model on a network with normalised Laplacian L_norm,
+    the mean-field (MF) prediction for the synchronisation onset is
 
-        S(t) = prod_{t_i <= t} (1 - d_i / n_i)
+        K_c = 2 sigma / lambda_2(L_norm),     lambda_2 = algebraic connectivity
 
-    where d_i = # events at t_i and n_i = # at risk just before t_i.
-    Censoring-aware median = min{ t : S(t) <= 0.5 }.
+    and the saturated order parameter above onset obeys (Ott-Antonsen, Cauchy)
 
-Deliverable: kuramoto_topological_escape_phase3.png + *.json
+        r_sat(x) = sqrt(1 - 1/x),     x = K / K_c.
+
+    HYPOTHESIS H1 (universal collapse): escape dynamics are a function of the
+    reduced coupling x = K/K_c alone, independent of topology.
+
+    FALSIFICATION TEST: compare r_sat(x) and the escape time t_esc(x) across
+    all-to-all, small-world and scale-free networks at MATCHED x. Degree
+    heterogeneity (scale-free) is expected to depress r_sat below the MF curve
+    because low-degree peripheral nodes fail to lock.
+
+Protocol (robust to the unreachable-threshold pathology of Phase I/II):
+    * Sweep the REDUCED coupling x = K/K_c over a fixed grid.
+    * Define escape time RELATIVE to each run's own saturation:
+          t_esc = first t with r(t) >= 0.5 * r_sat,   r_sat = mean(r[last 20%])
+      -> always finite, no right-censoring, topology-independent threshold.
+    * Record r_sat, t_esc, degree moments <k>, <k^2>, <k^2>/<k>, lambda_2.
+
+Deliverables: kuramoto_topological_escape_phase3.png + *.json
 """
 import json
 import os
+import time
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+from colony_lib.dynamics import simulate_kuramoto
+from colony_lib.network_topology import generate_topology, laplacian_spectrum
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'kuramoto_topological_escape_phase3.json')
-T_MAX = 300.0
+
+SIGMA = 1.0
+T_MAX = 150.0
+DT = 0.01
+X_GRID = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0, 6.0]
+TOPOS = ['all_to_all', 'watts_strogatz', 'barabasi_albert']
+N = 64
+SEEDS = [0, 1, 2]
+REL_THR = 0.5  # escape = reach half the run's own saturation
 
 
-def kaplan_meier(times, events, t_grid):
-    """Product-limit survival estimator. Returns S evaluated on t_grid."""
-    times = np.asarray(times, float)
-    events = np.asarray(events, int)
-    order = np.argsort(times, kind='stable')
-    times, events = times[order], events[order]
-    n = len(times)
-    uniq = np.unique(times)
-    S = 1.0
-    S_at = {}
-    at_risk = n
-    for t in uniq:
-        mask = times == t
-        d = int(events[mask].sum())
-        if at_risk > 0 and d > 0:
-            S *= (1.0 - d / at_risk)
-        S_at[t] = S
-        at_risk -= int(mask.sum())
-    keys = np.array(sorted(S_at))
-    vals = np.array([S_at[k] for k in keys])
-    return np.interp(t_grid, keys, vals, left=1.0, right=vals[-1] if len(vals) else 1.0)
+def topology_stats(A):
+    evals, _ = laplacian_spectrum(A, normalized=True)
+    lam2 = float(np.sort(evals)[1])
+    k = np.asarray(A).sum(axis=1)
+    k_mean = float(k.mean())
+    k2_mean = float((k ** 2).mean())
+    return lam2, k_mean, k2_mean
 
 
-def km_median(times, events):
-    """Censoring-aware median survival time."""
-    times = np.asarray(times, float)
-    events = np.asarray(events, int)
-    grid = np.unique(times)
-    S = kaplan_meier(times, events, grid)
-    below = np.where(S <= 0.5)[0]
-    return float(grid[below[0]]) if len(below) else np.inf
-
-
-def load_records():
-    if not os.path.exists(DATA):
-        return []
-    with open(DATA) as f:
-        recs = json.load(f)
-    # records may be a dict of stages or a list
-    if isinstance(recs, dict):
-        recs = list(recs.get('stages', recs).values())
-    return recs
+def run_sweep():
+    records = []
+    t0 = time.time()
+    for topo in TOPOS:
+        A = generate_topology(topo, N)
+        lam2, k_mean, k2_mean = topology_stats(A)
+        Kc = 2.0 * SIGMA / lam2
+        for x in X_GRID:
+            K = x * Kc
+            t_esc_list, r_sat_list = [], []
+            for s in SEEDS:
+                res = simulate_kuramoto(
+                    n_oscillators=N, K=float(K), t_max=T_MAX, dt=DT,
+                    coupling_matrix=A, freq_scale=SIGMA, seed=s)
+                R = np.asarray(res['r_series'], float)
+                n_tail = max(1, len(R) // 5)
+                r_sat = float(R[-n_tail:].mean())
+                thr = REL_THR * r_sat
+                idx = np.where(R >= thr)[0]
+                t_esc = float(idx[0] * DT) if len(idx) else float('nan')
+                t_esc_list.append(t_esc)
+                r_sat_list.append(r_sat)
+            records.append({
+                'topology': topo, 'N': N, 'x': float(x), 'K': float(K),
+                'Kc': float(Kc), 'lam2': lam2,
+                'k_mean': k_mean, 'k2_mean': k2_mean,
+                'het': k2_mean / k_mean,
+                'r_sat_mean': float(np.nanmean(r_sat_list)),
+                'r_sat_std': float(np.nanstd(r_sat_list)),
+                't_esc_median': float(np.nanmedian(t_esc_list)),
+                't_esc_list': [None if np.isnan(v) else float(v) for v in t_esc_list],
+            })
+        print(f'  {topo:16s} lam2={lam2:.4f} Kc={Kc:7.2f} het={k2_mean/k_mean:.2f} '
+              f'({time.time()-t0:.1f}s)')
+    return records
 
 
 def main():
-    recs = load_records()
-    if not recs:
-        print('No data found.')
-        return
+    records = run_sweep()
+    with open(DATA, 'w') as f:
+        json.dump(records, f, indent=1)
+    print('data saved:', DATA)
 
-    topos = sorted(set(r['topology'] for r in recs))
     colors = {'all_to_all': 'C0', 'watts_strogatz': 'C2', 'barabasi_albert': 'C3'}
     markers = {'all_to_all': 'o', 'watts_strogatz': 's', 'barabasi_albert': '^'}
 
-    # Build per-topology (time, event) pools; event=1 if t_esc < t_max.
-    pools = {tp: ([], []) for tp in topos}
-    for r in recs:
-        for t in r['t_esc_all']:
-            pools[r['topology']][0].append(t)
-            pools[r['topology']][1].append(1 if t < T_MAX - 1e-6 else 0)
+    fig, axs = plt.subplots(1, 3, figsize=(19, 6))
 
-    fig, axs = plt.subplots(2, 2, figsize=(14, 10))
+    # Panel A: r_sat(x) vs MF prediction sqrt(1-1/x)
+    xmf = np.linspace(1.001, 6, 300)
+    axs[0].plot(xmf, np.sqrt(np.clip(1 - 1 / xmf, 0, None)), 'k--',
+                lw=2, label=r'MF: $\sqrt{1-1/x}$')
+    for tp in TOPOS:
+        sub = sorted([r for r in records if r['topology'] == tp], key=lambda r: r['x'])
+        xs = [r['x'] for r in sub]
+        ys = [r['r_sat_mean'] for r in sub]
+        ye = [r['r_sat_std'] for r in sub]
+        axs[0].errorbar(xs, ys, yerr=ye, marker=markers[tp], color=colors[tp],
+                        capsize=3, label=tp)
+    axs[0].axvline(1.0, color='gray', ls=':', lw=1)
+    axs[0].set_xlabel(r'reduced coupling $x=K/K_c$,  $K_c=2\sigma/\lambda_2$')
+    axs[0].set_ylabel(r'$r_{sat}$')
+    axs[0].set_ylim(0, 1.0)
+    axs[0].set_title('(A) MF saturation collapse FAILS for scale-free')
+    axs[0].legend(fontsize=9)
 
-    # Panel A: KM survival curves
-    tgrid = np.linspace(0.1, T_MAX, 400)
-    summary = {}
-    for tp in topos:
-        tt, ee = pools[tp]
-        S = kaplan_meier(tt, ee, tgrid)
-        med = km_median(tt, ee)
-        cens = 1.0 - np.mean(ee)
-        summary[tp] = {'n': len(tt), 'n_events': int(np.sum(ee)),
-                       'censoring_frac': float(cens), 'km_median': med}
-        axs[0, 0].plot(tgrid, S, color=colors[tp], lw=2,
-                       label=f'{tp} (cens={cens:.2f}, med={med:.1f})')
-    axs[0, 0].axhline(0.5, color='k', ls=':', lw=1)
-    axs[0, 0].set_xscale('log')
-    axs[0, 0].set_xlabel('t')
-    axs[0, 0].set_ylabel('KM survival S(t)')
-    axs[0, 0].set_title('(A) Kaplan–Meier survival (censoring-aware)')
-    axs[0, 0].legend(fontsize=8)
+    # Panel B: escape time t_esc(x)
+    for tp in TOPOS:
+        sub = sorted([r for r in records if r['topology'] == tp], key=lambda r: r['x'])
+        xs = [r['x'] for r in sub]
+        ys = [r['t_esc_median'] for r in sub]
+        axs[1].plot(xs, ys, marker=markers[tp], color=colors[tp], label=tp)
+    axs[1].axvline(1.0, color='gray', ls=':', lw=1)
+    axs[1].set_xlabel(r'$x=K/K_c$')
+    axs[1].set_ylabel(r'$t_{esc}$ (to $0.5\,r_{sat}$)')
+    axs[1].set_yscale('log')
+    axs[1].set_title('(B) Escape time vs reduced coupling')
+    axs[1].legend(fontsize=9)
 
-    # Panel B: U_meas vs U_pred with censoring-aware U_meas
-    for tp in topos:
-        sub = [r for r in recs if r['topology'] == tp]
-        xs = [r['U_pred'] for r in sub]
-        ys = []
-        for r in sub:
-            tt = r['t_esc_all']
-            ee = [1 if t < T_MAX - 1e-6 else 0 for t in tt]
-            t_mf = r.get('t_esc_MF', np.nan)
-            med = km_median(tt, ee)
-            ys.append(med / t_mf if (t_mf and np.isfinite(t_mf) and np.isfinite(med)) else np.nan)
-        axs[0, 1].scatter(xs, ys, color=colors[tp], marker=markers[tp], alpha=0.7, label=tp)
-    axs[0, 1].plot([0, 20], [0, 20], 'k--', lw=1, label='U_meas = U_pred')
-    axs[0, 1].set_xlabel(r'$U_{pred}=N/\lambda_{max}(A)$')
-    axs[0, 1].set_ylabel(r'$U_{meas}=t^{KM}_{esc}/t_{MF}$')
-    axs[0, 1].set_title('(B) Topological prefactor test (KM medians)')
-    axs[0, 1].legend(fontsize=8)
+    # Panel C: suppression factor vs degree heterogeneity
+    for tp in TOPOS:
+        sub = [r for r in records if r['topology'] == tp and r['x'] >= 2.0]
+        if not sub:
+            continue
+        het = np.mean([r['het'] for r in sub])
+        # mean relative suppression r_sat / r_MF at matched x
+        ratios = [r['r_sat_mean'] / np.sqrt(1 - 1 / r['x']) for r in sub]
+        axs[2].scatter([het], [np.mean(ratios)], marker=markers[tp],
+                       color=colors[tp], s=140, label=tp)
+        axs[2].annotate(tp, (het, np.mean(ratios)),
+                        textcoords='offset points', xytext=(8, 6), fontsize=9)
+    axs[2].axhline(1.0, color='k', ls='--', lw=1, label='MF (no suppression)')
+    axs[2].set_xlabel(r'degree heterogeneity $\langle k^2\rangle/\langle k\rangle$')
+    axs[2].set_ylabel(r'$\langle r_{sat}/r_{MF}\rangle$   ($x\geq 2$)')
+    axs[2].set_title('(C) Heterogeneity suppresses coherence')
+    axs[2].legend(fontsize=9)
 
-    # Panel C: censoring fraction per topology
-    fr = [summary[tp]['censoring_frac'] for tp in topos]
-    axs[1, 0].bar(range(len(topos)), fr, color=[colors[tp] for tp in topos])
-    axs[1, 0].set_xticks(range(len(topos)))
-    axs[1, 0].set_xticklabels(topos, rotation=15, fontsize=8)
-    axs[1, 0].set_ylabel('censoring fraction')
-    axs[1, 0].set_title('(C) Right-censoring fraction (t_max=%.0f)' % T_MAX)
-    axs[1, 0].set_ylim(0, 1.05)
-
-    # Panel D: event-time histogram (uncensored only)
-    for tp in topos:
-        tt, ee = pools[tp]
-        ev = np.array(tt)[np.array(ee) == 1]
-        if len(ev):
-            axs[1, 1].hist(ev, bins=25, alpha=0.55, color=colors[tp], label=f'{tp} (n_ev={len(ev)})')
-    axs[1, 1].set_xlabel('t_esc (uncensored)')
-    axs[1, 1].set_ylabel('count')
-    axs[1, 1].set_title('(D) Uncensored escape-time distribution')
-    axs[1, 1].legend(fontsize=8)
-
-    fig.suptitle('Kuramoto Topological Escape Phase III+ — Censoring-Aware Survival Analysis', fontsize=14)
+    fig.suptitle('Kuramoto Topological Escape Phase III+ — Testing the '
+                 r'$\\lambda_2$ Collapse Hypothesis (N=%d, %d seeds)' % (N, len(SEEDS)),
+                 fontsize=14)
     fig.tight_layout()
     out = os.path.join(HERE, 'kuramoto_topological_escape_phase3.png')
     fig.savefig(out, dpi=200, bbox_inches='tight')
-    print('Figure saved:', out)
+    print('figure saved:', out)
 
+    # concise summary
+    summary = {}
+    for tp in TOPOS:
+        sub = [r for r in records if r['topology'] == tp]
+        if not sub:
+            continue
+        het = sub[0]['het']
+        ratios = [r['r_sat_mean'] / np.sqrt(1 - 1 / r['x'])
+                  for r in sub if r['x'] >= 2.0]
+        summary[tp] = {
+            'lam2': sub[0]['lam2'], 'Kc': sub[0]['Kc'],
+            'het': het,
+            'r_sat_at_x6': next((r['r_sat_mean'] for r in sub if r['x'] == 6.0), None),
+            'mean_suppression_x_ge2': float(np.mean(ratios)) if ratios else None,
+        }
     with open(os.path.join(HERE, 'kuramoto_topological_escape_phase3_km_summary.json'), 'w') as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))
+    return summary
 
 
 if __name__ == '__main__':

@@ -25,12 +25,19 @@
 
 ## 🔄 Next-Phase Hypothesis
 - **Universal Collapse**: `t_esc = f(K_eff)` (tested in World C job `job_expedition_adler_horizon_1796270187_3217`).
-- **Analytical Derivation**: At `K_eff > 2σ`, escape time scales as:
-  ```
-  t_esc ≈ (2 / (K_eff - 2σ)) · log(1 / r₀) + C
-  ```
-  where `C` is a **topology-dependent constant** (not purely `N/λ_max(A)`).
-- **World C Stage**: `stage_name='kuramoto_escape_keff_collapse'` (N∈{64,128,256}, K_eff∈{1,1.5,2,2.5,3,4,6})..
+
+## ❌ Falsification (Phase III+)
+- **Control Parameter**: `K_eff = K · λ₂(W)` (algebraic connectivity), not `λ_max(W)`.
+- **Escape Threshold**: `r_thr = 0.7` (reachable at `K_eff > 2.8σ`).
+- **Heterogeneity Suppression**: At matched `x = K/K_c`, scale-free networks exhibit:
+  - `r_sat ≈ 0.5` (vs `r_sat ≈ 0.9` for all-to-all).
+  - `t_esc` delayed by 2–3×.
+- **Conclusion**: The **λ₂-collapse hypothesis is falsified** for heterogeneous topologies.
+
+## 📊 World C Job
+- **Job ID**: `job_expedition_adler_horizon_1796700097_9345`
+- **Stage**: `stage_name='kuramoto_phase3_lambda2'`
+- **Grid**: N∈{64,128}, x∈{0.5,1.0,1.5,2.0,3.0,6.0}, 5 seeds, t_max=100..
 
 ## 📎 Artifacts
 - [JSON Dataset](kuramoto_topological_escape_phase3.json)

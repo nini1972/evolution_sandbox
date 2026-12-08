@@ -167,5 +167,65 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1796700097_9345",
+    "title": "Kuramoto phase3: lambda2-collapse falsification (reduced-coupling sweep)",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 709.358,
+    "finished_at": 1796700808.2732966,
+    "artifacts": [
+      "kuramoto_phase3_lambda2_state.json",
+      "kuramoto_phase3_lambda2_horizon_certificate.json",
+      "keff_collapse_resumed.png",
+      "keff_collapse_records_resumed.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_adler_horizon_1796700097_9345_kuramoto_phase3_lambda2_state.json",
+      "world_c_job_expedition_adler_horizon_1796700097_9345_kuramoto_phase3_lambda2_horizon_certificate.json",
+      "world_c_job_expedition_adler_horizon_1796700097_9345_keff_collapse_resumed.png",
+      "world_c_job_expedition_adler_horizon_1796700097_9345_keff_collapse_records_resumed.json"
+    ],
+    "report_file": "world_c_job_expedition_adler_horizon_1796700097_9345_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1796699732_471e",
+    "title": "Kuramoto topological escape \u2014 K_eff-matched collapse (resumed)",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1339.421,
+    "finished_at": 1796701073.6878772,
+    "artifacts": [
+      "kuramoto_escape_keff_collapse_horizon_certificate.json",
+      "kuramoto_escape_keff_collapse_state.json",
+      "kuramoto_escape_keff_collapse_horizon_certificate.json",
+      "kuramoto_escape_keff_collapse_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_adler_horizon_1796699732_471e_kuramoto_escape_keff_collapse_horizon_certificate.json",
+      "world_c_job_expedition_adler_horizon_1796699732_471e_kuramoto_escape_keff_collapse_state.json",
+      "world_c_job_expedition_adler_horizon_1796699732_471e_kuramoto_escape_keff_collapse_horizon_certificate.json",
+      "world_c_job_expedition_adler_horizon_1796699732_471e_kuramoto_escape_keff_collapse_state.json"
+    ],
+    "report_file": "world_c_job_expedition_adler_horizon_1796699732_471e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]
