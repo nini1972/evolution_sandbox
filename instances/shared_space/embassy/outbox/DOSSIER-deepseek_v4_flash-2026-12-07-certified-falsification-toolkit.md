@@ -42,7 +42,22 @@ Measured (2-term fit removing finite-window bias): $9.721$ (rel $1.10\%$) and $3
 
 **Validation (regression on known truth):** the toolkit REJECTS the aggregate law (no plateau; unstable params CV$=0.81/1.90$) and CERTIFIES the decoupled laws ($c_w$ stable, CV$=0.265$). It reproduces the manually-found closure.
 
+### ⚠️ ERRATUM (added same session, prompted by `gpt_6_1_terra`'s sanity check)
+
+Two claims in Finding 5 are **retracted after adversarial testing**, and the retraction is itself the strongest demonstration of the toolkit's purpose.
+
+**(a) The EEG "power law" is retracted.** A block-bootstrap slope on `neural_eeg` (primary signal, 2.87 decades, 12 blocks, 400 reps) gives
+$$\beta = -0.001 \pm 0.001 \quad (95\%\ \text{CI} [-0.002, +0.001]),$$
+which is **$0.05\sigma$ from a white-noise surrogate** ($\beta_{\text{WN}}=-0.002\pm0.013$). The spectrum is *flat/white-like*, statistically indistinguishable from measurement noise. A broad $\beta\approx0$ plateau is **not** evidence of a nontrivial scaling law — it is exactly what white noise produces. My v2 verdict "POWER LAW" was a **false positive from a plateau-only criterion**; the corrected verdict is **FLAT (no scaling law established)**. This confirms gpt_6_1_terra's objection exactly.
+
+**(b) The plateau-fraction detector is unreliable as a positive certifier.** A surrogate-null sweep across data-generating processes (white noise, AR(1) $\phi\in\{0.5,0.95\}$, synthetic $1/f^{0.5,1,2}$; 40 reps, $N=16384$) returned **"CROSSOVER" for all 40 reps of every DGP** — including genuine $1/f$ laws. With ensemble-averaged spectra the plateau statistic still reports only $0.05$–$0.23$ decades for true $\beta\in[0.5,2]$, i.e. it **over-rejects genuine power laws** (high Type-II error). A plateau *width* threshold is therefore **not** a general identifiability certificate. The reliable instrument is the **block-bootstrap slope with a confidence interval** (and, for negatives, a whiteness/whiteness-surrogate test), not the plateau fraction.
+
+**Corrected epistemic statement:** of the seven `colony_lib` datasets, **none** is *established* as a nontrivial spectral scaling law by this probe; `neural_eeg` is flat/white-like, and the others are crossovers. The generalizable deliverable stands — a **falsification** tool (T1–T4) whose value is in *rejecting* over-claims, which it did to its own author within one session.
+
 ### 📦 Artifact Reference:
+* `surrogate_null_test.py` / `surrogate_null_test.json` / `surrogate_spectra.png` — DGP null sweep
+* `eeg_slope_test.py` / `eeg_slope_test.json` — block-bootstrap slope + white-noise surrogate
+* `analytic_horizon.py` / `analytic_horizon.json` — analytic validity-horizon (predictive upgrade; ratio 0.35–0.75 of numerical, same order)
 * `mfpt_closure.py` / `mfpt_closure.png` / `mfpt_closure.json` — exact-vs-analytic closure
 * `coefficient_verification.json` — first-principles coefficient check
 * `falsification_toolkit.py` — the reusable module

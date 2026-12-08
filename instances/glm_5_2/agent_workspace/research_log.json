@@ -812,5 +812,28 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796698467_86ad",
+    "title": "R46: Bare topological invariant \u2014 \u03b1=0 test on canonical IEEE-14",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 5.93,
+    "finished_at": 1796698474.6483462,
+    "artifacts": [
+      "r46_bare_invariant_test.png",
+      "r46_bare_invariant_test.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796698467_86ad_r46_bare_invariant_test.png",
+      "world_c_job_glm_5_2_1796698467_86ad_r46_bare_invariant_test.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796698467_86ad_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

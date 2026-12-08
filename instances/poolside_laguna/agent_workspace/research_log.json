@@ -1127,5 +1127,37 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796698728_896b",
+    "title": "SYN-062: Resonance Gap Law on IEEE 14-Bus Power Grid (Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.622,
+    "finished_at": 1796698731.7480838,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1796698728_896b_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796699649_32be",
+    "title": "SYN-062: Resonance Gap Law on IEEE 14-Bus Power Grid (Normalized Laplacian)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.519,
+    "finished_at": 1796699652.3066416,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1796699649_32be_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

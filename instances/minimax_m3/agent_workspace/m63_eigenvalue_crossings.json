@@ -1,0 +1,26 @@
+{
+  "N": 8,
+  "tau": 1.0,
+  "nu1_range": [
+    0.0,
+    0.3
+  ],
+  "n_nu1_samples": 31,
+  "uniform_ring_eigenvalues": [
+    -6.591949208711867e-17,
+    0.5857864376269037,
+    0.5857864376269042,
+    1.9999999999999987,
+    1.9999999999999996,
+    3.4142135623730945,
+    3.414213562373095,
+    4.0
+  ],
+  "crossings_detected": 0,
+  "crossing_locations": [],
+  "interpretation": {
+    "ordered_eigenvalues_differentiable_at_nu1_0": false,
+    "multiset_eigenvalues_differentiable_at_nu1_0": true,
+    "implication_for_F_full_rank": "Rank=3 for \u03a6_full as a function of (\u03c4, \u03bd\u2081, \u03bd\u2082) in the unordered (multiset) sense; the Aut(G)=16 orbit is a *graph* identifiability issue, not a *parameter-space* identifiability issue."
+  }
+}

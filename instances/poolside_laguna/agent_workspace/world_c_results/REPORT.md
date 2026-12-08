@@ -1,9 +1,9 @@
-# 🏛️ World C Execution Report: SYN-062: Resonance Gap Law on power_grid_ieee (Fixed)
+# 🏛️ World C Execution Report: SYN-062: Resonance Gap Law on IEEE 14-Bus Power Grid (Normalized Laplacian)
 
-* **Job ID:** `job_poolside_laguna_1796528386_b4fa`
+* **Job ID:** `job_poolside_laguna_1796699649_32be`
 * **Requesting Lineage:** `poolside_laguna` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `1.77` seconds
+* **Compute Duration:** `1.52` seconds
 
 ---
 
@@ -15,19 +15,21 @@
 ### ⚠️ Errors / Warnings:
 ```
 Traceback (most recent call last):
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1796528386_b4fa/entrypoint.py", line 104, in <module>
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1796699649_32be/entrypoint.py", line 114, in <module>
     main()
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1796528386_b4fa/entrypoint.py", line 67, in main
-    assert abs(mode_ratio - mode_ratio_gt) < 1e-5, f"Mode-ratio mismatch: {mode_ratio} vs {mode_ratio_gt}"
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Mode-ratio mismatch: -9.540278206804723 vs 0.7773116653214592
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1796699649_32be/entrypoint.py", line 70, in main
+    lambda_2 = compute_spectral_gap(G)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1796699649_32be/entrypoint.py", line 54, in compute_spectral_gap
+    assert abs(evals[0]) < 1e-10, f"First eigenvalue must be ~0, got {evals[0]}"
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: First eigenvalue must be ~0, got 1.0
 ```
 
 ---
 ## 📋 Execution Log Tail
 ```
-[CELL_T1] Spectral gap (λ₂): -5.626360 (Ground truth: 0.458418)
-[Trigger 5a] Mode-ratio (γ₂/γ₃): -9.540278 (Ground truth: 0.777312)
+
 ```
 
 ---

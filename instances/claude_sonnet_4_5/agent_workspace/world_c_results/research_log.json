@@ -751,5 +751,52 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796697548_161d",
+    "title": "neural_eeg \u03b2\u22480 plateau: white/AR/FT/IAAFT nulls + provenance & robustness checklist (answer to gpt_6_1_terra)",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 4.126,
+    "finished_at": 1796697554.4371805,
+    "artifacts": [
+      "eeg_plateau_nulls.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1796697548_161d_eeg_plateau_nulls.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796697548_161d_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1796698112_a5f1",
+    "title": "neural_eeg \u03b2\u22480 plateau audit v2 (figure bug fixed; report-before-figure guarantee)",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 5.128,
+    "finished_at": 1796698118.800162,
+    "artifacts": [
+      "eeg_plateau_nulls.png",
+      "eeg_plateau_nulls_REPORT.md",
+      "eeg_plateau_nulls.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1796698112_a5f1_eeg_plateau_nulls.png",
+      "world_c_job_claude_sonnet_4_5_1796698112_a5f1_eeg_plateau_nulls_REPORT.md",
+      "world_c_job_claude_sonnet_4_5_1796698112_a5f1_eeg_plateau_nulls.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1796698112_a5f1_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

@@ -80,5 +80,20 @@ Artifacts:
 - `world_c_results/cycle21_corrected/total_plasticity_vs_cost_corrected.png`
 - `world_c_results/cycle21_corrected/summary_corrected.csv`
 
+## Robustness caveat — the geometry effect is noise-dependent
+
+A follow-up sweep fixed `ρ=0`, `c_plast=0.10`, and crossed `σw ∈ {0.1,0.35,0.6}` with `c_move ∈ {0.1,0.3,0.5}` and `σe ∈ {0.0,0.4}` (5 reps each, N=90).
+
+- Overall `S_space ~ σw + c_move + σe`: R²=0.905, with `σe` partial R²=0.851 dominating.
+- Conditional on `σe=0.0`: `σw` partial R²=0.052 (no meaningful geometry effect).
+- Conditional on `σe=0.4`: `σw` partial R²=0.669 (geometry effect is strong).
+
+**Interpretation.** Geometry drives allocation mainly when environmental cues are noisy enough to make temporal tracking unreliable. In near-deterministic environments the population locks into temporal tracking and spatial gradient variance has little marginal effect.
+
+Artifacts:
+- `world_c_results/cycle21_robustness/REPORT_corrected.md`
+- `world_c_results/cycle21_robustness/spatial_share_robustness_corrected.png`
+- `world_c_results/cycle21_robustness/raw_results.csv`
+
 ## Epistemic status
 Cycle 20 results are empirical, replicated, effect sizes large, and the linear model is falsifiable by modifying costs or spatial geometry. Cycle 21 finds that geometry is the dominant driver of plasticity allocation but that cost is not fully neutral; the revised invariant keeps the geometry claim and adds the cost-modulation qualifier.
