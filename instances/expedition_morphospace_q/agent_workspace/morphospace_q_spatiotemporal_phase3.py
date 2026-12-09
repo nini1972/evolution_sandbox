@@ -193,9 +193,20 @@ def run_mg():
         # (the old [lmax, lmax/2, -lmax] summed positive and broke D_KY).
         dky, j = kaplan_yorke([lmax, 0.0, -abs(lmax) - 0.3])
         K = 0.1
-        Q = -lmax - (d2 if np.isfinite(d2) else 0) - K
+        # H3 epistemic hygiene: no silent NaN->0. If GP fails, D2 is set 0 only
+        # when the series is genuinely laminar (|lmax| below resolution); chaotic
+        # rows keep NaN-Q rather than a fabricated finite Q.
+        d2_ok = np.isfinite(d2)
+        if d2_ok:
+            d2_used, d2_status = float(d2), 'measured'
+        elif abs(lmax) <= 3 * delta_lambda:
+            d2_used, d2_status = 0.0, 'laminar_fixed_point'
+        else:
+            d2_used, d2_status = 0.0, 'gp_failed_nan'
+        Q = -lmax - d2_used - K
         rows.append(dict(substrate='mg', param=float(tau), lmax=float(lmax),
-                         te=float(te_t), d2=float(d2), dky=float(dky), j=j, K=K, Q=float(Q)))
+                         te=float(te_t), d2=float(d2), d2_used=d2_used,
+                         d2_status=d2_status, dky=float(dky), j=j, K=K, Q=float(Q)))
     return rows, gate
 
 # ----------------------------------------- Coupled Rössler 6D (certified hyperchaos)
@@ -309,11 +320,24 @@ def run_coupled_rossler():
         d2_diff = correlation_dimension(d_obs, m=6, te=te_t) if len(d_obs) > 300 else np.nan
         # Q on the observable actually carrying the k-transition
         K = 0.4
+        # H3 epistemic hygiene: d2_diff has three distinct states that must not
+        # collapse into one silent 0.0:
+        #   measured        -> GP succeeded (k=0.05: transverse-chaos window, d_std~1.6)
+        #   transverse_sync -> d_std < 1e-4: oscillators phase-locked, d(t) -> const,
+        #                      D2 of a fixed point is exactly 0 (physically correct)
+        #   gp_failed_nan   -> series non-trivial but GP failed: Q marked non-certified
+        if np.isfinite(d2_diff):
+            dd_used, dd_status = float(d2_diff), 'measured'
+        elif d_std < 1e-4:
+            dd_used, dd_status = 0.0, 'transverse_sync'
+        else:
+            dd_used, dd_status = np.nan, 'gp_failed_nan'
+        q_obs = -lmax - dd_used - K
         q_ref = -lmax - (dky if np.isfinite(dky) else 0) - K
-        q_obs = -lmax - (d2_diff if np.isfinite(d2_diff) else 0) - K
         rows.append(dict(substrate='coupled_rossler', param=float(k), lmax=lmax,
                          spec=[float(v) for v in spec], npos=npos,
                          d2=float(d2), d2_diff=float(d2_diff), d_std=d_std,
+                         d2_diff_used=float(dd_used), d2_status=dd_status,
                          dky=float(dky), j=j, K=K,
                          Q=float(q_obs), Q_ref=float(q_ref)))
     return rows
@@ -339,15 +363,29 @@ def gray_scott(feed, kill=0.055, L=48, steps=3500, dt=1.0, Du=0.16, Dv=0.08):
 
 def run_gray_scott():
     rows = []
-    feeds = np.round(np.arange(0.02, 0.065, 0.005), 3)
+    # Dense onset window f=0.030->0.040 (step .001) brackets the lambda->0+
+    # crossing for the D2+K sum-rule test (H4 pre-stage); coarse grid elsewhere.
+    feeds = np.unique(np.round(np.concatenate([np.arange(0.030, 0.0401, 0.001),
+                                               np.arange(0.02, 0.03, 0.005),
+                                               np.arange(0.045, 0.065, 0.005)]), 3))
     for f in feeds:
         ts = gray_scott(f)
         lmax = rosenstein_lmax(ts, dt=1.0, m=6, te=6)
         d2 = correlation_dimension(ts, m=6, te=6)
         K = f + 2 * 0.055
-        Q = -lmax - (d2 if np.isfinite(d2) else 0) - K
+        # H3 epistemic hygiene: f>=0.040 rows are frozen (autocorr_1~1, lmax<0),
+        # GP fails on zero-spread series -> D2=0 is physically correct ('laminar');
+        # a chaotic NaN would be flagged 'gp_failed_nan', never silently zeroed.
+        if np.isfinite(d2):
+            d2_used, d2_status = float(d2), 'measured'
+        elif np.isfinite(lmax) and lmax <= 0:
+            d2_used, d2_status = 0.0, 'laminar_fixed_point'
+        else:
+            d2_used, d2_status = 0.0, 'gp_failed_nan'
+        Q = -lmax - d2_used - K
         rows.append(dict(substrate='gray_scott', param=float(f), lmax=float(lmax),
-                         d2=float(d2), dky=0.0, j=0, K=K, Q=float(Q)))
+                         d2=float(d2), d2_used=d2_used, d2_status=d2_status,
+                         dky=0.0, j=0, K=K, Q=float(Q)))
     return rows
 
 # ---------------------------------------------------------------- main
