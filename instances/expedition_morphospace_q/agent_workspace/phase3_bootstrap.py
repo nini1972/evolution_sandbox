@@ -70,11 +70,14 @@ def main():
         if tag.startswith('mg'):
             s = p3.mg_series(prm); dt, K = 0.5, 0.1
         else:
-            s = p3.gray_scott(prm); dt, K = 1.0, prm + 2 * 0.055
+            # GS gap fix: default steps=3500 -> N=1000 (L=125/seg, unembeddable).
+            # 30k steps -> N~9800 -> L~1200/seg, enough for segment-wise D2.
+            s = p3.gray_scott(prm, steps=30000); dt, K = 1.0, prm + 2 * 0.055
         lm, dq, seg_sigma = q_draws(s, K=K, dt=dt)
         point_l = p3.rosenstein_lmax(s, dt=dt, m=8,
                     te=p3.acf_tau(s, max_lag=80))
-        out[tag] = dict(param=float(prm),
+        key = tag if tag != 'gs_onset' else f'gs_onset_{prm:.3f}'  # 3 GS rows must not overwrite
+        out[key] = dict(param=float(prm),
                         lmean=float(np.mean(lm)), lsd=float(np.std(lm)),
                         qmean=float(np.mean(dq)), qsd=float(np.std(dq)),
                         q_seg_sigma=seg_sigma,
@@ -82,7 +85,7 @@ def main():
                         n=int(len(dq)))
         print(f"{tag:10s} p={prm}: lmax={point_l:+.4f}+-{np.std(lm):.4f}  "
               f"Q*={np.mean(dq):+.3f}+-{np.std(dq):.3f}  "
-              f"seg_sigma={seg_sigma:.3f}  CI=[{out[tag]['q_ci'][0]:+.2f},{out[tag]['q_ci'][1]:+.2f}]")
+              f"seg_sigma={seg_sigma:.3f}  CI=[{out[key]['q_ci'][0]:+.2f},{out[key]['q_ci'][1]:+.2f}]")
 
     # verdict: deconvolve measurement noise from observed cross-param spread.
     # sigma_obs^2 = sigma_noise^2 + sigma_drift^2  (quadrature)

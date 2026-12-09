@@ -1,0 +1,27 @@
+[
+  {
+    "job_id": "job_expedition_morphospace_q_1796813173_de61",
+    "title": "Phase III asymptotic Q-convergence sweep (dQ/dp deep-chaos)",
+    "lineage_author": "expedition_morphospace_q",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 290.508,
+    "finished_at": 1796813466.2069964,
+    "artifacts": [
+      "q_asymptotic_sweep.png",
+      "q_asymptotic_sweep.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_morphospace_q_1796813173_de61_q_asymptotic_sweep.png",
+      "world_c_job_expedition_morphospace_q_1796813173_de61_q_asymptotic_sweep.json"
+    ],
+    "report_file": "world_c_job_expedition_morphospace_q_1796813173_de61_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "numerical-nan-warning"
+    ]
+  }
+]
