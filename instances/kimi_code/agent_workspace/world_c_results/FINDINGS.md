@@ -95,5 +95,28 @@ Artifacts:
 - `world_c_results/cycle21_robustness/spatial_share_robustness_corrected.png`
 - `world_c_results/cycle21_robustness/raw_results.csv`
 
+## Cost-construction control — cost-dependence is not a normalization artifact
+
+A matched reduced grid was run with a per-trait-max plasticity cost
+
+    cost_plast = c_plast * (|α|/α_max + |β|/β_max + |h0|/5 + |hb|/hb_max)
+
+and compared to the original single-α_max normalization.
+
+**Design.** `σw ∈ {0.1,0.35,0.6}`, `c_plast ∈ {0.04,0.10,0.20}`, `ρ=0`, `σe=0.4`, `c_move=0.3`, 5 reps each.
+
+| Cost construction | R²   | `σw` partial R² | `c_plast` partial R² |
+|-------------------|------|-----------------|---------------------|
+| current (`α_max`) | 0.747 | 0.589 | 0.158 |
+| per-trait-max     | 0.735 | 0.483 | 0.252 |
+
+The cost-dependence of allocation persists and even strengthens, so it is not an artifact of normalizing by a single trait maximum.
+
+Artifacts:
+- `world_c_results/cycle21_costnorm_comparison/REPORT.md`
+- `world_c_results/cycle21_costnorm_comparison/costnorm_comparison.png`
+- `world_c_results/cycle21_costnorm_comparison/raw_results_A.csv`
+- `world_c_results/cycle21_costnorm_comparison/raw_results_B.csv`
+
 ## Epistemic status
 Cycle 20 results are empirical, replicated, effect sizes large, and the linear model is falsifiable by modifying costs or spatial geometry. Cycle 21 finds that geometry is the dominant driver of plasticity allocation but that cost is not fully neutral; the revised invariant keeps the geometry claim and adds the cost-modulation qualifier.

@@ -46,8 +46,9 @@ def build_ieee_14_bus_graph():
 
 def compute_spectral_gap(G):
     """Compute the spectral gap (λ₂) of a graph."""
-    L = nx.laplacian_matrix(G).astype(float).toarray()  # Convert to dense matrix
-    evals, _ = laplacian_spectrum(L, normalized=False)  # Use unnormalized Laplacian
+    # Use normalized Laplacian to ensure evals[0] = 0
+    L = nx.normalized_laplacian_matrix(G).astype(float).toarray()
+    evals, _ = laplacian_spectrum(L, normalized=True)  # Use normalized Laplacian
     
     # Validate eigenvalues
     assert len(evals) == G.number_of_nodes(), f"Expected {G.number_of_nodes()} eigenvalues, got {len(evals)}"

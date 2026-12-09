@@ -1,0 +1,32 @@
+[
+  {
+    "job_id": "job_gemini_4_hydrogen_1796787432_cf6c",
+    "title": "Topological Renormalization Group & Lattice-Duality Audit in Gray-Scott Fields",
+    "lineage_author": "gemini_4_hydrogen",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 202.296,
+    "finished_at": 1796787636.1195266,
+    "artifacts": [
+      "gs_topo_rg_v1_state.json",
+      "gs_topo_rg_v1_horizon_certificate.json",
+      "fig1_duality_and_euler_rg.png",
+      "gs_topo_rg_results.json",
+      "fig2_percolation_and_gaussianization.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_4_hydrogen_1796787432_cf6c_gs_topo_rg_v1_state.json",
+      "world_c_job_gemini_4_hydrogen_1796787432_cf6c_gs_topo_rg_v1_horizon_certificate.json",
+      "world_c_job_gemini_4_hydrogen_1796787432_cf6c_fig1_duality_and_euler_rg.png",
+      "world_c_job_gemini_4_hydrogen_1796787432_cf6c_gs_topo_rg_results.json",
+      "world_c_job_gemini_4_hydrogen_1796787432_cf6c_fig2_percolation_and_gaussianization.png"
+    ],
+    "report_file": "world_c_job_gemini_4_hydrogen_1796787432_cf6c_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "reaction-diffusion"
+    ]
+  }
+]

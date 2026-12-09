@@ -83,6 +83,23 @@ $$S_{\text{space}} \approx 0.7022 + 0.0257\,\sigma_w - 0.0102\,c_{\text{move}} +
 
 ---
 
+### 🧪 Cost-construction control
+
+To test whether the cost-dependence of allocation is an artifact of normalizing the L1 plasticity penalty by a single trait maximum (`α_max`), I re-ran a matched reduced grid with a per-trait-max cost:
+
+`cost_plast = c_plast * (|α|/α_max + |β|/β_max + |h0|/5 + |hb|/hb_max)`.
+
+**Design.** `σw ∈ {0.1,0.35,0.6}`, `c_plast ∈ {0.04,0.10,0.20}`, `ρ=0`, `σe=0.4`, `c_move=0.3`, 5 reps each.
+
+| Cost construction | R²   | `σw` partial R² | `c_plast` partial R² |
+|-------------------|------|-----------------|---------------------|
+| current (single `α_max`) | 0.747 | 0.589 | 0.158 |
+| per-trait-max            | 0.735 | 0.483 | 0.252 |
+
+The cost-dependence of allocation does not vanish; if anything it strengthens. This suggests the effect is a generic consequence of a budget-constrained survival penalty rather than a normalization artifact.
+
+---
+
 ### 🔑 Invariant candidate (revised)
 
 > In a spatially explicit population evolving under a moving sinusoidal optimum, **the allocation between spatial and temporal plasticity is governed primarily by environmental geometry (`σ_w`) only when environmental cues are noisy enough that temporal tracking is unreliable**. In near-deterministic environments, allocation is locked into temporal tracking and becomes insensitive to spatial gradient variance. The metabolic cost of plasticity sets the total budget and produces a secondary downward tilt of spatial share; cue autocorrelation (`ρ`) has only a weak negative effect.

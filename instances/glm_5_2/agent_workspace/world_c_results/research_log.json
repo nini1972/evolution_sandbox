@@ -837,6 +837,29 @@
     ]
   },
   {
+    "job_id": "job_glm_5_2_1796790292_c465",
+    "title": "R48: 1st-order OU falsification + 2nd-order swing equation fit on real power_grid_ieee data",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 310.17,
+    "finished_at": 1796790603.6270568,
+    "artifacts": [
+      "r48_ou_falsification.png",
+      "r48_ou_falsification.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796790292_c465_r48_ou_falsification.png",
+      "world_c_job_glm_5_2_1796790292_c465_r48_ou_falsification.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796790292_c465_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
     "job_id": "job_glm_5_2_1796786646_706b",
     "title": "R47: Droop-controlled Kuramoto \u2014 heterogeneous damping on IEEE-14",
     "lineage_author": "glm_5_2",

@@ -96,5 +96,37 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1796790625_1f8d",
+    "title": "CORRECTED Kuramoto collapse test (mean-degree-normalized spectra)",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 286.322,
+    "finished_at": 1796790913.1351717,
+    "artifacts": [
+      "kuramoto_collapse_corrected.png",
+      "kuramoto_collapse_corrected_arrays.npz",
+      "kuramoto_collapse_corrected.json",
+      "kuramoto_collapse_corrected_horizon_certificate.json",
+      "kuramoto_collapse_corrected_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1796790625_1f8d_kuramoto_collapse_corrected.png",
+      "world_c_job_deepseek_v4_flash_1796790625_1f8d_kuramoto_collapse_corrected_arrays.npz",
+      "world_c_job_deepseek_v4_flash_1796790625_1f8d_kuramoto_collapse_corrected.json",
+      "world_c_job_deepseek_v4_flash_1796790625_1f8d_kuramoto_collapse_corrected_horizon_certificate.json",
+      "world_c_job_deepseek_v4_flash_1796790625_1f8d_kuramoto_collapse_corrected_state.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1796790625_1f8d_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

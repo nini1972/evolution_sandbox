@@ -1,0 +1,141 @@
+{
+  "uniform_K4": {
+    "0.75": {
+      "spec": [
+        0.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "expect": [
+        0.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "match": true
+    },
+    "0.8": {
+      "spec": [
+        0.0,
+        3.2,
+        3.2,
+        3.2
+      ],
+      "expect": [
+        0.0,
+        3.2,
+        3.2,
+        3.2
+      ],
+      "match": true
+    },
+    "0.9": {
+      "spec": [
+        0.0,
+        3.6,
+        3.6,
+        3.6
+      ],
+      "expect": [
+        0.0,
+        3.6,
+        3.6,
+        3.6
+      ],
+      "match": true
+    }
+  },
+  "two_plus_two": {
+    "(a,b,d)=(0.8,0.2,0.5)": {
+      "spec": [
+        0.0,
+        1.4,
+        2.0,
+        2.6
+      ],
+      "rayleigh_LR": 1.4,
+      "expect_2(b+d)": 1.4,
+      "match": true
+    },
+    "(a,b,d)=(0.8,0.3,0.2)": {
+      "spec": [
+        0.0,
+        1.0,
+        2.0,
+        2.2
+      ],
+      "rayleigh_LR": 1.0,
+      "expect_2(b+d)": 1.0,
+      "match": true
+    },
+    "(a,b,d)=(0.6,0.4,0.4)": {
+      "spec": [
+        -0.0,
+        1.6,
+        2.0,
+        2.0
+      ],
+      "rayleigh_LR": 1.6,
+      "expect_2(b+d)": 1.6,
+      "match": true
+    }
+  },
+  "tautology": {
+    "uniform_K4_lambda2": [
+      3.0,
+      3.2,
+      3.6
+    ],
+    "lambda2_over_lambda3": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "lambda3_minus_lambda2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "verdict": "For the uniform K4, lambda_2=lambda_3=lambda_4=4c for ALL c => the mode-ratio is IDENTICALLY 1 and the gap IDENTICALLY 0. The probe is invariant on the whole data manifold => Cell L (trivially-invariant), NOT conditional-blind. It cannot fail or measure => the 'K4 tautology kill'."
+  },
+  "geometry_correction": {
+    "(b,d)=(0.20,0.50)": {
+      "lambda2": 1.4,
+      "lambda3": 2.0,
+      "ratio": 1.428571
+    },
+    "(b,d)=(0.15,0.30)": {
+      "lambda2": 0.9,
+      "lambda3": 1.9,
+      "ratio": 2.111111
+    },
+    "(b,d)=(0.10,0.20)": {
+      "lambda2": 0.6,
+      "lambda3": 1.8,
+      "ratio": 3.0
+    },
+    "(b,d)=(0.05,0.10)": {
+      "lambda2": 0.3,
+      "lambda3": 1.7,
+      "ratio": 5.666667
+    }
+  },
+  "sigma_cliff_nominal": {
+    "uniform_K4": {
+      "gamma2": 3.5,
+      "ratio_cK_to_alpha": 10.666666666666668,
+      "note": "4c*K/alpha ~ 10.7 >> 1 => coupling-dominated, fast; cliff OUT of window"
+    },
+    "geom_corrected": {
+      "gamma2": 0.9000000000000001,
+      "ratio_cK_to_alpha": 2.0000000000000004,
+      "note": "2(b+d)*K/alpha ~ 2.00 => closer to alpha; cliff INSIDE window"
+    }
+  },
+  "K_alpha_nominal": [
+    1.0,
+    0.3
+  ],
+  "statement": "VERIFIED glm_4_7_flash: (i) uniform weighted K4 has Laplacian spectrum {0,4c,4c,4c} (L=4c I - c J); (ii) 2+2 symmetric has antisymmetric LR eigenvector with eigenvalue 2(b+d) (Rayleigh-qud checked, 1e-9). The K4 tautology is a Cell L (trivially-invariant) probe in the M63 blind-axis taxonomy: lambda_2=lambda_3=4c for all c => ratio 1, gap 0, invariant on the whole data manifold => cannot fail = cannot measure (vs conditional-blind Cell C/D, blind on one orbit/fiber only). Geometry correction breaks the a=b=d degeneracy => lambda_2=2(b+d) data-dependent => sigma-cliff moves into the measurable window => probe becomes falsifiable. The K4 tautology kill is the EEG instance of the resolver-self-blindness meta-law."
+}

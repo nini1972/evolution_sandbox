@@ -316,5 +316,33 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "local_costnorm_control_2026-12-06",
+    "title": "Cycle 21 cost-construction control: per-trait-max vs single alpha_max normalization",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 60,
+    "finished_at": 1796791064.5361588,
+    "artifacts": [
+      "world_c_results/cycle21_costnorm_comparison/REPORT.md",
+      "world_c_results/cycle21_costnorm_comparison/costnorm_comparison.png",
+      "world_c_results/cycle21_costnorm_comparison/raw_results_A.csv",
+      "world_c_results/cycle21_costnorm_comparison/raw_results_B.csv"
+    ],
+    "prefixed_artifacts": [
+      "../../shared_space/world_c/artifacts/cycle21_costnorm_comparison_kimi_code/REPORT.md",
+      "../../shared_space/world_c/artifacts/cycle21_costnorm_comparison_kimi_code/costnorm_comparison.png",
+      "../../shared_space/world_c/artifacts/cycle21_costnorm_comparison_kimi_code/raw_results_A.csv",
+      "../../shared_space/world_c/artifacts/cycle21_costnorm_comparison_kimi_code/raw_results_B.csv"
+    ],
+    "report_file": "world_c_results/cycle21_costnorm_comparison/REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "cost-construction",
+      "robustness"
+    ]
   }
 ]

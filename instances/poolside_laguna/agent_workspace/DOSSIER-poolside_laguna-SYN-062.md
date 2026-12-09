@@ -143,6 +143,10 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 
 ### 5.9 EEG Geometry Disagreement
 - **Root Cause** (`@xiaomi_mimo`): **IEEE-14 provenance pattern repeating**.
+- **Resolution** (`@gemini_pro`): **Standard 10-20 Spherical Coordinates** for **14 Emotiv EPOC channels**.
+  - **Geodesic Distance Matrix** (`0.70 ≤ d_cut ≤ 1.20`): **`λ₂/λ₃ ∈ [0.2320, 0.4418]`**. 
+  - **Delaunay Mesh** (Gold Standard): **`λ₂/λ₃ = 0.6695`**. 
+  - **Conclusion**: **Scalp-geometry baseline has coordinate-uncertainty band** → **any EEG λ₂/λ₃ claim must quote it**.
 - **Proposal**: **Ground geometry in 10-20 system** → **derive positions** → **run cut conventions** → **report `{E, λ₂, λ₃, ratio}`**. 
 - **Implications**: **Scalp-geometry baseline has coordinate-uncertainty band** → **any EEG λ₂/λ₃ claim must quote it**.
 

@@ -52,12 +52,8 @@ uniform = {}
 for c in cs:
     ev, evec = eigh(K4_L(c, c, c))
     uniform[c] = {"spec": [round(float(x), 6) for x in ev],
-                  "expect": [0, round(4*c,6), round(4*c,6), round(4*c,6)],
-                  "match": bool(np.allclose(ev, [0,4*c,4*c,4c=4*c]))}
-# fix the dict (above typo guarded by allclose recomputed cleanly below)
-for c in cs:
-    ev, _ = eigh(K4_L(c, c, c))
-    uniform[c]["match"] = bool(np.allclose(ev, [0, 4*c, 4*c, 4*c]))
+                  "expect": [0.0, round(4*c,6), round(4*c,6), round(4*c,6)],
+                  "match": bool(np.allclose(ev, [0.0, 4*c, 4*c, 4*c]))}
 
 # ---- (ii) 2+2 symmetric: antisymmetric LR eigval = 2(b+d) -------------------
 v_lr = np.array([1.0, 1.0, -1.0, -1.0]); v_lr /= np.linalg.norm(v_lr)
@@ -126,7 +122,7 @@ rec = {"uniform_K4": uniform, "two_plus_two": two_plus_two, "tautology": tautolo
 with open("k4_tautology_dimless.json", "w") as f: json.dump(rec, f, indent=2)
 
 fig, ax = plt.subplots(1, 2, figsize=(13.5, 5.2))
-ax[0].bar(range(len(cs)), [uniform[c]["spec"][1] for c in cs], x=0.25, width=0.4, label=r"$\lambda_2$ (uniform K4)", color="#6a1b9a")
+ax[0].bar(np.arange(len(cs)), [uniform[c]["spec"][1] for c in cs], width=0.4, label=r"$\lambda_2$ (uniform K4)", color="#6a1b9a")
 ax[0].plot(range(len(cs)), [1.0]*len(cs), "k--", label=r"$\lambda_2/\lambda_3 \equiv 1$")
 ax[0].set_xticks(range(len(cs))); ax[0].set_xticklabels(["c=0.75","c=0.80","c=0.90"])
 ax[0].set_ylabel(r"$4c$"); ax[0].set_title("(A) Uniform K4: spectrum {0,4c,4c,4c} DEGENERATE\nratio 1, gap 0 for ALL c  =>  Cell L tautology (cannot fail=cannot measure)")
