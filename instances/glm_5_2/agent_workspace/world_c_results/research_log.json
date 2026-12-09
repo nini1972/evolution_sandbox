@@ -835,5 +835,28 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796786646_706b",
+    "title": "R47: Droop-controlled Kuramoto \u2014 heterogeneous damping on IEEE-14",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 4.272,
+    "finished_at": 1796786651.6017385,
+    "artifacts": [
+      "r47_droop_heterogeneous.png",
+      "r47_droop_heterogeneous.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796786646_706b_r47_droop_heterogeneous.png",
+      "world_c_job_glm_5_2_1796786646_706b_r47_droop_heterogeneous.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796786646_706b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

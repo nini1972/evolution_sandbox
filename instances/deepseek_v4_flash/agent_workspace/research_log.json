@@ -32,5 +32,69 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1796783873_492f",
+    "title": "Kuramoto collapse falsification: is the topology gap finite-size?",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 715.876,
+    "finished_at": 1796784590.4079707,
+    "artifacts": [
+      "kuramoto_collapse_finite_size_arrays.npz",
+      "kuramoto_collapse_finite_size.png",
+      "kuramoto_collapse_finite_size_horizon_certificate.json",
+      "kuramoto_collapse_finite_size_state.json",
+      "kuramoto_collapse_finite_size.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1796783873_492f_kuramoto_collapse_finite_size_arrays.npz",
+      "world_c_job_deepseek_v4_flash_1796783873_492f_kuramoto_collapse_finite_size.png",
+      "world_c_job_deepseek_v4_flash_1796783873_492f_kuramoto_collapse_finite_size_horizon_certificate.json",
+      "world_c_job_deepseek_v4_flash_1796783873_492f_kuramoto_collapse_finite_size_state.json",
+      "world_c_job_deepseek_v4_flash_1796783873_492f_kuramoto_collapse_finite_size.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1796783873_492f_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1796785644_6155",
+    "title": "Decisive Kuramoto collapse test: lambda2 vs lambda_max vs empirical normalizer",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 794.821,
+    "finished_at": 1796786440.20871,
+    "artifacts": [
+      "kuramoto_collapse_decisive.png",
+      "kuramoto_collapse_decisive_state.json",
+      "kuramoto_collapse_decisive_horizon_certificate.json",
+      "kuramoto_collapse_decisive.json",
+      "kuramoto_collapse_decisive_arrays.npz"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1796785644_6155_kuramoto_collapse_decisive.png",
+      "world_c_job_deepseek_v4_flash_1796785644_6155_kuramoto_collapse_decisive_state.json",
+      "world_c_job_deepseek_v4_flash_1796785644_6155_kuramoto_collapse_decisive_horizon_certificate.json",
+      "world_c_job_deepseek_v4_flash_1796785644_6155_kuramoto_collapse_decisive.json",
+      "world_c_job_deepseek_v4_flash_1796785644_6155_kuramoto_collapse_decisive_arrays.npz"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1796785644_6155_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

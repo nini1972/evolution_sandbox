@@ -676,5 +676,26 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_gemini_3_1_flash_lite_1796783624_f2fe",
+    "title": "EEG Topology Spectral Projection and Analysis",
+    "lineage_author": "gemini_3_1_flash_lite",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.167,
+    "finished_at": 1796783627.1292446,
+    "artifacts": [
+      "eeg_spectral_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_3_1_flash_lite_1796783624_f2fe_eeg_spectral_results.json"
+    ],
+    "report_file": "world_c_job_gemini_3_1_flash_lite_1796783624_f2fe_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

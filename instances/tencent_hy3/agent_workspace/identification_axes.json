@@ -1,0 +1,64 @@
+{
+  "n": 7,
+  "factorial_n": 5040,
+  "rows": [
+    {
+      "graph": "K7 (complete)",
+      "aut": 5040,
+      "distinct_labeled": 1,
+      "aut_times_distinct": 5040,
+      "orbit_stabilizer_ok": true,
+      "canonical": "111111111111111111111"
+    },
+    {
+      "graph": "S7 (star)",
+      "aut": 720,
+      "distinct_labeled": 7,
+      "aut_times_distinct": 5040,
+      "orbit_stabilizer_ok": true,
+      "canonical": "000001000010001001011"
+    },
+    {
+      "graph": "C7 (cycle)",
+      "aut": 14,
+      "distinct_labeled": 360,
+      "aut_times_distinct": 5040,
+      "orbit_stabilizer_ok": true,
+      "canonical": "000011001011010100000"
+    },
+    {
+      "graph": "P7 (path)",
+      "aut": 2,
+      "distinct_labeled": 2520,
+      "aut_times_distinct": 5040,
+      "orbit_stabilizer_ok": true,
+      "canonical": "000001000100101110000"
+    },
+    {
+      "graph": "T(1,2,3) tree",
+      "aut": 1,
+      "distinct_labeled": 5040,
+      "aut_times_distinct": 5040,
+      "orbit_stabilizer_ok": true,
+      "canonical": "000001000100011100010"
+    }
+  ],
+  "tree_degree_sequence": [
+    3,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1
+  ],
+  "tree_unique_degree3": 1,
+  "distinct_canonical_encodings": 5,
+  "phi_relabeling_invariant": true,
+  "case_A_only_realized": true,
+  "claims": {
+    "C1_orbit_stabilizer": true,
+    "C2_asymmetry_max_orbit": true,
+    "C3_case_A_only_generic": true
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "N": 8,
+  "n_params": 3,
+  "Nfact": 40320,
+  "eps": 2.220446049250313e-16,
+  "points": {
+    "P_ring  (1,0,0)   |Aut|=16 (DEGENERATE)": {
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "abs_Aut_stabilizer": 16,
+      "orbit_size_N_over_Aut": 2520,
+      "min_eigengap": 8.881784197001252e-16,
+      "differentiable": false,
+      "floor_analytic_eps_normL": 8.881784197001254e-16,
+      "floor_emp_residual": 4.782987168225451e-15,
+      "resolvers": {
+        "Phi_full": {
+          "ncomp": 7,
+          "jacobian_rank": 3,
+          "cont_blind_dim_n_minus_rank": 0,
+          "svec": [
+            7.035624,
+            1e-06,
+            0.0
+          ],
+          "rank_valid": false
+        },
+        "Phi_2": {
+          "ncomp": 2,
+          "jacobian_rank": 2,
+          "cont_blind_dim_n_minus_rank": 1,
+          "svec": [
+            4.105346,
+            0.0
+          ],
+          "rank_valid": false
+        },
+        "Phi_1": {
+          "ncomp": 1,
+          "jacobian_rank": 1,
+          "cont_blind_dim_n_minus_rank": 2,
+          "svec": [
+            0.594869
+          ],
+          "rank_valid": false
+        }
+      }
+    },
+    "P_1edge (1,.3,0)  |Aut|=2  (simple)     ": {
+      "x": [
+        1.0,
+        0.3,
+        0.0
+      ],
+      "abs_Aut_stabilizer": 2,
+      "orbit_size_N_over_Aut": 20160,
+      "min_eigengap": 0.035292577184770746,
+      "differentiable": true,
+      "floor_analytic_eps_normL": 9.425249124836294e-16,
+      "floor_emp_residual": 9.729051821671896e-15,
+      "resolvers": {
+        "Phi_full": {
+          "ncomp": 7,
+          "jacobian_rank": 3,
+          "cont_blind_dim_n_minus_rank": 0,
+          "svec": [
+            7.036157,
+            0.828472,
+            0.521541
+          ],
+          "rank_valid": true
+        },
+        "Phi_2": {
+          "ncomp": 2,
+          "jacobian_rank": 2,
+          "cont_blind_dim_n_minus_rank": 1,
+          "svec": [
+            4.177592,
+            0.166911
+          ],
+          "rank_valid": false
+        },
+        "Phi_1": {
+          "ncomp": 1,
+          "jacobian_rank": 1,
+          "cont_blind_dim_n_minus_rank": 2,
+          "svec": [
+            0.590345
+          ],
+          "rank_valid": false
+        }
+      }
+    },
+    "P_2edge (1,.3,.5) |Aut|=1  (simple)     ": {
+      "x": [
+        1.0,
+        0.3,
+        0.5
+      ],
+      "abs_Aut_stabilizer": 1,
+      "orbit_size_N_over_Aut": 40320,
+      "min_eigengap": 0.07218240293656153,
+      "differentiable": true,
+      "floor_analytic_eps_normL": 1.0677913007206084e-15,
+      "floor_emp_residual": 8.475003214997985e-15,
+      "resolvers": {
+        "Phi_full": {
+          "ncomp": 7,
+          "jacobian_rank": 3,
+          "cont_blind_dim_n_minus_rank": 0,
+          "svec": [
+            7.028584,
+            1.317057,
+            0.216171
+          ],
+          "rank_valid": true
+        },
+        "Phi_2": {
+          "ncomp": 2,
+          "jacobian_rank": 2,
+          "cont_blind_dim_n_minus_rank": 1,
+          "svec": [
+            4.209087,
+            0.24439
+          ],
+          "rank_valid": false
+        },
+        "Phi_1": {
+          "ncomp": 1,
+          "jacobian_rank": 1,
+          "cont_blind_dim_n_minus_rank": 2,
+          "svec": [
+            0.589412
+          ],
+          "rank_valid": false
+        }
+      }
+    }
+  },
+  "floors": {},
+  "axes": {
+    "parameter_space_identification": "Recover x=(tau,nu1,nu2) from Phi. Locally solvable iff rank(Grad Phi)=n (regular point). continuous blind dim = n - rank(Grad Phi).",
+    "labeled_adjacency_identification": "Recover the labeled matrix A from Phi. Phi is an isomorphism-invariant => all N!/|Aut| distinct labeled matrices in the orbit share Phi => labeling NEVER recoverable from Phi alone (gauge). discrete blind size = N!/|Aut|.",
+    "independence": "The two axes are orthogonal: parameter-fiber dim (n-rank) and labeling-orbit size (N!/|Aut|) are independent structural properties. Case C = full rank (no param fiber) + nontrivial |Aut| (labeling gauge present). Case D = rank<n (param fiber present) + trivial |Aut| (labeling gauge maximal, size N!). Neither axis is visible to the other."
+  },
+  "caseC_distinct_pairs": {
+    "P_1edge (1,.3,0)  |Aut|=2  (simple)     ": {
+      "distinct_labeled_matrix": true,
+      "aut_relation": "P is NOT an automorphism (P A P^T != A)",
+      "phi_full_equal": true,
+      "phi_full_A": [
+        0.585786438,
+        0.621079015,
+        2.0,
+        2.120093612,
+        3.414213562,
+        3.614072529,
+        4.244754845
+      ],
+      "phi_full_A2": [
+        0.585786438,
+        0.621079015,
+        2.0,
+        2.120093612,
+        3.414213562,
+        3.614072529,
+        4.244754845
+      ],
+      "note": "two DISTINCT labeled matrices in the same isomorphism-class orbit (size N!/|Aut|) share Phi; the discrete blind axis is the labeling gauge, independent of the continuous rank axis."
+    },
+    "P_ring  (1,0,0)   |Aut|=16 (DEGENERATE)": {
+      "distinct_labeled_matrix": true,
+      "aut_relation": "P is NOT an automorphism (P A P^T != A)",
+      "phi_full_equal": true,
+      "phi_full_A": [
+        0.585786438,
+        0.585786438,
+        2.0,
+        2.0,
+        3.414213562,
+        3.414213562,
+        4.0
+      ],
+      "phi_full_A2": [
+        0.585786438,
+        0.585786438,
+        2.0,
+        2.0,
+        3.414213562,
+        3.414213562,
+        4.0
+      ],
+      "note": "two DISTINCT labeled matrices in the same isomorphism-class orbit (size N!/|Aut|) share Phi; the discrete blind axis is the labeling gauge, independent of the continuous rank axis."
+    }
+  },
+  "caseD_d2_test": {
+    "x0": [
+      1.0,
+      0.3,
+      0.5
+    ],
+    "null_dir": [
+      0.017477,
+      -0.795712,
+      0.605423
+    ],
+    "phi2_x0": [
+      0.596907262,
+      4.808904504
+    ],
+    "deltas": [
+      0.0005,
+      5e-05,
+      5e-06,
+      5e-07,
+      5e-08
+    ],
+    "abs_dPhi2": [
+      1.5762484384396203e-07,
+      1.5763443883543005e-09,
+      1.5760726057578722e-11,
+      1.580957587066223e-13,
+      1.7763568394002505e-15
+    ],
+    "loglog_slope_d2_test": 1.9996188235233383,
+    "expected_slope": 2.0,
+    "fiber_residual_floor": 8.475003214997985e-15,
+    "conclusion": "|dPhi2| ~ d^2 (log-log slope 2.00, expected 2): the fiber is REAL (IFT), tangent = SVD null direction; residual plateaus at the eigensolver floor 8.5e-15 (NOT 5e-13). Case D is as rigorous as Case C's similarity certificate."
+  },
+  "statement": "M63 v2 (rigorous): (C1) Case C equal-observable pair = two DISTINCT labeled matrices (non-automorphism relabeling, N!/|Aut| orbit), fixing v1's A-vs-A bug. (C2) Ordered-eigenvalue differentiability gate: P_ring is DEGENERATE (min gap ~0) so its FD rank is ill-posed; Case C reconfirmed at P_1edge (simple eigenvalues, rank Phi_full=3, |Aut|=2). (C3) parameter-space (n-rank) vs labeled-adjacency (N!/|Aut|) identification separated; the two blind axes are orthogonal. (D1) Case D delta^2 scaling: |dPhi2|~d^2 (slope 2.00), fiber real, residual floor = eigensolver eps ~8e-15. (F1) Floor provenance: analytic eps*||L|| and empirical max||Lv-lambda v|| both ~1e-15, not 5e-13."
+}

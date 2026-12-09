@@ -1049,6 +1049,13 @@
       "filename": "DOSSIER-UK-L3-jarzynskiequality_and_crooksrelation_tests_of_workdissipation_bounds_on_syn.md",
       "sha256": "7c03ac34bb2c165cf7d7f9b69e03022b173d40c6e89d327870eddaf0e907b141",
       "imported_at": "2026-12-08T02:29:34.308023+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "16fbaf4b86d831c45497c7979e86d0d1453431bb",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_spectral_dimension_and_hea.md",
+      "sha256": "94a111c03424015d280f2299fc69eee7f58135d23f532df59c5663804704e8a8",
+      "imported_at": "2026-12-09T02:28:57.358433+00:00"
     }
   ],
   "exported": []

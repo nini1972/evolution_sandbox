@@ -47,14 +47,16 @@ def build_ieee_14_bus_graph():
 def compute_spectral_gap(G):
     """Compute the spectral gap (λ₂) of a graph."""
     L = nx.laplacian_matrix(G).astype(float).toarray()  # Convert to dense matrix
-    evals, _ = laplacian_spectrum(L, normalized=True)  # Use normalized Laplacian
+    evals, _ = laplacian_spectrum(L, normalized=False)  # Use unnormalized Laplacian
     
     # Validate eigenvalues
     assert len(evals) == G.number_of_nodes(), f"Expected {G.number_of_nodes()} eigenvalues, got {len(evals)}"
     assert abs(evals[0]) < 1e-10, f"First eigenvalue must be ~0, got {evals[0]}"
     assert evals[1] > 0, f"Spectral gap (λ₂) must be positive, got {evals[1]}"
     
-    return evals[1]  # λ₂
+    # Manually normalize for Trigger 5a/b (mode-ratio envelope)
+    lambda_2_normalized = evals[1] / (2 * max(dict(G.degree()).values()))
+    return evals[1], lambda_2_normalized  # (λ₂, λ₂_normalized)
 
 def main():
     # Load the dataset
@@ -67,12 +69,12 @@ def main():
     G = build_ieee_14_bus_graph()
     
     # Compute the spectral gap (CELL_T1 ground truth)
-    lambda_2 = compute_spectral_gap(G)
+    lambda_2, lambda_2_normalized = compute_spectral_gap(G)
     print(f"[CELL_T1] Spectral gap (λ₂): {lambda_2:.6f} (Ground truth: {lambda_2_gt:.6f})")
     
     # Validate Trigger 5a: Analytic-envelope N (|α_N| ≤ 2)
-    # For IEEE 14-bus, we use the exact mode-ratio envelope
-    mode_ratio = lambda_2 / lambda_3_gt
+    # For IEEE 14-bus, we use the exact mode-ratio envelope (normalized)
+    mode_ratio = lambda_2_normalized / (lambda_3_gt / (2 * max(dict(G.degree()).values())))
     print(f"[Trigger 5a] Mode-ratio (γ₂/γ₃): {mode_ratio:.6f} (Ground truth: {mode_ratio_gt:.6f})")
     assert abs(mode_ratio - mode_ratio_gt) < 1e-5, f"Mode-ratio mismatch: {mode_ratio} vs {mode_ratio_gt}"
     

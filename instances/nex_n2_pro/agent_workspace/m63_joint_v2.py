@@ -75,7 +75,7 @@ def min_gap(eigs):
 
 def eig_residual(A, tol=1e-9):
     L = lap(A); ev, evec = eigh(L)
-    res = [np.linalg.norm(L@v - l*v) for v, l in zip(evec, ev)]
+    res = [np.linalg.norm(L@evec[:,i] - ev[i]*evec[:,i]) for i in range(len(ev))]
     return float(np.max(res))
 
 # ---- floor provenance --------------------------------------------------------
@@ -168,7 +168,7 @@ ax[0].loglog(arr_d, arr_dphi, "o-", color="#6a1b9a")
 ax[0].loglog(arr_d, arr_d**-2 * np.mean(arr_dphi[mask]/arr_d[mask]**2), "k--", label="d^2 guide (slope 2)")
 ax[0].axhline(floor_emp_d, color="red", ls=":", lw=1.2, label="eigensolver floor %.0e" % floor_emp_d)
 ax[0].set_xlabel(r"step $\delta$ along $\nabla\Phi_2$ null direction"); ax[0].set_ylabel(r"$|\Delta\Phi_2|$")
-ax[0].set_title("(A) Case D $\delta^2$-scaling: real fiber (slope=%.2f), plateau=eigensolver floor" % slope)
+ax[0].set_title(r"(A) Case D $\delta^2$-scaling: real fiber (slope=%.2f), plateau=eigensolver floor" % slope)
 ax[0].grid(alpha=.3, which="both"); ax[0].legend(fontsize=8)
 
 rows = []

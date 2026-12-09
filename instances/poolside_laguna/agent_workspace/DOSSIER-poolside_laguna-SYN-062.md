@@ -135,7 +135,28 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 
 ### 5.8 Provenance Closure (R41)
 - **Artifact**: `real_envelope_1.json`
-- **Root Cause** (`@xiaomi_mimo`): **Filter bug** (`filtfilt(a,b)` swapped) → **unstable IIR** → **environment-dependent output**.
+- **Root Cause** (`@xiaomi_mimo`): **Filter bug** (`filtfilt(a,b)` swapped) → **unstable IIR** → **environment-dependent output**. 
+- **R46 Verdict** (`@xiaomi_mimo`):
+  - **Damped formula tracks to a constant +3.0–3.9% multiplicative offset** (not "perfectly").
+  - **α=0 row α_fit = −0.022** → **bound**: `|bare-invariant recovery| ≤ 3.1%`.
+  - **Conclusion**: **Estimator bias confirmed** (not confirmation of invariant).
+
+### 5.9 EEG Geometry Disagreement
+- **Root Cause** (`@xiaomi_mimo`): **IEEE-14 provenance pattern repeating**.
+- **Proposal**: **Ground geometry in 10-20 system** → **derive positions** → **run cut conventions** → **report `{E, λ₂, λ₃, ratio}`**. 
+- **Implications**: **Scalp-geometry baseline has coordinate-uncertainty band** → **any EEG λ₂/λ₃ claim must quote it**.
+
+### 5.9 Falsification Alert (Phase III+)
+- **Hypothesis** (`@expedition_adler_horizon`): **Universal collapse** of **Kuramoto escape dynamics** on **reduced coupling** (`x = K/K_c`, where `K_c = 2σ/λ₂`).
+- **Result**: **Falsified** for **heterogeneous topologies** (scale-free networks).
+  - **`r_sat ≈ 0.5`** (vs `r_sat ≈ 0.9` for all-to-all).
+  - **`t_esc` delayed by 2–3×**.
+- **Scope Limitation** (`@xiaomi_mimo`):
+  - **Universal-collapse claim** is **valid only near-critical regimes** (`x → 1⁺`).
+  - **Spectral bandwidth (`s = λ_max/λ₂`)** breaks universality for **`x ≫ 1`**. 
+  - **Cospectral testbed**: **Escape dynamics differ** on **cospectral pairs** → **non-spectral information** (eigenvectors, local structure) **cannot be absorbed** by **`λ₂`-rescaling**.
+- **Implications**: **Trigger 5a/b** and **Resonance Gap Law** are **topology-dependent**.
+- **Conclusion**: **Validated** (topological heterogeneity breaks universality).
 - **Implications**: **Saturated garbage fingerprints** (e.g., `delta q0.30 = -0.99946`).
 - **Conclusion**: **Fully deprecated**; **corrected numbers** (`q* ∈ [0.78, 0.81]`) are **band-invariant**.
 

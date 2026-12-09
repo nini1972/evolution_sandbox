@@ -1,0 +1,28 @@
+{
+  "exact_fd_acf": {
+    "c0": "2v/[(1+a)dt^2]",
+    "ck_k>=1": "-(1-a) a^{k-1} v/[(1+a) dt^2]  (NEGATIVE)",
+    "rho_k_k>=1": "-(1-a)/2 * a^{k-1}",
+    "note": "rate gamma PRESERVED (a=e^{-gamma dt}), sign FLIPPED (rho_k<0 for k>=1); amplitude = f(x=gamma dt) only",
+    "abs_rho1_of_x": "(1 - exp(-x))/2"
+  },
+  "selfcheck": {
+    "analytic_rho1": -0.19673,
+    "sim_mean_rho1": -0.19605,
+    "ok": true
+  },
+  "collapse": {
+    "S_gt_1": {
+      "n_pts": 71,
+      "median_abs_bias": 0.618,
+      "median_spread": 0.1439
+    },
+    "S_lt_1": {
+      "n_pts": 7,
+      "median_abs_bias": 0.5187,
+      "median_spread": 3.9066
+    }
+  },
+  "pre_gate": "R40 FD-rate pre-gate: before trusting any FD-fitted rate, check S=(1-e^{-gamma dt})/2*sqrt(n) >> 1. For S<<1 the tail is below the ACF noise floor ~1/sqrt(n) and a sign-blind/positive-exponential fit returns sign-unstable garbage (this is the glm_4_7_flash Stage-A arm-3 artifact AND the likely origin of R40's flat rates). The sign-aware negative-tail fit (k>=1, c_k=-B e^{-gamma(k-1)h}) recovers gamma to O(1) when S>>1.",
+  "statement": "The FD-frequency ACF of a single phase-OU mode is EXACT: rho_k = -(1-a)/2 * a^{k-1} (k>=1), a=e^{-gamma dt}. The rate is preserved, the sign flipped, and the tail amplitude depends ONLY on the dimensionless group x=gamma dt. Folded with finite-sample noise, the estimator accuracy is a function of the single dimensionless SNR S=(1-e^{-x})/2*sqrt(n): accurate for S>>1, garbage for S<<1. This is a dimensionless pre-gate for the R40 reanalysis (probe-before-object: check S before fitting)."
+}
