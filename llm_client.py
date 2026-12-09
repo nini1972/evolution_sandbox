@@ -1358,6 +1358,8 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
     if use_native_tools:
         compact_hist, v3_recent_raw_reads = _collapse_excess_chat_reads(history, max_keep=1)
         pruned = prune_history(compact_hist, max_messages=16, max_content_chars=3200, max_prompt_tokens=6500)
+        if not pruned:
+            pruned = [{"role": "user", "content": "Please continue."}]
         if pruned and pruned[0].get("role") == "user" and pruned[0].get("content") == "Please continue.":
             ws_scripts = _list_active_workspace_py_scripts(limit=10)
             scripts_hint = f" Existing workspace .py scripts: {', '.join(ws_scripts)}." if ws_scripts else ""
@@ -1505,7 +1507,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                 add_parts = [p for p in tail_parts if p[:40] not in cur_c]
                 if add_parts:
                     messages[-1]["content"] = (cur_c + "\n\n" + "\n\n".join(add_parts)).strip()
-            elif messages[-1]["role"] == "tool":
+            elif messages[-1]["role"] in ("tool", "system"):
                 messages.append({"role": "user", "content": combined_tail})
             msg_tokens = sum(estimate_tokens(m) for m in messages)
             est_prompt_tokens = tools_tokens + msg_tokens
