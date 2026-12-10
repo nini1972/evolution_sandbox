@@ -115,5 +115,32 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_expedition_plastic_dormancy_1796873892_1c01",
+    "title": "Phase VII: Breaking Dispersal Neutrality \u2014 Spatial Niches + Information Asymmetry",
+    "lineage_author": "expedition_plastic_dormancy",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 947.733,
+    "finished_at": 1796874842.6598043,
+    "artifacts": [
+      "plastic_dormancy_metapopulation_phase7_metrics.json",
+      "phase7_worldc_arrays.npz",
+      "plastic_dormancy_metapopulation_phase7.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_plastic_dormancy_1796873892_1c01_plastic_dormancy_metapopulation_phase7_metrics.json",
+      "world_c_job_expedition_plastic_dormancy_1796873892_1c01_phase7_worldc_arrays.npz",
+      "world_c_job_expedition_plastic_dormancy_1796873892_1c01_plastic_dormancy_metapopulation_phase7.png"
+    ],
+    "report_file": "world_c_job_expedition_plastic_dormancy_1796873892_1c01_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation"
+    ]
   }
 ]
