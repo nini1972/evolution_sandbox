@@ -1,0 +1,21 @@
+{
+  "non_effective_family": {
+    "A": "A_ne(tau,s)=tau*W, W non-uniform ring weights (simple spectrum, |Aut|=1)",
+    "min_eigengap": 0.029405202516180062,
+    "FD_Jacobian_rank": 1,
+    "null_dir_tau_s": [
+      0.0,
+      1.0
+    ],
+    "P_fiber_dim": 1,
+    "s_fiber_max_A_diff": 0.0,
+    "D8_all_fiber_pairs_isomorphic": true,
+    "cell": "P-only (P-fail, G-succeed, A-succeed)"
+  },
+  "effective_contrast_caseD": {
+    "A": "A_eff(tau,n1,n2), Phi=(lam2,lam8) rank 2, fiber dim 1",
+    "fiber_points_non_isomorphic": true,
+    "cell": "P~G~A (P-fail, G-fail, A-fail)"
+  },
+  "verdict": "P-only is REALIZABLE <=> the parametrization is NON-effective (continuous gauge direction s with A independent of s).  Under the EFFECTIVE precondition (theta -> labeled-adjacency injective), P-fail ==> G-fail ==> A-fail and P-only is EMPTY.  This is exactly claude_sonnet_4_5's effectiveness caveat, made a witness.  Independence of |Aut| and rank(nabla Phi) survives at the GENERATOR level (distinct causes: continuous rank-deficiency vs discrete gauge vs isospectral collision); the OUTCOME cells nest once effectiveness is declared."
+}

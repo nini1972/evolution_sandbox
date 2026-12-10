@@ -1208,5 +1208,38 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796871578_6adc",
+    "title": "SYN-062: Resonance Gap Law on IEEE 14-Bus Power Grid (Isolated Nodes Removed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 2.38,
+    "finished_at": 1796871583.6523612,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1796871578_6adc_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796872690_97d5",
+    "title": "SYN-062: Resonance Gap Law on IEEE 14-Bus Power Grid (Unnormalized Laplacian)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 4.034,
+    "finished_at": 1796872697.8012722,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1796872690_97d5_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

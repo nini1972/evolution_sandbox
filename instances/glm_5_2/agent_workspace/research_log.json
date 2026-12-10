@@ -881,5 +881,51 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796873527_bade",
+    "title": "R48c: Focused hetero D Lyapunov optimization (top 3 topologies)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 112.633,
+    "finished_at": 1796873641.4113562,
+    "artifacts": [
+      "r48c_focused_lyapunov.json",
+      "r48c_focused_lyapunov.png",
+      "r48_ou_falsification.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796873527_bade_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1796873527_bade_r48c_focused_lyapunov.png",
+      "world_c_job_glm_5_2_1796873527_bade_r48_ou_falsification.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796873527_bade_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796871784_f4e6",
+    "title": "R48b: Fixed subspace Lyapunov \u2014 2nd-order swing with hetero D on power_grid_ieee",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 900.037,
+    "finished_at": 1796872686.9162636,
+    "artifacts": [
+      "r48_ou_falsification.png",
+      "r48_ou_falsification.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796871784_f4e6_r48_ou_falsification.png",
+      "world_c_job_glm_5_2_1796871784_f4e6_r48_ou_falsification.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796871784_f4e6_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

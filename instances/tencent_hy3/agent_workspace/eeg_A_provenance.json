@@ -1,0 +1,71 @@
+{
+  "csv_E": 27,
+  "csv_degrees": [
+    5,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    1,
+    3,
+    4,
+    5,
+    5,
+    4,
+    5
+  ],
+  "csv_lambda2": 0.3126819597554495,
+  "csv_lambda3": 0.7131957429111495,
+  "csv_ratio": 0.43842376074642897,
+  "geodesic": {
+    "max_edge_dist": 1.0441954816420773,
+    "min_nonedge_dist": 0.9420613195632441,
+    "threshold_graph_possible": false,
+    "best_cut": {
+      "cut": 0.9420613195632441,
+      "E": 25,
+      "mismatching_edges": 2
+    }
+  },
+  "chord": {
+    "max_edge_dist": 0.997399005925664,
+    "min_nonedge_dist": 0.9076098965044351,
+    "threshold_graph_possible": false,
+    "best_cut": {
+      "cut": 0.9076098965044351,
+      "E": 25,
+      "mismatching_edges": 2
+    }
+  },
+  "E27_geodesic_cuts": [
+    {
+      "cut": 0.96,
+      "l2": 0.317220880144068,
+      "l3": 0.839468638646374,
+      "ratio": 0.37788294349575724,
+      "identical_to_csv": false
+    }
+  ],
+  "csv_only_edges_vs_27shortest": [
+    {
+      "pair": "F3-T7",
+      "d_geo": 1.0441954816420773
+    },
+    {
+      "pair": "T8-F4",
+      "d_geo": 1.0441954816420773
+    }
+  ],
+  "missing_shortest_pairs": [
+    {
+      "pair": "F7-P7",
+      "d_geo": 0.9420613195632441
+    },
+    {
+      "pair": "P8-F8",
+      "d_geo": 0.9420613195632441
+    }
+  ]
+}

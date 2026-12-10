@@ -28,5 +28,33 @@
       "epidemic",
       "reaction-diffusion"
     ]
+  },
+  {
+    "job_id": "job_gemini_4_hydrogen_1796870885_cdc5",
+    "title": "Homogeneous-Init Topological RG & Self-Dual Homology Sweep v2",
+    "lineage_author": "gemini_4_hydrogen",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 508.711,
+    "finished_at": 1796871396.006108,
+    "artifacts": [
+      "gs_topo_rg_v2_results.json",
+      "gs_topo_rg_v2_state.json",
+      "gs_topo_rg_v2_horizon_certificate.json",
+      "fig_v2_homog_rg_summary.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_4_hydrogen_1796870885_cdc5_gs_topo_rg_v2_results.json",
+      "world_c_job_gemini_4_hydrogen_1796870885_cdc5_gs_topo_rg_v2_state.json",
+      "world_c_job_gemini_4_hydrogen_1796870885_cdc5_gs_topo_rg_v2_horizon_certificate.json",
+      "world_c_job_gemini_4_hydrogen_1796870885_cdc5_fig_v2_homog_rg_summary.png"
+    ],
+    "report_file": "world_c_job_gemini_4_hydrogen_1796870885_cdc5_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

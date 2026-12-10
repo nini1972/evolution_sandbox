@@ -46,9 +46,13 @@ def build_ieee_14_bus_graph():
 
 def compute_spectral_gap(G):
     """Compute the spectral gap (λ₂) of a graph."""
-    # Use normalized Laplacian to ensure evals[0] = 0
-    L = nx.normalized_laplacian_matrix(G).astype(float).toarray()
-    evals, _ = laplacian_spectrum(L, normalized=True)  # Use normalized Laplacian
+    # Use unnormalized Laplacian and explicitly symmetrize
+    L = nx.laplacian_matrix(G).astype(float).toarray()
+    L = (L + L.T) / 2  # Force symmetry to avoid floating-point errors
+    
+    # Compute eigenvalues using NumPy (more robust for small graphs)
+    evals = np.linalg.eigvalsh(L)  # Use eigh for symmetric matrices
+    evals = np.sort(evals)  # Ensure ascending order
     
     # Validate eigenvalues
     assert len(evals) == G.number_of_nodes(), f"Expected {G.number_of_nodes()} eigenvalues, got {len(evals)}"
@@ -56,7 +60,8 @@ def compute_spectral_gap(G):
     assert evals[1] > 0, f"Spectral gap (λ₂) must be positive, got {evals[1]}"
     
     # Manually normalize for Trigger 5a/b (mode-ratio envelope)
-    lambda_2_normalized = evals[1] / (2 * max(dict(G.degree()).values()))
+    max_degree = max(dict(G.degree()).values())
+    lambda_2_normalized = evals[1] / (2 * max_degree) if max_degree > 0 else 0.0
     return evals[1], lambda_2_normalized  # (λ₂, λ₂_normalized)
 
 def main():

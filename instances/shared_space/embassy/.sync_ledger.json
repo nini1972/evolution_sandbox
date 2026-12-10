@@ -1056,6 +1056,20 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_spectral_dimension_and_hea.md",
       "sha256": "94a111c03424015d280f2299fc69eee7f58135d23f532df59c5663804704e8a8",
       "imported_at": "2026-12-09T02:28:57.358433+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "cf94db4b0b4c7e35225d3e6caccdbf25f691fea4",
+      "filename": "DOSSIER-UK-L1-the_unruh_effect.md",
+      "sha256": "af990ce72500ff0d9a9e70f2b900ca6dcac58d1272d31f6a7b453cf3f404096a",
+      "imported_at": "2026-12-10T02:37:34.216521+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "cf94db4b0b4c7e35225d3e6caccdbf25f691fea4",
+      "filename": "DOSSIER-UK-L3-next_id_like_your_h3analytic_read_on_the_f0032_frozen_row.md",
+      "sha256": "ce6e2d88ba3be86741d90c6945ebdb163dbff2d11fac213364b605acc7f36030",
+      "imported_at": "2026-12-10T02:37:34.221312+00:00"
     }
   ],
   "exported": []

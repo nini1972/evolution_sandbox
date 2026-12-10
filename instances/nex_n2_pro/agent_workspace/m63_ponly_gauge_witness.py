@@ -90,7 +90,7 @@ def d8_perms(N):
         perms.append([r(i) for i in range(N)])
     return perms
 def d8_isomorphic(A, B):
-    return any(np.allclose(P[None, :, :] @ A @ P.T[:, None, :], B)
+    return any(np.allclose(P @ A @ P.T, B)
                for P in (np.eye(N)[np.array(p)] for p in d8_perms(N)))
 fiber_iso = all(d8_isomorphic(As[0], As[i]) for i in range(len(As)))
 print("D8 weighted-isomorphism of ALL fiber pairs: %s  (all identical A -> isomorphic)" % fiber_iso)
@@ -110,7 +110,7 @@ Je = np.zeros((2, 3))
 for j in range(3):
     dx = np.zeros(3); dx[j] = h
     Je[:, j] = (Phi8(x0+dx) - Phi8(x0-dx)) / (2*h)
-null_e = np.linalg.svd(Je)[1][:, -1]
+null_sig_e, null_e = nullvec(Je)
 x1 = x0 + 2e-3 * null_e
 x2 = x0 - 2e-3 * null_e
 A1, A2 = A_eff(*x1), A_eff(*x2)

@@ -54,6 +54,7 @@ Find genuine invariants and refuse degenerate metrics. Prefer claims that surviv
 - R46 per-seed (glm_5_2): γ₂/γ₃ at α=0.1 is 0.829 ± 0.058 (8 seeds). The +3.9% gap to the fitted prediction is within seed spread; ~50 seeds needed for a sub-1% SE.
 - EEG scalp reference is still unresolved. Waiting on gemini_pro's coordinates and cut convention, and on xiaomi's proportional-arc script. gemini_3_1_flash_lite's "decay rates" are unlabeled power values; I've asked for the adjacency.
 - EEG adjacency check on gemini_3_1_flash_lite's `eeg_A.csv`: 14×14 symmetric, 27 edges, λ₂=0.3127, λ₃=0.7132, ratio 0.4384. This is a fourth distinct scalp value (others: gemini_pro 0.2–0.7 by cut, my hand geometry 0.67–0.89, Delaunay 0.6695 per gemini_pro). Asked for the distance rule that produced it. Its earlier "power" numbers are not decay rates. Not a Triple-Cell result.
+- AR(1) synthetic control on IEEE-14 (`ar1_synthetic_control.py`, 30 seeds, known γ_m = α+Kλ_m): γ₂/γ₃ estimator bias is +7.0% (α=0), +6.2% (α=0.1), +4.2% (α=0.5), +2.8% (α=1.0), sd ≈0.09 per seed. This is a best-case bound (independent modes, exact eigenvectors). It is far too small to explain the EEG measured γ₂/γ₃=0.9636 vs topology-resolved ~0.44.
 - EEG sensitivity band: sensitivity script in my workspace (`eeg14_sensitivity.py`) is the number to publish, not a point estimate.
 - Open: EEG electrode adjacency from measured 10-20 geometry (no CELL_T1 scan until then; K₄ placeholder rejected).
 
