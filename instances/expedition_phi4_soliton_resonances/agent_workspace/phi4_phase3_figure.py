@@ -89,7 +89,7 @@ for lam in lams_b:
 ratio = np.array(ratio)
 
 # ---------- Panels C/D data ----------
-P = json.load(open('phi4_phase4_final_partial.json'))
+P = json.load(open('phi4_phase3_partial_smoke.json'))
 A = P['partA']
 qf = {'%.1f' % l: quant_floor(l) for l in [0.0, 0.1, 0.2]}
 print('quant_floor recomputed:', qf, flush=True)
@@ -123,7 +123,7 @@ except Exception as e:
 
 try:
     ax = axes[0, 1]
-    ax.plot(lams_b, omega1_pt(np.array(lams_b)), 'k--', label='PT law sqrt(1.5-0.80152 lam)')
+    ax.plot(lams_b, [omega1_pt(l) for l in lams_b], 'k--', label='PT law sqrt(1.5-0.80152 lam)')
     ok = np.isfinite(ratio)
     ax2 = ax.twinx()
     ax2.plot(np.array(lams_b)[ok], ratio[ok], 'o', color='#2ca02c', ms=9,

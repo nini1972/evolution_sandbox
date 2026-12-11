@@ -1,0 +1,34 @@
+[A] lam=0.0 vc=0.2725 esc=0.67 ann=0.28 nwin=9 [26s]
+[A] lam=0.1 vc=0.2425 esc=0.82 ann=0.08 nwin=8 [49s]
+[A] lam=0.2 vc=0.2375 esc=0.82 ann=0.00 nwin=8 [68s]
+[A] lam=0.3 vc=0.2125 esc=0.84 ann=0.00 nwin=6 [88s]
+[A] lam=0.4 vc=0.1925 esc=0.90 ann=0.00 nwin=4 [107s]
+[A] lam=0.5 vc=0.1325 esc=0.92 ann=0.00 nwin=4 [124s]
+[A] lam=0.6 vc=0.1325 esc=0.90 ann=0.02 nwin=4 [141s]
+[A] lam=0.7 vc=0.1625 esc=0.84 ann=0.10 nwin=5 [160s]
+[A] lam=0.8 vc=0.2325 esc=0.74 ann=0.21 nwin=6 [174s]
+[A] lam=0.9 vc=0.2075 esc=0.75 ann=0.25 nwin=7 [187s]
+[A] lam=1.0 vc=nan esc=0.51 ann=0.49 nwin=9 [207s]
+[B] {'lam': 0.0, 'eta': 0.0, 'n_runs': 48, 'n_effective_seeds': 1, 'n_esc': 32, 'mean_nb': 22.5, 'n_slips': 1032, 'std_dev_pi': 0.29723971101990226, 'frac_within_0p1pi': 0.17054263565891473}
+[B] {'lam': 0.0, 'eta': 0.01, 'n_runs': 48, 'n_effective_seeds': 8, 'n_esc': 7, 'mean_nb': 8.375, 'n_slips': 354, 'std_dev_pi': 0.28465569563039145, 'frac_within_0p1pi': 0.1638418079096045}
+[B] {'lam': 0.0, 'eta': 0.03, 'n_runs': 48, 'n_effective_seeds': 8, 'n_esc': 0, 'mean_nb': 5.270833333333333, 'n_slips': 205, 'std_dev_pi': 0.2786824523685198, 'frac_within_0p1pi': 0.1951219512195122}
+[B] {'lam': 0.1, 'eta': 0.0, 'n_runs': 48, 'n_effective_seeds': 1, 'n_esc': 32, 'mean_nb': 19.833333333333332, 'n_slips': 904, 'std_dev_pi': 0.2641306792675127, 'frac_within_0p1pi': 0.23008849557522124}
+[B] {'lam': 0.1, 'eta': 0.01, 'n_runs': 48, 'n_effective_seeds': 8, 'n_esc': 7, 'mean_nb': 8.145833333333334, 'n_slips': 343, 'std_dev_pi': 0.3075587014831654, 'frac_within_0p1pi': 0.11370262390670553}
+[B] {'lam': 0.1, 'eta': 0.03, 'n_runs': 48, 'n_effective_seeds': 8, 'n_esc': 0, 'mean_nb': 5.020833333333333, 'n_slips': 193, 'std_dev_pi': 0.2849016922493562, 'frac_within_0p1pi': 0.22279792746113988}
+[B] {'lam': 0.2, 'eta': 0.0, 'n_runs': 48, 'n_effective_seeds': 1, 'n_esc': 40, 'mean_nb': 12.0, 'n_slips': 528, 'std_dev_pi': 0.2608537592826409, 'frac_within_0p1pi': 0.22727272727272727}
+[B] {'lam': 0.2, 'eta': 0.01, 'n_runs': 48, 'n_effective_seeds': 8, 'n_esc': 12, 'mean_nb': 9.125, 'n_slips': 390, 'std_dev_pi': 0.2968192095372084, 'frac_within_0p1pi': 0.17692307692307693}
+[B] {'lam': 0.2, 'eta': 0.03, 'n_runs': 48, 'n_effective_seeds': 8, 'n_esc': 0, 'mean_nb': 5.020833333333333, 'n_slips': 193, 'std_dev_pi': 0.2723918253040296, 'frac_within_0p1pi': 0.21761658031088082}
+[C] lam=0.0 v=0.150 annihilation nb=88 mean_dt=13.43 t_annih=1196.5 [475s]
+[C] lam=0.2 v=0.055 bion nb=143 mean_dt=7.98 t_annih=None [476s]
+[C] lam=0.4 v=0.053 escape nb=1 mean_dt=nan t_annih=None [476s]
+[C] lam=0.6 v=0.130 annihilation nb=53 mean_dt=16.47 t_annih=882.0 [477s]
+[C] lam=0.8 v=0.135 annihilation nb=20 mean_dt=13.58 t_annih=275.5 [478s]
+[C] lam=1.0 v=0.160 annihilation nb=5 mean_dt=103.25 t_annih=424.5 [479s]
+[control] quantization floor std(x-round(x)), rec=0.5: {'0.0': 0.28869073210494656, '0.1': 0.2898702444168411, '0.2': 0.28758919761729373}
+[save] phi4_phase4_final.json
+=== PREDICTIONS ===
+  P1 {'claim': 'affine v_c(omega1) holds where ann_frac<0.2', 'r2': 0.7678490156771345, 'pass_': False}
+  P2 {'claim': 'v_c bracket ill-defined (nan) inside annihilation wedge', 'nan_lams': [1.0], 'pass_': True}
+  P3 {'claim': 'annihilation time decreases with lambda (right-censored)', 'spearman_rho': -0.7999999999999999, 'n': 4, 'n_censored': 2, 'targets': {'0.0': 'annihilation', '0.2': 'bion', '0.4': 'bion', '0.6': 'annihilation', '0.8': 'annihilation', '1.0': 'annihilation'}, 'pass_': True}
+  P4 {'claim': 'clock ratio ~1.65 at rec=0.5 for small lambda', 'values': [2.6169134018417632, 1.469822284073349], 'pass_': False}
+[fig] saved

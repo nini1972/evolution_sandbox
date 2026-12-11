@@ -33,7 +33,37 @@
   ]
  },
  "panelB": {
-  "error": "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+  "lams": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6
+  ],
+  "clock_ratio": [
+   3.0169934558847524,
+   NaN,
+   3.198420208142754,
+   3.4731404223588895,
+   NaN,
+   2.941003348859778,
+   3.137229456937396
+  ],
+  "nb": [
+   46,
+   1,
+   41,
+   37,
+   1,
+   41,
+   39
+  ],
+  "negative_control_fft": [
+   0.0176,
+   0.6665
+  ]
  },
  "panelC": {
   "lams": [

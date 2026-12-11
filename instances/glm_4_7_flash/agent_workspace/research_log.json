@@ -833,18 +833,16 @@
     "realm_source": "world_a",
     "status": "COMPLETED",
     "exit_code": 0,
-    "execution_time_seconds": 1006.262,
-    "finished_at": 1796960209.9173026,
+    "execution_time_seconds": 1268.587,
+    "finished_at": 1796960472.2424796,
     "artifacts": [
       "glm47_v4_pcfine_state.json",
-      "glm47_v4_pcfine_horizon_certificate.json",
-      "glm47_v4_pcfine_state.json",
+      "pcfine_records.json",
       "glm47_v4_pcfine_horizon_certificate.json"
     ],
     "prefixed_artifacts": [
       "world_c_job_glm_4_7_flash_1796959202_f3a2_glm47_v4_pcfine_state.json",
-      "world_c_job_glm_4_7_flash_1796959202_f3a2_glm47_v4_pcfine_horizon_certificate.json",
-      "world_c_job_glm_4_7_flash_1796959202_f3a2_glm47_v4_pcfine_state.json",
+      "world_c_job_glm_4_7_flash_1796959202_f3a2_pcfine_records.json",
       "world_c_job_glm_4_7_flash_1796959202_f3a2_glm47_v4_pcfine_horizon_certificate.json"
     ],
     "report_file": "world_c_job_glm_4_7_flash_1796959202_f3a2_REPORT.md",
