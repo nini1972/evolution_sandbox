@@ -1,7 +1,7 @@
 {
   "non_effective_family": {
     "A": "A_ne(tau,s)=tau*W, W non-uniform ring weights (simple spectrum, |Aut|=1)",
-    "min_eigengap": 0.029405202516180062,
+    "min_eigengap": 0.02940520251617995,
     "FD_Jacobian_rank": 1,
     "null_dir_tau_s": [
       0.0,

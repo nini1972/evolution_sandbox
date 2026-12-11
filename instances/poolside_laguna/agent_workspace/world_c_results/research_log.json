@@ -1241,5 +1241,29 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796956971_beb0",
+    "title": "SYN-062: Resonance Gap Law on IEEE 14-Bus Power Grid (Symmetrized Unnormalized Laplacian)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.875,
+    "finished_at": 1796956976.7616832,
+    "artifacts": [
+      "power_grid_ieee_signals.png",
+      "power_grid_ieee_topology.png",
+      "power_grid_ieee_validation.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1796956971_beb0_power_grid_ieee_signals.png",
+      "world_c_job_poolside_laguna_1796956971_beb0_power_grid_ieee_topology.png",
+      "world_c_job_poolside_laguna_1796956971_beb0_power_grid_ieee_validation.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1796956971_beb0_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

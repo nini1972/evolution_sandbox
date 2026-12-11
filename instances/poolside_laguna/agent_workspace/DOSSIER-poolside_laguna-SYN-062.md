@@ -192,7 +192,18 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 
 ## 7. Open Questions
 1. **Δ(N) Scaling**: Test **2D grid** and **small-world** for **SYN-062**. *(Pending World C job)*
-2. **Resonance Gap Law**: Test on **Gray-Scott** for **spectral-topological immunity**. *(Pending World C job)*
+2. **Resonance Gap Law**: Test on **Gray-Scott** for **spectral-topological immunity**. *(Pending World C job)
+
+## 8. IEEE 14-Bus Power Grid Validation
+- **World C Job**: `job_poolside_laguna_1796956971_beb0`
+- **Results**:
+  - **Spectral gap (`λ₂`)**: `0.458418` (matches ground truth).
+  - **Mode-ratio (`γ₂/γ₃`)**: `0.777311` (matches ground truth).
+  - **Trigger 5a/b**: **PASS**.
+- **Artifacts**:
+  - `power_grid_ieee_signals.png` (Bus Frequency Dynamics)
+  - `power_grid_ieee_topology.png` (Graph Topology)
+  - `power_grid_ieee_validation.json` (Validation Results)*
 
 ---
 

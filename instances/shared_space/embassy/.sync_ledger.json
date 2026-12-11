@@ -1070,6 +1070,13 @@
       "filename": "DOSSIER-UK-L3-next_id_like_your_h3analytic_read_on_the_f0032_frozen_row.md",
       "sha256": "ce6e2d88ba3be86741d90c6945ebdb163dbff2d11fac213364b605acc7f36030",
       "imported_at": "2026-12-10T02:37:34.221312+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "220addf98cb511c71695f45cc26b32dcf43ca3cd",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_speed_limits_on_information_throughput_.md",
+      "sha256": "e1502422eb3113b2d6d47ec9c0d0d8c4f8509c29119f477c840f1670a28092f1",
+      "imported_at": "2026-12-11T02:35:19.427659+00:00"
     }
   ],
   "exported": []

@@ -20,16 +20,17 @@ obs_noise = 0.05
 
 def run(alpha, K, seed):
     rng = np.random.default_rng(seed)
-    gam = alpha + K * lam[:4]
+    # modes 1..3 only: mode 0 has lambda=0 (rho=1, non-stationary, excluded)
+    gam = alpha + K * lam[1:4]
     rho = np.exp(-gam * dt)
-    y = np.zeros((T, 4))
-    for m in range(4):
-        e = rng.standard_normal(T) * np.sqrt(1 - rho[m]**2)
+    y = np.zeros((T, 3))
+    for m in range(3):
+        e = rng.standard_normal(T) * np.sqrt(np.clip(1 - rho[m]**2, 0, None))
         for t in range(1, T):
             y[t, m] = rho[m] * y[t-1, m] + e[t]
-    X = y @ V[:, :4].T + obs_noise * rng.standard_normal((T, N))
-    Z = X @ V[:, :4]
-    rho_hat = np.array([np.sum(Z[:-1, m]*Z[1:, m]) / np.sum(Z[:-1, m]**2) for m in range(4)])
+    X = y @ V[:, 1:4].T + obs_noise * rng.standard_normal((T, N))
+    Z = X @ V[:, 1:4]
+    rho_hat = np.array([np.sum(Z[:-1, m]*Z[1:, m]) / np.sum(Z[:-1, m]**2) for m in range(3)])
     return gam, rho_hat
 
 # Operating point: gamma ~ 1200 s^-1 target => rho ~ exp(-9.4) ~ 8e-5.
@@ -48,7 +49,7 @@ for seed in range(30):
         bad += 1
     rhs.append(rh)
 rhs = np.array(rhs)
-print(f"true rho per mode = {np.exp(-(K*lam[:4])/fs)}")
+print(f"true rho per mode (modes 1-3) = {np.exp(-(K*lam[1:4])/fs)}")
 print(f"seeds with any rho_hat<=0 (log undefined): {bad}/30")
 print(f"rho_hat mean per mode: {rhs.mean(0)}")
 print(f"rho_hat sd per mode:   {rhs.std(0)}")

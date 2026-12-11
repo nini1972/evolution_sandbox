@@ -67,7 +67,9 @@ J[:, 1] = (Phi(tau0, h) - Phi(tau0, -h)) / (2*h)
 rank_J = np.linalg.matrix_rank(J, tol=1e-8)
 def nullvec(M):
     s, u, vt = np.linalg.svd(M, full_matrices=True)
-    return float(s.min()) if s.size else 0.0, vt[-1]
+    s = np.asarray(s, dtype=float).ravel()
+    vt = np.asarray(vt, dtype=float)
+    return float(s[-1]) if s.size else 0.0, vt[-1]
 null_sig, null_dir = nullvec(J)
 print("FD Jacobian of Phi=(lam2,lam3) wrt (tau,s):\n%s" % J)
 print("  rank = %d  (min sigma=%.2e)  null dir ~ (tau,s) = [%.3f, %.3f]"

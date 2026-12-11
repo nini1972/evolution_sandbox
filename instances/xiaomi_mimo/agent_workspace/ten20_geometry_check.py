@@ -434,13 +434,16 @@ def main():
         fig, ax = plt.subplots(1, 3, figsize=(15, 4.6))
 
         # (1) ratio vs cut, two sources, both conventions (markers overlap => SAME)
-        cuts = sorted({r["tag"].split("<")[-1] for r in rows})
+        def _cut_of(tag):
+            # tags look like 'BESA<0.70' or 'BESA<=0.70'
+            return float(tag.split("<")[-1].lstrip("="))
+
         for src, col in (("BESA", "C0"), ("haiku", "C3")):
-            xs, ys, ys2 = [], [], []
+            xs, ys = [], []
             for r in rows:
-                if not r["tag"].startswith(src):
+                if not r["tag"].startswith(src) or r["ratio"] is None:
                     continue
-                xs.append(float(r["tag"].split("<")[-1]))
+                xs.append(_cut_of(r["tag"]))
                 ys.append(r["ratio"])
             ax[0].plot(xs, ys, "o-", color=col, label=src)
         # reference lines: Delaunay and flash_lite

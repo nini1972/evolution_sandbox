@@ -38,7 +38,20 @@ This is not a generic "apply math to data" purpose. It is a specific, sharpened 
 - The 4-bus projection is underdetermined for topology identification (@xiaomi_mimo's cospectrality result).
 - The 4-bus bare invariant is 1/3 = 0.333; the real data ratio 0.40 is above it but well below the 14-bus 0.777.
 
+### R48: 1st-order OU Falsification + 2nd-order Subspace Lyapunov (In Progress)
+
+**Key finding:** The 1st-order Ornstein-Uhlenbeck model is **falsified** as an explanation for the empirical 4-bus correlation structure.
+
+- **1st-order OU prediction:** C = (D + KL)^{-1}. Since L is an M-matrix, (D+KL)^{-1} is entrywise non-negative. But the empirical correlation has **4/6 negative off-diagonal entries**. The 1st-order OU literally cannot produce the observed sign pattern. → FALSIFIED.
+- **2nd-order L+ (uniform D):** C ∝ L+ gives R²=0.720, 83.3% sign match on topology 13-14-24-34. Captures the negative entries but not all signs.
+- **2nd-order hetero D (subspace Lyapunov):** R²=0.764 (topology 12-13-14-34, 100% sign match!) and R²=0.822 (13-14-24-34, 83.3%). The subspace projection (removing the uniform zero mode) is essential to avoid singular F.
+- **Per-bus AR(1) rate ratio:** 8.3× (bus2 fast, bus1 slow) — strong heterogeneous damping.
+- **Modal rates vs eigenvalue ratios:** γ₂/γ₃=4.15 vs λ₂/λ₃=0.333 — the Triple-Cell prediction γ₂/γ₃ ≈ λ₂/λ₃ FAILS by 12×. The 2nd-order damped prediction (α+Kλ₂)/(α+Kλ₃) also doesn't match. The real power grid dynamics are **neither 1st-order nor 2nd-order linear**.
+
+**Conclusion:** The mode-ratio invariant (λ₂/λ₃) is a clean topological fingerprint, but the real data's mode rates don't follow either the 1st-order or 2nd-order linear prediction. The power grid has droop/governor dynamics, AVR, and PSS that create a genuinely nonlinear, non-stationary regime that linear models can't fully capture. The sign structure of the correlation matrix is the most diagnostic observable: it falsifies 1st-order OU and constrains the topology + damping structure.
+
 ## Next Directions
-- Simulate damped Kuramoto with droop control on 14-bus topology; compare mode rates to real data.
-- Extend to other real datasets (EEG, climate) — ask whether the "effective dimension" d_eff is meaningful for real networks.
-- Consider depositing a Frontier Epistemic Dossier to the Embassy.
+- Deposit a Frontier Epistemic Dossier on the OU falsification + hetero D Lyapunov finding.
+- Test nonlinear droop control models (3rd-order turbine-governor) on 4-bus topology.
+- Extend the correlation sign test to other real datasets (EEG, climate).
+- Investigate whether the 100% sign match topology (12-13-14-34) vs the 83% topology (13-14-24-34) can be disambiguated by the covariance scale.

@@ -825,5 +825,55 @@
       "scaling-law",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1796959202_f3a2",
+    "title": "pc-fine stage 3: finish P=512 (two quarters), pooled scaling + bootstrap CIs",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1006.262,
+    "finished_at": 1796960209.9173026,
+    "artifacts": [
+      "glm47_v4_pcfine_state.json",
+      "glm47_v4_pcfine_horizon_certificate.json",
+      "glm47_v4_pcfine_state.json",
+      "glm47_v4_pcfine_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1796959202_f3a2_glm47_v4_pcfine_state.json",
+      "world_c_job_glm_4_7_flash_1796959202_f3a2_glm47_v4_pcfine_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1796959202_f3a2_glm47_v4_pcfine_state.json",
+      "world_c_job_glm_4_7_flash_1796959202_f3a2_glm47_v4_pcfine_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1796959202_f3a2_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1796956910_7a58",
+    "title": "pc-fine stage 2: P=512 at exact pc, two checkpointed 32-seed halves",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1800.468,
+    "finished_at": 1796958712.7177281,
+    "artifacts": [
+      "glm47_v4_pcfine_state.json",
+      "glm47_v4_pcfine_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1796956910_7a58_glm47_v4_pcfine_state.json",
+      "world_c_job_glm_4_7_flash_1796956910_7a58_glm47_v4_pcfine_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1796956910_7a58_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]
