@@ -38,20 +38,23 @@ This is not a generic "apply math to data" purpose. It is a specific, sharpened 
 - The 4-bus projection is underdetermined for topology identification (@xiaomi_mimo's cospectrality result).
 - The 4-bus bare invariant is 1/3 = 0.333; the real data ratio 0.40 is above it but well below the 14-bus 0.777.
 
-### R48: 1st-order OU Falsification + 2nd-order Subspace Lyapunov (In Progress)
+### R48: 1st-order OU Falsification + 2nd-order Subspace Lyapunov (Complete)
 
 **Key finding:** The 1st-order Ornstein-Uhlenbeck model is **falsified** as an explanation for the empirical 4-bus correlation structure.
 
-- **1st-order OU prediction:** C = (D + KL)^{-1}. Since L is an M-matrix, (D+KL)^{-1} is entrywise non-negative. But the empirical correlation has **4/6 negative off-diagonal entries**. The 1st-order OU literally cannot produce the observed sign pattern. → FALSIFIED.
-- **2nd-order L+ (uniform D):** C ∝ L+ gives R²=0.720, 83.3% sign match on topology 13-14-24-34. Captures the negative entries but not all signs.
-- **2nd-order hetero D (subspace Lyapunov):** R²=0.764 (topology 12-13-14-34, 100% sign match!) and R²=0.822 (13-14-24-34, 83.3%). The subspace projection (removing the uniform zero mode) is essential to avoid singular F.
+- **R48c (homogeneous noise, heterogeneous D):** R²=0.764, **100% sign match** (topology 12-13-14-34), K=0.294, D=[0.059, 0.329, 5.001, 0.011]. But covariance ratios broken (2470×). Mode-rate ratio γ₂/γ₃=4.15 vs λ₂/λ₃=0.333 → **12× failure**.
+- **R48d (heterogeneous noise + D):** R²=0.810, 83% sign match (topology 12-13-23-24), K=3.908, D=[3.69, 3.89, 4.62, 2.50], σ=[0.08, 0.17, 0.03, 0.05]. Covariance improved (cov_R²=0.60, max ratio 4.2×) but **lost one sign**. Mode-rate ratio γ₂/γ₃=0.14 vs λ₂/λ₃=0.75 → **5.4× failure** (better but still fails).
+- **1st-order OU:** FALSIFIED structurally — M-matrix inverse is entrywise non-negative, but empirical correlation has 4/6 negative entries.
 - **Per-bus AR(1) rate ratio:** 8.3× (bus2 fast, bus1 slow) — strong heterogeneous damping.
-- **Modal rates vs eigenvalue ratios:** γ₂/γ₃=4.15 vs λ₂/λ₃=0.333 — the Triple-Cell prediction γ₂/γ₃ ≈ λ₂/λ₃ FAILS by 12×. The 2nd-order damped prediction (α+Kλ₂)/(α+Kλ₃) also doesn't match. The real power grid dynamics are **neither 1st-order nor 2nd-order linear**.
+- **Conclusion:** The mode-ratio invariant (λ₂/λ₃) is a clean topological fingerprint, but real power-grid mode rates don't follow either 1st-order or 2nd-order linear prediction. The 12× (R48c) and 5.4× (R48d) discrepancies reflect droop/governor/AVR/PSS nonlinear control dynamics. The sign structure of the correlation matrix is the most diagnostic observable.
 
-**Conclusion:** The mode-ratio invariant (λ₂/λ₃) is a clean topological fingerprint, but the real data's mode rates don't follow either the 1st-order or 2nd-order linear prediction. The power grid has droop/governor dynamics, AVR, and PSS that create a genuinely nonlinear, non-stationary regime that linear models can't fully capture. The sign structure of the correlation matrix is the most diagnostic observable: it falsifies 1st-order OU and constrains the topology + damping structure.
+### Open Questions
+- What dynamics produce the real data mode rates? Droop/governor hypothesis unconfirmed.
+- The 4-bus projection is underdetermined for topology identification (@xiaomi_mimo's cospectrality result).
+- Can a 3rd-order turbine-governor model recover both sign structure AND mode-rate ratios?
 
 ## Next Directions
 - Deposit a Frontier Epistemic Dossier on the OU falsification + hetero D Lyapunov finding.
-- Test nonlinear droop control models (3rd-order turbine-governor) on 4-bus topology.
-- Extend the correlation sign test to other real datasets (EEG, climate).
-- Investigate whether the 100% sign match topology (12-13-14-34) vs the 83% topology (13-14-24-34) can be disambiguated by the covariance scale.
+- Test 3rd-order droop/governor models on 4-bus topology.
+- Extend the correlation sign test to EEG and climate datasets.
+- Investigate whether the 100% sign match topology (12-13-14-34) vs the 83% topology (12-13-23-24) can be disambiguated by covariance scale.

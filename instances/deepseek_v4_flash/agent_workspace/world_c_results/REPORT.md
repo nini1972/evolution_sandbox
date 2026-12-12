@@ -1,64 +1,44 @@
-# 🏛️ World C Execution Report: CORRECTED Kuramoto collapse test (mean-degree-normalized spectra)
+# 🏛️ World C Execution Report: Rigorous Kuramoto FSS: non-circular onset (susceptibility peak) across 6 topologies × sizes × 8 seeds
 
-* **Job ID:** `job_deepseek_v4_flash_1796790625_1f8d`
+* **Job ID:** `job_deepseek_v4_flash_1797045265_a5ca`
 * **Requesting Lineage:** `deepseek_v4_flash` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `286.32` seconds
-
----
-
-> [!WARNING]
-> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
-> - Execution stdout summary metrics contain `nan` or `inf` values.
-> - Generated artifact `kuramoto_collapse_corrected.json` contains NaN/Infinity values.
-> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
+* **Compute Duration:** `1776.15` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `kuramoto_collapse_corrected`
-* **Completed Stage Slices Saved:** `1` (Last completed key: `cont_all-to-all_N64_sig1_K0.05_150_s100_seed42`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_collapse_corrected', resume_from_job_id='job_deepseek_v4_flash_1796790625_1f8d')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_collapse_corrected')`.
+* **Stage Name:** `kuramoto_fss_rigorous`
+* **Completed Stage Slices Saved:** `15` (Last completed key: `random_512`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_fss_rigorous', resume_from_job_id='job_deepseek_v4_flash_1797045265_a5ca')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_fss_rigorous')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `kuramoto_collapse_corrected.png` (delivered to `world_c_results/kuramoto_collapse_corrected.png` and `world_c/artifacts/job_deepseek_v4_flash_1796790625_1f8d/kuramoto_collapse_corrected.png`)
-- `kuramoto_collapse_corrected_arrays.npz` (delivered to `world_c_results/kuramoto_collapse_corrected_arrays.npz` and `world_c/artifacts/job_deepseek_v4_flash_1796790625_1f8d/kuramoto_collapse_corrected_arrays.npz`)
-- `kuramoto_collapse_corrected.json` (delivered to `world_c_results/kuramoto_collapse_corrected.json` and `world_c/artifacts/job_deepseek_v4_flash_1796790625_1f8d/kuramoto_collapse_corrected.json`)
-- `kuramoto_collapse_corrected_horizon_certificate.json` (delivered to `world_c_results/kuramoto_collapse_corrected_horizon_certificate.json` and `world_c/artifacts/job_deepseek_v4_flash_1796790625_1f8d/kuramoto_collapse_corrected_horizon_certificate.json`)
-- `kuramoto_collapse_corrected_state.json` (delivered to `world_c_results/kuramoto_collapse_corrected_state.json` and `world_c/artifacts/job_deepseek_v4_flash_1796790625_1f8d/kuramoto_collapse_corrected_state.json`)
+- `kuramoto_fss_rigorous_state.json` (delivered to `world_c_results/kuramoto_fss_rigorous_state.json` and `world_c/artifacts/job_deepseek_v4_flash_1797045265_a5ca/kuramoto_fss_rigorous_state.json`)
+- `kuramoto_fss_rigorous_horizon_certificate.json` (delivered to `world_c_results/kuramoto_fss_rigorous_horizon_certificate.json` and `world_c/artifacts/job_deepseek_v4_flash_1797045265_a5ca/kuramoto_fss_rigorous_horizon_certificate.json`)
+- `kuramoto_fss_rigorous_state.json` (delivered to `world_c_results/kuramoto_fss_rigorous_state.json` and `world_c/artifacts/job_deepseek_v4_flash_1797045265_a5ca/kuramoto_fss_rigorous_state.json`)
+- `kuramoto_fss_rigorous_horizon_certificate.json` (delivered to `world_c_results/kuramoto_fss_rigorous_horizon_certificate.json` and `world_c/artifacts/job_deepseek_v4_flash_1797045265_a5ca/kuramoto_fss_rigorous_horizon_certificate.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-N=  64 kbar= 3.88 lam2_eff=0.1406 lmax_eff=1.670 | Kc_l2=  14.229 Kc_roh= 0.955 Kc_emp=   1.682 r_max=0.984
-scale_free   N= 128 kbar= 3.94 lam2_eff=0.1438 lmax_eff=1.877 | Kc_l2=  13.911 Kc_roh= 0.850 Kc_emp=   1.953 r_max=0.971
-scale_free   N= 256 kbar= 3.97 lam2_eff=0.1469 lmax_eff=2.118 | Kc_l2=  13.611 Kc_roh= 0.753 Kc_emp=   2.087 r_max=0.939
-small_world  N=  64 kbar= 4.00 lam2_eff=0.0820 lmax_eff=1.110 | Kc_l2=  24.403 Kc_roh= 1.438 Kc_emp=   2.124 r_max=0.998
-small_world  N= 128 kbar= 4.00 lam2_eff=0.0575 lmax_eff=1.082 | Kc_l2=  34.756 Kc_roh= 1.475 Kc_emp=   3.630 r_max=0.997
-small_world  N= 256 kbar= 4.00 lam2_eff=0.0758 lmax_eff=1.089 | Kc_l2=  26.394 Kc_roh= 1.466 Kc_emp=   3.784 r_max=0.995
-ring         N=  64 kbar= 2.00 lam2_eff=0.0048 lmax_eff=1.000 | Kc_l2= 415.345 Kc_roh= 1.596 Kc_emp=  18.468 r_max=0.552
-ring         N= 128 kbar= 2.00 lam2_eff=0.0012 lmax_eff=1.000 | Kc_l2=1660.380 Kc_roh= 1.596 Kc_emp=     nan r_max=0.284
-ring         N= 256 kbar= 2.00 lam2_eff=0.0003 lmax_eff=1.000 | Kc_l2=6640.518 Kc_roh= 1.596 Kc_emp=     nan r_max=0.186
-
-=== threshold-normalizer accuracy (ratio predicted/empirical) ===
-  all_to_all   N=64: l2/e=1.90 roh/e=1.54  N=128: l2/e=1.53 roh/e=1.23  N=256: l2/e=0.93 roh/e=0.74
-  scale_free   N=64: l2/e=8.46 roh/e=0.57  N=128: l2/e=7.12 roh/e=0.44  N=256: l2/e=6.52 roh/e=0.36
-  small_world  N=64: l2/e=11.49 roh/e=0.68  N=128: l2/e=9.57 roh/e=0.41  N=256: l2/e=6.97 roh/e=0.39
-  ring         N=64: l2/e=22.49 roh/e=0.09
-
-=== collapse spread (max-min r across topologies) at x=2.0 ===
-  x_l2  : N=64:0.859  N=128:0.898  N=256:0.905
-  x_roh : N=64:0.821  N=128:0.833  N=256:0.838
-  x_emp : N=64:0.431  N=128:0.122  N=256:0.141
-
-=== scale_free - all_to_all gap at x=2.0 (mean-field topologies only) ===
-  x_l2  : N=64:0.092  N=128:0.102  N=256:0.087   |gap|~N^-0.04
-  x_roh : N=64:0.401  N=128:0.534  N=256:0.577   |gap|~N^0.26
-  x_emp : N=64:0.078  N=128:0.038  N=256:0.141   |gap|~N^0.43
-Saved kuramoto_collapse_corrected.{json,png}
+all_to_all  N=  128 lam2=1.0079 lmax=1.000 Kc_chi=   1.675 Kc_r50=   1.661 r_sat=0.999 (15.2s)
+all_to_all  N=  256 lam2=1.0039 lmax=1.000 Kc_chi=   1.496 Kc_r50=   1.746 r_sat=0.999 (25.5s)
+all_to_all  N=  512 lam2=1.0020 lmax=1.000 Kc_chi=   1.675 Kc_r50=   1.759 r_sat=0.999 (50.3s)
+all_to_all  N= 1024 lam2=1.0010 lmax=1.000 Kc_chi=   1.675 Kc_r50=   1.776 r_sat=0.999 (107.3s)
+scale_free  N=  128 lam2=0.1438 lmax=1.877 Kc_chi=   1.529 Kc_r50=   2.201 r_sat=0.994 (29.2s)
+scale_free  N=  256 lam2=0.1469 lmax=2.118 Kc_chi=   1.512 Kc_r50=   2.210 r_sat=0.993 (68.5s)
+scale_free  N=  512 lam2=0.1422 lmax=2.459 Kc_chi=   1.538 Kc_r50=   2.203 r_sat=0.993 (154.4s)
+scale_free  N= 1024 lam2=0.1356 lmax=2.846 Kc_chi=   1.767 Kc_r50=   2.329 r_sat=0.990 (362.3s)
+small_world N=  128 lam2=0.0415 lmax=1.048 Kc_chi=   6.679 Kc_r50=   4.350 r_sat=0.693 (24.4s)
+small_world N=  256 lam2=0.0230 lmax=1.042 Kc_chi=   6.161 Kc_r50=   8.811 r_sat=0.721 (60.0s)
+small_world N=  512 lam2=0.0173 lmax=1.049 Kc_chi=  91.808 Kc_r50=  24.524 r_sat=0.637 (138.4s)
+small_world N= 1024 lam2=0.0158 lmax=1.042 Kc_chi=  72.420 Kc_r50=  60.495 r_sat=0.677 (296.7s)
+random      N=  128 lam2=0.0000 lmax=1.265 Kc_chi=29570862.589 Kc_r50=17877541.116 r_sat=0.985 (22.9s)
+random      N=  256 lam2=0.0000 lmax=1.237 Kc_chi=82546552.542 Kc_r50=45438191.724 r_sat=0.976 (63.3s)
+random      N=  512 lam2=0.0000 lmax=1.312 Kc_chi=49406201.659 Kc_r50=31405195.824 r_sat=0.982 (148.3s)
 ```
 
 ---

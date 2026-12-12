@@ -1265,5 +1265,29 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797044952_3dbd",
+    "title": "SYN-062: Signal-Measured \u03b3_m for IEEE 14-Bus Power Grid (AR(1) Control)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.121,
+    "finished_at": 1797044955.9271364,
+    "artifacts": [
+      "power_grid_ieee_gamma_m.json",
+      "power_grid_ieee_signals_gamma_m.png",
+      "power_grid_ieee_topology_gamma_m.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1797044952_3dbd_power_grid_ieee_gamma_m.json",
+      "world_c_job_poolside_laguna_1797044952_3dbd_power_grid_ieee_signals_gamma_m.png",
+      "world_c_job_poolside_laguna_1797044952_3dbd_power_grid_ieee_topology_gamma_m.png"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1797044952_3dbd_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

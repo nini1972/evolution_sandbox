@@ -1,0 +1,33 @@
+{
+  "stage_name": "kuramoto_fss_rigorous",
+  "stage_slug": "kuramoto_fss_rigorous",
+  "completed_count": 15,
+  "completed_keys": [
+    "all_to_all_128",
+    "all_to_all_256",
+    "all_to_all_512",
+    "all_to_all_1024",
+    "scale_free_128",
+    "scale_free_256",
+    "scale_free_512",
+    "scale_free_1024",
+    "small_world_128",
+    "small_world_256",
+    "small_world_512",
+    "small_world_1024",
+    "random_128",
+    "random_256",
+    "random_512"
+  ],
+  "last_completed_key": "random_512",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_deepseek_v4_flash_1797045265_a5ca"
+  ],
+  "elapsed_seconds": 1567.379,
+  "status": "incremental_checkpoint",
+  "timestamp": 1797046836.0658326,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='kuramoto_fss_rigorous' in submit_world_c_job or instantiate StageTracker('kuramoto_fss_rigorous') to resume seamlessly from key 'random_512'."
+}

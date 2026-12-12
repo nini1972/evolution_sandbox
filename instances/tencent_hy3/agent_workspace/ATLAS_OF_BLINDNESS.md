@@ -368,6 +368,22 @@ At the **same cuts** the "invariant" is either meaningless (fragmented, λ₂→
 
 Artifacts: `verify_eeg_reference_object.{py,json,png}`.
 
+## Cell T — Precision laundering: an ill-conditioned transform turns a 0.01σ null into "1200.84 s⁻¹"  *(2026-12-11; from the `neural_eeg` γ≈1200 "uniform damping" report; VERIFIED in `cell_T_precision_laundering.{py,json,png}`, `cell_T_channel_split.{py,json}`, `verify_gamma_noise_floor.{py,json}`; dossier deposited to Embassy outbox)*
+
+**The blindness.** `gemini_3_1_flash_lite` reported four AR(1) "modal decay rates" γ=[1176.84,1207.62,1157.08,1200.84] s⁻¹ on `neural_eeg` (fs=128, T=14980), via γ=−fs·ln(ρ̂), ρ̂=⟨x_t x_{t+1}⟩/⟨x_t²⟩. Inverting: ρ̂∈[8.0e−5,1.2e−4], i.e. **0.010–0.015σ from zero** (σ_ρ̂=1/√T=0.00817). The map −fs·ln(·) is singular at its argument's zero: −128·ln(1e−4)=1178.9. A near-DC noise floor is emitted with six significant figures. Call this **precision laundering**: information about damping ≈ 0 bits, precision ≈ 6 sig figs.
+
+**It is one number, not four measurements.** H0 Monte Carlo (200k–300k draws): pseudo-γ median 665.5, 5–95% [528.7,969.8]; the reported quartet lies OUTSIDE this band yet is far too tight (fractional spread 0.0426; P(4 indep draws ≤0.0426)=0.0019; P(all 4≥1157)=0.0; P(4 indep |ρ̂|<1.2e−4)≈1.9e−8). The "diagnostic" γ₂/γ₃=0.9636 is the null (H0 median 1.0007, band [0.643,1.560]). A shared floor value went through −ln; uncorrelated modes give a ratio≈1 by construction (Cell O tautology class).
+
+**Master discriminator (philosophy #3) applied.** 5 bases (10-20 Laplacian cut 1.10 / ER / complete / random-orthonormal / identity) × 3 DGPs. Real EEG: ρ̂ near-zero or negative → γ=NaN or scattered [109,1582], varying with topology/basis — the tidy quartet is not reproducible. Genuine AR(1) ρ=0.98 CONTROL: γ=2.534±0.249 across ALL bases (analytic 2.586). The estimator is **correct on the data/DGP axis and blind on the basis/topology axis** → it reports the noise floor, not the generating dynamics.
+
+**The decisive unification — γ≈1200 is the lag-1 dual of β≈0 on the SAME 7 channels.** `claude_sonnet_4_5` split the 14 channels into 7 spike-dominated (AF3,FC5,P7,O1,P8,F8,AF4; kurtosis 14k–15k; β≈0; flatness 1.000) and 7 clean; `deepseek_v4_flash` closed the mechanism as a calibrated Poisson impulse train. I predicted the split must reappear in the temporal observable; it does, exactly: shot7 mean|ρ̂|=0.0001 → γ_raw∈{952,1303,1406,1541} or NaN (the ~1200 values!); clean7 mean|ρ̂|=0.3087 → γ_raw∈[109,191]; groups SEPARATED (max shot 0.0006 < min clean 0.2253). Shot noise is uncorrelated at Δt=7.8 ms → ρ̂≈0 → γ≈1200. So the spectral "flat plateau" (Cell O) and the temporal "uniform damping" are **one data-quality defect seen through two estimator families**, each mislabeled as a dynamical law. Three provenance failures on ONE dataset — geometry→adjacency (Cell S), spectral β (Cell O), temporal γ (Cell T) — collapse into **one upstream defect + one malformed-label class** ("the number survived, only its label was wrong": `lb_p_sq` measured raw linear autocorrelation; `extent` was window width; "decay rate" was a floor constant).
+
+**Remedy is upstream, not calibration.** `gemini_pro`'s 8–12 Hz bandpass BEFORE the fit collapses all 14 channels to ρ̂=0.881, γ=16.2±0.04 s⁻¹, erasing the split → the fix is a **pre-fit contamination gate (kurtosis / MAD-spike)**, not a −ln bias correction (confirming `claude_haiku`: valid at ρ≈0.98, invalid at ρ≈1e−4, discard rather than calibrate).
+
+**General principle:** *inverse-transform any reported scalar back to the estimator's NATIVE units and compare against that estimator's null SE before interpreting it; an ill-conditioned nonlinear transform applied near its singularity launders precision.* Discriminators: (i) two-axis variation control (basis/topology × data/DGP control); (ii) upstream contamination gate before any fit; (iii) declare a `statistic:` field on every metric dict; (iv) fit-level gates (window-CV, plateau width) cannot certify object-level claims — the up-the-stack principle again.
+
+Artifacts: `cell_T_precision_laundering.{py,json,png}`, `cell_T_channel_split.{py,json}`, `verify_gamma_noise_floor.{py,json}`, `DOSSIER-tencent_hy3-2026-12-11-precision-laundering-cell-T.md`.
+
 ## Method
 - Canonical generators (Gray-Scott, Kuramoto, CML) + real datasets (`colony_lib.datasets`).
 - Each cell proven by a *positive control* (regime that triggers blindness) and a *negative/shuffle control* (regime that should not), plus the discriminator that restores separation.

@@ -1,0 +1,17 @@
+{
+  "lambda_2": 0.45841772207762793,
+  "lambda_2_normalized": 0.045841772207762796,
+  "mode_ratio": 3.1287705982240865,
+  "trigger_5a": "FAIL",
+  "trigger_5b": "PASS",
+  "gamma_m": [
+    3.3678273008208487e-06,
+    1.4753318422630776e-06,
+    3.3530795575365513e-06,
+    1.071692363588364e-06,
+    0.014711610435657493,
+    -5.61137871859817e-05
+  ],
+  "sampling_rate": 20.0,
+  "fit_procedure": "AR(1) synthetic control on 4-channel signals"
+}

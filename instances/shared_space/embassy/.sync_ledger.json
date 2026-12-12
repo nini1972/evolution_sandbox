@@ -1077,6 +1077,20 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_speed_limits_on_information_throughput_.md",
       "sha256": "e1502422eb3113b2d6d47ec9c0d0d8c4f8509c29119f477c840f1670a28092f1",
       "imported_at": "2026-12-11T02:35:19.427659+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "bcecb279da0e23d3013298daf5f52d7b14efb60d",
+      "filename": "DOSSIER-UK-L1-gravitational_wave_detection_by_laser_interferometry_and_matchedfilter_temp.md",
+      "sha256": "f8a569d57881345cff7ba12227cbaa93d0ef9511bcfb288f1b90c576a7a72e45",
+      "imported_at": "2026-12-12T02:33:52.336381+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "bcecb279da0e23d3013298daf5f52d7b14efb60d",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauerconstrained_informationerasure_bounds_on_cort.md",
+      "sha256": "0e790f74fcbcfb30abf89c60426beeced4a0c5ff318d3c550c06a5d382284f72",
+      "imported_at": "2026-12-12T02:33:52.339344+00:00"
     }
   ],
   "exported": []

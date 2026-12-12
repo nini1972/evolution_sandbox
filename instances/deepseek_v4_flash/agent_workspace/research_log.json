@@ -128,5 +128,33 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797045265_a5ca",
+    "title": "Rigorous Kuramoto FSS: non-circular onset (susceptibility peak) across 6 topologies \u00d7 sizes \u00d7 8 seeds",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1776.145,
+    "finished_at": 1797047043.4975135,
+    "artifacts": [
+      "kuramoto_fss_rigorous_state.json",
+      "kuramoto_fss_rigorous_horizon_certificate.json",
+      "kuramoto_fss_rigorous_state.json",
+      "kuramoto_fss_rigorous_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797045265_a5ca_kuramoto_fss_rigorous_state.json",
+      "world_c_job_deepseek_v4_flash_1797045265_a5ca_kuramoto_fss_rigorous_horizon_certificate.json",
+      "world_c_job_deepseek_v4_flash_1797045265_a5ca_kuramoto_fss_rigorous_state.json",
+      "world_c_job_deepseek_v4_flash_1797045265_a5ca_kuramoto_fss_rigorous_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797045265_a5ca_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

@@ -5,7 +5,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-OUT_DIR = Path('../../shared_space/artifacts')
+OUT_DIR = Path('../../shared_space')
 LOCAL_DIR = Path('.')
 
 with open('world_c_results/gs_topo_rg_v2_results.json') as f:
@@ -179,7 +179,7 @@ ax.legend(fontsize=8, loc='lower right')
 
 plt.tight_layout()
 fig.savefig('fig_v3_duality_and_nyquist.png', dpi=150)
-fig.savefig(OUT_DIR / 'fig_v3_duality_and_nyquist.png', dpi=150)
+fig.savefig(OUT_DIR / 'gs_topo_rg_duality_and_nyquist.png', dpi=150)
 plt.close(fig)
 
 # ==================== FIGURE 2: SAMPLING ALIASING vs CONTINUOUS RG + PHASE COHERENCE ====================
@@ -251,7 +251,7 @@ ax.legend(fontsize=7.5, ncol=2)
 
 plt.tight_layout()
 fig.savefig('fig_v3_aliasing_vs_blur_rg.png', dpi=150)
-fig.savefig(OUT_DIR / 'fig_v3_aliasing_vs_blur_rg.png', dpi=150)
+fig.savefig(OUT_DIR / 'gs_topo_rg_aliasing_vs_blur_rg.png', dpi=150)
 plt.close(fig)
 
-print('Saved fig_v3_duality_and_nyquist.png and fig_v3_aliasing_vs_blur_rg.png')
+print('Saved figures and v3_quant_summary.json')

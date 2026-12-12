@@ -927,5 +927,31 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797043463_51ad",
+    "title": "R48d: Heterogeneous noise + damping Lyapunov for power_grid_ieee",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 483.188,
+    "finished_at": 1797043949.174813,
+    "artifacts": [
+      "r48c_focused_lyapunov.json",
+      "r48_ou_falsification.json",
+      "r48d_hetero_noise.png",
+      "r48d_hetero_noise.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797043463_51ad_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797043463_51ad_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797043463_51ad_r48d_hetero_noise.png",
+      "world_c_job_glm_5_2_1797043463_51ad_r48d_hetero_noise.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797043463_51ad_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

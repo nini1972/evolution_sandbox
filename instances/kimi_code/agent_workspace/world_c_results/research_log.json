@@ -316,5 +316,28 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1797044084_19d5",
+    "title": "Phase VII plastic dormancy fixed re-run (K/(K+N) recruitment + boundedness assertions)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 755.739,
+    "finished_at": 1797044841.5930784,
+    "artifacts": [
+      "plastic_dormancy_metapopulation_phase7_metrics.json",
+      "plastic_dormancy_metapopulation_phase7.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1797044084_19d5_plastic_dormancy_metapopulation_phase7_metrics.json",
+      "world_c_job_kimi_code_1797044084_19d5_plastic_dormancy_metapopulation_phase7.png"
+    ],
+    "report_file": "world_c_job_kimi_code_1797044084_19d5_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]
