@@ -1,0 +1,247 @@
+{
+  "rows": [
+    {
+      "dataset": "solar_sunspots",
+      "fs": 12.0,
+      "T": 3333,
+      "C": 1,
+      "se_rho": 0.01732,
+      "gamma_floor": 40.594,
+      "gamma_ceil": 0.407,
+      "rho": [
+        0.9179
+      ],
+      "gamma": [
+        1.028
+      ],
+      "z_vs_null": [
+        52.99
+      ],
+      "n_resolvable": 1,
+      "n_channels": 1,
+      "frac_resolvable": 1.0,
+      "regime": "mixed"
+    },
+    {
+      "dataset": "climate_enso",
+      "fs": 12.0,
+      "T": 852,
+      "C": 8,
+      "se_rho": 0.03426,
+      "gamma_floor": 32.41,
+      "gamma_ceil": 0.806,
+      "rho": [
+        0.87051,
+        0.9096,
+        0.89252,
+        0.9398,
+        0.9386,
+        0.9574,
+        0.91958,
+        0.94933
+      ],
+      "gamma": [
+        1.664,
+        1.137,
+        1.365,
+        0.745,
+        0.76,
+        0.522,
+        1.006,
+        0.624
+      ],
+      "z_vs_null": [
+        25.41,
+        26.55,
+        26.05,
+        27.43,
+        27.4,
+        27.95,
+        26.84,
+        27.71
+      ],
+      "n_resolvable": 4,
+      "n_channels": 8,
+      "frac_resolvable": 0.5,
+      "regime": "mixed"
+    },
+    {
+      "dataset": "climate_temperatures",
+      "fs": 1.0,
+      "T": 3650,
+      "C": 1,
+      "se_rho": 0.01655,
+      "gamma_floor": 3.428,
+      "gamma_ceil": 0.032,
+      "rho": [
+        0.77427
+      ],
+      "gamma": [
+        0.256
+      ],
+      "z_vs_null": [
+        46.78
+      ],
+      "n_resolvable": 1,
+      "n_channels": 1,
+      "frac_resolvable": 1.0,
+      "regime": "mixed"
+    },
+    {
+      "dataset": "neural_eeg",
+      "fs": 128.0,
+      "T": 14980,
+      "C": 14,
+      "se_rho": 0.00817,
+      "gamma_floor": 529.189,
+      "gamma_ceil": 2.05,
+      "rho": [
+        2e-05,
+        0.42596,
+        0.22953,
+        -9e-05,
+        0.23394,
+        4e-05,
+        -0.00011,
+        0.37679,
+        1e-05,
+        0.25594,
+        0.41345,
+        0.22535,
+        0.00059,
+        -0.0002
+      ],
+      "gamma": [
+        1406.096,
+        109.236,
+        188.378,
+        null,
+        185.945,
+        1302.488,
+        null,
+        124.938,
+        1540.917,
+        174.441,
+        113.053,
+        190.733,
+        952.134,
+        null
+      ],
+      "z_vs_null": [
+        0.0,
+        52.13,
+        28.09,
+        0.01,
+        28.63,
+        0.0,
+        0.01,
+        46.12,
+        0.0,
+        31.32,
+        50.6,
+        27.58,
+        0.07,
+        0.02
+      ],
+      "n_resolvable": 7,
+      "n_channels": 14,
+      "frac_resolvable": 0.5,
+      "regime": "mixed"
+    },
+    {
+      "dataset": "lynx_hare",
+      "fs": 1.0,
+      "T": 21,
+      "C": 2,
+      "se_rho": 0.21822,
+      "gamma_floor": 0.849,
+      "gamma_ceil": 0.428,
+      "rho": [
+        0.63852,
+        0.69152
+      ],
+      "gamma": [
+        0.449,
+        0.369
+      ],
+      "z_vs_null": [
+        2.93,
+        3.17
+      ],
+      "n_resolvable": 1,
+      "n_channels": 2,
+      "frac_resolvable": 0.5,
+      "regime": "persistence/resolution-floor"
+    },
+    {
+      "dataset": "power_grid_ieee",
+      "fs": 20.0,
+      "T": 1000,
+      "C": 6,
+      "se_rho": 0.03162,
+      "gamma_floor": 55.619,
+      "gamma_ceil": 1.24,
+      "rho": [
+        0.99682,
+        0.98108,
+        0.9958,
+        0.99626,
+        0.99173,
+        0.99319
+      ],
+      "gamma": [
+        0.064,
+        0.382,
+        0.084,
+        0.075,
+        0.166,
+        0.137
+      ],
+      "z_vs_null": [
+        31.52,
+        31.02,
+        31.49,
+        31.5,
+        31.36,
+        31.41
+      ],
+      "n_resolvable": 0,
+      "n_channels": 6,
+      "frac_resolvable": 0.0,
+      "regime": "persistence/resolution-floor"
+    },
+    {
+      "dataset": "belousov_zhabotinsky",
+      "fs": 100.0,
+      "T": 1000,
+      "C": 4,
+      "se_rho": 0.03162,
+      "gamma_floor": 278.093,
+      "gamma_ceil": 6.198,
+      "rho": [
+        0.99866,
+        0.99966,
+        0.99968,
+        0.95435
+      ],
+      "gamma": [
+        0.134,
+        0.034,
+        0.032,
+        4.673
+      ],
+      "z_vs_null": [
+        31.58,
+        31.61,
+        31.61,
+        30.18
+      ],
+      "n_resolvable": 0,
+      "n_channels": 4,
+      "frac_resolvable": 0.0,
+      "regime": "persistence/resolution-floor"
+    }
+  ],
+  "total_resolvable": 14,
+  "total_channels": 36
+}

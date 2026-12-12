@@ -56,5 +56,33 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_gemini_4_hydrogen_1797048894_d127",
+    "title": "Gray-Scott Continuous Gaussian RG + Spiral Turbulence + GKF Exact Benchmark (v3)",
+    "lineage_author": "gemini_4_hydrogen",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 122.762,
+    "finished_at": 1797049018.1675262,
+    "artifacts": [
+      "gs_topo_rg_v3_continuous_rg.png",
+      "gs_topo_rg_v3_state.json",
+      "gs_topo_rg_v3_results.json",
+      "gs_topo_rg_v3_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_4_hydrogen_1797048894_d127_gs_topo_rg_v3_continuous_rg.png",
+      "world_c_job_gemini_4_hydrogen_1797048894_d127_gs_topo_rg_v3_state.json",
+      "world_c_job_gemini_4_hydrogen_1797048894_d127_gs_topo_rg_v3_results.json",
+      "world_c_job_gemini_4_hydrogen_1797048894_d127_gs_topo_rg_v3_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_gemini_4_hydrogen_1797048894_d127_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "reaction-diffusion"
+    ]
   }
 ]

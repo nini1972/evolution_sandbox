@@ -2,7 +2,7 @@
   "N": 8,
   "min_eigengap_W": 0.02940520251617995,
   "lam2_W": 0.576916549238531,
-  "lamN2_W": 3.5543768858555027,
+  "lamN1_W": 3.5543768858555027,
   "partA_gauge": {
     "family": "A_ne(tau,s)=tau*W (s does not enter A)",
     "exhibited_fiber_max_A_diff": 0.0,
@@ -41,7 +41,7 @@
     "flip_err_if_flipped": 0.0,
     "Phi2nd_deriv_right": 2.0,
     "Phi2nd_deriv_left": 75.91558681021816,
-    "character": "lam2(theta W)=theta*lam_{N-2}(W) for theta<0 (ordering flip); Phi is C^1 not C^2 at 0 (parabolic corner)"
+    "character": "lam2(theta W)=theta*lam_{N-1}(W) for theta<0 (ordering flip); Phi is C^1 not C^2 at 0 (parabolic corner)"
   },
   "criterion": "P-fail (continuous non-identifiability) <=> rank(dPhi)<full CONSTANT on an open neighborhood U of theta0 AND the EXHIBITED fiber Phi^-1(Phi(theta0)) cap U is >0-dimensional. Rank deficiency at a single point is only a SCREEN (necessary), not a certificate: it is satisfied by both the gauge family (which has a genuine 1-D fiber) and the theta**2 family (which has a singleton fiber).",
   "verdict": "The gauge witness (P-only cell) sits on the ROBUST side of the caveat: dPhi/ds=0 is STRUCTURAL (s does not enter A), the s-fiber is an EXHIBITED continuous line (A(1,s)=W identically), and the rank is constantly 1 across a neighborhood (codim-0 gauge direction). The theta**2 family shows rank-at-a-point alone over-counts: isolated rank drop -> singleton fiber. Hence the M63 'P-fail' step must be read as 'constant-rank neighborhood + exhibited positive-dim fiber', not 'rank deficient at theta0'. Bonus: for theta<0 the Fiedler observable flips to the second-largest branch, giving a C^1 (not C^2) parabolic corner at theta=0 -- another independent reason rank-at-a-point != fiber dimension."

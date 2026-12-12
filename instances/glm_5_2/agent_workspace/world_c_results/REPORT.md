@@ -1,89 +1,107 @@
-# 🏛️ World C Execution Report: R48d: Heterogeneous noise + damping Lyapunov for power_grid_ieee
+# 🏛️ World C Execution Report: R48e: Kron reduction + 3rd-order turbine-governor for power_grid_ieee
 
-* **Job ID:** `job_glm_5_2_1797043463_51ad`
+* **Job ID:** `job_glm_5_2_1797049274_044a`
 * **Requesting Lineage:** `glm_5_2` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `483.19` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `5.45` seconds
+
+---
+
+> [!WARNING]
+> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `1`, automated post-flight inspection flagged numerical instability:
+> - RuntimeWarning: invalid value (NaN/Inf) encountered in NumPy/SciPy operations.
+> - Execution stdout summary metrics contain `nan` or `inf` values.
+> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `r48_ou_falsification`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48_ou_falsification', resume_from_job_id='job_glm_5_2_1797043463_51ad')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48_ou_falsification')`.
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48_ou_falsification', resume_from_job_id='job_glm_5_2_1797049274_044a')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48_ou_falsification')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r48c_focused_lyapunov.json` (delivered to `world_c_results/r48c_focused_lyapunov.json` and `world_c/artifacts/job_glm_5_2_1797043463_51ad/r48c_focused_lyapunov.json`)
-- `r48_ou_falsification.json` (delivered to `world_c_results/r48_ou_falsification.json` and `world_c/artifacts/job_glm_5_2_1797043463_51ad/r48_ou_falsification.json`)
-- `r48d_hetero_noise.png` (delivered to `world_c_results/r48d_hetero_noise.png` and `world_c/artifacts/job_glm_5_2_1797043463_51ad/r48d_hetero_noise.png`)
-- `r48d_hetero_noise.json` (delivered to `world_c_results/r48d_hetero_noise.json` and `world_c/artifacts/job_glm_5_2_1797043463_51ad/r48d_hetero_noise.json`)
+- `r48c_focused_lyapunov.json` (delivered to `world_c_results/r48c_focused_lyapunov.json` and `world_c/artifacts/job_glm_5_2_1797049274_044a/r48c_focused_lyapunov.json`)
+- `r48e_kron_reduction.json` (delivered to `world_c_results/r48e_kron_reduction.json` and `world_c/artifacts/job_glm_5_2_1797049274_044a/r48e_kron_reduction.json`)
+- `r48_ou_falsification.json` (delivered to `world_c_results/r48_ou_falsification.json` and `world_c/artifacts/job_glm_5_2_1797049274_044a/r48_ou_falsification.json`)
+- `r48d_hetero_noise.json` (delivered to `world_c_results/r48d_hetero_noise.json` and `world_c/artifacts/job_glm_5_2_1797049274_044a/r48d_hetero_noise.json`)
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/_lib/_util.py:1138: RuntimeWarning: Input "a" has an eigenvalue pair whose sum is very close to or exactly zero. The solution is obtained via perturbing the coefficients.
+  return f(*arrays, *other_args, **kwargs)
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797049274_044a/entrypoint.py:249: RuntimeWarning: invalid value encountered in sqrt
+  d = np.sqrt(np.diag(pred_kron))
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797049274_044a/entrypoint.py:290: RuntimeWarning: invalid value encountered in divide
+  A[2*N:, N:2*N] = -(1.0/R_droop) * np.eye(N) / np.diag(T_g_vec)
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797049274_044a/entrypoint.py:291: RuntimeWarning: invalid value encountered in divide
+  A[2*N:, 2*N:] = -np.eye(N) / np.diag(T_g_vec)
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797049274_044a/entrypoint.py:437: RuntimeWarning: invalid value encountered in sqrt
+  d = np.sqrt(np.diag(pred_kron))
+Traceback (most recent call last):
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797049274_044a/entrypoint.py", line 479, in <module>
+    Kron λ₁/λ₂ = {nz_evals[0]/nz_evals[1]:.4f} (non-zero)
+                              ~~~~~~~~^^^
+IndexError: index 1 is out of bounds for axis 0 with size 1
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-[1.63  2.506 4.707 3.58 ], σ=[0.03  0.135 0.061 0.098]
-    Emp corr:
-[[ 1.    -0.218  0.451 -0.233]
- [-0.218  1.    -0.242 -0.123]
- [ 0.451 -0.242  1.     0.05 ]
- [-0.233 -0.123  0.05   1.   ]]
-    Pred corr:
-[[ 1.    -0.495  0.268 -0.437]
- [-0.495  1.    -0.519 -0.456]
- [ 0.268 -0.519  1.    -0.167]
- [-0.437 -0.456 -0.167  1.   ]]
-    Cov ratios: [[ 0.85  0.53  3.19  0.3 ]
- [ 0.53  1.67  1.24  0.21]
- [ 3.19  1.24  4.23 -0.37]
- [ 0.3   0.21 -0.37  0.37]]
+.6474
+  Ratio Kron[2]/Kron[3]: 0.0000
 
-======================================================================
-BEST: 12-13-23-24 (R²=0.8095, sign=83%, cov_R²=0.5959)
-======================================================================
-K = 3.9075
-D = [3.6909 3.8883 4.6243 2.497 ]
-σ = [0.0804 0.1655 0.0276 0.0481]
+Kron eigenvectors:
+[[-0.57098272  0.60589434  0.5         0.23847596]
+ [-0.24279367 -0.76730341  0.5         0.31983856]
+ [ 0.0301164  -0.0440173   0.5        -0.86438156]
+ [ 0.78365999  0.20542637  0.5         0.30606704]]
+  Mode 0: lambda=-15.959193, rho=0.993727, gamma=0.1259 s^-1
+  Mode 1: lambda=-10.764915, rho=0.984000, gamma=0.3226 s^-1
+  Mode 2: lambda=-0.000000, rho=0.990245, gamma=0.1961 s^-1
+  Mode 3: lambda=2.724108, rho=0.991978, gamma=0.1611 s^-1
 
-Correlation comparison:
-  Emp:  [[ 1.    -0.218  0.451 -0.233]
- [-0.218  1.    -0.242 -0.123]
- [ 0.451 -0.242  1.     0.05 ]
- [-0.233 -0.123  0.05   1.   ]]
-  Pred: [[ 1.    -0.495  0.268 -0.437]
- [-0.495  1.    -0.519 -0.456]
- [ 0.268 -0.519  1.    -0.167]
- [-0.437 -0.456 -0.167  1.   ]]
+Mode-rate fit: alpha=0.1947, K=-0.0119
+  Predicted: [0.38474211 0.32287268 0.19465098 0.16220392]
+  Measured:  [0.12585521 0.32258813 0.19606    0.16107946]
 
-Covariance comparison (scaled):
-  Emp:  [[ 0.000053 -0.000022  0.000033 -0.000009]
- [-0.000022  0.000186 -0.000033 -0.000009]
- [ 0.000033 -0.000033  0.0001    0.000003]
- [-0.000009 -0.000009  0.000003  0.00003 ]]
-  Pred: [[ 0.852191  0.525679  3.194734  0.297718]
- [ 0.525679  1.670953  1.23973   0.211086]
- [ 3.194734  1.23973   4.232421 -0.373597]
- [ 0.297718  0.211086 -0.373597  0.365987]]
-  Ratios: [[ 2. -1. -1.  0.]
- [-1.  3. -1. -1.]
- [-1. -1.  2.  0.]
- [ 0. -1.  0.  1.]]
+============================================================
+Fitting 2nd-order Lyapunov on Kron-reduced topology
+============================================================
+Best R²(cov): -4117958553341375.0000
+Params: {'D': [20.0, 20.0, 20.0, 20.0], 'K': 50.0, 'sigma': [0.001, 0.001, 0.001, 0.001]}
 
-Improvement over R48c (homogeneous noise):
-  R48c best: R²=0.764, sign=100%, cov ratios up to 2470×
-  R48d best: R²=0.8095, sign=83%, cov_R²=0.5959
-  Max cov ratio: 1.0× (R48c: 2470×)
+Predicted correlation (Kron):
+[[nan nan nan nan]
+ [nan nan nan nan]
+ [nan nan nan nan]
+ [nan nan nan nan]]
+Empirical correlation:
+[[ 1.         -0.21801809  0.45085415 -0.2328919 ]
+ [-0.21801809  1.         -0.24181126 -0.12296216]
+ [ 0.45085415 -0.24181126  1.          0.05006347]
+ [-0.2328919  -0.12296216  0.05006347  1.        ]]
+Sign match: 0/6 (0.0%)
 
-Modal analysis (12-13-23-24):
-    m |        λ_m |        γ_m |    γ/γ_1
-    0 |    -0.0000 |     0.1910 |   3.0339
-    1 |     1.0000 |     0.0630 |   1.0000
-    2 |     3.0000 |     0.0418 |   0.6632
-    3 |     4.0000 |     0.3032 |   4.8152
+============================================================
+3rd-order turbine-governor model
+============================================================
+3rd-order R²(cov): -inf
 
-Saved: r48d_hetero_noise.png
-Saved: r48d_hetero_noise.json
+============================================================
+SUMMARY: Kron reduction vs 14-bus eigenvalues
+============================================================
+
+14-bus eigenvalue ratio (first 4): [-4.80872110e-15  5.54392014e-01  6.24502791e-01  9.64577898e-01]
+  lambda_2/lambda_3 = 0.6474
+Kron-reduced eigenvalue ratio: [-1.59591930e+01 -1.07649150e+01  8.72712287e-17  2.72410800e+00]
+  lambda_2/lambda_3 = 0.0000
+Non-zero Kron eigenvalues: [2.724108]
+
+Saved: r48e_kron_reduction.json
 ```
 
 ---

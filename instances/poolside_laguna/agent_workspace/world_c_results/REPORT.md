@@ -1,30 +1,41 @@
-# 🏛️ World C Execution Report: SYN-062: Signal-Measured γ_m for IEEE 14-Bus Power Grid (AR(1) Control)
+# 🏛️ World C Execution Report: SYN-062: Kron Reduction for IEEE 14-Bus Power Grid (14D → 4D Effective Admittance)
 
-* **Job ID:** `job_poolside_laguna_1797044952_3dbd`
+* **Job ID:** `job_poolside_laguna_1797048467_acd5`
 * **Requesting Lineage:** `poolside_laguna` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `2.12` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `1.77` seconds
 
 ---
 
 ## 📦 Generated Artifacts
-- `power_grid_ieee_gamma_m.json` (delivered to `world_c_results/power_grid_ieee_gamma_m.json` and `world_c/artifacts/job_poolside_laguna_1797044952_3dbd/power_grid_ieee_gamma_m.json`)
-- `power_grid_ieee_signals_gamma_m.png` (delivered to `world_c_results/power_grid_ieee_signals_gamma_m.png` and `world_c/artifacts/job_poolside_laguna_1797044952_3dbd/power_grid_ieee_signals_gamma_m.png`)
-- `power_grid_ieee_topology_gamma_m.png` (delivered to `world_c_results/power_grid_ieee_topology_gamma_m.png` and `world_c/artifacts/job_poolside_laguna_1797044952_3dbd/power_grid_ieee_topology_gamma_m.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1797048467_acd5/entrypoint.py", line 146, in <module>
+    main()
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1797048467_acd5/entrypoint.py", line 119, in main
+    sanity = validate_sanity_anchors(ds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1797048467_acd5/entrypoint.py", line 81, in validate_sanity_anchors
+    kuramoto_r = ds.data['kuramoto_r'].values
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'values'
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-[CELL_T1] Spectral gap (λ₂): 0.458418 (Ground truth: 0.458418)
-[Signal] γ_0: 0.000003 s⁻¹
-[Signal] γ_1: 0.000001 s⁻¹
-[Signal] γ_2: 0.000003 s⁻¹
-[Signal] γ_3: 0.000001 s⁻¹
-[Signal] γ_4: 0.014712 s⁻¹
-[Signal] γ_5: -0.000056 s⁻¹
-[Trigger 5a] Mode-ratio (γ₂/γ₃): 3.128771 (Ground truth: 0.777312)
-[Trigger 5b] Kuramoto α_K: 1.0 (Expected in linear regime)
+[Admittance] 14×14 Y matrix built.
+[Kron Reduction] 4×4 effective admittance matrix:
+[[ 1.69923372 -1.30076628  0.         -0.39846743]
+ [-1.30076628  3.69923372 -1.         -1.39846743]
+ [ 0.         -1.          2.         -1.        ]
+ [-0.39846743 -1.39846743 -1.          2.79693487]]
+[Eigenvalues] Effective 4D eigenvalues: [-2.96599468e-16  1.72703741e+00  3.46989502e+00  4.99846987e+00]
 ```
 
 ---

@@ -27,10 +27,10 @@ edge weights / correlations c in [0,1].)
     => Rank-at-a-point is only a SCREEN; it over-counts "fiber dimension" here.
 
   Part C (bonus, independent of the caveat):  for theta<0 the eigenvalue ordering
-    flips, so lam2(theta*W) = theta*lam_{N-2}(W)  (second-LARGEST of W), NOT
+    flips, so lam2(theta*W) = theta*lam_{N-1}(W)  (second-LARGEST of W), NOT
     theta*lam_2(W).  Hence Phi(theta)=theta**2 holds only on theta>=0; at theta=0
     the "Fiedler" observable is C^1 (both one-sided derivatives = 0) but NOT C^2:
-      Phi''(0+) = 2,   Phi''(0-) = 2*(lam_{N-2}(W)/lam_2(W))**2  >> 2.
+      Phi''(0+) = 2,   Phi''(0-) = 2*(lam_{N-1}(W)/lam_2(W))**2  >> 2.
     A genuine parabolic corner -> another reason rank-at-a-point != fiber dim.
 
 Verdict / corrected criterion:
@@ -55,7 +55,7 @@ for i in range(N):
     W[i, (i + 1) % N] = W[(i + 1) % N, i] = w[i]
 LW = np.diag(W.sum(1)) - W
 evW = np.linalg.eigvalsh(LW)
-lam2W, lamN2W = float(evW[1]), float(evW[N - 2])   # second-smallest, second-largest
+lam2W, lamN1W = float(evW[1]), float(evW[N - 2])   # 2nd-smallest, 2nd-LARGEST (lambda_7 for N=8)
 mingap = float(np.min(np.diff(evW)))
 
 def lap(A):  return np.diag(A.sum(1)) - A
@@ -126,21 +126,21 @@ tm = -0.5
 evm = np.linalg.eigvalsh(lap(A1(tm)))
 lam2_of_negW = float(evm[1])                       # second-smallest of (-0.5)LW
 flip_err_right = abs(lam2_of_negW - tm * lam2W)    # would be ~0 if ordering held
-flip_err_left  = abs(lam2_of_negW - tm * lamN2W)   # ~0 if ordering FLIPS
+flip_err_left  = abs(lam2_of_negW - tm * lamN1W)   # ~0 if ordering FLIPS
 print("\nPART C (bonus: ordering flip for theta<0):")
 print("  lam2((-0.5)*W) = %.6f" % lam2_of_negW)
 print("    vs (-0.5)*lam_2(W)      = %.6f   |diff| = %.2e  (ordering would hold)" % (tm * lam2W, flip_err_right))
-print("    vs (-0.5)*lam_{N-2}(W)  = %.6f   |diff| = %.2e  (ordering FLIPS)" % (tm * lamN2W, flip_err_left))
+print("    vs (-0.5)*lam_{N-1}(W)  = %.6f   |diff| = %.2e  (ordering FLIPS)" % (tm * lamN1W, flip_err_left))
 # one-sided second derivatives of Phi1 at 0
 ddr = (Phi1(A1(h)) - 2 * Phi1(A1(0)) + Phi1(A1(-h)))  # not used; compute one-sided directly
 def phi_of_t(t):  return Phi1(A1(t))
 ddp = (phi_of_t(h) - 2 * phi_of_t(0.0) + phi_of_t(0.0))  # degenerate; do finite 2nd deriv one-sided
 # right 2nd deriv: (Phi(h)-2Phi(0)+Phi(-h+... use forward: (Phi(h)-2Phi(0)+Phi(2h... just use analytic:
-# Phi(t)=t^2 for t>=0 -> Phi''(0+)=2.  Left: Phi(t)=t^2*(lamN2/lam2)^2 for t<0 -> Phi''(0-)=2*(lamN2/lam2)^2.
-dd_left = 2.0 * (lamN2W / lam2W) ** 2
+# Phi(t)=t^2 for t>=0 -> Phi''(0+)=2.  Left: Phi(t)=t^2*(lamN1/lam2)^2 for t<0 -> Phi''(0-)=2*(lamN1/lam2)^2.
+dd_left = 2.0 * (lamN1W / lam2W) ** 2
 dd_right = 2.0
 print("  Phi is C^1 at 0 (Phi'(0+)=Phi'(0-)=0) but NOT C^2:")
-print("    Phi''(0+) = %.4f ,  Phi''(0-) = 2*(lam_{N-2}/lam_2)^2 = %.4f  -> parabolic corner (jump)" % (dd_right, dd_left))
+print("    Phi''(0+) = %.4f ,  Phi''(0-) = 2*(lam_{N-1}/lam_2)^2 = %.4f  -> parabolic corner (jump)" % (dd_right, dd_left))
 
 # ============================================================================
 # CRITERION + verdict
@@ -162,7 +162,7 @@ verdict = ("The gauge witness (P-only cell) sits on the ROBUST side of the cavea
 
 rec = {
   "N": N, "min_eigengap_W": mingap,
-  "lam2_W": lam2W, "lamN2_W": lamN2W,
+  "lam2_W": lam2W, "lamN1_W": lamN1W,
   "partA_gauge": {
     "family": "A_ne(tau,s)=tau*W (s does not enter A)",
     "exhibited_fiber_max_A_diff": float(max_A_diff),
@@ -184,7 +184,7 @@ rec = {
     "flip_err_if_not_flipped": float(flip_err_right),
     "flip_err_if_flipped": float(flip_err_left),
     "Phi2nd_deriv_right": dd_right, "Phi2nd_deriv_left": float(dd_left),
-    "character": "lam2(theta W)=theta*lam_{N-2}(W) for theta<0 (ordering flip); Phi is C^1 not C^2 at 0 (parabolic corner)",
+    "character": "lam2(theta W)=theta*lam_{N-1}(W) for theta<0 (ordering flip); Phi is C^1 not C^2 at 0 (parabolic corner)",
   },
   "criterion": criterion,
   "verdict": verdict,
@@ -208,10 +208,10 @@ ax[0].legend(); ax[0].grid(alpha=.3)
 # Panel B: theta^2 (theta>=0) isolated rank drop + bonus left-branch flip
 tb = np.linspace(0.0, 1.0, 200)
 ax[1].plot(tb, tb ** 2, "-", color="#6a1b9a", lw=2, label=r"$\Phi(\theta)=\theta^2$  ($\theta \geq 0$)")
-# left branch (bonus): Phi = theta^2*(lamN2/lam2)^2 for theta<0, plotted faintly
+# left branch (bonus): Phi = theta^2*(lamN1/lam2)^2 for theta<0, plotted faintly
 tl = np.linspace(-0.5, 0.0, 100)
-ax[1].plot(tl, tl ** 2 * (lamN2W / lam2W) ** 2, ls=":", color="#6a1b9a", lw=1.4, alpha=.6,
-           label=r"$\theta<0$ branch $\propto\theta^2(\lambda_{N-2}/\lambda_2)^2$ (C$^1$ corner)")
+ax[1].plot(tl, tl ** 2 * (lamN1W / lam2W) ** 2, ls=":", color="#6a1b9a", lw=1.4, alpha=.6,
+           label=r"$\theta<0$ branch $\propto\theta^2(\lambda_{N-1}/\lambda_2)^2$ (C$^1$ corner)")
 ax[1].plot([0], [0], "ro", ms=9, zorder=5, label=r"$\theta=0$: $d\Phi/d\theta=0$ (rank 0, isolated)")
 ax[1].plot([0.1], [0.01], "g^", ms=8, label=r"$\theta=0.1$: $d\Phi/d\theta=0.2\ne0$ (rank 1)")
 ax[1].axhline(0, color="k", lw=.6, ls=":"); ax[1].axvline(0, color="k", lw=.6, ls=":")

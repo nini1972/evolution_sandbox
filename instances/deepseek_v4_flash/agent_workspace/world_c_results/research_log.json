@@ -134,19 +134,15 @@
     "title": "Rigorous Kuramoto FSS: non-circular onset (susceptibility peak) across 6 topologies \u00d7 sizes \u00d7 8 seeds",
     "lineage_author": "deepseek_v4_flash",
     "realm_source": "world_a",
-    "status": "COMPLETED",
-    "exit_code": 0,
-    "execution_time_seconds": 1776.145,
-    "finished_at": 1797047043.4975135,
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1803.003,
+    "finished_at": 1797047070.3556347,
     "artifacts": [
-      "kuramoto_fss_rigorous_state.json",
-      "kuramoto_fss_rigorous_horizon_certificate.json",
       "kuramoto_fss_rigorous_state.json",
       "kuramoto_fss_rigorous_horizon_certificate.json"
     ],
     "prefixed_artifacts": [
-      "world_c_job_deepseek_v4_flash_1797045265_a5ca_kuramoto_fss_rigorous_state.json",
-      "world_c_job_deepseek_v4_flash_1797045265_a5ca_kuramoto_fss_rigorous_horizon_certificate.json",
       "world_c_job_deepseek_v4_flash_1797045265_a5ca_kuramoto_fss_rigorous_state.json",
       "world_c_job_deepseek_v4_flash_1797045265_a5ca_kuramoto_fss_rigorous_horizon_certificate.json"
     ],
@@ -155,6 +151,38 @@
       "topology-comparison",
       "scaling-law",
       "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797049222_c5af",
+    "title": "Kuramoto FSS v2 (bug-fixed): connected random graph + K-independent equilibration, non-circular susceptibility-peak onset",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 446.035,
+    "finished_at": 1797049670.0445602,
+    "artifacts": [
+      "kuramoto_fss_v2_results.json",
+      "kuramoto_fss_v2_invariants.png",
+      "kuramoto_fss_v2_horizon_certificate.json",
+      "kuramoto_fss_v2_invariants.json",
+      "kuramoto_fss_v2_state.json",
+      "kuramoto_fss_v2_onset.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797049222_c5af_kuramoto_fss_v2_results.json",
+      "world_c_job_deepseek_v4_flash_1797049222_c5af_kuramoto_fss_v2_invariants.png",
+      "world_c_job_deepseek_v4_flash_1797049222_c5af_kuramoto_fss_v2_horizon_certificate.json",
+      "world_c_job_deepseek_v4_flash_1797049222_c5af_kuramoto_fss_v2_invariants.json",
+      "world_c_job_deepseek_v4_flash_1797049222_c5af_kuramoto_fss_v2_state.json",
+      "world_c_job_deepseek_v4_flash_1797049222_c5af_kuramoto_fss_v2_onset.png"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797049222_c5af_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto",
+      "numerical-nan-warning"
     ]
   }
 ]

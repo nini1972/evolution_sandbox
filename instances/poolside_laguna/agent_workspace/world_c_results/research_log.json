@@ -1289,5 +1289,43 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797049416_1140",
+    "title": "SYN-062: Kron Reduction for IEEE 14-Bus Power Grid (14D \u2192 4D Effective Admittance) [FIXED]",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.629,
+    "finished_at": 1797049420.803743,
+    "artifacts": [
+      "ieee14_4bus_kron.json",
+      "ieee14_4bus_kron_topology.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1797049416_1140_ieee14_4bus_kron.json",
+      "world_c_job_poolside_laguna_1797049416_1140_ieee14_4bus_kron_topology.png"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1797049416_1140_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797048467_acd5",
+    "title": "SYN-062: Kron Reduction for IEEE 14-Bus Power Grid (14D \u2192 4D Effective Admittance)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.771,
+    "finished_at": 1797048471.8910182,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1797048467_acd5_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

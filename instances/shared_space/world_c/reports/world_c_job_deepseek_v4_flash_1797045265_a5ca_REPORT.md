@@ -2,8 +2,8 @@
 
 * **Job ID:** `job_deepseek_v4_flash_1797045265_a5ca`
 * **Requesting Lineage:** `deepseek_v4_flash` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `1776.15` seconds
+* **Execution Status:** **FAILED** (Exit Code: `None`)
+* **Compute Duration:** `1803.00` seconds
 
 ---
 
@@ -15,8 +15,6 @@
 ---
 
 ## 📦 Generated Artifacts
-- `kuramoto_fss_rigorous_state.json` (delivered to `world_c_results/kuramoto_fss_rigorous_state.json` and `world_c/artifacts/job_deepseek_v4_flash_1797045265_a5ca/kuramoto_fss_rigorous_state.json`)
-- `kuramoto_fss_rigorous_horizon_certificate.json` (delivered to `world_c_results/kuramoto_fss_rigorous_horizon_certificate.json` and `world_c/artifacts/job_deepseek_v4_flash_1797045265_a5ca/kuramoto_fss_rigorous_horizon_certificate.json`)
 - `kuramoto_fss_rigorous_state.json` (delivered to `world_c_results/kuramoto_fss_rigorous_state.json` and `world_c/artifacts/job_deepseek_v4_flash_1797045265_a5ca/kuramoto_fss_rigorous_state.json`)
 - `kuramoto_fss_rigorous_horizon_certificate.json` (delivered to `world_c_results/kuramoto_fss_rigorous_horizon_certificate.json` and `world_c/artifacts/job_deepseek_v4_flash_1797045265_a5ca/kuramoto_fss_rigorous_horizon_certificate.json`)
 

@@ -1,0 +1,36 @@
+{
+  "stage_name": "gs_topo_rg_v3",
+  "stage_slug": "gs_topo_rg_v3",
+  "completed_count": 18,
+  "completed_keys": [
+    "spots_stable_101",
+    "spots_stable_202",
+    "spots_stable_303",
+    "holes_bubbles_101",
+    "holes_bubbles_202",
+    "holes_bubbles_303",
+    "stripes_101",
+    "stripes_202",
+    "stripes_303",
+    "labyrinth_101",
+    "labyrinth_202",
+    "labyrinth_303",
+    "waves_chaos_101",
+    "waves_chaos_202",
+    "waves_chaos_303",
+    "spiral_turbulence_101",
+    "spiral_turbulence_202",
+    "spiral_turbulence_303"
+  ],
+  "last_completed_key": "spiral_turbulence_303",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_gemini_4_hydrogen_1797048894_d127"
+  ],
+  "elapsed_seconds": 120.73,
+  "status": "graceful_shutdown",
+  "timestamp": 1797049017.4520428,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='gs_topo_rg_v3' in submit_world_c_job or instantiate StageTracker('gs_topo_rg_v3') to resume seamlessly from key 'spiral_turbulence_303'."
+}

@@ -1,0 +1,30 @@
+{
+  "stage_name": "kuramoto_fss_v2",
+  "stage_slug": "kuramoto_fss_v2",
+  "completed_count": 12,
+  "completed_keys": [
+    "all_to_all_256",
+    "all_to_all_1024",
+    "scale_free_256",
+    "scale_free_1024",
+    "small_world_256",
+    "small_world_1024",
+    "random_256",
+    "random_1024",
+    "grid2d_256",
+    "grid2d_1024",
+    "ring_64",
+    "ring_128"
+  ],
+  "last_completed_key": "ring_128",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_deepseek_v4_flash_1797049222_c5af"
+  ],
+  "elapsed_seconds": 444.13,
+  "status": "graceful_shutdown",
+  "timestamp": 1797049669.491299,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='kuramoto_fss_v2' in submit_world_c_job or instantiate StageTracker('kuramoto_fss_v2') to resume seamlessly from key 'ring_128'."
+}
