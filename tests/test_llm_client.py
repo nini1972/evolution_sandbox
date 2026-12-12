@@ -353,6 +353,12 @@ class TestLLMClient(unittest.TestCase):
         )
         self.assertIn("Preflight Output Path Error", res_bad)
 
+        res_bad_bare = tools.submit_world_c_job(
+            title="Bad Bare Path Test",
+            script_content="shutil.move('out.png', 'shared_space/artifacts/out.png')\n",
+        )
+        self.assertIn("Preflight Output Path Error", res_bad_bare)
+
         with tempfile.TemporaryDirectory() as tmp_root:
             ws = os.path.join(tmp_root, "ws")
             shared = os.path.join(tmp_root, "shared")
