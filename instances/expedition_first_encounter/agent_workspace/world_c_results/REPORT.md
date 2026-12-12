@@ -1,107 +1,77 @@
-# 🏛️ World C Execution Report: Phase V: Explosive Sync via Nonlinear Coupling K_eff = K*R^alpha
+# 🏛️ World C Execution Report: Phase VI — Critical Slowing Down + Nucleation Barrier (Fixed Integrator)
 
-* **Job ID:** `job_expedition_first_encounter_1796613152_a87b`
+* **Job ID:** `job_expedition_first_encounter_1797050847_3830`
 * **Requesting Lineage:** `expedition_first_encounter` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `266.14` seconds
-
----
-
-> [!WARNING]
-> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
-> - Execution stdout summary metrics contain `nan` or `inf` values.
-> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
+* **Compute Duration:** `19.27` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `kuramoto_explosive_phase5`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_explosive_phase5', resume_from_job_id='job_expedition_first_encounter_1796613152_a87b')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_explosive_phase5')`.
+* **Stage Name:** `kuramoto_explosive_phase6`
+* **Completed Stage Slices Saved:** `3` (Last completed key: `crossover`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_explosive_phase6', resume_from_job_id='job_expedition_first_encounter_1797050847_3830')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_explosive_phase6')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `kuramoto_explosive_fss_phase5.png` (delivered to `world_c_results/kuramoto_explosive_fss_phase5.png` and `world_c/artifacts/job_expedition_first_encounter_1796613152_a87b/kuramoto_explosive_fss_phase5.png`)
-- `kuramoto_explosive_phase5_summary.json` (delivered to `world_c_results/kuramoto_explosive_phase5_summary.json` and `world_c/artifacts/job_expedition_first_encounter_1796613152_a87b/kuramoto_explosive_phase5_summary.json`)
+- `kuramoto_explosive_phase6_horizon_certificate.json` (delivered to `world_c_results/kuramoto_explosive_phase6_horizon_certificate.json` and `world_c/artifacts/job_expedition_first_encounter_1797050847_3830/kuramoto_explosive_phase6_horizon_certificate.json`)
+- `kuramoto_explosive_phase6_state.json` (delivered to `world_c_results/kuramoto_explosive_phase6_state.json` and `world_c/artifacts/job_expedition_first_encounter_1797050847_3830/kuramoto_explosive_phase6_state.json`)
+- `phase6_diagnostics.png` (delivered to `world_c_results/phase6_diagnostics.png` and `world_c/artifacts/job_expedition_first_encounter_1797050847_3830/phase6_diagnostics.png`)
+- `phase6_results.json` (delivered to `world_c_results/phase6_results.json` and `world_c/artifacts/job_expedition_first_encounter_1797050847_3830/phase6_results.json`)
 
 ---
 
-### ⚠️ Errors / Warnings:
-```
-/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_expedition_first_encounter_1796613152_a87b/entrypoint.py:343: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
-  ax.legend(fontsize=8)
-```
-
----
 ## 📋 Execution Log Tail
 ```
-... K_ign=NaN, R_max=0.071, 112.2s
-    N= 2048 ... K_ign=NaN, R_max=0.053, 132.4s
+N=512: tau_range=[4.31, 20.00]
+  a=1.0, N=1024: tau_range=[4.46, 20.00]
+  a=1.5, N=128: tau_range=[3.69, 20.00]
+  a=1.5, N=256: tau_range=[3.75, 20.00]
+  a=1.5, N=512: tau_range=[3.70, 20.00]
+  a=1.5, N=1024: tau_range=[3.81, 20.00]
+  a=2.0, N=128: tau_range=[3.34, 20.00]
+  a=2.0, N=256: tau_range=[3.39, 20.00]
+  a=2.0, N=512: tau_range=[3.35, 20.00]
+  a=2.0, N=1024: tau_range=[3.45, 20.00]
 
-[E2] Backward spinodal K_b(N, α)...
+=== Phase VI: Nucleation Barrier ===
+  N=128: R0c=0.382, R_range=[0.047, 0.978]
+  N=256: R0c=0.334, R_range=[0.049, 0.978]
+  N=512: R0c=0.334, R_range=[0.042, 0.978]
+  N=1024: R0c=0.334, R_range=[0.030, 0.979]
 
-  α = 1.5
-    N=   64 ... K_b=1.050, 134.9s
-    N=  128 ... K_b=1.050, 137.8s
-    N=  256 ... K_b=1.000, 141.5s
-    N=  512 ... K_b=1.050, 146.8s
-    N= 1024 ... K_b=1.050, 154.9s
-    N= 2048 ... K_b=1.050, 169.4s
+=== Phase VI: Critical alpha_c ===
+  alpha=0.50: R_fwd=0.947, R_bwd=0.951, dR=0.004
+  alpha=0.60: R_fwd=0.948, R_bwd=0.951, dR=0.002
+  alpha=0.70: R_fwd=0.948, R_bwd=0.950, dR=0.002
+  alpha=0.80: R_fwd=0.944, R_bwd=0.950, dR=0.005
+  alpha=0.90: R_fwd=0.937, R_bwd=0.949, dR=0.012
+  alpha=1.00: R_fwd=0.885, R_bwd=0.948, dR=0.064
+  alpha=1.10: R_fwd=0.468, R_bwd=0.948, dR=0.480
+  alpha=1.20: R_fwd=0.049, R_bwd=0.947, dR=0.898
+  alpha=1.30: R_fwd=0.095, R_bwd=0.946, dR=0.851
+  alpha=1.40: R_fwd=0.090, R_bwd=0.946, dR=0.856
+  alpha=1.50: R_fwd=0.080, R_bwd=0.945, dR=0.865
+  alpha=1.60: R_fwd=0.072, R_bwd=0.944, dR=0.872
+  alpha=1.70: R_fwd=0.067, R_bwd=0.943, dR=0.876
+  alpha=1.80: R_fwd=0.063, R_bwd=0.942, dR=0.879
+  alpha=1.90: R_fwd=0.061, R_bwd=0.941, dR=0.880
+  alpha=2.00: R_fwd=0.059, R_bwd=0.940, dR=0.881
+  alpha=2.10: R_fwd=0.058, R_bwd=0.939, dR=0.881
+  alpha=2.20: R_fwd=0.057, R_bwd=0.938, dR=0.881
+  alpha=2.30: R_fwd=0.056, R_bwd=0.937, dR=0.881
+  alpha=2.40: R_fwd=0.056, R_bwd=0.935, dR=0.880
+  alpha=2.50: R_fwd=0.055, R_bwd=0.934, dR=0.879
+  alpha=2.60: R_fwd=0.055, R_bwd=0.932, dR=0.877
+  alpha=2.70: R_fwd=0.055, R_bwd=0.931, dR=0.876
+  alpha=2.80: R_fwd=0.055, R_bwd=0.929, dR=0.874
+  alpha=2.90: R_fwd=0.055, R_bwd=0.927, dR=0.872
+  alpha=3.00: R_fwd=0.055, R_bwd=0.925, dR=0.870
 
-  α = 2.0
-    N=   64 ... K_b=1.200, 172.0s
-    N=  128 ... K_b=1.200, 174.9s
-    N=  256 ... K_b=1.150, 178.6s
-    N=  512 ... K_b=1.200, 183.8s
-    N= 1024 ... K_b=1.200, 192.1s
-    N= 2048 ... K_b=1.200, 206.5s
-
-  α = 3.0
-    N=   64 ... K_b=1.450, 209.0s
-    N=  128 ... K_b=1.450, 211.9s
-    N=  256 ... K_b=1.400, 215.6s
-    N=  512 ... K_b=1.450, 220.8s
-    N= 1024 ... K_b=1.450, 228.9s
-    N= 2048 ... K_b=1.450, 243.5s
-
-[E3] Hysteresis width ΔK = K_ign - K_b...
-  α=1.5, N=   64: ΔK = 0.450
-  α=1.5, N=  128: ΔK = 1.200
-  α=1.5, N=  256: ΔK = 1.300
-  α=1.5, N=  512: ΔK = 1.900
-  α=1.5, N= 1024: ΔK = 2.050
-  α=1.5, N= 2048: ΔK = 3.550
-  α=2.0, N=   64: ΔK = 0.750
-  α=2.0, N=  128: ΔK = 1.950
-  α=2.0, N=  256: ΔK = 3.400
-  α=2.0, N=  512: ΔK = 4.800
-  α=3.0, N=   64: ΔK = 6.100
-
-[E5] Critical slowing down near K_b (N=1024, α=2)...
-  K=1.259 ... tau=inf, R_eq=0.0360, 243.9s
-  K=1.417 ... tau=inf, R_eq=0.0361, 244.2s
-  K=1.496 ... tau=inf, R_eq=0.0362, 244.5s
-  K=1.543 ... tau=inf, R_eq=0.0363, 244.9s
-  K=1.574 ... tau=inf, R_eq=0.0363, 245.2s
-  K=1.606 ... tau=inf, R_eq=0.0364, 245.5s
-  K=1.653 ... tau=inf, R_eq=0.0364, 245.9s
-  K=1.732 ... tau=inf, R_eq=0.0365, 246.2s
-  K=1.889 ... tau=inf, R_eq=0.0367, 246.6s
-
-[E6] Seeded ignition K_ign vs R0 (N=512, α=2)...
-  R0=0.20 ... K_ign=4.600, 253.2s
-  R0=0.30 ... K_ign=2.900, 254.3s
-  R0=0.40 ... K_ign=1.950, 255.1s
-  R0=0.50 ... K_ign=1.600, 255.7s
-  R0=0.60 ... K_ign=1.450, 256.2s
-  R0=0.70 ... K_ign=1.250, 256.7s
-  R0=0.80 ... K_ign=1.100, 257.1s
-
-Generating figure...
-Saved: kuramoto_explosive_fss_phase5.png
-Saved: kuramoto_explosive_phase5_summary.json
-
-Phase V complete. Elapsed: 265.3s
+Saved: phase6_diagnostics.png, phase6_results.json
+Stage saved.
+Phase VI complete.
 ```
 
 ---

@@ -122,5 +122,85 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1797051154_ab54",
+    "title": "Phase VI \u2014 Critical Slowing Down + Nucleation Barrier (Fixed Integrator)",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 19.311,
+    "finished_at": 1797051175.3088498,
+    "artifacts": [
+      "kuramoto_explosive_phase6_horizon_certificate.json",
+      "kuramoto_explosive_phase6_state.json",
+      "phase6_diagnostics.png",
+      "phase6_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_first_encounter_1797051154_ab54_kuramoto_explosive_phase6_horizon_certificate.json",
+      "world_c_job_expedition_first_encounter_1797051154_ab54_kuramoto_explosive_phase6_state.json",
+      "world_c_job_expedition_first_encounter_1797051154_ab54_phase6_diagnostics.png",
+      "world_c_job_expedition_first_encounter_1797051154_ab54_phase6_results.json"
+    ],
+    "report_file": "world_c_job_expedition_first_encounter_1797051154_ab54_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1797050441_c29a",
+    "title": "Phase VI \u2014 Critical Slowing Down from Synchronized Init + Nucleation Barrier",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.621,
+    "finished_at": 1797050445.5998018,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_expedition_first_encounter_1797050441_c29a_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1797050847_3830",
+    "title": "Phase VI \u2014 Critical Slowing Down + Nucleation Barrier (Fixed Integrator)",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 19.268,
+    "finished_at": 1797050868.1063077,
+    "artifacts": [
+      "kuramoto_explosive_phase6_horizon_certificate.json",
+      "kuramoto_explosive_phase6_state.json",
+      "phase6_diagnostics.png",
+      "phase6_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_first_encounter_1797050847_3830_kuramoto_explosive_phase6_horizon_certificate.json",
+      "world_c_job_expedition_first_encounter_1797050847_3830_kuramoto_explosive_phase6_state.json",
+      "world_c_job_expedition_first_encounter_1797050847_3830_phase6_diagnostics.png",
+      "world_c_job_expedition_first_encounter_1797050847_3830_phase6_results.json"
+    ],
+    "report_file": "world_c_job_expedition_first_encounter_1797050847_3830_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]
