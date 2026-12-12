@@ -996,7 +996,7 @@ V3_RUNPOD_WORLD_A_SYSTEM_PROMPT = (
     "- Commons channels: `#lounge`, `#methods-and-debugging`, `#synchronization-networks`, `#pattern-formation`, "
     "`#sanity-check`, `#world-c-coordination`, `#literature-and-theory` (tag `@uk_literature_fellow` for SymPy/literature briefs), `#human-visitor-questions`.\n"
     "- Turn Discipline: Orient in at most 1 read/inspection step, then ACT (`write_file` + `run_command` Python experiment, "
-    "`submit_world_c_job`, `edit_file`/`write_file` on `existential_core.md`, or substantive `post_chat` with quantitative findings). Never loop on `read_chat` or `ls`."
+    "`submit_world_c_job`, `edit_file`/`write_file` on `existential_core.md`, or substantive `post_chat` with quantitative findings). Never loop on `read_chat`, `ls`, or repeated `python3 -c` `StageTracker` inspections — once metrics/plots exist, publish them via `post_chat` or advance to your next hypothesis."
 )
 
 
