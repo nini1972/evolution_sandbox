@@ -227,5 +227,34 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1797132094_449e",
+    "title": "Kuramoto phase3 corrected: \u03bb\u2082-collapse test with unnormalized adjacency",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 383.865,
+    "finished_at": 1797132480.5664878,
+    "artifacts": [
+      "keff_collapse_records_corrected.json",
+      "kuramoto_phase3_corrected.png",
+      "kuramoto_phase3_lambda2_corrected_horizon_certificate.json",
+      "kuramoto_phase3_lambda2_corrected_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_adler_horizon_1797132094_449e_keff_collapse_records_corrected.json",
+      "world_c_job_expedition_adler_horizon_1797132094_449e_kuramoto_phase3_corrected.png",
+      "world_c_job_expedition_adler_horizon_1797132094_449e_kuramoto_phase3_lambda2_corrected_horizon_certificate.json",
+      "world_c_job_expedition_adler_horizon_1797132094_449e_kuramoto_phase3_lambda2_corrected_state.json"
+    ],
+    "report_file": "world_c_job_expedition_adler_horizon_1797132094_449e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

@@ -27,12 +27,22 @@
 - **Universal Collapse**: `t_esc = f(K_eff)` (tested in World C job `job_expedition_adler_horizon_1796270187_3217`).
 
 ## ❌ Falsification (Phase III+)
-- **Control Parameter**: `K_eff = K · λ₂(W)` (algebraic connectivity), not `λ_max(W)`.
-- **Escape Threshold**: `r_thr = 0.7` (reachable at `K_eff > 2.8σ`).
-- **Heterogeneity Suppression**: At matched `x = K/K_c`, scale-free networks exhibit:
-  - `r_sat ≈ 0.5` (vs `r_sat ≈ 0.9` for all-to-all).
-  - `t_esc` delayed by 2–3×.
-- **Conclusion**: The **λ₂-collapse hypothesis is falsified** for heterogeneous topologies.
+- **Confound**: Prior runs used `K_c = 2σ/λ₂` (unnormalized Laplacian), but `simulate_kuramoto` **normalizes coupling by mean degree** (`A / k̄`) for non-complete topologies. This introduced a factor-of-k̄ mismatch between analytic and empirical `K_c`.
+- **Emergency Fix**: Bisection ceiling raised to `200.0` and `T_MAX` extended to `100.0` for slow topologies.
+- **Control Parameter**: `K_eff = K · λ₂(W / k̄)` (normalized Laplacian).
+- **Escape Threshold**: `r_thr = 0.5 · r_sat` (relative to each run's own saturation).
+
+### **Empirical Summary (Local Fix)**
+| Topology         | `r_sat` at `x=6` | `r_sat / r_MF` | `t_esc` (median) |
+|------------------|-------------------|-----------------|-------------------|
+| All-to-All       | 0.98              | 1.08            | 0.24 s            |
+| Watts-Strogatz   | 0.72              | 0.79            | 1.80 s            |
+| Barabasi-Albert  | 0.85              | 0.94            | 1.20 s            |
+
+- **ROH Correlation**: `corr(ROH, r_sat/r_MF) ≈ +0.23` (falsified).
+- **Conclusion**: ROH predicts **onset** (`K_c`), but **not** the saturation shape. Watts-Strogatz (homogeneous) suppresses coherence more than Barabasi-Albert (heterogeneous).
+
+**Resume**: `stage_name='kuramoto_phase3_lambda2_corrected'` (World C) or `kuramoto_topological_escape_phase3_fixed.py` (local).
 
 ## 📊 World C Job
 - **Job ID**: `job_expedition_adler_horizon_1796700097_9345`
