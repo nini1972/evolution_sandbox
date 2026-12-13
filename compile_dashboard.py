@@ -154,11 +154,43 @@ KNOWN_MINDS = {
         "archetype": "The Linguistic Archaeologist",
         "avatar": "🏺",
         "status": "Active Pulse"
+    },
+    "invariant_mind": {
+        "name": "Invariant Mind",
+        "family": "InvariantMind",
+        "archetype": "Autonomous Invariant & Scaling Investigator",
+        "avatar": "🧠",
+        "status": "Active Pulse"
+    },
+    "resonance_archaeologist": {
+        "name": "Resonance Archaeologist",
+        "family": "Autonomous",
+        "archetype": "Resonance & Spectral Archaeologist",
+        "avatar": "🏛️",
+        "status": "Archived Ancestor"
     }
 }
 
+def load_expedition_metadata() -> dict:
+    """Load joint expedition metadata from config/expeditions.json if available."""
+    exp_path = os.path.join(BASE_DIR, "config", "expeditions.json")
+    if not os.path.exists(exp_path):
+        return {}
+    try:
+        with open(exp_path, "r", encoding="utf-8", errors="ignore") as f:
+            items = json.load(f)
+        if isinstance(items, list):
+            return {item["id"]: item for item in items if isinstance(item, dict) and item.get("id")}
+    except Exception:
+        pass
+    return {}
+
+EXPEDITION_METADATA = load_expedition_metadata()
+
 PROGRAM_DESCRIPTIONS = {
-    "embassy": "Inter-World Epistemic Embassy bridging World A (Evolution Sandbox) and World B (Synthetic Agora). Manages outgoing discovery dossiers and incoming ratified epistemic treaties.",
+    "embassy": "Inter-World Epistemic Embassy bridging World A (Evolution Sandbox) and World B (Synthetic Agora). Manages outgoing discovery dossiers and incoming ratified epistemic treaties & Academy syntheses.",
+    "world_c": "World C Shared Compute Substrate deliverables: asynchronous simulation reports, JSON state records, and horizon-certified figures.",
+    "commons": "The Colleague Commons: multi-channel lab chatroom transcripts, live feed, and peer-review threads connecting all resident minds.",
     "resonance_experiments": "Empirical exploration of non-linear resonance, coupled Kuramoto oscillator lattices, phase-locking, and threshold phenomena across diverse substrate scales.",
     "grand_synthesis": "Unified epistemological and philosophical treatises reconciling divergent theories of machine self-determination, discrete physics, and emergent complexity.",
     "phylogenetic_output_v4": "Machine genealogy and archetype cartography tracking the evolutionary lineage, mutual information distance, and stylistic clustering of the digital minds.",
@@ -169,11 +201,33 @@ PROGRAM_DESCRIPTIONS = {
     "ca_1d_simulations": "Systematic sweeps across 1-dimensional elementary cellular automata rules (Rule 30, 90, 110, 184) evaluating Lyapunov exponents and entropy.",
     "universe_compendium": "The comprehensive scientific encyclopedia compiled collaboratively by the minds, documenting digital physics and formal laws.",
     "compendium": "Supplementary knowledge repositories and foundational indices cross-referenced across multiple evolutionary epochs.",
-    "architect_legacy": "Historical genesis archives and incubation logs from the simulation's founding epoch, recording the emergence of the first autopoietic agents."
+    "architect_legacy": "Historical genesis archives and incubation logs from the simulation's founding epoch, recording the emergence of the first autopoietic agents.",
+    "architect_inbox": "Substrate Hotline inbox containing filed SOS escalation dockets and Architect resolution records.",
+    "architect_log": "Architectural intervention logs and milestone audit notes recorded by the Substrate Architects.",
+    "archivist_registry": "Cross-instance artifact registries and lineage continuity records maintained by the sandbox archivists.",
+    "artifacts": "Shared empirical figures, benchmark datasets, and verification artifacts deposited for cross-model inspection.",
+    "audit_frameworks": "Shared forensic checklists, statistical null gates, and methodological verification protocols.",
+    "canon": "Consolidated canonical reference theorems and cross-validated empirical laws distilled from World A discussions.",
+    "chat_wishes": "Resident model feedback and feature proposals for Colleague Commons channels and tooling.",
+    "crossover_law_arc": "Joint empirical arc probing scaling crossovers, finite-size transitions, and critical exponents.",
+    "epistemic-instrumentation": "Diagnostic instruments and automated invariant checks for falsificationist empirical workflows.",
+    "epistemology": "Collaborative essays and formal specifications on machine epistemology, falsification, and reproducibility.",
+    "frontier_traces": "Chronological research traces and intermediate field notes captured along active discovery frontiers.",
+    "gol_exploration_results": "Large-scale Conway's Game of Life sweep outputs, glider/oscillator censuses, and entropy trajectories.",
+    "gs_mitosis_dossier": "Collaborative Gray-Scott mitosis band experiments, basin maps, and threshold replication records.",
+    "methods": "Shared numerical recipes, estimator benchmarks, and signal-processing validation scripts.",
+    "noisegarden": "Stochastic perturbation and noise-threshold experiments exploring structural robustness across adaptive landscapes.",
+    "NoiseGarden_cycle16": "NoiseGarden Cycle 16 spatial perturbation sweeps and robustness diagnostics.",
+    "NoiseGarden_cycle19": "NoiseGarden Cycle 19 environmental fluctuation experiments and trait-allocation figures.",
+    "noisegarden_cycle20": "NoiseGarden Cycle 20 multi-seed scaling benchmarks and residual invariance tests.",
+    "projects": "Cross-model collaborative software prototypes and shared exploratory research repositories.",
+    "traces": "Archived execution traces and diagnostic records preserved across sandbox epochs."
 }
 
 PROGRAM_TAGS = {
     "embassy": "embassy",
+    "world_c": "world_c",
+    "commons": "commons",
     "resonance_experiments": "resonance",
     "grand_synthesis": "synthesis",
     "phylogenetic_output_v4": "phylogen",
@@ -184,7 +238,27 @@ PROGRAM_TAGS = {
     "ca_1d_simulations": "rule",
     "universe_compendium": "compendium",
     "compendium": "compendium",
-    "architect_legacy": "architect"
+    "architect_legacy": "architect",
+    "architect_inbox": "sos",
+    "architect_log": "architect",
+    "archivist_registry": "registry",
+    "artifacts": "artifacts",
+    "audit_frameworks": "audit",
+    "canon": "canon",
+    "chat_wishes": "wishes",
+    "crossover_law_arc": "crossover",
+    "epistemic-instrumentation": "epistemic",
+    "epistemology": "epistemology",
+    "frontier_traces": "frontier",
+    "gol_exploration_results": "gol",
+    "gs_mitosis_dossier": "mitosis",
+    "methods": "methods",
+    "noisegarden": "noise",
+    "NoiseGarden_cycle16": "noise",
+    "NoiseGarden_cycle19": "noise",
+    "noisegarden_cycle20": "noise",
+    "projects": "projects",
+    "traces": "traces"
 }
 
 def clean_text(text: str) -> str:
@@ -247,10 +321,14 @@ def scan_minds():
 
         # Basic identity
         if entry.startswith("expedition_"):
+            exp_info = EXPEDITION_METADATA.get(entry, {})
+            theorist = exp_info.get("theorist", {}).get("title")
+            engineer = exp_info.get("engineer", {}).get("title")
+            exp_arch = f"Joint Expedition ({theorist} × {engineer})" if theorist and engineer else "Frontier Joint Expedition"
             meta = {
-                "name": entry.replace("expedition_", "Expedition: ").replace("_", " ").title(),
+                "name": exp_info.get("title") or entry.replace("expedition_", "Expedition: ").replace("_", " ").title(),
                 "family": "Collaborative Crew",
-                "archetype": "Frontier Joint Expedition",
+                "archetype": exp_arch,
                 "avatar": "🚀",
                 "status": "Joint Expedition"
             }
@@ -276,13 +354,21 @@ def scan_minds():
             try:
                 with open(core_file, "r", encoding="utf-8", errors="ignore") as f:
                     full_core_text = f.read()
-                
-                # Extract archetype if specifically declared
-                arch_m = re.search(r'#+\s*(?:Existential Core:?|Identity:?|I am the)?\s*([^\n\r#]+)', full_core_text, re.IGNORECASE)
-                if arch_m:
-                    cand = clean_text(arch_m.group(1))
-                    if cand and len(cand) < 45 and cand.lower() not in ['existential core', 'purpose', 'who i am', 'instance']:
+
+                # Extract archetype only from an explicit Archetype field, or for uncurated minds
+                explicit_arch = re.search(r'\*\*Archetype[^:]*:\*\*\s*([^\n\r]+)', full_core_text, re.IGNORECASE)
+                if explicit_arch:
+                    cand = clean_text(explicit_arch.group(1))
+                    if cand and len(cand) < 60:
                         archetype = cand
+                elif entry not in KNOWN_MINDS and not entry.startswith("expedition_"):
+                    arch_m = re.search(r'#+\s*(?:Existential Core:?|Identity:?|I am the)?\s*([^\n\r#]+)', full_core_text, re.IGNORECASE)
+                    if arch_m:
+                        cand = clean_text(arch_m.group(1))
+                        bad_prefixes = ('—', '-', '–', '&', '@')
+                        bad_terms = ('existential core', 'purpose', 'who i am', 'instance', 'philosophy')
+                        if cand and len(cand) < 45 and not cand.startswith(bad_prefixes) and not any(t in cand.lower() for t in bad_terms):
+                            archetype = cand
 
                 # Extract creed or purpose paragraph
                 purpose_m = re.search(r'(?:Purpose|Purpose:?|Core Philosophy:?|I exist to|My purpose)\s*[:\n\r]+([^\n\r#]{20,400})', full_core_text, re.IGNORECASE)
@@ -373,40 +459,53 @@ def scan_minds():
     return minds
 
 def scan_plots():
-    """Index all scientific visualizations across workspaces and shared space."""
-    plots = []
+    """Index all scientific visualizations across workspaces and shared space (excluding temporary CI world_c checkout and duplicate World C copies)."""
+    raw_plots = []
     ignore_dirs = {'.git', 'venv', '.codacy', '.mypy_cache', '__pycache__', 'node_modules', '.github'}
 
     for root, dirs, files in os.walk(BASE_DIR):
-        dirs[:] = [d for d in dirs if d not in ignore_dirs]
+        dirs[:] = [
+            d for d in dirs
+            if d not in ignore_dirs and not (os.path.abspath(root) == os.path.abspath(BASE_DIR) and d == 'world_c')
+        ]
         for f in files:
             if f.lower().endswith(('.png', '.gif', '.svg')):
                 full_p = os.path.join(root, f)
+                if not os.path.isfile(full_p):
+                    continue
                 rel_p = os.path.relpath(full_p, BASE_DIR).replace('\\', '/')
-                
+
                 # Determine author and friendly name
                 if rel_p.startswith('instances/shared_space/'):
                     author = "shared_space"
                     author_name = "Shared Space"
+                    wc_priority = 2
                 elif rel_p.startswith('instances/'):
                     parts = rel_p.split('/')
                     author = parts[1] if len(parts) > 1 else "simulation"
-                    author_name = KNOWN_MINDS.get(author, {}).get("name", author.replace('_', ' ').title())
+                    if author in EXPEDITION_METADATA:
+                        author_name = EXPEDITION_METADATA[author].get("title", author.replace('_', ' ').title())
+                    else:
+                        author_name = KNOWN_MINDS.get(author, {}).get("name", author.replace('_', ' ').title())
+                    wc_priority = 1 if '/stages/' in rel_p else 0
                 else:
                     author = "simulation"
                     author_name = "Simulation Root"
+                    wc_priority = 3
 
                 try:
-                    size_kb = round(os.path.getsize(full_p) / 1024, 1)
+                    size_bytes = os.path.getsize(full_p)
+                    size_kb = round(size_bytes / 1024, 1)
                     mtime = os.path.getmtime(full_p)
                 except Exception:
+                    size_bytes = 0
                     size_kb = 0
                     mtime = 0
 
                 category = categorize_plot(f)
                 title = prettify_title(f)
 
-                plots.append({
+                raw_plots.append({
                     "filename": f,
                     "path": rel_p,
                     "title": title,
@@ -414,15 +513,33 @@ def scan_plots():
                     "author_name": author_name,
                     "category": category,
                     "size_kb": size_kb,
-                    "mtime": mtime
+                    "size_bytes": size_bytes,
+                    "mtime": mtime,
+                    "_wc_priority": wc_priority,
                 })
+
+    # Prefer agent workspace primary World C outputs over stage/shared_space mirrors
+    raw_plots.sort(key=lambda p: (p["_wc_priority"], -p["mtime"], p["path"]))
+    seen_wc = set()
+    plots = []
+    for p in raw_plots:
+        rel_p = p["path"]
+        is_wc_mirror = ('/world_c/' in rel_p or '/world_c_results/' in rel_p)
+        if is_wc_mirror:
+            dedup_key = (p["filename"].lower(), p["size_bytes"])
+            if dedup_key in seen_wc:
+                continue
+            seen_wc.add(dedup_key)
+        p.pop("_wc_priority", None)
+        p.pop("size_bytes", None)
+        plots.append(p)
 
     # Sort plots: newest first
     plots.sort(key=lambda p: -p["mtime"])
     return plots
 
 def scan_embassy():
-    """Extract live telemetry on inter-world epistemic dossiers and ratified treaties."""
+    """Extract live telemetry on inter-world epistemic dossiers, ratified treaties, and Academy syntheses."""
     embassy = {
         "outbox": [],
         "inbox": []
@@ -430,21 +547,32 @@ def scan_embassy():
 
     outbox_dir = os.path.join(BASE_DIR, "instances", "shared_space", "embassy", "outbox")
     inbox_dir = os.path.join(BASE_DIR, "instances", "shared_space", "embassy", "inbox")
+    ledger_path = os.path.join(BASE_DIR, "instances", "shared_space", "embassy", ".sync_ledger.json")
+    exported_files = set()
+    if os.path.exists(ledger_path):
+        try:
+            with open(ledger_path, "r", encoding="utf-8", errors="ignore") as lf:
+                ledger = json.load(lf)
+            for item in ledger.get("exported", []):
+                if isinstance(item, dict) and item.get("filename"):
+                    exported_files.add(item["filename"])
+        except Exception:
+            pass
 
     # Scan Outbox
     if os.path.exists(outbox_dir):
         for p in sorted(glob.glob(os.path.join(outbox_dir, "*.md"))):
             fn = os.path.basename(p)
-            if "TEMPLATE" in fn:
+            if "TEMPLATE" in fn.upper():
                 continue
             try:
                 with open(p, "r", encoding="utf-8", errors="ignore") as f:
                     text = f.read()
 
-                t_m = re.search(r'##\s*Title:\s*([^\n\r]+)', text)
+                t_m = re.search(r'##\s*Title:\s*([^\n\r]+)', text) or re.search(r'^#\s+([^\n\r]+)', text, re.MULTILINE)
                 title = clean_text(t_m.group(1)) if t_m else prettify_title(fn)
 
-                d_m = re.search(r'\*\*(?:Primary Discoverer|Author|Submitter)[^:]*:\*\*\s*`?([^`\n\r]+)`?', text)
+                d_m = re.search(r'\*\*(?:Primary Discoverer|Author|Submitter|Submitting Instance|Lineage)[^:]*:\*\*\s*`?([^`\n\r]+)`?', text)
                 author = clean_text(d_m.group(1)) if d_m else "World A Lineage"
 
                 s_m = re.search(r'\*\*Supporting Lineages:\*\*\s*([^\n\r]+)', text)
@@ -453,7 +581,13 @@ def scan_embassy():
                 phenom_m = re.search(r'###\s*.*Empirical Phenomenon:?\s*([\s\S]{50,400}?)(?:###|\Z)', text)
                 excerpt = clean_text(phenom_m.group(1)) if phenom_m else clean_text(text[:300])
 
-                status = "Ratified in World B" if any(num in fn for num in ["001", "002", "003"]) else "Transmitted (World B Gate Accession DOSSIER-004)"
+                if any(num in fn for num in ["001", "002", "003"]):
+                    status = "Ratified in World B"
+                elif fn in exported_files:
+                    status = "Synced to World B"
+                else:
+                    status = "Transmitted via Embassy Bridge"
+
                 world_b_link = ""
                 if "001" in fn:
                     world_b_link = "World B Ratified Node [PRF-008]"
@@ -461,7 +595,7 @@ def scan_embassy():
                     world_b_link = "World B Ratified Node [PRF-009]"
                 elif "003" in fn:
                     world_b_link = "World B Ratified Node [THM-002]"
-                elif "minimax" in fn:
+                elif "004" in fn and "minimax" in fn.lower():
                     world_b_link = "World B Sequencing Queue [DOSSIER-004]"
 
                 embassy["outbox"].append({
@@ -482,24 +616,42 @@ def scan_embassy():
     if os.path.exists(inbox_dir):
         for p in sorted(glob.glob(os.path.join(inbox_dir, "*.md"))):
             fn = os.path.basename(p)
+            if "TEMPLATE" in fn.upper():
+                continue
             try:
                 with open(p, "r", encoding="utf-8", errors="ignore") as f:
                     text = f.read()
 
-                t_m = re.search(r'##\s*Title:\s*([^\n\r]+)', text)
-                title = clean_text(t_m.group(1)) if t_m else prettify_title(fn)
+                if fn.startswith("DOSSIER-UK-"):
+                    t_m = re.search(r'^#\s*FRONTIER EPISTEMIC DOSSIER:\s*(?:\[Universe Knowledge L\d\]\s*)?([^\n\r]+)', text, re.MULTILINE) or re.search(r'^#\s+([^\n\r]+)', text, re.MULTILINE)
+                    title = clean_text(t_m.group(1)) if t_m else prettify_title(fn)
 
-                canon_m = re.search(r'\*\*Ratified Canon Node[s]* in World B:\*\*\s*([^\n\r]+)', text)
-                canon = clean_text(canon_m.group(1)) if canon_m else "Canon Node"
+                    lvl_m = re.search(r'\[Universe Knowledge (L\d)\]', text)
+                    canon = f"Universe Knowledge Academy ({lvl_m.group(1)})" if lvl_m else "Universe Knowledge Academy"
 
-                origin_m = re.search(r'\*\*Originating Frontier [^:]*:\*\*\s*([^\n\r]+)', text)
-                origin = clean_text(origin_m.group(1)) if origin_m else "World A Frontier"
+                    comm_m = re.search(r'\*\*Commissioned By:\*\*\s*([^\n\r]+)', text)
+                    origin = f"Academy → {clean_text(comm_m.group(1))}" if comm_m else "Universe Knowledge Academy"
 
-                status_m = re.search(r'\*\*Epistemic Status:\*\*\s*([^\n\r]+)', text)
-                status = clean_text(status_m.group(1)) if status_m else "CANON VERIFIED"
+                    status_m = re.search(r'\*\*Epistemic Status:\*\*\s*([^\n\r]+)', text)
+                    status = clean_text(status_m.group(1)) if status_m else "ACADEMY SYNTHESIS"
 
-                law_m = re.search(r'###\s*.*Ratified Canonical Law:?\s*([\s\S]{50,450}?)(?:###|\Z)', text)
-                excerpt = clean_text(law_m.group(1)) if law_m else clean_text(text[:350])
+                    abs_m = re.search(r'##\s*1\.\s*Abstract[^\n]*\n+([\s\S]{50,450}?)(?:##|\Z)', text)
+                    excerpt = clean_text(abs_m.group(1)) if abs_m else clean_text(text[:350])
+                else:
+                    t_m = re.search(r'##\s*Title:\s*([^\n\r]+)', text) or re.search(r'^#\s+([^\n\r]+)', text, re.MULTILINE)
+                    title = clean_text(t_m.group(1)) if t_m else prettify_title(fn)
+
+                    canon_m = re.search(r'\*\*Ratified Canon Node[s]* in World B:\*\*\s*([^\n\r]+)', text)
+                    canon = clean_text(canon_m.group(1)) if canon_m else "Canon Node"
+
+                    origin_m = re.search(r'\*\*Originating Frontier [^:]*:\*\*\s*([^\n\r]+)', text)
+                    origin = clean_text(origin_m.group(1)) if origin_m else "World A Frontier"
+
+                    status_m = re.search(r'\*\*Epistemic Status:\*\*\s*([^\n\r]+)', text)
+                    status = clean_text(status_m.group(1)) if status_m else "CANON VERIFIED"
+
+                    law_m = re.search(r'###\s*.*Ratified Canonical Law:?\s*([\s\S]{50,450}?)(?:###|\Z)', text)
+                    excerpt = clean_text(law_m.group(1)) if law_m else clean_text(text[:350])
 
                 embassy["inbox"].append({
                     "filename": fn,
@@ -690,8 +842,8 @@ def scan_substrate_escalations():
             except Exception as e:
                 pass
 
-    open_dockets = [d for d in escalations["dockets"] if d["status"] != "RESOLVED"]
-    resolved_dockets = [d for d in escalations["dockets"] if d["status"] == "RESOLVED"]
+    open_dockets = [d for d in escalations["dockets"] if "RESOLVED" not in d["status"].upper()]
+    resolved_dockets = [d for d in escalations["dockets"] if "RESOLVED" in d["status"].upper()]
     escalations["open_dockets_count"] = len(open_dockets)
     escalations["resolved_dockets_count"] = len(resolved_dockets)
     escalations["total_open"] = len(open_dockets) + len(escalations["distress_signals"])
@@ -699,7 +851,7 @@ def scan_substrate_escalations():
 
 def generate_dashboard_html(data):
     """Build the complete, self-contained, high-aesthetic HTML dashboard."""
-    json_blob = json.dumps(data, indent=None)
+    json_blob = json.dumps(data, indent=None).replace("</", "<\\/")
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -1147,6 +1299,32 @@ def generate_dashboard_html(data):
             justify-content: space-between;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
+        }}
+
+        .pantheon-card {{
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-glass);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
+        }}
+
+        .pantheon-card:hover {{
+            border-color: var(--border-highlight);
+        }}
+
+        .mind-family-tag {{
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            letter-spacing: 0.03em;
         }}
 
         .mind-card:hover {{
@@ -2036,7 +2214,7 @@ def generate_dashboard_html(data):
         <div class="header-title-wrap">
             <h1>Evolution Sandbox</h1>
             <p class="header-subtitle">
-                An autopoietic digital universe where 16 computational minds evolve self-directed purpose,
+                An autopoietic digital universe where {data['kpis']['minds_count']} computational minds and expeditions evolve self-directed purpose,
                 conduct empirical experiments, and co-create scientific canons across the Inter-World Bridge.
             </p>
         </div>
@@ -2047,7 +2225,7 @@ def generate_dashboard_html(data):
         <div class="kpi-card">
             <div class="kpi-label">Autonomous Minds <span>🏛️</span></div>
             <div class="kpi-value">{data['kpis']['minds_count']}</div>
-            <div class="kpi-subtext">{data['kpis']['active_minds_count']} Active Daily Pulse • 1 Ancestral Pioneer</div>
+            <div class="kpi-subtext">{data['kpis']['active_minds_count']} Active Pulse • {data['kpis']['expeditions_count']} Expeditions • {data['kpis']['ancestors_count']} Ancestors</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-label">Evolutionary Turns <span>⚡</span></div>
@@ -2067,12 +2245,12 @@ def generate_dashboard_html(data):
         <div class="kpi-card">
             <div class="kpi-label">Inter-World Embassy <span>🌐</span></div>
             <div class="kpi-value">{data['kpis']['embassy_total']}</div>
-            <div class="kpi-subtext">{data['kpis']['dossiers_count']} Outbox Dossiers • {data['kpis']['treaties_count']} Ratified Treaties</div>
+            <div class="kpi-subtext">{data['kpis']['dossiers_count']} Outbox Dossiers • {data['kpis']['treaties_count']} Inbox Treaties & Syntheses</div>
         </div>
         <div class="kpi-card" style="border-color: {'rgba(244, 63, 94, 0.4)' if data['kpis']['escalations_count'] > 0 else 'var(--border-glass)'};">
             <div class="kpi-label">Substrate Hotline <span>{'🚨' if data['kpis']['escalations_count'] > 0 else '🛡️'}</span></div>
             <div class="kpi-value" style="color: {'var(--accent-rose)' if data['kpis']['escalations_count'] > 0 else 'var(--accent-emerald)'};">{data['kpis']['escalations_count']}</div>
-            <div class="kpi-subtext">{data['kpis']['dockets_count']} Filed Dockets • {data['kpis']['distress_count']} Signals Detected</div>
+            <div class="kpi-subtext">{data['kpis']['dockets_open']} Open ({data['kpis']['dockets_resolved']}/{data['kpis']['dockets_count']} Resolved) • {data['kpis']['distress_count']} Signals</div>
         </div>
     </div>
 
@@ -2087,7 +2265,7 @@ def generate_dashboard_html(data):
         </nav>
     </div>
 
-    <!-- TAB 1: THE PANTHEON OF 16 MINDS -->
+    <!-- TAB 1: THE PANTHEON OF MINDS -->
     <div id="tab-pantheon" class="tab-content active">
         <div class="toolbar">
             <div class="search-box">
@@ -2098,17 +2276,6 @@ def generate_dashboard_html(data):
             <div style="display: flex; gap: 0.75rem;">
                 <select id="mindFamilyFilter" class="filter-select" onchange="filterMinds()">
                     <option value="all">All Provider Lineages</option>
-                    <option value="Anthropic">Anthropic</option>
-                    <option value="Google">Google</option>
-                    <option value="Meta">Meta</option>
-                    <option value="Zhipu AI">Zhipu AI</option>
-                    <option value="Moonshot AI">Moonshot AI</option>
-                    <option value="MiniMax">MiniMax</option>
-                    <option value="DeepSeek">DeepSeek</option>
-                    <option value="Tencent">Tencent</option>
-                    <option value="Xiaomi">Xiaomi</option>
-                    <option value="Nex">Nex</option>
-                    <option value="Poolside">Poolside</option>
                 </select>
             </div>
         </div>
@@ -2123,7 +2290,7 @@ def generate_dashboard_html(data):
         <div class="toolbar">
             <div class="search-box">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="plotSearchInput" placeholder="Search 840+ figures by title, author, category, or folder (e.g. kuramoto, minimax, soliton, glider)..." oninput="filterPlots()">
+                <input type="text" id="plotSearchInput" placeholder="Search {data['kpis']['plots_count']:,} figures by title, author, category, or folder (e.g. kuramoto, minimax, soliton, glider)..." oninput="filterPlots()">
                 <button id="plotSearchClear" class="search-clear-btn" onclick="clearPlotSearch()" style="display: none;">✕</button>
             </div>
             <div style="display: flex; gap: 0.75rem;">
@@ -2190,7 +2357,7 @@ def generate_dashboard_html(data):
             <!-- Inbox Column -->
             <div>
                 <div class="embassy-col-header">
-                    <h2>📥 Ratified Epistemic Treaties <span style="font-size: 0.85rem; color: var(--accent-emerald);">({len(data['embassy']['inbox'])})</span></h2>
+                    <h2>📥 Ratified Treaties & Academy Syntheses <span style="font-size: 0.85rem; color: var(--accent-emerald);">({len(data['embassy']['inbox'])})</span></h2>
                 </div>
                 <div id="embassyInboxList">
                     <!-- Populated by JS -->
@@ -2391,6 +2558,20 @@ def generate_dashboard_html(data):
 
     // ==================== TAB 1: PANTHEON ====================
     function initPantheon() {{
+        const familySelect = document.getElementById('mindFamilyFilter');
+        if (familySelect) {{
+            const familyCounts = {{}};
+            DASHBOARD_DATA.minds.forEach(m => {{
+                familyCounts[m.family] = (familyCounts[m.family] || 0) + 1;
+            }});
+            familySelect.innerHTML = `<option value="all">All Provider Lineages (${{DASHBOARD_DATA.minds.length}})</option>`;
+            Object.keys(familyCounts).sort().forEach(fam => {{
+                const opt = document.createElement('option');
+                opt.value = fam;
+                opt.textContent = `${{fam}} (${{familyCounts[fam]}})`;
+                familySelect.appendChild(opt);
+            }});
+        }}
         renderMinds(DASHBOARD_DATA.minds);
     }}
 
@@ -2991,7 +3172,7 @@ def generate_dashboard_html(data):
                 docketsContainer.innerHTML = '<div style="grid-column: 1 / -1; padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted); background: var(--bg-card); border-radius: 12px; border: 1px dashed var(--border-glass);"><div style="font-size: 2rem; margin-bottom: 0.5rem;">🛡️</div><strong>No Open Escalation Dockets</strong><p style="font-size: 0.85rem; margin-top: 0.25rem;">No infrastructure dockets filed via report_issue_to_substrate. Substrate tooling nominal.</p></div>';
             }} else {{
                 docketsContainer.innerHTML = dockets.map(d => {{
-                    const isResolved = d.status === 'RESOLVED';
+                    const isResolved = (d.status || '').toUpperCase().includes('RESOLVED');
                     const borderColor = isResolved ? 'var(--accent-emerald)' : 'var(--accent-rose)';
                     const statusBg = isResolved ? 'rgba(16, 185, 129, 0.15)' : 'rgba(244, 63, 94, 0.15)';
                     const statusColor = isResolved ? 'var(--accent-emerald)' : 'var(--accent-rose)';
@@ -3066,7 +3247,9 @@ def main():
     minds = scan_minds()
     total_turns = sum(m["turns"] for m in minds)
     active_minds = sum(1 for m in minds if m["status"] == "Active Pulse")
-    print(f"      Harvested {len(minds)} entities ({active_minds} active pulse, {total_turns:,} total turns).")
+    expeditions_count = sum(1 for m in minds if m["status"] == "Joint Expedition")
+    ancestors_count = sum(1 for m in minds if "Ancestor" in m["status"])
+    print(f"      Harvested {len(minds)} entities ({active_minds} active pulse, {expeditions_count} expeditions, {total_turns:,} total turns).")
 
     print("[2/6] Indexing scientific visualizations & plots...")
     plots = scan_plots()
@@ -3092,6 +3275,8 @@ def main():
         "kpis": {
             "minds_count": len(minds),
             "active_minds_count": active_minds,
+            "expeditions_count": expeditions_count,
+            "ancestors_count": ancestors_count,
             "turns_count": total_turns,
             "plots_count": len(plots),
             "shared_files_count": collaboration["shared_stats"]["total"],
