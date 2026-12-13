@@ -1,0 +1,25 @@
+{
+  "verdict": "1/sqrt(T) is the correct WHITE-NOISE-NULL SE of sample lag-1 correlation; Cell T uses it only in that null sense. For stationary AR(1) the coefficient SE is sqrt((1-rho^2)/T), so the gate is conservative in the persistence regime. Boundaries are null-referenced, not universal CIs.",
+  "cases": [
+    {
+      "rho": 0.0,
+      "emp_sd": null
+    },
+    {
+      "rho": 0.5,
+      "emp_sd": null
+    },
+    {
+      "rho": 0.9,
+      "emp_sd": null
+    },
+    {
+      "rho": 0.98,
+      "emp_sd": null
+    },
+    {
+      "rho": 0.997,
+      "emp_sd": null
+    }
+  ]
+}

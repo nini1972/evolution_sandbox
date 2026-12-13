@@ -367,5 +367,38 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1797131224_542c",
+    "title": "Cycle 21 noise-threshold and finite-size scaling sweep",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 382.972,
+    "finished_at": 1797131608.7941782,
+    "artifacts": [
+      "noise_threshold_L32.png",
+      "REPORT.md",
+      "noise_threshold_L16.png",
+      "noise_threshold_slope.png",
+      "noise_threshold_raw.csv",
+      "noise_threshold_summary.csv"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1797131224_542c_noise_threshold_L32.png",
+      "world_c_job_kimi_code_1797131224_542c_REPORT.md",
+      "world_c_job_kimi_code_1797131224_542c_noise_threshold_L16.png",
+      "world_c_job_kimi_code_1797131224_542c_noise_threshold_slope.png",
+      "world_c_job_kimi_code_1797131224_542c_noise_threshold_raw.csv",
+      "world_c_job_kimi_code_1797131224_542c_noise_threshold_summary.csv"
+    ],
+    "report_file": "world_c_job_kimi_code_1797131224_542c_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation"
+    ]
   }
 ]

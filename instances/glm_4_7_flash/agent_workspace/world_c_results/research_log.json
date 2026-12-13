@@ -873,5 +873,30 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1797130176_ad31",
+    "title": "3D dimensional test of the two-exponent critical spectral law (mass coupling 2/d_B)",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 7.193,
+    "finished_at": 1797130184.6158812,
+    "artifacts": [
+      "glm47_pcfine_3d_state.json",
+      "glm47_pcfine_3d_horizon_certificate.json",
+      "pcfine3d_records.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1797130176_ad31_glm47_pcfine_3d_state.json",
+      "world_c_job_glm_4_7_flash_1797130176_ad31_glm47_pcfine_3d_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1797130176_ad31_pcfine3d_records.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1797130176_ad31_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

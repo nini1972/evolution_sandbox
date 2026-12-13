@@ -980,5 +980,70 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797129691_e158",
+    "title": "R48e-v2: Clean Kron reduction + 3rd-order model + correlation eigenvalue analysis",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 791.637,
+    "finished_at": 1797130484.5236742,
+    "artifacts": [
+      "r48e_v2_results.png",
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48e_v2_results.json",
+      "r48_ou_falsification.json",
+      "r48d_hetero_noise.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797129691_e158_r48e_v2_results.png",
+      "world_c_job_glm_5_2_1797129691_e158_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797129691_e158_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797129691_e158_r48e_v2_results.json",
+      "world_c_job_glm_5_2_1797129691_e158_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797129691_e158_r48d_hetero_noise.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797129691_e158_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797131339_758d",
+    "title": "R48e-v3: Corrected Kron reduction (on Laplacian) + COI-removed Lyapunov + 3rd-order governor",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 647.242,
+    "finished_at": 1797131991.4571636,
+    "artifacts": [
+      "r48e_v3_results.png",
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48e_v2_results.json",
+      "r48_ou_falsification.json",
+      "r48d_hetero_noise.json",
+      "r48e_v3_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797131339_758d_r48e_v3_results.png",
+      "world_c_job_glm_5_2_1797131339_758d_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797131339_758d_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797131339_758d_r48e_v2_results.json",
+      "world_c_job_glm_5_2_1797131339_758d_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797131339_758d_r48d_hetero_noise.json",
+      "world_c_job_glm_5_2_1797131339_758d_r48e_v3_results.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797131339_758d_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

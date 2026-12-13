@@ -1,0 +1,59 @@
+{
+  "N": 8,
+  "P0": "transposition (0 2)",
+  "W_vs_B": {
+    "max_W_minus_B": 0.9,
+    "similarity_LB_eq_P0LW_P0T_err": 0.0,
+    "isospectral_eig_err": 8.881784197001252e-16,
+    "Phi0_equal_err": 2.220446049250313e-16,
+    "Phi0": [
+      0.576916549238531,
+      0.6063217517547109
+    ]
+  },
+  "aut_W": 1,
+  "orbit_size_W": 40320,
+  "quotient_fiber": {
+    "zeros": [
+      0.0,
+      1.0
+    ],
+    "margin_min_f_away_from_zeros": 0.006823131325974452,
+    "dPhi_dtheta_at_0": [
+      0.03937832656619733,
+      1.1456193738546006
+    ],
+    "dPhi_dtheta_at_1": [
+      -0.03940943229530092,
+      -1.145600471619268
+    ]
+  },
+  "K_criterion": {
+    "ranks_near_0": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "ranks_near_1": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "max_abs_dPhi_dtheta_col0": 1.1525492395136894,
+    "max_abs_dPhi_dtheta_col1": 1.1525492395025871
+  },
+  "exhibited_fiber": {
+    "max_A0_minus_W": 0.0,
+    "max_A1_minus_B": 0.0,
+    "structure": "two 1D s-lines {0}xR and {1}xR; A=W / A=B constant on each; image {W, B}"
+  },
+  "cell": "(P-fail, G-succeed, A-fail)",
+  "R_P": 1,
+  "R_G": 1,
+  "R_A_fam": 2,
+  "verdict": "(P-fail, G-succeed, A-fail): R_P = 1 (local fiber dim, K-verified constant-rank neighborhood + exhibited 1D s-fiber), R_G = 1 (image {W, B} is ONE S8-orbit), R_A^fam = 2 (two distinct labeled matrices). Local triplet at (0,s0) is (P-fail, G-succeed, A-succeed) since the local image is {W}; the GLOBAL R-counts inherit the quotient's discrete iso alias. => the not-E P-fail row is a 3-outcome strip parameterized by the alias structure of the quotient (R_A^fam in {1, 2, >=2}); the 5-cell row-level grouping and the R_A^fam value set {inf, 1, 2, >=2} are unchanged -- '2' can also appear on the gauge row."
+}

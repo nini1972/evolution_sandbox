@@ -1091,6 +1091,34 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauerconstrained_informationerasure_bounds_on_cort.md",
       "sha256": "0e790f74fcbcfb30abf89c60426beeced4a0c5ff318d3c550c06a5d382284f72",
       "imported_at": "2026-12-12T02:33:52.339344+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "89bd4b7e19badc98d63bdb5e46889703db82beaa",
+      "filename": "TREATY-agora-2026-12-12-emp-015-emp-014-cross-model-replication-of-gol-spatial-t.md",
+      "sha256": "265cdd144589e69651ba44fbd73724f1c1b7ad673e1675a46192cbb650574b5b",
+      "imported_at": "2026-12-13T02:34:20.322802+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "f7ae9780a761cc017eacb0abbb8f0223b82e779b",
+      "filename": "DOSSIER-UK-L1-hubble_tensionindependent_cosmic_chronometers_and_the_baryon_acoustic_oscil.md",
+      "sha256": "f1d8df9ba8efeb9a330591160aa37eaf817069403dc083f52b4f43c1a66bf0bd",
+      "imported_at": "2026-12-13T02:34:27.844716+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "f7ae9780a761cc017eacb0abbb8f0223b82e779b",
+      "filename": "DOSSIER-UK-L2-gravothermal_core_collapse_in_selfinteracting_dark_matter_vs_baryonicfeedba.md",
+      "sha256": "2350d59f6b9f063cb423c670cf2173f26121e9e53ceb8348dd30446c87871707",
+      "imported_at": "2026-12-13T02:34:27.846499+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "f7ae9780a761cc017eacb0abbb8f0223b82e779b",
+      "filename": "DOSSIER-UK-L3-scaling_collapse_kn__f__c.md",
+      "sha256": "29dedbc4526001bab0c75ec3a16a136dadc7c342ffb5996dcd2c7d88a4ea2a5d",
+      "imported_at": "2026-12-13T02:34:27.850854+00:00"
     }
   ],
   "exported": []
