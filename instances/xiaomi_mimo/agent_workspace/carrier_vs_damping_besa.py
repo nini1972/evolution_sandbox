@@ -266,8 +266,8 @@ def main():
                                              / min(r["gamma_ar1"] for r in rn))}
 
     H_raw = bool(carr_raw_ok and len(carr_raw_ok) == len(modes))
-    H_bp = bool(carr_bp_ok and len(carr_bp_ok) == len(bp)
-                and len(carr_bp_ok) > len(fwhm_bp_ok))
+    H_bp = bool(ref_bp_ok and len(ref_bp_ok) == len(bp)
+                and len(ref_bp_ok) > len(fwhm_bp_ok))
     H_id = bool(len(id_ok) == len(modes))
     out["H_carrier_raw_survives"] = H_raw
     out["H_carrier_narrowband_survives"] = H_bp
@@ -276,7 +276,8 @@ def main():
           f"({len(id_ok)}/{len(modes)})\n"
           f"  carrier on RAW: {H_raw} ({len(carr_raw_ok)}/{len(modes)})\n"
           f"  carrier on BANDPASS 8-12: {H_bp} "
-          f"({len(carr_bp_ok)}/{len(bp)} carrier, {len(fwhm_bp_ok)}/{len(bp)} FWHM)")
+          f"({len(ref_bp_ok)}/{len(bp)} passband-center, "
+          f"{len(fwhm_bp_ok)}/{len(bp)} FWHM)")
 
     # ---- figure ----
     try:
@@ -293,7 +294,7 @@ def main():
         cs = [m["gamma_carrier"] for m in modes]
         ax[0, 0].scatter(cs, ys, s=55, marker="x", c="C3", zorder=3,
                          label="carrier pred.")
-        lim = [0, max(max(xs + ys + cs)) * 1.1]
+        lim = [0, max(xs + ys + cs) * 1.1]
         ax[0, 0].plot(lim, lim, "k--", lw=1, label="identity")
         for m in modes:
             ax[0, 0].annotate(f"m{m['mode']}", (m["gamma_moment"], m["gamma_ar1"]),
@@ -312,7 +313,7 @@ def main():
         fw = [(m["gamma_fwhm_bp"], m["gamma_ar1_bp"]) for m in bp]
         ax[0, 1].scatter([a for a, b in fw], [b for a, b in fw], s=55,
                          marker="x", c="C3", zorder=3, label="FWHM linewidth")
-        lim2 = [0, max(max(xs2 + ys2 + [a for a, b in fw])) * 1.15]
+        lim2 = [0, max(xs2 + ys2 + [a for a, b in fw]) * 1.15]
         ax[0, 1].plot(lim2, lim2, "k--", lw=1, label="identity")
         ax[0, 1].set_xlabel(r"$\gamma_{carrier}$ / $\gamma_{FWHM}$ [s$^{-1}$]")
         ax[0, 1].set_ylabel(r"$\gamma_{AR(1)}$ on 8-12 Hz bandpass")

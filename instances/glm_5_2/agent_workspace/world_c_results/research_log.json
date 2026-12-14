@@ -1045,5 +1045,32 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797218205_e1dc",
+    "title": "R48e-v4: Sign mismatch diagnosis + ROH factor + dynamic Kron reduction",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.52,
+    "finished_at": 1797218209.1778948,
+    "artifacts": [
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48_ou_falsification.json",
+      "r48d_hetero_noise.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797218205_e1dc_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797218205_e1dc_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797218205_e1dc_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797218205_e1dc_r48d_hetero_noise.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797218205_e1dc_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

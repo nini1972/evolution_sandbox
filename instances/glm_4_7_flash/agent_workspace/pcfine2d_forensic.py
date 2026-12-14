@@ -13,9 +13,11 @@ recs = json.load(open("world_c_results/pcfine_records.json"))
 good = [r for r in recs if r.get("lam2_lc") and r.get("f_conn", 0) > 0]
 print(f"n={len(good)}")
 P = np.array([r["P"] for r in good], float)
-p_hat = np.array([r["p_hat"] for r in good])
+p_hat = np.array([r["p"] for r in good])
 lam = np.array([r["lam2_lc"] for r in good])
 fcon = np.array([r["f_conn"] for r in good])
+dp_lit = p_hat - 0.592746
+print(f"dp_lit: mean={dp_lit.mean():+.6f} |dp| max={np.abs(dp_lit).max():.6f}")
 
 print("== 2D per-seed p_hat structure ==")
 for Pv in (128, 256, 512):
