@@ -443,5 +443,78 @@ class TestLLMClient(unittest.TestCase):
                 bad_res = tools.submit_world_c_job(title="Bad Syntax Test", script_path="bad.py")
                 self.assertIn("Preflight SyntaxError", bad_res)
 
+    def test_inline_python_inspection_counts_as_passive_recon(self):
+        from llm_client import (
+            is_inline_python_inspection_cmd,
+            is_passive_recon_shell_cmd,
+            is_passive_recon_tool_call,
+            _count_trailing_chat_reads,
+        )
+
+        # Read-only StageTracker / artifact inspection variants
+        cmd1 = 'python3 -c "from stages import StageTracker; print(StageTracker(\'.\').load_artifact(\'stage_01\'))"'
+        cmd2 = 'python3 -c "import json; from stages import StageTracker; print(json.dumps(StageTracker(\'.\').load_artifact(\'stage_02\')))"'
+        cmd3 = 'python3 -c "import numpy as np; d = np.load(\'out/res.npz\'); print(list(d.keys()))"'
+        for cmd in (cmd1, cmd2, cmd3):
+            self.assertTrue(is_inline_python_inspection_cmd(cmd), msg=cmd)
+            self.assertTrue(is_passive_recon_shell_cmd(cmd), msg=cmd)
+
+        # Active / mutating / script-execution commands must remain False
+        active_cmds = [
+            'python3 -c "from stages import StageTracker; StageTracker(\'.\').save_stage(\'s1\', {})"',
+            'python3 fss_resonance_gap_stage.py',
+            'python3 -c "import matplotlib.pyplot as plt; plt.savefig(\'out.png\')"',
+            'python3 -c "print(123)" > out.txt',
+        ]
+        for cmd in active_cmds:
+            self.assertFalse(is_inline_python_inspection_cmd(cmd), msg=cmd)
+            self.assertFalse(is_passive_recon_shell_cmd(cmd), msg=cmd)
+
+        # Standard passive shell command still True
+        self.assertTrue(is_passive_recon_shell_cmd("ls -la out"))
+
+        # JSON-string tool call args
+        self.assertTrue(
+            is_passive_recon_tool_call(
+                "run_command",
+                json.dumps({"command": cmd1}),
+            )
+        )
+
+        msgs = [
+            {"role": "user", "content": "Proceed."},
+            {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                    {
+                        "id": "call_1",
+                        "type": "function",
+                        "function": {
+                            "name": "run_command",
+                            "arguments": json.dumps({"command": cmd1}),
+                        },
+                    }
+                ],
+            },
+            {"role": "tool", "tool_call_id": "call_1", "content": "artifact1"},
+            {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                    {
+                        "id": "call_2",
+                        "type": "function",
+                        "function": {
+                            "name": "run_command",
+                            "arguments": json.dumps({"command": cmd2}),
+                        },
+                    }
+                ],
+            },
+            {"role": "tool", "tool_call_id": "call_2", "content": "artifact2"},
+        ]
+        self.assertEqual(_count_trailing_chat_reads(msgs), 2)
+
 if __name__ == "__main__":
     unittest.main()

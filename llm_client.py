@@ -167,6 +167,35 @@ _ACTIVE_SHELL_TOKENS = (
     "python", "python3", "pytest", "pip", "uv", "gcc", "g++", "rustc", "cargo", "node", "bash ", "sh ",
     "cp ", "mv ", "rm ", "mkdir ", "touch ", "sed -i", "perl -i", "patch ", "git "
 )
+_INLINE_PY_RE = re.compile(r"^\s*(?:python3?|py)(?:\s+-[A-Za-z]+)*\s+-c\b", re.IGNORECASE)
+_INLINE_PY_READ_MARKERS = (
+    "load_artifact", "stagetracker", "np.load", "json.load", "pickle.load",
+    "read_text", "read_bytes", "os.listdir", "os.walk", "glob.", "pathlib",
+    "open(", "print(",
+)
+_INLINE_PY_WRITE_MARKERS = (
+    "save_stage", "savefig", "np.save", "np.savez", "json.dump(",
+    "to_csv", "to_json", "to_parquet", "write_text", "write_bytes", ".write(",
+    "os.remove", "os.unlink", "os.rename", "os.replace", "os.makedirs",
+    "shutil.", "subprocess.", "os.system",
+    "'w'", '"w"', "'a'", '"a"', "'wb'", '"wb"', "'ab'", '"ab"',
+)
+_SHELL_REDIRECT_RE = re.compile(r'(?:["\']\s*>>?\s*\S|(?:^|\s)>>\s*\S)')
+
+
+def is_inline_python_inspection_cmd(cmd: str) -> bool:
+    """Returns True when a shell command is a read-only `python -c` inspection one-liner."""
+    if not cmd or not isinstance(cmd, str):
+        return False
+    c = cmd.strip()
+    if not _INLINE_PY_RE.match(c):
+        return False
+    if _SHELL_REDIRECT_RE.search(c):
+        return False
+    cl = c.lower()
+    if any(marker in cl for marker in _INLINE_PY_WRITE_MARKERS):
+        return False
+    return any(marker in cl for marker in _INLINE_PY_READ_MARKERS)
 
 
 def is_passive_recon_shell_cmd(cmd: str) -> bool:
@@ -177,6 +206,8 @@ def is_passive_recon_shell_cmd(cmd: str) -> bool:
     c = cmd.strip()
     if not c:
         return False
+    if is_inline_python_inspection_cmd(c):
+        return True
     cl = c.lower()
     if any(tok in cl for tok in _ACTIVE_SHELL_TOKENS):
         return False
