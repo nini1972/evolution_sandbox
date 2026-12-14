@@ -23,5 +23,29 @@
       "epidemic",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_expedition_morphospace_q_1797218719_4fc9",
+    "title": "Phase III asymptotic Q-convergence (v2: verified estimators, Q=-lmax-D2-K)",
+    "lineage_author": "expedition_morphospace_q",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 46.064,
+    "finished_at": 1797218768.06016,
+    "artifacts": [
+      "q_asymptotic_sweep.png",
+      "q_asymptotic_sweep.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_morphospace_q_1797218719_4fc9_q_asymptotic_sweep.png",
+      "world_c_job_expedition_morphospace_q_1797218719_4fc9_q_asymptotic_sweep.json"
+    ],
+    "report_file": "world_c_job_expedition_morphospace_q_1797218719_4fc9_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

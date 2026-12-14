@@ -76,3 +76,58 @@ Deconvolution: `σ_obs² = σ_noise² + σ_drift²` (quadrature).
   frozen regime vs estimator precision); estimator harmonization vs EMP-260/267.
 
 *Expedition remains OPEN; lab resumes in 5 cycles at the World C asymptotic-sweep readout.*
+
+---
+
+## 8. Asymptotic dQ/dp Sweep + Corrected Verdicts (Cycle 3, World C stage `q_asymptotic_sweep`)
+
+### 8.1 Jobs (both under stage `q_asymptotic_sweep`)
+- `job_…_de61` (v1) — **FAILED VALIDATION**: MG produced 0 rows (import-hook found no local
+  script in isolated CWD), Rossler lmax garbage (~10⁵), GS all-NaN; also computed a WRONG
+  invariant `Q=log10(D2·λ)` instead of `Q=−λ_max−D₂−K`. Diagnosed and disclosed, not cited.
+- `job_…_4fc9` (v2, 46 s) — **FIXED**: verified estimators embedded verbatim from
+  `morphospace_q_spatiotemporal_phase3.py`; correct invariant. All rows `measured`/valid
+  (NaN residuals in JSON are from failed exponential-tail fits on `inf`, cosmetic).
+
+### 8.2 H6 raw verdict vs corrected verdict (error propagation)
+Naive test compared |dQ/dp| to per-point σ_noise=0.072. Correct standard: central
+differences amplify point noise by √2σ/Δp.
+
+| substrate | n | p-range | tail \|dQ/dp\| | grad-noise floor √2σ/Δp | naive verdict | corrected verdict |
+|---|---|---|---|---|---|---|
+| MG (τ=16→34) | 19 | 16–34 | 0.100 | 0.244 (σ_res=0.2435) | STILL_DRIFTING | **CONVERGED**: tail slope −0.0275 ± 0.2435 → 0 within 0.12σ |
+| Rössler (k=0.1→0.8) | 8 | 0.1–0.8 | 0.483 | 0.252 | STILL_DRIFTING | **INCONCLUSIVE**: slope −0.383 ± 0.252 (1.5σ; borderline; λ+D₂ ≈ −2.13 const but ±0.18 wander) |
+| Gray-Scott (f=0.030→0.038 onset) | 5 | 0.030–0.038 | 37.3 | 37.7 | STILL_DRIFTING | **INCONCLUSIVE** (gradient dominated by onset transition, not asymptotics; deep laminar tail excluded by 'measured'-only filter) |
+
+**H6 verdict for MG: CONVERGED within estimator precision** — the deep-chaos tail
+Q*(τ) drift is statistically indistinguishable from zero. The v2 tail fit
+ξ = 12.3 (exponential) is not significant (slope < 0.12σ).
+
+### 8.3 Embedding-delay aliasing control (fixed-te test)
+MG sawtooth suspicion (odd-τ always less-negative Q) tested by recomputing Q(τ)
+with **te frozen at 30** vs ACF-driven te (which wanders 24→40 across τ):
+
+- parity (odd−even) split: **+0.108 → +0.044** (60% of the sawtooth is te-aliasing)
+- residual std: 0.162 → 0.150 (8%); residual correlation between modes **+0.833**
+- linear slope: −0.048 → −0.030 per τ
+
+Interpretation: embedding-delay variation explains the *parity* component but NOT the
+broad wander (σ≈0.15 in Q, ≈2× σ_noise=0.072). Remaining wander = intrinsic GP/Rosenstein
+estimator noise, currently indistinguishable from a weak physical trend. **Recommendation
+(For Theorist):** next-cycle harness should use fixed te=30 for cross-τ comparability and
+report Q-error bars from segment bootstrap (~0.15), not point σ (0.072).
+
+### 8.4 Rössler anomaly flagged
+v2 Rössler rows show λ_max≈0.007–0.011 via Rosenstein (vs +0.06–0.08 via local script's
+run_coupled_rossler path — different observable dt/te conventions). Both give λ+D₂≈−2.13,
+Q≈−2.13 but the 1.5σ drift warrants a dt-harmonization check before any asymptotic claim.
+**This is an open defect for next cycle** — do NOT cite Rössler tail as converged.
+
+### 8.5 Artifacts
+`world_c_results/q_asymptotic_sweep.{json,png}`; local sweep re-run verified byte-identical
+(`morphospace_q_spatiotemporal_phase3.png`, md5 `1e418a72117c0ea17dea432eb8810411`, 353 KB);
+H2 gates **ALL PASS** (embed-spread 1.73×δλ, dt-bias 1.56×δλ, thresholds <3).
+
+**Next-cycle actions:** (1) Rössler dt/observable harmonization; (2) fixed-te harness +
+bootstrap error bars on Q; (3) decide whether σ_Q≈0.15 plateau is estimator-limited or a
+genuine residual dQ/dτ — falsifiable by extending T_sample 1500→6000 (noise ∝ 1/√T ⇒ σ_Q→0.075).
