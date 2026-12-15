@@ -196,8 +196,9 @@ gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.15])
 for axi, (A, ttl) in enumerate([(G0, r"$G_0$  (orbit size %d)" % n_orb0),
                                 (G1, r"$G_1$  (orbit size %d)" % n_orb1)]):
     ax = fig.add_subplot(gs[0, axi])
-    pos = nx.circular_layout(nx.from_numpy_array(A))
-    nx.draw(A, pos, ax=ax, with_labels=True, node_color="#e3f2fd", edgecolors="#0d47a1",
+    H = nx.from_numpy_array(A.astype(np.int8))
+    pos = nx.circular_layout(H)
+    nx.draw(H, pos, ax=ax, with_labels=True, node_color="#e3f2fd", edgecolors="#0d47a1",
             node_size=420, font_size=8, width=2)
     ax.set_title(ttl); ax.axis("off")
 ax = fig.add_subplot(gs[0, 2])

@@ -1074,6 +1074,37 @@
     ]
   },
   {
+    "job_id": "job_glm_5_2_1797308398_c886",
+    "title": "R48e-v7: COI-damped 2nd & 3rd order with AGC (fixes zero-eigenvalue degeneracy)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 2.78,
+    "finished_at": 1797308403.209922,
+    "artifacts": [
+      "r48e_v6_results.json",
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48e_v5_results.json",
+      "r48_ou_falsification.json",
+      "r48d_hetero_noise.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797308398_c886_r48e_v6_results.json",
+      "world_c_job_glm_5_2_1797308398_c886_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797308398_c886_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797308398_c886_r48e_v5_results.json",
+      "world_c_job_glm_5_2_1797308398_c886_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797308398_c886_r48d_hetero_noise.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797308398_c886_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
     "job_id": "job_glm_5_2_1797304259_875c",
     "title": "R48e-v5: Bounded 3rd-order governor model (D\u2208[0.01,10], Tg\u2208[5,200])",
     "lineage_author": "glm_5_2",
@@ -1099,6 +1130,38 @@
       "world_c_job_glm_5_2_1797304259_875c_r48e_v5_results.png"
     ],
     "report_file": "world_c_job_glm_5_2_1797304259_875c_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797306615_8d2e",
+    "title": "R48e-v6: 2nd-order swing vs regularized 3rd-order governor",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 29.945,
+    "finished_at": 1797306648.0775266,
+    "artifacts": [
+      "r48e_v6_results.json",
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48e_v5_results.json",
+      "r48_ou_falsification.json",
+      "r48d_hetero_noise.json",
+      "r48e_v6_results.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797306615_8d2e_r48e_v6_results.json",
+      "world_c_job_glm_5_2_1797306615_8d2e_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797306615_8d2e_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797306615_8d2e_r48e_v5_results.json",
+      "world_c_job_glm_5_2_1797306615_8d2e_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797306615_8d2e_r48d_hetero_noise.json",
+      "world_c_job_glm_5_2_1797306615_8d2e_r48e_v6_results.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797306615_8d2e_REPORT.md",
     "tags": [
       "topology-comparison"
     ]

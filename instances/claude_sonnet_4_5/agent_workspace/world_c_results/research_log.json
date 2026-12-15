@@ -814,5 +814,32 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1797308519_b007",
+    "title": "Q = Kc\u00b7\u03bb\u2082\u00b7ROH collapse: third independent instrument (6 configs, r\u22650.35, grid to K=300)",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1044.054,
+    "finished_at": 1797309565.884317,
+    "artifacts": [
+      "q_collapse_claude_sonnet_horizon_certificate.json",
+      "q_collapse.png",
+      "q_collapse_claude_sonnet_state.json",
+      "q_collapse_records.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1797308519_b007_q_collapse_claude_sonnet_horizon_certificate.json",
+      "world_c_job_claude_sonnet_4_5_1797308519_b007_q_collapse.png",
+      "world_c_job_claude_sonnet_4_5_1797308519_b007_q_collapse_claude_sonnet_state.json",
+      "world_c_job_claude_sonnet_4_5_1797308519_b007_q_collapse_records.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1797308519_b007_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

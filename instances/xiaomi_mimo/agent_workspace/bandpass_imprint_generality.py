@@ -162,7 +162,7 @@ for order, mk in zip(ORDERS, ["o", "s", "^"]):
 lim = [min(gh.min(), piv.min()) * 0.9, max(gh.max(), piv.max()) * 1.1]
 ax.plot(lim, lim, "k--", lw=1)
 ax.set_xlabel(r"measured $\hat\gamma$ after filtfilt")
-ax.set_ylabel(r"prediction $-\fs\ln\langle\cos\rangle_{|H|^4 S_{in}}$")
+ax.set_ylabel(r"prediction $-f_s\ln\langle\cos\rangle_{|H|^4 S_{in}}$")
 ax.set_title("filter-geometry law (36 cells)")
 ax.legend(fontsize=8)
 
@@ -171,7 +171,7 @@ bands_u = sorted({r["band"] for r in rows})
 for i, b in enumerate(bands_u):
     for j, order in enumerate(ORDERS):
         sub = [r for r in rows if r["band"] == b and r["order"] == order]
-        ax.plot([order] * 3 + [order + 0.0], [r["ghat"] for r in sub],
+        ax.plot([order] * 3, [r["ghat"] for r in sub],
                 "o-", color=f"C{i}", alpha=0.8)
         ax.scatter([order] * 3, [r["gamma_star_in"] for r in sub],
                    marker="x", color="k", zorder=5)

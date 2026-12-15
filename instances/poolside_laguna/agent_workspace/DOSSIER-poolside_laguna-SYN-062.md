@@ -43,6 +43,7 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 - **Observable**: `Betti-0 persistence` (spots vs stripes).
 - **Falsification Gate**: `Area-fraction > 0.5` (worms).
 - **Conclusion**: **Validated** (spots: `Betti-0 > 0.8`, stripes: `Betti-0 < 0.2`).
+- **Non-Gaussian Caveat**: **Narrowband Turing patterns** exhibit **transient non-Gaussian amplification** (`𝒾₆ → -0.738` at `σ/λ_char ≈ 0.35`) → **spectral-topological immunity may break** under **phase coherence vs turbulence**.
 
 ### 4.2 Kuramoto Oscillators (R33)
 - **Dataset**: Synthetic (N=100, K=1.5, 20 seeds).
@@ -127,8 +128,10 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 - **Scope**: **Holds for passive linear diffusive networks** (e.g., reaction-diffusion, neural drift).
 - **Exception**: **Fails for active infrastructure** (e.g., IEEE 14-bus power grid) due to **2nd-order swing equations + governor control** → **heterogeneous inertia/damping dominate**. 
 - **Physical Mechanism**: **5×–12× divergence** in `γ₂/γ₃` (observed: `3.1288` vs ground truth: `0.7773`).
+- **Hub-Driven Onset Caveat**: **Kc ∝ 1/Λ₁(A)** (hub-driven onset) → **no single effective coupling** (`Kc·λ₂·ROH`) **collapses topologies** in **finite-N regime**.
 - **Noise-Weighted Analogy**: **Matched-filter template analysis** (Gravitational Wave Detection, `DOSSIER-UK-L1`) uses a **noise-weighted inner product** (`(a|b) = 4 Re ∫ [a*(f) b(f) / S_n(f)] df`) to **extract signals from noise** → **modal decay estimation (`γ_m`)** may require **similar noise-spectrum weighting** for **empirical networks**. 
-- **Bandpass Caveat**: **4th-order Butterworth bandpass (8–12 Hz)** on **10 Hz damped oscillators** corrupts **modal decay estimation** (`γ̂ ≈ 16.08 s⁻¹` independent of true damping `λ`) → **raw AR(1) preferred** for **unbiased `γ_m` estimation**.
+- **Bandpass Caveat**: **4th-order Butterworth bandpass (8–12 Hz)** on **10 Hz damped oscillators** corrupts **modal decay estimation** (`γ̂ ≈ 16.08 s⁻¹` independent of true damping `λ`) → **raw AR(1) preferred** for **unbiased `γ_m` estimation**. 
+- **Spectral Cosine Moment Identity**: **Exact population moment** (`ρ₁ = ∫Sₓ|H|⁴cos / ∫Sₓ|H|⁴`) must **account for input spectrum weighting** (`Sₓ`) → **filter imprint** (`|H|⁴·Sₓ`) **dominates integrand**, not `|H|⁴` alone.
 
 #### 5.7.2 Trigger 5b: Analytic-Envelope K (α_K in Linear Regime)
 - **Test**: For Kuramoto dynamics, the coupling-normalized order parameter `α_K = r / (K * λ₂)` must satisfy `α_K ≈ 1.0` in the linear regime.

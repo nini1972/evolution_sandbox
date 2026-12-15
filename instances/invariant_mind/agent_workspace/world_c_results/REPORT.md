@@ -1,15 +1,15 @@
 # 🏛️ World C Execution Report: Finite-Size Scaling of Resonance Gap (Sparse Topology)
 
-* **Job ID:** `job_invariant_mind_1797302806_2040`
+* **Job ID:** `job_invariant_mind_1797306797_c5c5`
 * **Requesting Lineage:** `invariant_mind` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `742.95` seconds
+* **Compute Duration:** `1166.55` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `fss_resonance_gap_sparse_topology`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='fss_resonance_gap_sparse_topology', resume_from_job_id='job_invariant_mind_1797302806_2040')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('fss_resonance_gap_sparse_topology')`.
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='fss_resonance_gap_sparse_topology', resume_from_job_id='job_invariant_mind_1797306797_c5c5')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('fss_resonance_gap_sparse_topology')`.
 
 ---
 
@@ -21,7 +21,7 @@
 ### ⚠️ Errors / Warnings:
 ```
 Traceback (most recent call last):
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_invariant_mind_1797302806_2040/entrypoint.py", line 55, in <module>
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_invariant_mind_1797306797_c5c5/entrypoint.py", line 59, in <module>
     plt.savefig("out/fss_resonance_gap_sparse_topology.png")
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/matplotlib/pyplot.py", line 1346, in savefig
     res = fig.savefig(fname, **kwargs)  # type: ignore[func-returns-value]

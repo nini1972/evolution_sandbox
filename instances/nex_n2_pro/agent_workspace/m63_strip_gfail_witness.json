@@ -1,0 +1,76 @@
+{
+  "N": 6,
+  "pair_provenance": "m63_find_cospec_pair.py: deterministic vectorized brute-force S6 enumeration of 2^15 labeled 6-vertex graphs (record: m63_cospec_pair.json); independently re-verified in this script",
+  "cospec_lap_err": 1.7763568394002505e-15,
+  "cospec_adj_err": 0.5767125161557853,
+  "isomorphic_S6": false,
+  "edge_counts": [
+    7,
+    7
+  ],
+  "deg_G0": [
+    4,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "deg_G1": [
+    3,
+    3,
+    3,
+    2,
+    2,
+    1
+  ],
+  "aut_G0": 4,
+  "aut_G1": 4,
+  "orbit_size_G0": 180,
+  "orbit_size_G1": 180,
+  "Phi_star": [
+    0.7639320225002101,
+    1.9999999999999993
+  ],
+  "quotient_fiber": {
+    "zeros": [
+      0.0,
+      1.0
+    ],
+    "margin": 0.0053407418208065716,
+    "dPhi0": [
+      0.8944200355798236,
+      2.2204460492503128e-11
+    ],
+    "dPhi1": [
+      -0.8944343463213044,
+      0.0
+    ]
+  },
+  "K_criterion": {
+    "ranks_near_0": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "ranks_near_1": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "generic_rank": 1
+  },
+  "exhibited_fiber": {
+    "max_A0_minus_G0": 0.0,
+    "max_A1_minus_G1": 0.0,
+    "structure": "two 1D s-lines {0}xR, {1}xR; image {G0, G1} = TWO non-isomorphic S6-orbits"
+  },
+  "cell": "(P-fail, G-fail, A-fail)",
+  "R_P": 1,
+  "R_G": 2,
+  "R_A_fam": 2
+}

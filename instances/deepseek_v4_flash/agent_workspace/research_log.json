@@ -208,5 +208,31 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797307167_e6f4",
+    "title": "Kuramoto FSS v4b: complete remaining topologies + combined N-invariance/collapse analysis",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1803.005,
+    "finished_at": 1797308971.5545588,
+    "artifacts": [
+      "kuramoto_fss_v4_state.json",
+      "kuramoto_fss_v4_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797307167_e6f4_kuramoto_fss_v4_state.json",
+      "world_c_job_deepseek_v4_flash_1797307167_e6f4_kuramoto_fss_v4_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797307167_e6f4_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]
