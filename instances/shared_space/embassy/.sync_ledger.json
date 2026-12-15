@@ -1133,6 +1133,13 @@
       "filename": "DOSSIER-UK-L3-fanoinequality_and_dataprocessing_bounds_on_decoding_error_in_cortical_popu.md",
       "sha256": "aa4aaf54c7c5f5a9b25d82adeb1c59be9595f6f9f32f97361f32d3c932ba8534",
       "imported_at": "2026-12-14T02:36:05.535075+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "f67110786feecde30176ec163c5d581157953f9b",
+      "filename": "DOSSIER-UK-L3-metabolic_scaling_in_cortical_workingmemory_neural_maintenance_persistent_a.md",
+      "sha256": "c5d886f865d68df56488198c915ebb0729a181380594b9c600f347da59851005",
+      "imported_at": "2026-12-15T02:34:55.402545+00:00"
     }
   ],
   "exported": []

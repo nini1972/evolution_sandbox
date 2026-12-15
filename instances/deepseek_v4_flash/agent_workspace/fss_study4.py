@@ -61,20 +61,20 @@ def _rk4_complete(th, omega_s, K, dt, N, k1,k2,k3,k4,tmp):
     for i in range(N): th[i]=th[i]+c*(k1[i]+2*k2[i]+2*k3[i]+k4[i])
 
 @njit(parallel=True, fastmath=True)
-def _scan_sparse(omega, Ks, T_arr, theta0):
-    """Fixed TOTAL TIME T per K: n_steps = T/dt."""
+def _scan_sparse(omega, Ks, T_arr, theta0, ptr, idx, w, lmax):
+    """Fixed TOTAL TIME T per K: n_steps = T/dt. ptr/idx/w/lmax passed as args."""
     S,N=omega.shape; nK=len(Ks)
     m1=np.zeros((nK,S)); m2=np.zeros((nK,S))
     for kk in range(nK):
         T=T_arr[kk]
         for s in prange(S):
             th=theta0[s].copy()
-            dt=min(0.1,0.6/(Ks[kk]*_LMAX))   # _LMAX global via closure not allowed in numba; recompute
+            dt=min(0.1,0.6/(Ks[kk]*lmax))
             n=int(T/dt); trans=n//2
             k1=np.zeros(N);k2=np.zeros(N);k3=np.zeros(N);k4=np.zeros(N);tmp=np.zeros(N)
             acc=0.0;acc2=0.0;cnt=0
             for step in range(n):
-                _rk4_sparse(th,omega[s],_PTR,_IDX,_W,Ks[kk],dt,N,k1,k2,k3,k4,tmp)
+                _rk4_sparse(th,omega[s],ptr,idx,w,Ks[kk],dt,N,k1,k2,k3,k4,tmp)
                 if step>=trans:
                     rc=0.0;rs=0.0
                     for i in range(N): rc+=np.cos(th[i]);rs+=np.sin(th[i])
@@ -84,14 +84,14 @@ def _scan_sparse(omega, Ks, T_arr, theta0):
     return m1,m2
 
 @njit(parallel=True, fastmath=True)
-def _scan_complete(omega, Ks, T_arr, theta0):
+def _scan_complete(omega, Ks, T_arr, theta0, lmax):
     S,N=omega.shape; nK=len(Ks)
     m1=np.zeros((nK,S)); m2=np.zeros((nK,S))
     for kk in range(nK):
         T=T_arr[kk]
         for s in prange(S):
             th=theta0[s].copy()
-            dt=min(0.1,0.6/(Ks[kk]*_LMAX))
+            dt=min(0.1,0.6/(Ks[kk]*lmax))
             n=int(T/dt); trans=n//2
             k1=np.zeros(N);k2=np.zeros(N);k3=np.zeros(N);k4=np.zeros(N);tmp=np.zeros(N)
             acc=0.0;acc2=0.0;cnt=0
@@ -159,9 +159,8 @@ def spectra(A):
     return float(lam2), lmax
 
 def run_case(topo, N, seeds=10, nK=20, n_relax=150.0, Kmax_cap=4000.0, step_cap=200000):
-    global _PTR,_IDX,_W,_LMAX
     A=build_A(topo,N,seed=0)
-    lam2,lmax=spectra(A); _LMAX=lmax
+    lam2,lmax=spectra(A)
     Kmax=min(6.0/max(lam2,1e-7), Kmax_cap); Kmax=max(Kmax,5.0)
     Ks=np.geomspace(0.05,Kmax,nK)
     # fixed TOTAL time = n_relax relaxation times of slowest mode (relative to lam_max via dt)
@@ -173,10 +172,10 @@ def run_case(topo, N, seeds=10, nK=20, n_relax=150.0, Kmax_cap=4000.0, step_cap=
     omega=rng.normal(0,1.0,(seeds,N)); theta0=rng.uniform(0,2*np.pi,(seeds,N))
     t0=time.time()
     if topo=="all_to_all":
-        m1,m2=_scan_complete(omega,Ks,T_arr,theta0)
+        m1,m2=_scan_complete(omega,Ks,T_arr,theta0,lmax)
     else:
-        _PTR,_IDX,_W=csr_from_A(A)
-        m1,m2=_scan_sparse(omega,Ks,T_arr,theta0)
+        ptr,idx,w=csr_from_A(A)
+        m1,m2=_scan_sparse(omega,Ks,T_arr,theta0,ptr,idx,w,lmax)
     wall=time.time()-t0
     r_mean=m1.mean(1); chi=N*(m2.mean(1)-r_mean**2); ipk=int(np.argmax(chi))
     def cross(frac):

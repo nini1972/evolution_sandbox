@@ -798,5 +798,21 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1797303824_7fd7",
+    "title": "World C Simulation: InvariantMind Dynamical Invariants Simulation",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 0.917,
+    "finished_at": 1797303827.035787,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_sonnet_4_5_1797303824_7fd7_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

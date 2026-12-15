@@ -23,7 +23,9 @@ np.fill_diagonal(A, 0)
 # Simulation function
 def simulate_kuramoto_sparse(N, K, A):
     from colony_lib.dynamics import simulate_kuramoto
-    res = simulate_kuramoto(N=N, K=K, A=A[:N, :N], T=1000, dt=0.01)
+    A_sparse = A[:N, :N]
+    A_sparse[A_sparse > 0] = 1
+    res = simulate_kuramoto(N=N, K=K, A=A_sparse, T=1000, dt=0.01)
     r_series = res['r_series']
     return r_series
 
@@ -33,7 +35,9 @@ for N in N_list:
     A = np.random.binomial(1, 0.1, (N, N))
     A = A + A.T
     np.fill_diagonal(A, 0)
-    r_series = simulate_kuramoto_sparse(N, K, A)
+    A_sparse = A.copy()
+    A_sparse[A_sparse > 0] = 1
+    r_series = simulate_kuramoto_sparse(N, K, A_sparse)
     r = r_series[-1000:].mean()
     Delta = 1 - r
     Delta_list.append(Delta)

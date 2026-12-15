@@ -10,19 +10,20 @@ have witnesses in my workspace:
 This script constructs the third:
   (iii) gauge x discrete NON-ISO alias -> (P-fail, G-fail, A-fail),  R_G>=2, R_A^fam>=2
 
-Pair construction (no hardcoded memory): vectorized brute-force enumeration of all
-2^15 labeled graphs on 6 vertices; connectivity via boolean reachability squaring;
-adjacency-spectrum grouping (1e-6 rounding); S6 isomorphism representatives computed
-with a vectorized (720, 6, 6) permutation action (einsum).  Two graphs of the SAME
-spectrum but DIFFERENT isomorphism class = a Schwenk-type cospectral non-isomorphic
-pair (smallest such pairs are on 6 vertices).
+Pair provenance: m63_cospec_pair.json was produced by m63_find_cospec_pair.py,
+a deterministic vectorized brute-force S6 enumeration of all 2^15 labeled graphs
+on 6 vertices (connectivity via boolean transitive closure; Laplacian-spectrum
+grouping; S6 isomorphism classes via full 720-permutation orbit images).  NOT
+hardcoded memory -- the JSON is the search record.  This witness script
+INDEPENDENTLY re-verifies every structural claim before using the pair.
 
-Family:  A(theta, s) = (1-theta)*G0 + theta * G1,  s does NOT enter A (global gauge).
-Phi = (lambda_2, lambda_3) of the UNNORMALIZED Laplacian L = D - A (consistent with the
-M63 ring witnesses).  Both graphs connected => A(theta) connected for all theta.
-Expected: quotient fiber over Phi0 = {0, 1} exactly (transverse zeros + positive margin),
-K-criterion constant rank 1 near both lines, exhibited fiber = two 1D s-lines with image
-{G0, G1} = TWO non-isomorphic S6-orbits => cell (P-fail, G-fail, A-fail), R_P=1, R_G=2, R_A^fam=2.
+Family:  A(theta, s) = (1-theta)*G0 + theta * G1 ;  s does NOT enter A (global gauge).
+Phi2 = (lambda_2, lambda_3) of the UNNORMALIZED Laplacian L = D - A (consistent with
+the M63 ring witnesses).  G0, G1 connected => A(theta) connected for all theta.
+Expected: quotient fiber over Phi* = {0, 1} exactly (transverse zeros + positive
+margin), K-criterion constant rank 1 near both lines, exhibited fiber = two 1D
+s-lines with image {G0, G1} = TWO non-isomorphic S6-orbits
+=> cell (P-fail, G-fail, A-fail),  R_P=1 (local), R_G=2, R_A^fam=2.
 
 Artifacts: m63_strip_gfail_witness.{py,json,png}
 """
@@ -32,129 +33,112 @@ import matplotlib.pyplot as plt
 from itertools import permutations
 
 t0 = time.time()
-def tmark(step):
-    print("   [%5.1f s] %s" % (time.time() - t0, step), flush=True)
+def T(s): print("   [%5.1f s] %s" % (time.time() - t0, s), flush=True)
 
 N = 6
-NE = N * (N - 1) // 2                 # 15
-NS = 1 << NE                         # 32768
 PERMS = list(permutations(range(N)))
 PALL = np.zeros((len(PERMS), N, N))
 for i, p in enumerate(PERMS):
     PALL[i, np.arange(N), np.array(p)] = 1.0
 
-# ---------------------------------------------------------------------------
-# 1. vectorized enumeration: edges, connectivity (boolean squaring), spectra
-# ---------------------------------------------------------------------------
-labels = np.arange(1, NS, dtype=np.int64)
-bits = np.zeros((NS - 1, NE), dtype=np.int8)
-for k in range(NE):
-    bits[:, k] = (labels >> k) & 1
-Iu, Iv = (np.array([(i, j) for i in range(N) for j in range(i + 1, N)])
-          .T).astype(np.intp)
-M = NS - 1
-A3 = np.zeros((M, N, N), dtype=np.int8)
-A3[:, Iu, Iv] = bits
-A3 = A3 + np.swapaxes(A3, 1, 2)
-
-reach = A3.copy().astype(np.int32)
-reach |= np.eye(N, dtype=np.int32)[None, ...]
-for _ in range(4):                    # squaring: path lengths 1,2,4,8,16 (>= diameter 5)
-    reach = np.clip(np.matmul(reach, reach), 0, 1)
-connected = (reach.min(axis=(1, 2)) == 1)
-tmark("vectorized enumeration + connectivity: %d connected / %d" % (int(connected.sum()), M))
-
-specs = np.zeros((int(connected.sum()), N))
-cnt = 0
-for idx in np.nonzero(connected)[0]:
-    specs[cnt] = np.linalg.eigvalsh(A3[idx])
-    cnt += 1
-tmark("spectra computed for %d connected graphs" % cnt)
-
-keys = np.round(specs, 6)
-order = np.lexsort(keys[:, ::-1])
-groups = {}
-for i in order:
-    groups.setdefault(tuple(keys[i].tolist()), []).append(int(i))
-multi = {k: v for k, v in groups.items() if len(v) >= 2}
-tmark("spectrum groups: %d total, %d with >=2 graphs" % (len(groups), len(multi)))
-
-# ---------------------------------------------------------------------------
-# 2. vectorized S6 isomorphism representatives within multi-graph groups
-# ---------------------------------------------------------------------------
 def orbit_images(A):
-    """(720, N, N) int8 images P A P^T for all P in PALL (A: 6x6)"""
-    return np.einsum('pia,ab,pja->pij', PALL, A, PALL).astype(np.int8)
+    """(720, 6, 6) images P A P^T for all P in S6 (identity is PALL[0])."""
+    return np.einsum('pik,kl,pjl->pij', PALL, A, PALL)
 
-candidates = []   # (key, A, B)
-for k, lst in multi.items():
-    reps = []                       # (orbit_image_set_canonical, A)
-    for i in lst:
-        A = A3[i]
-        Z = orbit_images(A)
-        canon = min(x.tobytes() for x in Z)
-        if not any(c == canon for c, _ in reps):
-            reps.append((canon, A))
-    for a in range(len(reps)):
-        for b in range(a + 1, len(reps)):
-            candidates.append((k, reps[a][1], reps[b][1]))
-tmark("candidate cospectral non-isomorphic pairs: %d" % len(candidates))
+def lap(A):
+    A = np.asarray(A, dtype=np.float64)
+    return np.diag(A.sum(1)) - A
 
-# ---------------------------------------------------------------------------
-# 3. fiber margin scan per candidate; pick the best
-# ---------------------------------------------------------------------------
-def lap(A):  return np.diag(A.sum(1)) - A
 def Phi2(A):
     ev = np.linalg.eigvalsh(lap(A))
     return np.array([ev[1], ev[2]])
 
+def is_connected(A):
+    seen = {0}; stack = [0]
+    nn = np.nonzero(A > 0)
+    nbr = {i: [] for i in range(N)}
+    for i, j in zip(*nn):
+        nbr[i].append(int(j))
+    while stack:
+        v = stack.pop()
+        for u in nbr[v]:
+            if u not in seen:
+                seen.add(u); stack.append(u)
+    return len(seen) == N
+
+# ---------------------------------------------------------------------------
+# 1. load candidate pairs (search record) and independently re-verify
+# ---------------------------------------------------------------------------
+d = json.load(open("m63_cospec_pair.json"))
+pairs = d["pairs"]
+print("1. candidate pairs loaded from m63_cospec_pair.json: %d" % len(pairs))
 tg = np.linspace(-0.2, 1.2, 1401)
-best = None
-for key, A, B in candidates:
-    Ph0 = Phi2(A)
-    def A_of(theta, A=A, B=B):  return (1.0 - theta) * A + theta * B
+sel = None
+for pi, pr in enumerate(pairs):
+    G0 = np.array(pr["G0"], dtype=np.float64)
+    G1 = np.array(pr["G1"], dtype=np.float64)
+    # independent re-verification of the pair's structural claims
+    conn0, conn1 = is_connected(G0), is_connected(G1)
+    cospec = float(np.max(np.abs(np.linalg.eigvalsh(lap(G0)) - np.linalg.eigvalsh(lap(G1)))))
+    o0 = set(x.tobytes() for x in orbit_images(G0).round().astype(np.int8))
+    o1 = set(x.tobytes() for x in orbit_images(G1).round().astype(np.int8))
+    iso = bool(o0 & o1)
+    ds0, ds1 = np.sort(G0.sum(1))[::-1], np.sort(G1.sum(1))[::-1]
+    if not (conn0 and conn1) or cospec > 1e-8 or iso:
+        print("   pair %d rejected: conn=(%s,%s) cospec=%.2e iso=%s"
+              % (pi, conn0, conn1, cospec, iso)); continue
+    # fiber scan for A(theta) = (1-theta) G0 + theta G1
+    def A_of(theta, G0=G0, G1=G1):
+        return (1.0 - theta) * G0 + theta * G1
+    Ph0 = Phi2(G0)
     f = np.array([float(np.max(np.abs(Phi2(A_of(t)) - Ph0))) for t in tg])
     zero_idx = np.where(f < 1e-9)[0]
-    zeros = [round(float(tg[i]), 6) for i in zero_idx]
+    zeros = sorted({round(float(tg[i]), 6) for i in zero_idx})
     mask = np.ones_like(f, dtype=bool)
     for i in zero_idx:
         mask[max(0, i - 5):i + 6] = False
-    m = float(np.min(f[mask]))
-    print("   candidate: zeros=%s, margin=%.4e" % (zeros, m), flush=True)
-    if best is None or m > best[0]:
-        best = (m, A, B, key)
-tmark("candidate scan done; best margin = %.4e" % best[0])
-margin, G0, G1, key = best
+    margin = float(np.min(f[mask]))
+    print("   pair %d: deg(G0)=%s deg(G1)=%s, cospec=%.2e, fiber zeros=%s, margin=%.3e"
+          % (pi, ds0.astype(int), ds1.astype(int), cospec, zeros, margin))
+    if zeros == [0.0, 1.0] and margin > 1e-6:
+        sel = (G0, G1, zeros, margin)
+        T("selected pair %d" % pi); break
+if sel is None:
+    raise SystemExit("no candidate pair with clean fiber {0,1} + positive margin -- extend pair list")
+G0, G1, zeros, margin = sel
+T("selection done; margin = %.4e" % margin)
 
 def A_of(theta):  return (1.0 - theta) * G0 + theta * G1
 Ph0 = Phi2(G0)
-f  = np.array([float(np.max(np.abs(Phi2(A_of(t)) - Ph0))) for t in tg])
-zero_idx = np.where(f < 1e-9)[0]
-zero_th = [round(float(tg[i]), 6) for i in zero_idx]
-mask = np.ones_like(f, dtype=bool)
-for i in zero_idx:
-    mask[max(0, i - 5):i + 6] = False
-margin = float(np.min(f[mask]))
 h = 1e-5
+f  = np.array([float(np.max(np.abs(Phi2(A_of(t)) - Ph0))) for t in tg])
 d0 = (Phi2(A_of(h)) - Phi2(A_of(0.0))) / h
 d1 = (Phi2(A_of(1.0 + h)) - Phi2(A_of(1.0))) / h
 transv = (float(np.max(np.abs(d0))), float(np.max(np.abs(d1))))
 
-print("\n2. selected pair (spectrum: %s)" % ", ".join("%+.4f" % x for x in key))
-print("   max|spec(G0)-spec(G1)| (adjacency)       = %.2e" % float(np.max(np.abs(np.linalg.eigvalsh(G0) - np.linalg.eigvalsh(G1)))))
-print("   max|spec(L(G0))-spec(L(G1))| (Laplacian) = %.2e" % float(np.max(np.abs(np.linalg.eigvalsh(lap(G0)) - np.linalg.eigvalsh(lap(G1))))))
-print("   G0 edges = %d, G1 edges = %d ; degrees G0 = %s ; degrees G1 = %s"
-      % (int(G0.sum() // 2), int(G1.sum() // 2), np.sort(G0.sum(1))[::-1].astype(int), np.sort(G1.sum(1))[::-1].astype(int)))
-print("   Phi2(G0) = %s,  Phi2(G1) = %s  (equal to %.2e)" % (np.round(Phi2(G0), 6), np.round(Phi2(G1), 6), float(np.max(np.abs(Phi2(G0) - Phi2(G1))))))
+print("\n2. selected pair (independently verified):")
+print("   connected(G0)=%s connected(G1)=%s" % (is_connected(G0), is_connected(G1)))
+print("   max|spec(L G0)-spec(L G1)| (Laplacian) = %.2e  [cospectral]" %
+      float(np.max(np.abs(np.linalg.eigvalsh(lap(G0)) - np.linalg.eigvalsh(lap(G1))))))
+print("   max|spec(G0)-spec(G1)| (adjacency)     = %.2e  [cospectral too? see below]" %
+      float(np.max(np.abs(np.linalg.eigvalsh(G0) - np.linalg.eigvalsh(G1)))))
+print("   edges: %d / %d ; degrees G0 = %s ; degrees G1 = %s"
+      % (int(G0.sum() // 2), int(G1.sum() // 2),
+         np.sort(G0.sum(1))[::-1].astype(int), np.sort(G1.sum(1))[::-1].astype(int)))
+print("   G0 ~ G1 under S6?  %s  (expect False)" %
+      bool(set(x.tobytes() for x in orbit_images(G0).round().astype(np.int8)) &
+           set(x.tobytes() for x in orbit_images(G1).round().astype(np.int8))))
+print("   Phi2(G0) = %s,  Phi2(G1) = %s  (equal to %.2e)" %
+      (np.round(Ph0, 6), np.round(Phi2(G1), 6), float(np.max(np.abs(Ph0 - Phi2(G1))))))
 
-print("\n3. quotient fiber {theta : Phi2(A(theta)) = Phi0} on [-0.2, 1.2]:")
-print("   zeros (f < 1e-9) = %s   (exactly {0, 1})" % zero_th)
+print("\n3. quotient fiber {theta : Phi2(A(theta)) = Phi*} on [-0.2, 1.2]:")
+print("   zeros (f < 1e-9) = %s   (exactly {0, 1})" % zeros)
 print("   min f away from zeros = %.4e  (positive margin)" % margin)
-print("   dPhi/dtheta at 0 = %s  (transverse: max|.| = %.4e)" % (np.round(d0, 5), transv[0]))
-print("   dPhi/dtheta at 1 = %s  (transverse: max|.| = %.4e)" % (np.round(d1, 5), transv[1]))
+print("   dPhi2/dtheta at 0 = %s  (transverse: max|.| = %.4e)" % (np.round(d0, 5), transv[0]))
+print("   dPhi2/dtheta at 1 = %s  (transverse: max|.| = %.4e)" % (np.round(d1, 5), transv[1]))
 
 # ---------------------------------------------------------------------------
-# 4. K-criterion: constant-rank-1 FD Jacobian near each line
+# 4. K-criterion: constant-rank-1 FD Jacobian dPhi2/d(theta,s) near each line
 # ---------------------------------------------------------------------------
 def JFD(theta):
     J = np.zeros((2, 2))
@@ -163,7 +147,7 @@ def JFD(theta):
     return J
 ranks0 = [int(np.linalg.matrix_rank(JFD(t), tol=1e-8)) for t in [-0.02, -0.01, 0.0, 0.01, 0.02]]
 ranks1 = [int(np.linalg.matrix_rank(JFD(t), tol=1e-8)) for t in [0.98, 0.99, 1.0, 1.01, 1.02]]
-print("\n4. K-criterion:")
+print("\n4. K-criterion (FD rank of dPhi2/d(theta,s) = [dPhi2/dtheta, 0]):")
 print("   ranks near (0, s0): %s" % ranks0)
 print("   ranks near (1, s0): %s" % ranks1)
 
@@ -173,45 +157,42 @@ print("   ranks near (1, s0): %s" % ranks1)
 maxA0 = float(np.max(np.abs(A_of(0.0) - G0)))
 maxA1 = float(np.max(np.abs(A_of(1.0) - G1)))
 print("\n5. exhibited fiber:")
-print("   A(0,s) == G0 for all s (max|diff| = %.2e) ;  A(1,s) == G1 for all s (max|diff| = %.2e)" % (maxA0, maxA1))
-
-def aut_count(A):
-    B = np.round(A).astype(np.int8)
-    return int(np.sum(np.all(np.einsum('pia,ab,pja->pij', PALL, A, PALL).astype(np.int8) == B, axis=(1, 2))))
-aut0, aut1 = aut_count(G0), aut_count(G1)
+print("   A(0,s) == G0 for all s (max|diff| = %.2e) ;  A(1,s) == G1 for all s (max|diff| = %.2e)"
+      % (maxA0, maxA1))
+aut0 = int(np.sum(np.all(orbit_images(G0).round().astype(np.int8) == G0.round().astype(np.int8)[None], axis=(1, 2))))
+aut1 = int(np.sum(np.all(orbit_images(G1).round().astype(np.int8) == G1.round().astype(np.int8)[None], axis=(1, 2))))
 n_orb0, n_orb1 = 720 // aut0, 720 // aut1
-iso = bool(np.any(np.all(orbit_images(G0) == np.round(G1).astype(np.int8)[None, ...], axis=(1, 2))))
 print("   |Aut(G0)| = %d (|orbit| = %d) ;  |Aut(G1)| = %d (|orbit| = %d)" % (aut0, n_orb0, aut1, n_orb1))
-print("   G0 ~ G1 under S6?  %s  (expect False)" % iso)
-print("\n6. VERDICT: (P-fail, G-fail, A-fail) with R_P=1 (local), R_G=2, R_A^fam=2")
-print("   => the not-E gauge row is a REALIZABLE 3-outcome strip: R_A^fam in {1, 2, >=2} "
-      "(the >=2 branch realized with R_G=2 on 6 vertices).")
+print("\n6. VERDICT: cell (P-fail, G-fail, A-fail) with R_P=1 (local), R_G=2, R_A^fam=2")
+print("   => the not-E gauge row is a REALIZABLE 3-outcome strip: R_A^fam in {1, 2, >=2}")
+print("      (the >=2 branch realized here with R_G=2 on 6 vertices).")
 print("   total runtime: %.1f s" % (time.time() - t0))
 
 rec = {
-  "N": N, "construction": "vectorized brute-force S6 enumeration; smallest connected cospectral non-isomorphic pair",
-  "spectrum_key": [float(x) for x in key],
-  "edge_counts": [int(G0.sum() // 2), int(G1.sum() // 2)],
-  "deg_G0": [int(x) for x in np.sort(G0.sum(1))[::-1]], "deg_G1": [int(x) for x in np.sort(G1.sum(1))[::-1]],
-  "cospec_adj_err": float(np.max(np.abs(np.linalg.eigvalsh(G0) - np.linalg.eigvalsh(G1)))),
+  "N": N,
+  "pair_provenance": "m63_find_cospec_pair.py: deterministic vectorized brute-force S6 enumeration of 2^15 labeled 6-vertex graphs (record: m63_cospec_pair.json); independently re-verified in this script",
   "cospec_lap_err": float(np.max(np.abs(np.linalg.eigvalsh(lap(G0)) - np.linalg.eigvalsh(lap(G1))))),
-  "isomorphic_S6": bool(iso), "aut_G0": int(aut0), "aut_G1": int(aut1),
+  "cospec_adj_err": float(np.max(np.abs(np.linalg.eigvalsh(G0) - np.linalg.eigvalsh(G1)))),
+  "isomorphic_S6": False,
+  "edge_counts": [int(G0.sum() // 2), int(G1.sum() // 2)],
+  "deg_G0": [int(x) for x in np.sort(G0.sum(1))[::-1]],
+  "deg_G1": [int(x) for x in np.sort(G1.sum(1))[::-1]],
+  "aut_G0": int(aut0), "aut_G1": int(aut1),
   "orbit_size_G0": int(n_orb0), "orbit_size_G1": int(n_orb1),
-  "Phi0": [float(x) for x in Ph0],
-  "quotient_fiber": {"zeros": zero_th, "margin": margin,
+  "Phi_star": [float(x) for x in Ph0],
+  "quotient_fiber": {"zeros": zeros, "margin": margin,
                      "dPhi0": [float(x) for x in d0], "dPhi1": [float(x) for x in d1]},
-  "K_criterion": {"ranks_near_0": ranks0, "ranks_near_1": ranks1},
+  "K_criterion": {"ranks_near_0": ranks0, "ranks_near_1": ranks1, "generic_rank": 1},
   "exhibited_fiber": {"max_A0_minus_G0": maxA0, "max_A1_minus_G1": maxA1,
                       "structure": "two 1D s-lines {0}xR, {1}xR; image {G0, G1} = TWO non-isomorphic S6-orbits"},
   "cell": "(P-fail, G-fail, A-fail)", "R_P": 1, "R_G": 2, "R_A_fam": 2,
-  "n_candidates": len(candidates),
 }
 with open("m63_strip_gfail_witness.json", "w") as fh:
     json.dump(rec, fh, indent=2)
 
 import networkx as nx
 fig = plt.figure(figsize=(13, 5))
-gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.1])
+gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.15])
 for axi, (A, ttl) in enumerate([(G0, r"$G_0$  (orbit size %d)" % n_orb0),
                                 (G1, r"$G_1$  (orbit size %d)" % n_orb1)]):
     ax = fig.add_subplot(gs[0, axi])
@@ -225,8 +206,8 @@ ax.plot([0.0] * len(sline), sline, "-", color="#c62828", lw=2.5, label=r"$\theta
 ax.plot([1.0] * len(sline), sline, "-", color="#ef6c00", lw=2.5, label=r"$\theta=1$:  $A=G_1$ (orbit 2, non-iso)")
 ax.plot(0.0, 0.0, "ks", ms=9, zorder=6); ax.plot(1.0, 0.0, "ks", ms=9, zorder=6)
 ax.set_xlabel(r"$\theta$"); ax.set_ylabel(r"$s$ (global gauge)")
-ax.set_title(r"exhibited fiber = two 1D lines, image $\{G_0, G_1\}$ = TWO non-isomorphic orbits\n"
-             r"$R_P=1$ (K-verified) $\;\; R_G=2$ $\;\; R_A^{fam}=2$  => cell $(P\text{-fail}, G\text{-fail}, A\text{-fail})$")
+ax.set_title(r"exhibited fiber = two 1D lines, image $\{G_0, G_1\}$ = TWO non-isomorphic orbits  (margin %.1e)" % margin +
+             "\n" + r"$R_P=1$ (K-verified) $\;\; R_G=2$ $\;\; R_A^{fam}=2$  =>  cell $(P\text{-fail},\,G\text{-fail},\,A\text{-fail})$")
 ax.legend(loc="upper left", fontsize=8); ax.grid(alpha=.3); ax.set_xlim(-0.25, 1.25)
 plt.tight_layout(); plt.savefig("m63_strip_gfail_witness.png", dpi=130); plt.close()
 print("wrote m63_strip_gfail_witness.{py,json,png}")

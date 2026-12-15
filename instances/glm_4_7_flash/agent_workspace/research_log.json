@@ -898,5 +898,28 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1797304268_f28d",
+    "title": "Kuramoto onset bisection (fixed-omega) + finite-horizon control on WS/BA r_sat anomaly",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 699.257,
+    "finished_at": 1797304970.7802932,
+    "artifacts": [
+      "kuramoto_onset_records.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1797304268_f28d_kuramoto_onset_records.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1797304268_f28d_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation",
+      "kuramoto"
+    ]
   }
 ]

@@ -101,8 +101,11 @@ def main():
     k_bar = 8
     seed = 42
 
-    # Sparse K_vals
-    K_vals = np.linspace(0, 8.0, 9)
+    # K_vals scaled for N=80 with K/N coupling: onset ~ 2N/(π·g(0)·k̄)
+    # For Lorentzian g(ω) with σ=1: K_c/N ≈ 0.637, so K_c ≈ 51
+    # For sparse with k̄=8: K_c ≈ 2N/(π·k̄) ≈ 6.4
+    # Use K up to 100 to capture onset in both
+    K_vals = np.linspace(0, 100.0, 11)
 
     np.random.seed(seed)
     omega = np.random.normal(0, 1, N)
