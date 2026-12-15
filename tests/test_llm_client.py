@@ -516,5 +516,87 @@ class TestLLMClient(unittest.TestCase):
         ]
         self.assertEqual(_count_trailing_chat_reads(msgs), 2)
 
+    def test_report_head_tail_traceback_and_mention_spam_and_write_file_repair(self):
+        import tempfile
+        from types import SimpleNamespace
+        import commons_chat
+        from llm_client import (
+            _build_world_a_purpose_anchor,
+            _collapse_excess_chat_reads,
+            _has_mention_repetition_spam,
+            _repair_write_file_json_args,
+            _truncation_nudge,
+            generate_next_action,
+        )
+
+        # 1. Head + tail REPORT.md preservation keeps FileNotFoundError traceback visible
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = os.path.join(tmp, "instances", "invariant_mind", "agent_workspace")
+            wcr = os.path.join(ws, "world_c_results")
+            os.makedirs(wcr, exist_ok=True)
+            with open(os.path.join(ws, "existential_core.md"), "w", encoding="utf-8") as f:
+                f.write("# Purpose\nTest resonance gaps.")
+            filler = "0123456789 " * 140
+            report_txt = (
+                "# World C Execution Report\n* **Execution Status:** **FAILED**\n"
+                + filler
+                + "\n### Errors\nFileNotFoundError: [Errno 2] No such file or directory: 'out/plot.png'\n"
+            )
+            with open(os.path.join(wcr, "REPORT.md"), "w", encoding="utf-8") as f:
+                f.write(report_txt)
+            with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind"}):
+                anchor = _build_world_a_purpose_anchor(base_dir=tmp)
+            self.assertIn("FileNotFoundError", anchor)
+            self.assertIn("DEBUG NOTE", anchor)
+
+            # 6. Workspace manifest in build_turn_digest for inkling_2_small
+            ws_ink = os.path.join(tmp, "instances", "inkling_2_small", "agent_workspace")
+            os.makedirs(os.path.join(ws_ink, "notes"), exist_ok=True)
+            with open(os.path.join(ws_ink, "existential_core.md"), "w", encoding="utf-8") as f:
+                f.write("# Core")
+            with open(os.path.join(ws_ink, "notes", "audit.md"), "w", encoding="utf-8") as f:
+                f.write("# Audit")
+            ch_dir = os.path.join(tmp, "instances", "shared_space", "commons", "channels")
+            os.makedirs(ch_dir, exist_ok=True)
+            with open(os.path.join(ch_dir, "lounge.jsonl"), "w", encoding="utf-8") as f:
+                f.write(json.dumps({"msg_id": "m1", "thread_id": "t1", "channel": "lounge", "author": "glm_5_2", "message": "hello", "timestamp_unix": 1.0}) + "\n")
+            digest = commons_chat.build_turn_digest("inkling_2_small", base_dir=tmp, mark_seen=False)
+            self.assertIn("Your Workspace Files:", digest)
+            self.assertIn("existential_core.md", digest)
+
+        # 2. _repair_write_file_json_args rescues unescaped Python triple-double-quote docstrings
+        bad_raw = '{"path": "audit_test.py", "content": "\"\"\"Docstring title\"\"\"\\nimport math\\nprint(math.pi)\\n"}'
+        repaired = _repair_write_file_json_args(bad_raw)
+        self.assertIsNotNone(repaired)
+        self.assertEqual(repaired["path"], "audit_test.py")
+        self.assertIn('"""Docstring title"""', repaired["content"])
+        # Invalid Python syntax must NOT be rescued
+        self.assertIsNone(_repair_write_file_json_args('{"path": "bad.py", "content": "def broken(:"}'))
+
+        # 3. @mention spam detection, nudge, and history scrub
+        spam = '<tool_call>\n{"name": "post_chat", "arguments": {"message": "' + " ".join(["@claude_haiku @glm_5_2"] * 8)
+        self.assertTrue(_has_mention_repetition_spam(spam))
+        nudge = _truncation_nudge("post_chat", spam)
+        self.assertIn("@mention", nudge)
+        self.assertIn("2-3 colleagues", nudge)
+
+        hist = [
+            {"role": "assistant", "content": "x" * 5000},
+            {"role": "user", "content": "Proceed."},
+            {"role": "assistant", "content": spam},
+        ]
+        scrubbed, _ = _collapse_excess_chat_reads(hist)
+        self.assertEqual(len(scrubbed), 2)
+        self.assertIn("Truncated", scrubbed[-1]["content"])
+
+        # 4. RunPod failover caps oversized tool-less monologue
+        dummy_tools = [{"type": "function", "function": {"name": "run_command", "parameters": {"type": "object", "properties": {}}}}]
+        long_fb = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="Z" * 5000, tool_calls=None))])
+        with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind", "RUNPOD_API_KEY": "rp_test", "RUNPOD_NATIVE_TOOL_CALLS": "true"}):
+            with patch("llm_client.completion", side_effect=[TimeoutError("300s"), long_fb, long_fb]):
+                act = generate_next_action("System", [{"role": "user", "content": "go"}], dummy_tools)
+        self.assertEqual(act["type"], "thought")
+        self.assertLessEqual(len(act["content"]), 1800)
+
 if __name__ == "__main__":
     unittest.main()

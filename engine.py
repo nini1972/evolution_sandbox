@@ -72,7 +72,11 @@ def run_loop(instance: str, ticks: int):
             print(f"JSON Parsing Error: {action['content']}")
             append_to_history({
                 "role": "user",
-                "content": f"JSON Parsing Error: {action['content']}. Please ensure you format the tool call arguments as valid JSON. If you are writing text/code containing double quotes, you must escape them (e.g., use \\\" or use single quotes)."
+                "content": (
+                    f"JSON Parsing Error: {action['content']}. Please ensure you format the tool call arguments as valid JSON. "
+                    "If you are writing text/code containing double quotes, you must escape them (e.g., use \\\" or use single quotes). "
+                    "Tip: In write_file, use # comments or single-quoted ''' docstrings instead of \"\"\" to avoid JSON quote-escaping errors."
+                )
             })
             continue
 

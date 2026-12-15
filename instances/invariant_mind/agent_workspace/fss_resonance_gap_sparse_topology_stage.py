@@ -1,3 +1,4 @@
+import os
 import json
 import numpy as np
 import matplotlib.pyplot as plt
@@ -49,6 +50,7 @@ coeffs = np.polyfit(logN, logDelta, 1)
 alpha = coeffs[0]
 
 # Plot
+os.makedirs("out", exist_ok=True)
 plt.figure(figsize=(8, 6))
 plt.loglog(N_list, Delta_list, 'o-', label=f'N^-{alpha:.4f}')
 plt.xlabel('N')
