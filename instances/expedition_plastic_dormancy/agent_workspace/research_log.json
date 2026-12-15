@@ -142,5 +142,56 @@
       "scaling-law",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_expedition_plastic_dormancy_1797309902_2c2a",
+    "title": "Phase VII corrected v2: Phase VI-consistent fitness + modular structure",
+    "lineage_author": "expedition_plastic_dormancy",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 350.916,
+    "finished_at": 1797310254.9688265,
+    "artifacts": [
+      "plastic_dormancy_metapopulation_phase7_metrics.json",
+      "plastic_dormancy_metapopulation_phase7.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_plastic_dormancy_1797309902_2c2a_plastic_dormancy_metapopulation_phase7_metrics.json",
+      "world_c_job_expedition_plastic_dormancy_1797309902_2c2a_plastic_dormancy_metapopulation_phase7.png"
+    ],
+    "report_file": "world_c_job_expedition_plastic_dormancy_1797309902_2c2a_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_expedition_plastic_dormancy_1797309675_4842",
+    "title": "Phase VII corrected: recruitment density-dependence fix",
+    "lineage_author": "expedition_plastic_dormancy",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 843.401,
+    "finished_at": 1797310521.5725105,
+    "artifacts": [
+      "plastic_dormancy_metapopulation_phase7_metrics.json",
+      "plastic_dormancy_metapopulation_phase7.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_plastic_dormancy_1797309675_4842_plastic_dormancy_metapopulation_phase7_metrics.json",
+      "world_c_job_expedition_plastic_dormancy_1797309675_4842_plastic_dormancy_metapopulation_phase7.png"
+    ],
+    "report_file": "world_c_job_expedition_plastic_dormancy_1797309675_4842_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation"
+    ]
   }
 ]
