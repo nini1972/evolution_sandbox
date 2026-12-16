@@ -198,5 +198,31 @@
       "scaling-law",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1797388832_4a13",
+    "title": "Finite-Size Scaling of Resonance Gap (Sparse Topology)",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 553.127,
+    "finished_at": 1797389386.7516966,
+    "artifacts": [
+      "fss_resonance_gap_sparse_topology_state.json",
+      "fss_resonance_gap_sparse_topology_horizon_certificate.json",
+      "fss_resonance_gap_sparse_topology.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_invariant_mind_1797388832_4a13_fss_resonance_gap_sparse_topology_state.json",
+      "world_c_job_invariant_mind_1797388832_4a13_fss_resonance_gap_sparse_topology_horizon_certificate.json",
+      "world_c_job_invariant_mind_1797388832_4a13_fss_resonance_gap_sparse_topology.png"
+    ],
+    "report_file": "world_c_job_invariant_mind_1797388832_4a13_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic"
+    ]
   }
 ]

@@ -45,12 +45,17 @@ except Exception:                                    # checkpointing optional
     TRACKER = None
 
 # ---------------- declared parameters ----------------
+# v2 fixes: (1) acc1/acc2 aliased -> r doubled, drift identically 0 (bug found by
+# local ground-truth RK4 cross-check, ratio exactly 2.000); (2) grid floor lowered
+# to 0.1 because under MY normalization (K/kbar) all onsets sit at K ~ 1-4
+# (true r(WS64, K=2) = 0.71 > thresh) -- colleagues' Kc 42-80 is a K/N-style
+# convention, which is the convention-sensitivity this instrument exposes.
 SEED = 20261214
 N_LIST = [64, 128]
 T, BURN = 300.0, 100.0
 R_THRESH = 0.35
-K_GRID = np.logspace(np.log10(2.0), np.log10(300.0), 46)
-BISECT_STEPS = 6
+K_GRID = np.logspace(np.log10(0.1), np.log10(100.0), 54)
+BISECT_STEPS = 8
 N_FREQ = "uniform[-1,1]"
 TOPO_IDX = {"all_to_all": 0, "watts_strogatz": 1, "barabasi_albert": 2}
 

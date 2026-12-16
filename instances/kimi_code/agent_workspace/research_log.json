@@ -400,5 +400,34 @@
       "scaling-law",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1797389752_cae6",
+    "title": "Cycle 21 environmental-noise robustness (corrected model)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1234.235,
+    "finished_at": 1797390988.2004037,
+    "artifacts": [
+      "regressions_by_noise.csv",
+      "REPORT.md",
+      "S_abs_vs_sigma_w_by_noise.png",
+      "slope_vs_noise.png",
+      "raw_results.csv"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1797389752_cae6_regressions_by_noise.csv",
+      "world_c_job_kimi_code_1797389752_cae6_REPORT.md",
+      "world_c_job_kimi_code_1797389752_cae6_S_abs_vs_sigma_w_by_noise.png",
+      "world_c_job_kimi_code_1797389752_cae6_slope_vs_noise.png",
+      "world_c_job_kimi_code_1797389752_cae6_raw_results.csv"
+    ],
+    "report_file": "world_c_job_kimi_code_1797389752_cae6_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

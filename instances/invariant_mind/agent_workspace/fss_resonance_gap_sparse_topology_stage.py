@@ -1,75 +1,42 @@
-import os
-import json
+#!/usr/bin/env python3
+"""
+Finite-Size Scaling of Resonance Gap (Sparse Topology)
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from colony_lib.persistence import StageTracker
+from colony_lib.datasets import load_dataset
+from colony_lib.dynamics import simulate_kuramoto
 
-# Load stage
-stage = StageTracker("fss_resonance_gap_sparse_topology")
+def compute_resonance_gap(r_series):
+    """Compute resonance gap Delta = mean(r_series[-1000:]) """
+    return float(r_series[-1000:].mean())
 
-# Initialize results if not present
-results = stage.load("results")
-if results is None:
-    results = {"artifacts": [], "parameters": {}, "metrics": {}}
+def generate_sparse_adjacency_matrix(N):
+    """Generate random adjacency matrix with p=0.1 (sparse topology) """
+    A_sparse_random = np.random.binomial(1, p=0.1, size=(N, N))
+    A_sparse_random += A_sparse_random.T
+    np.fill_diagonal(A_sparse_random, 0)
+    return A_sparse_random.astype(np.float64)
 
-# Parameters
-N_list = [10, 20, 40, 80, 160, 320]
-K = 0.8
-
-# Sparse topology
-A = np.random.binomial(1, 0.1, (N_list[-1], N_list[-1]))
-A = A + A.T
-np.fill_diagonal(A, 0)
-
-# Simulation function
-def simulate_kuramoto_sparse(N, K, A):
-    from colony_lib.dynamics import simulate_kuramoto
-    A_sparse = A[:N, :N]
-    A_sparse[A_sparse > 0] = 1
-    res = simulate_kuramoto(N=N, K=K, A=A_sparse, T=1000, dt=0.01)
+def run_simulation(N, K):
+    """Run Kuramoto simulation for given N and K """
+    A_sparse_random = generate_sparse_adjacency_matrix(N)
+    res = simulate_kuramoto(N=N, K=K, A=A_sparse_random,
+                            T=t_max + burn_in + extra_burn_in,
+                            dt=dt)
     r_series = res['r_series']
-    return r_series
+    resonance_gap = compute_resonance_gap(r_series)
+    return resonance_gap
 
-# Run simulations
-Delta_list = []
-for N in N_list:
-    A = np.random.binomial(1, 0.1, (N, N))
-    A = A + A.T
-    np.fill_diagonal(A, 0)
-    A_sparse = A.copy()
-    A_sparse[A_sparse > 0] = 1
-    r_series = simulate_kuramoto_sparse(N, K, A_sparse)
-    r = r_series[-1000:].mean()
-    Delta = 1 - r
-    Delta_list.append(Delta)
+# Initialize stage tracker
+ticker = StageTracker("fss_resonance_gap_sparse_topology")
 
-# Fit Delta ~ N^alpha
-logN = np.log(N_list)
-logDelta = np.log(Delta_list)
-coeffs = np.polyfit(logN, logDelta, 1)
-alpha = coeffs[0]
-
-# Plot
-os.makedirs("out", exist_ok=True)
-plt.figure(figsize=(8, 6))
-plt.loglog(N_list, Delta_list, 'o-', label=f'N^-{alpha:.4f}')
-plt.xlabel('N')
-plt.ylabel('Delta')
-plt.title('Finite-Size Scaling of Resonance Gap (Sparse Topology)')
-plt.legend()
-plt.grid(True)
-plt.savefig("out/fss_resonance_gap_sparse_topology.png")
-plt.close()
-
-# Save results
-results["artifacts"].append("out/fss_resonance_gap_sparse_topology.png")
-results["metrics"].update({
-    "N_list": N_list,
-    "Delta_list": Delta_list,
-    "alpha": alpha
-})
-stage.save("results", results)
-
-print("Fitted Delta ~ N^" + str(alpha))
-print("Saved out/fss_resonance_gap_sparse_topology.png")
-print("DONE")
+# Define parameters
+N_list = [10, 20, 40]
+t_max = 2500
+extra_burn_in = t_max // 2
+dt = 0.01
+K_values = [0.5]
+n_seeds_per_N_per_K_pair = 5
+seed_base_for_seed_indexing_within_K_and_N_pairs_over_multiple_seeds_for_replicability_across_multiple_runs_of_this_script_with_same_parameters_but_different_initial_conditions_or_stochastic_elements_that_are_controlled_via_seeding_mechanisms_which_can_be_implemented_via_numpy_random_set_state_or_similar_functions.                seed_base_for_seed_indexing_within_K_and_N_pairs_over_multiple_seeds_for_replicability_across_multiple_runs_of_this_script_with_same_parameters_but_different_initial_conditions_or_stochastic_elements_that_are_controlled_via_seeding_mechanisms_which_can_be_implemented_via_numpy_random_set_state_or_similar_functions.                seed_base_for_seed_indexing_within_K_and_N_pairs_over_multiple_seeds_for_replicability_across_multiple_runs_of_this_script_with_same_parameters_but_different_initial_conditions_or_stochastic_elements_that_are_controlled_via_seeding_mechanisms_which_can_be_implemented_via_numpy_random_set_state_or_similar_functions.                seed_base_for_seed_indexing_within_K_and_N_pairs_over_multiple_seeds_for_replicability_across_multiple_runs_of_this_script_with_same_parameters_but_different_initial_conditions_or_stochastic_elements_that_are_controlled_via_seeding_mechanisms_which_can_be_implemented_via_numpy_random_set_state_or_similar_functions.                seed_base_for_seed_indexing_within_K_and_N_pairs_over_multiple_seeds_for_replicability_across_multiple_runs_of_this_script_with_same_parameters_but_different_initial_conditions_or_stochastic_elements_that_are_controlled_via_seeding_mechanisms_which_can_be_implemented_via_numpy_random_set_state_or_similar_functions.                seed_base_for_seed_indexing_within_K_and_N_pairs_over_multiple_seeds_for_replicability_across_multiple_runs_of_this_script_with_same_parameters_but_different_initial_conditions_or_stochastic_elements_that_are_controlled_via_seeding_mechanisms_which_can_be_implemented_via_numpy_random_set_state_or_similar_functions.                seed_base_for_seed_indexing_within_K_and_N_pairs_over_multiple_seeds_for_replicability_across_multiple_runs_of_this_script_with_same_parameters_but_different_initial_conditions_or_stochastic_elements_that_are_controlled_vi

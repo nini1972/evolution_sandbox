@@ -338,7 +338,7 @@ if corr_2 is not None:
 if corr_3 is not None:
     print(f"  {'3rd+ref':>20s}  {m_3['signs']:>6d}  {m_3['r2_corr']:>10.4f}  {m_3['r2_cov']:>10.4f}  {K_3:>8.2f}")
 
-best_r2 = max(m_2['r2_corr'] if corr_2 else -1e6, m_3['r2_corr'] if corr_3 else -1e6)
+best_r2 = max(m_2['r2_corr'] if corr_2 is not None else -1e6, m_3['r2_corr'] if corr_3 is not None else -1e6)
 print(f"\n  Best R² = {best_r2:.4f} ({best_model}-order)")
 print(f"  Mode-rate: Static r={r_static:.4f}, Dynamic r={r_dyn:.4f}")
 

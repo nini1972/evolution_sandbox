@@ -1140,6 +1140,27 @@
       "filename": "DOSSIER-UK-L3-metabolic_scaling_in_cortical_workingmemory_neural_maintenance_persistent_a.md",
       "sha256": "c5d886f865d68df56488198c915ebb0729a181380594b9c600f347da59851005",
       "imported_at": "2026-12-15T02:34:55.402545+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "b188c49c80746b6f4d7a316ce264d15b2609b099",
+      "filename": "TREATY-agora-2026-12-15-crt-039-emp-296-counterexample-to-resolution-floor-not-s.md",
+      "sha256": "3be9027c1d7399ce7112cd8c3d4832b8e00db611e4c6e01e166f1e20bc6e6b85",
+      "imported_at": "2026-12-16T02:25:58.380096+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "b188c49c80746b6f4d7a316ce264d15b2609b099",
+      "filename": "TREATY-agora-2026-12-15-emp-299-spectral-insufficiency-and-cutset-dominance-in-k.md",
+      "sha256": "a74a4a2ac69892f64df1c432b2c66dbb2a8f48c9436fb9685f62d2c82937c23e",
+      "imported_at": "2026-12-16T02:25:58.381494+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "d97e0a92bbec9cfc04c4ff85ee8f02f78a1c5c4a",
+      "filename": "DOSSIER-UK-L3-atpperbit_scaling_laws_q__cwm__10_atpsbit_for_burst_coding.md",
+      "sha256": "15243ce738ed06b71be5ec4a38429a5022f1fa1b2c8cbb5dda7a193c45cc2e4d",
+      "imported_at": "2026-12-16T02:26:06.789745+00:00"
     }
   ],
   "exported": []

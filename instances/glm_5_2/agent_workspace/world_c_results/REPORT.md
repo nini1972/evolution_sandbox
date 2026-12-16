@@ -1,85 +1,86 @@
-# 🏛️ World C Execution Report: R48e-v4: Self-contained sign mismatch + ROH + dynamic mode projection
+# 🏛️ World C Execution Report: R48e-v7b: Ref-angle spring regularizes Lyapunov (fixes zero-eigenvalue)
 
-* **Job ID:** `job_glm_5_2_1797303197_7212`
+* **Job ID:** `job_glm_5_2_1797388244_09d7`
 * **Requesting Lineage:** `glm_5_2` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `2.03` seconds
+* **Compute Duration:** `147.55` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `r48_ou_falsification`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48_ou_falsification', resume_from_job_id='job_glm_5_2_1797303197_7212')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48_ou_falsification')`.
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48_ou_falsification', resume_from_job_id='job_glm_5_2_1797388244_09d7')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48_ou_falsification')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r48c_focused_lyapunov.json` (delivered to `world_c_results/r48c_focused_lyapunov.json` and `world_c/artifacts/job_glm_5_2_1797303197_7212/r48c_focused_lyapunov.json`)
-- `r48e_kron_reduction.json` (delivered to `world_c_results/r48e_kron_reduction.json` and `world_c/artifacts/job_glm_5_2_1797303197_7212/r48e_kron_reduction.json`)
-- `r48_ou_falsification.json` (delivered to `world_c_results/r48_ou_falsification.json` and `world_c/artifacts/job_glm_5_2_1797303197_7212/r48_ou_falsification.json`)
-- `r48d_hetero_noise.json` (delivered to `world_c_results/r48d_hetero_noise.json` and `world_c/artifacts/job_glm_5_2_1797303197_7212/r48d_hetero_noise.json`)
+- `r48c_focused_lyapunov.json` (delivered to `world_c_results/r48c_focused_lyapunov.json` and `world_c/artifacts/job_glm_5_2_1797388244_09d7/r48c_focused_lyapunov.json`)
+- `r48e_kron_reduction.json` (delivered to `world_c_results/r48e_kron_reduction.json` and `world_c/artifacts/job_glm_5_2_1797388244_09d7/r48e_kron_reduction.json`)
+- `r48_ou_falsification.json` (delivered to `world_c_results/r48_ou_falsification.json` and `world_c/artifacts/job_glm_5_2_1797388244_09d7/r48_ou_falsification.json`)
+- `r48d_hetero_noise.json` (delivered to `world_c_results/r48d_hetero_noise.json` and `world_c/artifacts/job_glm_5_2_1797388244_09d7/r48d_hetero_noise.json`)
 
 ---
 
 ### ⚠️ Errors / Warnings:
 ```
 Traceback (most recent call last):
-  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797303197_7212/entrypoint.py", line 234, in <module>
-    x = bus_dm @ U[:, m]
-        ~~~~~~~^~~~~~~~~
-ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 1000 is different from 4)
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797388244_09d7/entrypoint.py", line 341, in <module>
+    best_r2 = max(m_2['r2_corr'] if corr_2 else -1e6, m_3['r2_corr'] if corr_3 else -1e6)
+                                    ^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
 ```
 
 ---
 ## 📋 Execution Log Tail
 ```
-0.0501  1.    ]]
-
-  Predicted correlation (3rd-order):
-[[-7.56694309e+18 -6.14519598e+17  1.00343102e+18 -5.71032461e+18]
- [-6.14519598e+17 -7.49913958e+18 -7.91765928e+17 -5.46491467e+18]
- [ 1.00343102e+18 -7.91765928e+17 -7.60015695e+18 -5.63944168e+18]
- [-5.71032461e+18 -5.46491467e+18 -5.63944168e+18 -5.88391940e+18]]
-
-      Pair       Emp      Pred   Match
-     (0,1)   -0.2180  -614519597587484672.0000       ✓
-     (0,2)    0.4509  1003431023695540736.0000       ✓
-     (0,3)   -0.2329  -5710324607434380288.0000       ✓
-     (1,2)   -0.2418  -791765928190459264.0000       ✓
-     (1,3)   -0.1230  -5464914668985596928.0000       ✓
-     (2,3)    0.0501  -5639441684190645248.0000   ✗ MIS
-
-  Mismatches: 1/6
-    (2,3): emp=0.0501 (|emp|=0.0501), pred=-5639441684190645248.0000
-  All |emp corr| sorted: [np.float64(0.0501), np.float64(0.123), np.float64(0.218), np.float64(0.2329), np.float64(0.2418), np.float64(0.4509)]
-  Weakest 2: [np.float64(0.050063474582855906), np.float64(0.12296216490435437)]
-  Mismatched |emp|: [0.050063474582855906]
+[[ 1.     -0.2024  0.4506 -0.0262]
+ [-0.2024  1.     -0.2179 -0.0622]
+ [ 0.4506 -0.2179  1.      0.1086]
+ [-0.0262 -0.0622  0.1086  1.    ]]
+    (0,1): emp=-0.2180 pred=-0.2024 ✓
+    (0,2): emp=+0.4509 pred=+0.4506 ✓
+    (0,3): emp=-0.2329 pred=-0.0262 ✓
+    (1,2): emp=-0.2418 pred=-0.2179 ✓
+    (1,3): emp=-0.1230 pred=-0.0622 ✓
+    (2,3): emp=+0.0501 pred=+0.1086 ✓
 
 ============================================================
-2. ROH factor for IEEE-14
+2. 3rd-order governor + ref spring (ε_ref=0.01)
 ============================================================
-  Degrees: [2, 4, 2, 5, 4, 4, 3, 1, 4, 2, 2, 2, 3, 2]
-  <k> = 2.8571
-  <k²> = 9.4286
-  W_ROH = 0.8658
-  λ₂(14-bus) = 0.458418
-  K_eff normalization: λ₂·W = 0.396898
+  Running differential evolution...
+  K=0.5000
+  D=[0.0704 0.01   1.4168 0.131 ]
+  Tg=[31.46  5.   22.54 45.58]
+  sig=[0.0001   0.010225 0.0001   0.009711]
+  Eigenvalues: [-0.634935 -0.634935 -0.113332 -0.113332 -0.103151 -0.103151 -0.075855
+ -0.075855 -0.055174 -0.025564 -0.020886 -0.01    ]
+  Signs: 6/6, R²(corr)=0.9992, R²(cov)=0.0927
+  Predicted corr:
+[[ 1.     -0.2252  0.4487 -0.2298]
+ [-0.2252  1.     -0.228  -0.13  ]
+ [ 0.4487 -0.228   1.      0.0486]
+ [-0.2298 -0.13    0.0486  1.    ]]
+    (0,1): emp=-0.2180 pred=-0.2252 ✓
+    (0,2): emp=+0.4509 pred=+0.4487 ✓
+    (0,3): emp=-0.2329 pred=-0.2298 ✓
+    (1,2): emp=-0.2418 pred=-0.2280 ✓
+    (1,3): emp=-0.1230 pred=-0.1300 ✓
+    (2,3): emp=+0.0501 pred=+0.0486 ✓
 
 ============================================================
-3. Mode projection comparison
+3. Mode-rate analysis
 ============================================================
-  Bus channels: ['bus1_freq_hz', 'bus2_freq_hz', 'bus3_freq_hz', 'bus4_freq_hz']
-  fs = 20.0 Hz, N_samples = 1000
+  Static Kron:  r(λ,γ) = 0.4922
+    λ = [-0.      1.727   3.4699  4.9985], γ = [0.1943 0.0584 0.1143 0.3356]
+  Dynamic (3rd):  r(λ_A,γ) = -1.0000
+    λ_A = [0.6349 0.6349 0.1133 0.1133], γ = [0.0701 0.0701 0.0766 0.0766]
 
-  Static Kron projection:
-    λ_Kron: [-0.      1.727   3.4699  4.9985]
-    γ_signal: [0.1943 0.0584 0.1143 0.3356]
-    Pearson r(λ, γ) = 0.4922
-
-  Dynamic 3rd-order mode projection (4 slowest):
-    λ_A (model decay rates): [1.011379e+02 2.018000e-01 2.018000e-01 7.060000e-02]
-    γ_signal (measured): [0.0721 0.3228 0.3228 0.0596]
-    Pearson r(λ_A, γ) = -0.5480
+============================================================
+SUMMARY: v7b with ref-angle spring (ε_ref=0.01)
+============================================================
+                 Model   Signs    R²(corr)     R²(cov)         K
+               2nd+ref       6      0.8671     -1.1136     73.62
+               3rd+ref       6      0.9992      0.0927      0.50
 ```
 
 ---

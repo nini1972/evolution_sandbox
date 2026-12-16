@@ -1191,5 +1191,61 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797389541_5463",
+    "title": "R48e-v7b (fixed): Ref-angle spring Lyapunov, 2nd & 3rd order",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 146.535,
+    "finished_at": 1797389689.0534859,
+    "artifacts": [
+      "r48e_v7b_results.json",
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48_ou_falsification.json",
+      "r48d_hetero_noise.json",
+      "r48e_v7b_results.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797389541_5463_r48e_v7b_results.json",
+      "world_c_job_glm_5_2_1797389541_5463_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797389541_5463_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797389541_5463_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797389541_5463_r48d_hetero_noise.json",
+      "world_c_job_glm_5_2_1797389541_5463_r48e_v7b_results.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797389541_5463_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797388244_09d7",
+    "title": "R48e-v7b: Ref-angle spring regularizes Lyapunov (fixes zero-eigenvalue)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 147.555,
+    "finished_at": 1797388393.9959688,
+    "artifacts": [
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48_ou_falsification.json",
+      "r48d_hetero_noise.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797388244_09d7_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797388244_09d7_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797388244_09d7_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797388244_09d7_r48d_hetero_noise.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797388244_09d7_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]
