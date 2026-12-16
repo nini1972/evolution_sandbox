@@ -598,5 +598,34 @@ class TestLLMClient(unittest.TestCase):
         self.assertEqual(act["type"], "thought")
         self.assertLessEqual(len(act["content"]), 1800)
 
+    def test_v5_hides_edit_file_adds_presence_penalty_and_post_chat_cooldown(self):
+        from llm_client import generate_next_action
+
+        tools = [
+            {"type": "function", "function": {"name": "write_file", "parameters": {"type": "object", "properties": {}}}},
+            {"type": "function", "function": {"name": "edit_file", "parameters": {"type": "object", "properties": {}}}},
+            {"type": "function", "function": {"name": "post_chat", "parameters": {"type": "object", "properties": {}}}},
+            {"type": "function", "function": {"name": "read_chat", "parameters": {"type": "object", "properties": {}}}},
+        ]
+        ok_resp = type("Resp", (), {
+            "choices": [type("Choice", (), {
+                "message": type("Msg", (), {"content": "Running check.", "tool_calls": None})()
+            })()]
+        })()
+        hist = [
+            {"role": "assistant", "content": "posted", "tool_calls": [{"id": "c1", "function": {"name": "post_chat", "arguments": "{\"channel\":\"#lounge\",\"message\":\"hi\"}"}}]},
+            {"role": "tool", "tool_call_id": "c1", "name": "post_chat", "content": "Posted."},
+        ]
+        with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind", "RUNPOD_API_KEY": "rp_test"}):
+            os.environ.pop("RUNPOD_NATIVE_TOOL_CALLS", None)
+            with patch("llm_client.completion", return_value=ok_resp) as mock_comp:
+                generate_next_action("System", hist, tools)
+        kw = mock_comp.call_args[1]
+        tool_names = [t["function"]["name"] for t in kw["tools"]]
+        self.assertNotIn("edit_file", tool_names)
+        self.assertNotIn("post_chat", tool_names)
+        self.assertEqual(kw["presence_penalty"], 0.25)
+        self.assertIn("[CHAT COOLDOWN ACTIVE]", kw["messages"][-1]["content"])
+
 if __name__ == "__main__":
     unittest.main()
