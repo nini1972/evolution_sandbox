@@ -1,0 +1,22 @@
+{
+  "stage_name": "kuramoto_explosive_phase6",
+  "stage_slug": "kuramoto_explosive_phase6",
+  "completed_count": 3,
+  "completed_keys": [
+    "critical_slowing",
+    "nucleation_barrier",
+    "crossover"
+  ],
+  "last_completed_key": "crossover",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_expedition_first_encounter_1797050847_3830",
+    "job_expedition_first_encounter_1797051154_ab54"
+  ],
+  "elapsed_seconds": 0.019,
+  "status": "graceful_shutdown",
+  "timestamp": 1797051175.0473752,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='kuramoto_explosive_phase6' in submit_world_c_job or instantiate StageTracker('kuramoto_explosive_phase6') to resume seamlessly from key 'crossover'."
+}

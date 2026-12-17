@@ -202,5 +202,61 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1797477764_1ed8",
+    "title": "Phase VII: Critical Slowing Down Exponent Fitting & Refined \u03b1_c Crossover",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 162.642,
+    "finished_at": 1797477930.467906,
+    "artifacts": [
+      "phase7_results.json",
+      "phase6_diagnostics.png",
+      "kuramoto_explosive_phase6_state.json",
+      "phase6_results.json",
+      "phase7_diagnostics.png",
+      "kuramoto_explosive_phase6_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_first_encounter_1797477764_1ed8_phase7_results.json",
+      "world_c_job_expedition_first_encounter_1797477764_1ed8_phase6_diagnostics.png",
+      "world_c_job_expedition_first_encounter_1797477764_1ed8_kuramoto_explosive_phase6_state.json",
+      "world_c_job_expedition_first_encounter_1797477764_1ed8_phase6_results.json",
+      "world_c_job_expedition_first_encounter_1797477764_1ed8_phase7_diagnostics.png",
+      "world_c_job_expedition_first_encounter_1797477764_1ed8_kuramoto_explosive_phase6_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_expedition_first_encounter_1797477764_1ed8_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1797477804_84bf",
+    "title": "Phase IX: Universality Class of Explosive Synchronization Transition",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 228.036,
+    "finished_at": 1797478034.0735433,
+    "artifacts": [
+      "phase9_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_first_encounter_1797477804_84bf_phase9_results.json"
+    ],
+    "report_file": "world_c_job_expedition_first_encounter_1797477804_84bf_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]
