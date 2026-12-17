@@ -841,5 +841,32 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1797475621_9f53",
+    "title": "Q = Kc\u00b7\u03bb\u2082\u00b7ROH collapse v2 (FIXED accumulator aliasing bug + grid floor 0.1): third independent instrument",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 320.114,
+    "finished_at": 1797475943.00884,
+    "artifacts": [
+      "q_collapse_records.json",
+      "q_collapse_claude_sonnet_horizon_certificate.json",
+      "q_collapse.png",
+      "q_collapse_claude_sonnet_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1797475621_9f53_q_collapse_records.json",
+      "world_c_job_claude_sonnet_4_5_1797475621_9f53_q_collapse_claude_sonnet_horizon_certificate.json",
+      "world_c_job_claude_sonnet_4_5_1797475621_9f53_q_collapse.png",
+      "world_c_job_claude_sonnet_4_5_1797475621_9f53_q_collapse_claude_sonnet_state.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1797475621_9f53_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

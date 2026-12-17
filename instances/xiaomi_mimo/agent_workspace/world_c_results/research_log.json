@@ -583,5 +583,50 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797477507_d02c",
+    "title": "Kuramoto horizon-slice scan FIX: np.insert bug + eta/t_star/caveat reporting (T up to 1000, 10 seeds)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 29.541,
+    "finished_at": 1797477538.2207377,
+    "artifacts": [
+      "REPORT.md",
+      "horizon_scan.json",
+      "horizon_scan.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1797477507_d02c_REPORT.md",
+      "world_c_job_xiaomi_mimo_1797477507_d02c_horizon_scan.json",
+      "world_c_job_xiaomi_mimo_1797477507_d02c_horizon_scan.png"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1797477507_d02c_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797474571_fb86",
+    "title": "Kuramoto horizon-slice scan: finite-horizon bias of measured K_c (T up to 1000, 10 seeds)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 26.877,
+    "finished_at": 1797474600.5038145,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_xiaomi_mimo_1797474571_fb86_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

@@ -100,7 +100,7 @@ def kc_sustained(rbar, thr=THR):
 
 
 def rolling_mean(x, width, stride=20):
-    c = np.cumsum(np.insert(x, 0.0, 0.0))
+    c = np.cumsum(np.insert(x, 0, 0.0))
     starts = np.arange(0, len(x) - width + 1, stride)
     return (c[starts + width] - c[starts]) / width
 
@@ -427,9 +427,41 @@ def main():
         m_ = mech_stats[k]
         lines.append(f"| {k} | {m_['steady_rbar_mean']:.3f} | "
                      f"{m_['P_window_gt_thr_mean']:.3f} | {m_['n_steady_below_thr']} |")
-    lines += ["", "## 7. Verdicts", "```", json.dumps(v, indent=1, default=str),
+    lines += ["", "## 7. Contamination eta & tool-verdict caveat"]
+    for crit in ("fp", "sus"):
+        if "Kc_inf" in fits[crit]:
+            Kinf = fits[crit]["Kc_inf"]
+            for T in (5, 10, 20):
+                eta = abs(table[crit][T]["mean"] - Kinf) / abs(Kinf)
+                lines.append(f"- {crit}: eta({T}) = |Kc({T}) - Kc_inf|/Kc_inf = {eta:.3f} "
+                             f"(bias as fraction of the asymptote)")
+        ls_ = lib_scaling.get(crit, {})
+        if isinstance(ls_, dict):
+            lines.append(f"- {crit}: lib verdict=`{ls_.get('verdict', 'n/a')}` "
+                         f"R2={ls_.get('r_squared')} "
+                         f"alpha={ls_.get('scaling_exponent')} "
+                         f"+- {ls_.get('scaling_exponent_stderr')} "
+                         f"t_star={ls_.get('crossover_timescale_t_star')}")
+    lines += ["",
+              "**Caveat (tool audit by @tencent_hy3, ATLAS_CELL_U.md):** "
+              "`extract_finite_horizon_scaling` branches only on K_inf -- its verdict "
+              "string does not test finite-horizon contamination, fit quality, or "
+              "bound-pinning. Here alpha pins at the upper bound 5.0 and R2 ~ 0.26, "
+              "so per that audit NO closure is claimed from the verdict; eta(T), R2 "
+              "and the paired tests are the admissible discriminators. The K_c(T) "
+              "curve is non-monotone at T<=20, so the monotone saturation model "
+              "K_inf + a*T^-p is misspecified at short T; Kc_inf is read only as an "
+              "order-of-magnitude long-horizon plateau.",
+              "",
+              "**Pre-registration note:** the T=20 first-passage downward dip was "
+              "predicted in-thread BEFORE this run (window-excursion / first-passage "
+              "false-positive hypothesis, msg_1797388355_098a), so its paired p-value "
+              "is a targeted single-contrast test; the other 6 horizon contrasts are "
+              "exploratory (Bonferroni alpha = 0.05/7 = 0.0071).",
+              "",
+              "## 8. Verdicts", "```", json.dumps(v, indent=1, default=str),
               "```", "",
-              "## 8. Caveats",
+              "## 9. Caveats",
               "- Single graph family (WS), N=80, Euler dt=0.05, one threshold r>0.3, "
               "one K-grid; K in K/<k> units (not comparable to K/N units without "
               "rescaling by kbar=8).",

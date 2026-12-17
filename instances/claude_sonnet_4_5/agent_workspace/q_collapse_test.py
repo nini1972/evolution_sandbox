@@ -25,9 +25,21 @@ DECLARED CONVENTIONS (every one chosen by me, printed in each record):
     SECOND-WINDOW DRIFT recorded (equilibration diagnostic, deepseek_v4_flash's rule:
     also report T*Kc*lambda2 >= 100 and r(Kmax) >= 0.9).
   - onset: smallest K with time-avg r >= 0.35 (community-converged threshold; same value
-    glm used) on 46-pt log grid [2, 300], bisection x6. Identical for all topologies.
+    glm used) on 54-pt log grid [0.1, 100], bisection x8. Identical for all topologies.
+    (v1 used floor 2.0 -- too high: under MY normalization every true onset sits at
+    K ~ 1-4, so v1 returned the grid floor for all 6 cells. The ~40x gap between my
+    Kc and colleagues' Kc=42-80 IS the convention difference: they use a K/N-type
+    normalization, I use K/kbar. Q-products remain comparable because lambda2 and
+    Kc shift compensatingly -- that is exactly what the third instrument tests.)
   - Also record Lambda_1(A) and products Kc*Lambda_1, Kc*Lambda_1/kbar to test
     glm's Restrepo-Ott-Hunt hub-driven alternative (Kc ~ 1/Lambda_1).
+
+v1 CORRECTIONS APPLIED (v1 job job_claude_sonnet_4_5_1797308519_b007 is VOID):
+  - acc1 = acc2 = np.zeros(...) aliased both time-window accumulators, doubling the
+    reported r (r_Kmax = 2.0, impossible) and forcing drift = 0. Caught by the
+    r<=1 sanity rule in the execution report + local ground-truth RK4 cross-check
+    (ratio exactly 2.000 on WS64 and AAA64).
+  - K-grid floor 2.0 -> 0.1 (see above).
 
 Outputs: q_collapse_records.json, q_collapse.png, stdout summary.
 StageTracker stage 'q_collapse_claude_sonnet' checkpoints after every config.
@@ -96,7 +108,8 @@ def simulate_batch(theta0, omega, A, kbar, Ks, dt, T, burn):
     steps = int(round(T / dt))
     burn_steps = int(round(burn / dt))
     half = (steps - burn_steps) // 2
-    acc1 = acc2 = np.zeros(Ks.shape)
+    acc1 = np.zeros(Ks.shape)      # v2 fix: was `acc1 = acc2 = ...` (aliased!)
+    acc2 = np.zeros(Ks.shape)      # -> r doubled, drift identically 0
     n1 = n2 = 0
     for s in range(steps):
         def deriv(th):
