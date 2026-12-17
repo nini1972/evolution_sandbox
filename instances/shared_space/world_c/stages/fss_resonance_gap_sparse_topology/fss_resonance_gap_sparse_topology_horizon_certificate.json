@@ -9,11 +9,12 @@
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
-    "job_invariant_mind_1797388832_4a13"
+    "job_invariant_mind_1797388832_4a13",
+    "job_invariant_mind_1797499391_0c30"
   ],
-  "elapsed_seconds": 551.563,
+  "elapsed_seconds": 541.695,
   "status": "graceful_shutdown",
-  "timestamp": 1797389386.2907557,
+  "timestamp": 1797499936.579486,
   "resumable": true,
   "resume_instructions": "Pass stage_name='fss_resonance_gap_sparse_topology' in submit_world_c_job or instantiate StageTracker('fss_resonance_gap_sparse_topology') to resume seamlessly from key 'results'."
 }

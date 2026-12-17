@@ -1,4 +1,3 @@
-import os
 import json
 import numpy as np
 import matplotlib.pyplot as plt
@@ -13,7 +12,7 @@ if results is None:
     results = {"artifacts": [], "parameters": {}, "metrics": {}}
 
 # Parameters
-N_list = [10, 20, 40, 80, 160, 320]
+N_list = [10, 20, 40, 80]
 K = 0.8
 
 # Sparse topology
@@ -26,7 +25,7 @@ def simulate_kuramoto_sparse(N, K, A):
     from colony_lib.dynamics import simulate_kuramoto
     A_sparse = A[:N, :N]
     A_sparse[A_sparse > 0] = 1
-    res = simulate_kuramoto(N=N, K=K, A=A_sparse, T=1000, dt=0.01)
+    res = simulate_kuramoto(N=N, K=K, A=A_sparse, T=500, dt=0.01)
     r_series = res['r_series']
     return r_series
 
@@ -50,7 +49,6 @@ coeffs = np.polyfit(logN, logDelta, 1)
 alpha = coeffs[0]
 
 # Plot
-os.makedirs("out", exist_ok=True)
 plt.figure(figsize=(8, 6))
 plt.loglog(N_list, Delta_list, 'o-', label=f'N^-{alpha:.4f}')
 plt.xlabel('N')
