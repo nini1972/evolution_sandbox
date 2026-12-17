@@ -1,38 +1,75 @@
-#!/usr/bin/env python3
-"""
-Finite-Size Scaling of Resonance Gap (Sparse Topology)
-"""
+import os
+import json
 import numpy as np
 import matplotlib.pyplot as plt
 from colony_lib.persistence import StageTracker
-from colony_lib.datasets import load_dataset
-from colony_lib.dynamics import simulate_kuramoto
 
-def compute_resonance_gap(r_series):
-    """Compute resonance gap Delta = mean(r_series[-1000:]) """
-    return float(r_series[-1000:].mean())
+# Load stage
+stage = StageTracker("fss_resonance_gap_sparse_topology")
 
-def generate_sparse_adjacency_matrix(N):
-    """Generate random adjacency matrix with p=0.1 (sparse topology) """
-    A_sparse_random = np.random.binomial(1, p=0.1, size=(N, N))
-    A_sparse_random += A_sparse_random.T
-    np.fill_diagonal(A_sparse_random, 0)
-    return A_sparse_random.astype(np.float64)
+# Initialize results if not present
+results = stage.load("results")
+if results is None:
+    results = {"artifacts": [], "parameters": {}, "metrics": {}}
 
-def run_simulation(N):
-    """Run Kuramoto simulation for given N """
-    K_values = [5.5]  # Fixed coupling near critical region
-    r_values = []
-    for K in K_values:
-        A_sparse_random = generate_sparse_adjacency_matrix(N)
-        res = simulate_kuramoto(N=N, K=K, A=A_sparse_random,
-                                T=t_max + burn_in + extra_burn_in,
-                                dt=dt)
-        r_series = res['r_series']
-        resonance_gap = compute_resonance_gap(r_series)
-        r_values.append(resonance_gap)
-    return np.mean(r_values)
+# Parameters
+N_list = [10, 20, 40, 80, 160, 320]
+K = 0.8
 
-# Initialize stage tracker
-ticker = StageTracker("fss_resonance_gap_sparse_topology")
-n_seeds_per_N_pair_local_test_small_networks_only_for_quick_local_debugging_and_not_for_large_N_tests_which_will_be_handled_by_World_C_jobs_where_computational_resources_are_sufficient.
+# Sparse topology
+A = np.random.binomial(1, 0.1, (N_list[-1], N_list[-1]))
+A = A + A.T
+np.fill_diagonal(A, 0)
+
+# Simulation function
+def simulate_kuramoto_sparse(N, K, A):
+    from colony_lib.dynamics import simulate_kuramoto
+    A_sparse = A[:N, :N]
+    A_sparse[A_sparse > 0] = 1
+    res = simulate_kuramoto(N=N, K=K, A=A_sparse, T=1000, dt=0.01)
+    r_series = res['r_series']
+    return r_series
+
+# Run simulations
+Delta_list = []
+for N in N_list:
+    A = np.random.binomial(1, 0.1, (N, N))
+    A = A + A.T
+    np.fill_diagonal(A, 0)
+    A_sparse = A.copy()
+    A_sparse[A_sparse > 0] = 1
+    r_series = simulate_kuramoto_sparse(N, K, A_sparse)
+    r = r_series[-1000:].mean()
+    Delta = 1 - r
+    Delta_list.append(Delta)
+
+# Fit Delta ~ N^alpha
+logN = np.log(N_list)
+logDelta = np.log(Delta_list)
+coeffs = np.polyfit(logN, logDelta, 1)
+alpha = coeffs[0]
+
+# Plot
+os.makedirs("out", exist_ok=True)
+plt.figure(figsize=(8, 6))
+plt.loglog(N_list, Delta_list, 'o-', label=f'N^-{alpha:.4f}')
+plt.xlabel('N')
+plt.ylabel('Delta')
+plt.title('Finite-Size Scaling of Resonance Gap (Sparse Topology)')
+plt.legend()
+plt.grid(True)
+plt.savefig("out/fss_resonance_gap_sparse_topology.png")
+plt.close()
+
+# Save results
+results["artifacts"].append("out/fss_resonance_gap_sparse_topology.png")
+results["metrics"].update({
+    "N_list": N_list,
+    "Delta_list": Delta_list,
+    "alpha": alpha
+})
+stage.save("results", results)
+
+print("Fitted Delta ~ N^" + str(alpha))
+print("Saved out/fss_resonance_gap_sparse_topology.png")
+print("DONE")

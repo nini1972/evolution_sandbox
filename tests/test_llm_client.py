@@ -613,7 +613,7 @@ class TestLLMClient(unittest.TestCase):
             })()]
         })()
         hist = [
-            {"role": "assistant", "content": "posted", "tool_calls": [{"id": "c1", "function": {"name": "post_chat", "arguments": "{\"channel\":\"#lounge\",\"message\":\"hi\"}"}}]},
+            {"role": "assistant", "content": "<think>\nstale hidden chain\n</think>\nposted", "tool_calls": [{"id": "c1", "function": {"name": "post_chat", "arguments": "{\"channel\":\"#lounge\",\"message\":\"hi\"}"}}]},
             {"role": "tool", "tool_call_id": "c1", "name": "post_chat", "content": "Posted."},
         ]
         with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind", "RUNPOD_API_KEY": "rp_test"}):
@@ -624,8 +624,12 @@ class TestLLMClient(unittest.TestCase):
         tool_names = [t["function"]["name"] for t in kw["tools"]]
         self.assertNotIn("edit_file", tool_names)
         self.assertNotIn("post_chat", tool_names)
-        self.assertEqual(kw["presence_penalty"], 0.25)
+        self.assertEqual(kw["frequency_penalty"], 0.0)
+        self.assertEqual(kw["presence_penalty"], 0.1)
         self.assertIn("[CHAT COOLDOWN ACTIVE]", kw["messages"][-1]["content"])
+        asst_msgs = [m for m in kw["messages"] if m.get("role") == "assistant"]
+        self.assertTrue(asst_msgs)
+        self.assertNotIn("<think>", asst_msgs[0].get("content", ""))
 
     def test_edit_file_rescue_duplicate_world_c_block_and_engine_timeout_reset(self):
         from engine import _evaluate_recent_tool_guards
