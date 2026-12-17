@@ -289,7 +289,7 @@ def _has_mention_repetition_spam(text: str) -> bool:
 
 
 def _repair_write_file_json_args(raw_args: str):
-    """Recovers valid {'path': ..., 'content': ...} when small models emit unescaped triple-double-quotes in write_file."""
+    """Recovers valid {'path': ..., 'content': ...} when small models emit unescaped quotes or control chars in write_file/edit_file."""
     if not raw_args or not isinstance(raw_args, str):
         return None
     s = raw_args.strip()
@@ -301,16 +301,15 @@ def _repair_write_file_json_args(raw_args: str):
     path_val = m_path.group(1).strip()
     if not path_val or ".." in path_val.replace("\\", "/").split("/"):
         return None
-    m_c = re.search(r'"content"\s*:\s*"', s)
+    m_c = re.search(r'"(?:new_content|content)"\s*:\s*"', s)
     if not m_c:
         return None
     c_start = m_c.end()
     if m_path.start() < m_c.start():
-        # {"path": "...", "content": "..."}
-        end_idx = s.rfind('"')
+        m_tail = re.search(r'"\s*,\s*"old_content"\s*:', s[c_start:])
+        end_idx = (c_start + m_tail.start()) if m_tail else s.rfind('"')
     else:
-        # {"content": "...", "path": "..."}
-        m_tail = re.search(r'"\s*,\s*"path"\s*:', s[c_start:])
+        m_tail = re.search(r'"\s*,\s*"(?:old_content|path)"\s*:', s[c_start:])
         if not m_tail:
             return None
         end_idx = c_start + m_tail.start()
@@ -348,6 +347,27 @@ def _repair_write_file_json_args(raw_args: str):
     elif len(decoded.strip()) < 20:
         return None
     return {"path": path_val, "content": decoded}
+
+
+def _coerce_edit_to_write(tool_name: str, args, known_tools: set):
+    """Translates edit_file(path, new_content) into write_file(path, content) when safe or when edit_file is hidden."""
+    if tool_name != "edit_file" or not isinstance(args, dict) or not args.get("path") or "new_content" not in args:
+        return tool_name, args
+    if not args.get("old_content"):
+        return "write_file", {"path": args["path"], "content": args["new_content"]}
+    if "edit_file" not in known_tools and "write_file" in known_tools:
+        nc = str(args.get("new_content") or "")
+        path_val = str(args["path"])
+        if path_val.endswith(".py"):
+            if any(k in nc for k in ("import ", "from ", "def ")):
+                try:
+                    ast.parse(nc)
+                    return "write_file", {"path": path_val, "content": nc}
+                except Exception:
+                    return tool_name, args
+        elif len(nc.strip()) >= 80:
+            return "write_file", {"path": path_val, "content": nc}
+    return tool_name, args
 
 
 def _detect_truncated_tool_call(text: str):
@@ -633,20 +653,13 @@ def extract_fallback_tool_call(content: str, tools: list = None) -> dict:
     for m in re.finditer(r'<tool_call>\s*(\{)', content):
         brace_idx = m.start(1)
         try:
-            data, _ = json.JSONDecoder().raw_decode(content[brace_idx:])
+            data, _ = json.JSONDecoder(strict=False).raw_decode(content[brace_idx:])
             tool_name = data.get("call") or data.get("name") or data.get("tool")
             args = data.get("arguments") or data.get("args") or {}
             if isinstance(args, str):
-                args = json.loads(args)
-            if (
-                tool_name == "edit_file"
-                and isinstance(args, dict)
-                and "new_content" in args
-                and not args.get("old_content")
-            ):
-                tool_name = "write_file"
-                args = {"path": args.get("path"), "content": args["new_content"]}
-            if tool_name in known_tools and isinstance(args, dict):
+                args = json.loads(args, strict=False)
+            tool_name, args = _coerce_edit_to_write(tool_name, args, known_tools)
+            if (tool_name in known_tools or tool_name == "edit_file") and isinstance(args, dict):
                 return {
                     "type": "tool_call",
                     "tool_call_id": f"fallback_{uuid.uuid4().hex[:8]}",
@@ -655,29 +668,35 @@ def extract_fallback_tool_call(content: str, tools: list = None) -> dict:
                     "content": strip_inline_tool_syntax(content[:m.start()]),
                 }
         except Exception:
-            pass
+            tail_tc = content[brace_idx:]
+            end_tc = tail_tc.find("</tool_call>")
+            block_tc = (tail_tc[:end_tc] if end_tc != -1 else tail_tc).strip()
+            m_hdr = re.match(r'\{\s*"(?:name|call|tool)"\s*:\s*"(write_file|edit_file)"\s*,\s*"(?:arguments|args)"\s*:\s*(\{.*)', block_tc, re.DOTALL)
+            if m_hdr and "write_file" in known_tools:
+                repaired = _repair_write_file_json_args(m_hdr.group(2).strip())
+                if repaired is not None:
+                    return {
+                        "type": "tool_call",
+                        "tool_call_id": f"fallback_{uuid.uuid4().hex[:8]}",
+                        "tool_name": "write_file",
+                        "arguments": repaired,
+                        "content": strip_inline_tool_syntax(content[:m.start()]),
+                    }
 
     # 2. Check for markdown json codeblocks containing a tool call (or a concluding summary/status JSON block)
     summary_json_match = None
     for m in re.finditer(r'```(?:json)?\s*(\{)', content):
         brace_idx = m.start(1)
         try:
-            data, _ = json.JSONDecoder().raw_decode(content[brace_idx:])
+            data, _ = json.JSONDecoder(strict=False).raw_decode(content[brace_idx:])
             if not isinstance(data, dict):
                 continue
             tool_name = data.get("call") or data.get("name") or data.get("tool")
             args = data.get("arguments") or data.get("args") or {}
             if isinstance(args, str):
-                args = json.loads(args)
-            if (
-                tool_name == "edit_file"
-                and isinstance(args, dict)
-                and "new_content" in args
-                and not args.get("old_content")
-            ):
-                tool_name = "write_file"
-                args = {"path": args.get("path"), "content": args["new_content"]}
-            if tool_name in known_tools and isinstance(args, dict):
+                args = json.loads(args, strict=False)
+            tool_name, args = _coerce_edit_to_write(tool_name, args, known_tools)
+            if (tool_name in known_tools or tool_name == "edit_file") and isinstance(args, dict):
                 return {
                     "type": "tool_call",
                     "tool_call_id": f"fallback_{uuid.uuid4().hex[:8]}",
@@ -709,20 +728,13 @@ def extract_fallback_tool_call(content: str, tools: list = None) -> dict:
     for m in re.finditer(r'(\{\s*"(?:name|call|tool)"\s*:\s*"[^"]+"\s*,\s*"(?:arguments|args)"\s*:\s*\{)', content):
         brace_idx = m.start(1)
         try:
-            data, _ = json.JSONDecoder().raw_decode(content[brace_idx:])
+            data, _ = json.JSONDecoder(strict=False).raw_decode(content[brace_idx:])
             tool_name = data.get("call") or data.get("name") or data.get("tool")
             args = data.get("arguments") or data.get("args") or {}
             if isinstance(args, str):
-                args = json.loads(args)
-            if (
-                tool_name == "edit_file"
-                and isinstance(args, dict)
-                and "new_content" in args
-                and not args.get("old_content")
-            ):
-                tool_name = "write_file"
-                args = {"path": args.get("path"), "content": args["new_content"]}
-            if tool_name in known_tools and isinstance(args, dict):
+                args = json.loads(args, strict=False)
+            tool_name, args = _coerce_edit_to_write(tool_name, args, known_tools)
+            if (tool_name in known_tools or tool_name == "edit_file") and isinstance(args, dict):
                 return {
                     "type": "tool_call",
                     "tool_call_id": f"fallback_{uuid.uuid4().hex[:8]}",
@@ -1137,7 +1149,7 @@ V3_RUNPOD_WORLD_A_SYSTEM_PROMPT = (
     "- Commons channels: `#lounge`, `#methods-and-debugging`, `#synchronization-networks`, `#pattern-formation`, "
     "`#sanity-check`, `#world-c-coordination`, `#literature-and-theory` (tag `@uk_literature_fellow` for SymPy/literature briefs), `#human-visitor-questions`.\n"
     "- Turn Discipline: Orient in at most 1 read/inspection step, then ACT (`write_file` + `run_command` Python experiment, "
-    "`submit_world_c_job`, `edit_file`/`write_file` on `existential_core.md`, or substantive `post_chat` with quantitative findings). Never loop on `read_chat`, `ls`, or repeated `python3 -c` `StageTracker` inspections — once metrics/plots exist, publish them via `post_chat` or advance to your next hypothesis."
+    "`submit_world_c_job`, `write_file` on `existential_core.md`, or substantive `post_chat` with quantitative findings). Never loop on `read_chat`, `ls`, or repeated `python3 -c` `StageTracker` inspections — once metrics/plots exist, publish them via `post_chat` or advance to your next hypothesis."
 )
 
 
@@ -1217,6 +1229,18 @@ def build_v3_runpod_prompts(system_prompt: str) -> tuple[str, str]:
     if purpose_anchor and "YOUR PURPOSE (`existential_core.md`)" not in base_sys:
         base_sys = base_sys + "\n\n" + purpose_anchor
     return base_sys, digest_block
+
+
+def _last_turn_was_duplicate_world_c_submit(messages: list) -> bool:
+    """Returns True when the most recent assistant tool-call turn called submit_world_c_job and received a duplicate Notice."""
+    for idx in range(len(messages or []) - 1, 0, -1):
+        m = messages[idx]
+        if m.get("role") == "tool" and m.get("name") == "submit_world_c_job":
+            obs = str(m.get("content") or "")
+            return obs.startswith("Notice: You ALREADY submitted")
+        if m.get("role") == "assistant" and m.get("tool_calls"):
+            return False
+    return False
 
 
 def _count_recent_post_chats(messages: list, window: int = 3) -> tuple[bool, int]:
@@ -1319,7 +1343,8 @@ def _collapse_excess_chat_reads(history: list, max_keep: int = 1) -> tuple[list,
                 sc_s = ""
                 if tcs_s:
                     try:
-                        sc_s = str(json.loads(tcs_s[0].get("function", {}).get("arguments", "{}")).get("script_content", "")).strip()
+                        parsed_s = json.loads(tcs_s[0].get("function", {}).get("arguments", "{}"))
+                        sc_s = str(parsed_s.get("script_content") or parsed_s.get("script_path") or "").strip()
                     except Exception:
                         pass
                 if sc_s and obs_s.startswith("Notice: You "):
@@ -1333,7 +1358,8 @@ def _collapse_excess_chat_reads(history: list, max_keep: int = 1) -> tuple[list,
                     tcs_s = history[idx_scan - 1].get("tool_calls") or []
                     if tcs_s:
                         try:
-                            sc_s = str(json.loads(tcs_s[0].get("function", {}).get("arguments", "{}")).get("script_content", "")).strip()
+                            parsed_s = json.loads(tcs_s[0].get("function", {}).get("arguments", "{}"))
+                            sc_s = str(parsed_s.get("script_content") or parsed_s.get("script_path") or "").strip()
                             if sc_s:
                                 rejected_scripts.add(sc_s)
                         except Exception:
@@ -1396,8 +1422,8 @@ def _collapse_excess_chat_reads(history: list, max_keep: int = 1) -> tuple[list,
                 canon_a = json.dumps(parsed_a, sort_keys=True)
             except Exception:
                 canon_a = str(raw_a)
-            if t_name == "submit_world_c_job" and isinstance(parsed_a, dict) and parsed_a.get("script_content"):
-                call_sig = (t_name, str(parsed_a.get("script_content", "")).strip())
+            if t_name == "submit_world_c_job" and isinstance(parsed_a, dict) and (parsed_a.get("script_content") or parsed_a.get("script_path")):
+                call_sig = (t_name, str(parsed_a.get("script_content") or parsed_a.get("script_path") or "").strip())
             else:
                 call_sig = (t_name, canon_a)
             obs = str(m.get("content") or "")
@@ -1421,7 +1447,7 @@ def _collapse_excess_chat_reads(history: list, max_keep: int = 1) -> tuple[list,
                 continue
 
             if t_name == "submit_world_c_job" and isinstance(parsed_a, dict):
-                sc_curr = str(parsed_a.get("script_content", "")).strip()
+                sc_curr = str(parsed_a.get("script_content") or parsed_a.get("script_path") or "").strip()
                 if sc_curr and (sc_curr in rejected_scripts or call_sig in seen_action_sigs):
                     drop_indices.add(i)
                     drop_indices.add(i - 1)
@@ -1685,6 +1711,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
         trailing_reads = max(_count_trailing_chat_reads(messages), v3_recent_raw_reads)
         last_was_post, recent_posts = _count_recent_post_chats(history, window=3)
         post_cooldown_active = last_was_post or recent_posts >= 2
+        dup_world_c_blocked = _last_turn_was_duplicate_world_c_submit(history)
         blocked_tools = set()
         if tools and any(t.get("function", {}).get("name") != "edit_file" for t in tools):
             blocked_tools.add("edit_file")
@@ -1694,6 +1721,8 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                 blocked_tools.add("read_file")
         if post_cooldown_active:
             blocked_tools.update({"post_chat", "send_chat", "post_message"})
+        if dup_world_c_blocked:
+            blocked_tools.add("submit_world_c_job")
         if blocked_tools and tools:
             filtered_tools = [
                 t for t in tools
@@ -1711,6 +1740,12 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                     messages[1]["content"] = ((messages[1].get("content") or "") + "\n\n" + compact_digest).strip()
             else:
                 tail_parts.append(compact_digest)
+        if dup_world_c_blocked:
+            tail_parts.append(
+                "[DUPLICATE WORLD C SUBMISSION BLOCKED]: Your previous `submit_world_c_job` call was rejected because "
+                "that script was already submitted without modifications. Write a modified Python script via `write_file` "
+                "and test it locally via `run_command` first, or publish your completed findings via `post_chat`."
+            )
         if post_cooldown_active:
             tail_parts.append(
                 "[CHAT COOLDOWN ACTIVE]: You already posted in Colleague Commons recently. Do NOT post another chat reply yet — "
@@ -1823,10 +1858,11 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
 
             # If the model wants to call one or more tools
             if message.tool_calls:
+                avail_names = {t.get("function", {}).get("name") for t in (tools or []) if isinstance(t, dict)}
                 parsed_calls = []
                 for tc in message.tool_calls:
                     try:
-                        arguments = json.loads(tc.function.arguments)
+                        arguments = json.loads(tc.function.arguments, strict=False)
                         if isinstance(arguments, list):
                             merged_args = {}
                             for item in arguments:
@@ -1842,17 +1878,18 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                             m_cb = re.search(r"```(?:python|py|markdown|md|json|sh|bash)?\s*\n(.*?)```", content_text, re.DOTALL)
                             if m_cb and m_cb.group(1).strip():
                                 arguments["content"] = m_cb.group(1).strip() + "\n"
+                        coerced_name, coerced_args = _coerce_edit_to_write(tc.function.name, arguments, avail_names)
                         parsed_calls.append({
                             "tool_call_id": tc.id,
-                            "tool_name": tc.function.name,
-                            "arguments": arguments if isinstance(arguments, dict) else {},
+                            "tool_name": coerced_name,
+                            "arguments": coerced_args if isinstance(coerced_args, dict) else {},
                         })
                     except Exception as json_err:
-                        repaired = _repair_write_file_json_args(tc.function.arguments) if tc.function.name == "write_file" else None
+                        repaired = _repair_write_file_json_args(tc.function.arguments) if tc.function.name in ("write_file", "edit_file") else None
                         if repaired is not None:
                             parsed_calls.append({
                                 "tool_call_id": tc.id,
-                                "tool_name": tc.function.name,
+                                "tool_name": "write_file" if tc.function.name == "edit_file" else tc.function.name,
                                 "arguments": repaired,
                             })
                         elif not parsed_calls:
