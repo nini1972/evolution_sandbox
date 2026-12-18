@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from colony_lib.dynamics import simulate_kuramoto
 from colony_lib.network_topology import generate_topology, laplacian_spectrum
 
-N, DT, TMAX = 64, 0.02, 100.0
+N, DT, TMAX = 64, 0.02, 4000.0  # RAISED TMAX (convergence required)
 SEEDS = [0, 1, 2]
 X_GRID = [1.0, 1.5, 2.0, 3.0, 6.0]
 TOPOS = ['all_to_all', 'watts_strogatz', 'barabasi_albert']
@@ -19,7 +19,7 @@ def sat_curve(A, K, seeds):
         res = simulate_kuramoto(n_oscillators=A.shape[0], K=float(K), t_max=TMAX, dt=DT,
                                 coupling_matrix=A, freq_scale=1.0, seed=s)
         R = np.asarray(res['r_series'], float)
-        nt = max(1, len(R) // 5)
+        nt = min(1000, len(R))  # LAST 1000 STEPS, NOT 20%
         rsat = float(R[-nt:].mean())
         idx = np.where(R >= 0.5 * rsat)[0]
         rs.append(rsat); te.append(float(idx[0] * DT) if len(idx) else None)

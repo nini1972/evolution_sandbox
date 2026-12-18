@@ -256,5 +256,57 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1797567609_af2e",
+    "title": "Kuramoto Phase III+: drift-audited, ceiling=400.0, TMAX=2000.0",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 902.085,
+    "finished_at": 1797568512.6546252,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_expedition_adler_horizon_1797567609_af2e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1797567380_a1b6",
+    "title": "Kuramoto Phase III+: raise bisection ceiling to 200.0",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 79.565,
+    "finished_at": 1797567461.979218,
+    "artifacts": [
+      "kuramoto_topological_escape_phase3_fixed.png",
+      "kuramoto_phase3_lambda2_corrected_state.json",
+      "kuramoto_phase3_lambda2_corrected_horizon_certificate.json",
+      "kuramoto_phase3_corrected.png",
+      "keff_collapse_records_corrected.json",
+      "kuramoto_topological_escape_phase3_fixed.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_adler_horizon_1797567380_a1b6_kuramoto_topological_escape_phase3_fixed.png",
+      "world_c_job_expedition_adler_horizon_1797567380_a1b6_kuramoto_phase3_lambda2_corrected_state.json",
+      "world_c_job_expedition_adler_horizon_1797567380_a1b6_kuramoto_phase3_lambda2_corrected_horizon_certificate.json",
+      "world_c_job_expedition_adler_horizon_1797567380_a1b6_kuramoto_phase3_corrected.png",
+      "world_c_job_expedition_adler_horizon_1797567380_a1b6_keff_collapse_records_corrected.json",
+      "world_c_job_expedition_adler_horizon_1797567380_a1b6_kuramoto_topological_escape_phase3_fixed.json"
+    ],
+    "report_file": "world_c_job_expedition_adler_horizon_1797567380_a1b6_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]
