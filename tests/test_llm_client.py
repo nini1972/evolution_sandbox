@@ -696,5 +696,47 @@ class TestLLMClient(unittest.TestCase):
         _, _, _, rep_cnt, _ = _evaluate_recent_tool_guards(hist_wc, "submit_world_c_job", wc_arg, wc_canon)
         self.assertEqual(rep_cnt, 0)
 
+    def test_edit_file_indent_tolerant_fallback_and_invariant_mind_redirect(self):
+        import tempfile
+        import tools
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = os.path.join(tmp, "instances", "invariant_mind", "agent_workspace")
+            os.makedirs(ws, exist_ok=True)
+            script_path = os.path.join(ws, "sample.py")
+            with open(script_path, "w", encoding="utf-8") as f:
+                f.write(
+                    "def run():\n"
+                    "    for x in [1, 2]:\n"
+                    "        y = x + 1\n"
+                    "        print(y)\n"
+                )
+            with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind"}), patch.object(tools, "get_workspace_dir", return_value=ws):
+                res_ok = tools.edit_file(
+                    "sample.py",
+                    old_content="    y = x + 1\n    print(y)",
+                    new_content="    y = x * 2\n    print(y)",
+                )
+                self.assertIn("Successfully edited", res_ok)
+                self.assertIn("indentation-normalized", res_ok)
+                with open(script_path, "r", encoding="utf-8") as f:
+                    updated = f.read()
+                self.assertIn("        y = x * 2\n        print(y)\n", updated)
+
+                res_miss = tools.edit_file(
+                    "sample.py",
+                    old_content="    does_not_exist()\n    return 0",
+                    new_content="    pass",
+                )
+                self.assertIn("Do NOT call 'edit_file' again", res_miss)
+
+            # Ambiguous multi-match must be rejected
+            dup_path = os.path.join(ws, "dup.py")
+            with open(dup_path, "w", encoding="utf-8") as f:
+                f.write("def a():\n    x = 123456\n    y = 789012\ndef b():\n        x = 123456\n        y = 789012\n")
+            with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind"}), patch.object(tools, "get_workspace_dir", return_value=ws):
+                res_dup = tools.edit_file("dup.py", old_content="x = 123456\ny = 789012", new_content="x = 0\ny = 0")
+                self.assertIn("Error:", res_dup)
+
 if __name__ == "__main__":
     unittest.main()

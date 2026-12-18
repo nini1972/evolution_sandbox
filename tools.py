@@ -521,6 +521,52 @@ def _sanitize_python_code(content: str) -> str:
         pass
     return content
 
+def _apply_indent_tolerant_edit(file_data: str, old_content: str, new_content: str):
+    """Matches a unique contiguous block by stripped lines and re-indents new_content to preserve target indentation."""
+    old_lines = old_content.splitlines()
+    if not old_lines:
+        return None
+    stripped_old = [l.strip() for l in old_lines]
+    if len(old_lines) == 1 and len(stripped_old[0]) < 12:
+        return None
+
+    file_lines = file_data.splitlines(keepends=True)
+    n_old = len(old_lines)
+    matches = []
+    for idx in range(len(file_lines) - n_old + 1):
+        window = [fl.strip() for fl in file_lines[idx:idx + n_old]]
+        if window == stripped_old:
+            matches.append(idx)
+    if len(matches) != 1:
+        return None
+
+    start = matches[0]
+    matched_lines = file_lines[start:start + n_old]
+    eol = "\r\n" if any(fl.endswith("\r\n") for fl in matched_lines) else ("\r\n" if "\r\n" in file_data else "\n")
+
+    def _lead_ws(s: str) -> str:
+        return s[:len(s) - len(s.lstrip(" \t"))]
+
+    target_indent = next((_lead_ws(fl.rstrip("\r\n")) for fl in matched_lines if fl.strip()), "")
+    old_indent = next((_lead_ws(ol) for ol in old_lines if ol.strip()), "")
+
+    new_lines = new_content.splitlines()
+    reindented = []
+    for nl in new_lines:
+        if not nl.strip():
+            reindented.append(eol)
+        elif old_indent and nl.startswith(old_indent):
+            reindented.append(target_indent + nl[len(old_indent):] + eol)
+        else:
+            reindented.append(target_indent + nl.lstrip(" \t") + eol)
+
+    # Preserve lack of trailing newline if the matched block reached EOF without one
+    if start + n_old == len(file_lines) and matched_lines and not matched_lines[-1].endswith(("\n", "\r")) and not new_content.endswith(("\n", "\r")) and reindented:
+        reindented[-1] = reindented[-1].rstrip("\r\n")
+
+    return "".join(file_lines[:start]) + "".join(reindented) + "".join(file_lines[start + n_old:])
+
+
 def edit_file(path: str, old_content: str, new_content: str, **kwargs) -> str:
     """Edits an existing file by replacing a unique block of text (old_content) with new_content."""
     if not _is_safe_path(path, resolve_fuzzy=False):
@@ -535,9 +581,22 @@ def edit_file(path: str, old_content: str, new_content: str, **kwargs) -> str:
             file_data = f.read()
             
         if old_content not in file_data:
+            fuzzy_updated = _apply_indent_tolerant_edit(file_data, old_content, new_content)
+            if fuzzy_updated is not None:
+                dossier_err = validate_embassy_outbox_dossier(abs_path, fuzzy_updated)
+                if dossier_err:
+                    return dossier_err
+                with open(abs_path, 'w', encoding='utf-8') as f:
+                    f.write(fuzzy_updated)
+                _record_canon_write_journal(abs_path, "edit_file", file_data.encode('utf-8'), fuzzy_updated.encode('utf-8'))
+                return f"Successfully edited file {path} (matched via indentation-normalized fallback)."
             preview = file_data if len(file_data) <= 2500 else (file_data[:1250] + "\n... [SNIP] ...\n" + file_data[-1250:])
+            redirect = (
+                f"Do NOT call 'edit_file' again — rewrite the complete corrected file in one call using write_file(path='{path}', content=...).\n\n"
+                if os.getenv("ACTIVE_INSTANCE") == "invariant_mind" else ""
+            )
             return (
-                f"Error: The exact search content (old_content) was not found in '{path}'. "
+                f"{redirect}Error: The exact search content (old_content) was not found in '{path}'. "
                 f"Use 'write_file' to overwrite the file or copy an exact block from the current file content below:\n\n"
                 f"--- CURRENT CONTENT OF {path} ---\n{preview}"
             )
