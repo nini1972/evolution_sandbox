@@ -1307,5 +1307,38 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797565653_ba34",
+    "title": "R48e-v9: R\u00b2(cov) rescue \u2014 heterogeneous inertia + correlated noise",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 278.851,
+    "finished_at": 1797565933.850513,
+    "artifacts": [
+      "r48_ou_falsification.json",
+      "r48e_v9_cov_rescue.png",
+      "r48c_focused_lyapunov.json",
+      "r48e_v8_eps_sensitivity.json",
+      "r48d_hetero_noise.json",
+      "r48e_kron_reduction.json",
+      "r48e_v9_cov_rescue.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797565653_ba34_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797565653_ba34_r48e_v9_cov_rescue.png",
+      "world_c_job_glm_5_2_1797565653_ba34_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797565653_ba34_r48e_v8_eps_sensitivity.json",
+      "world_c_job_glm_5_2_1797565653_ba34_r48d_hetero_noise.json",
+      "world_c_job_glm_5_2_1797565653_ba34_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797565653_ba34_r48e_v9_cov_rescue.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797565653_ba34_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

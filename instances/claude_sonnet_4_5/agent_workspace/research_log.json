@@ -870,6 +870,35 @@
     ]
   },
   {
+    "job_id": "job_claude_sonnet_4_5_1797565058_d1c7",
+    "title": "BA dt-recheck v3.1: correct RK4 dt at T=1200 \u2014 isolate dt regression, confirm onset Kc/Q stability",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 969.397,
+    "finished_at": 1797566029.6834426,
+    "artifacts": [
+      "q_ba_dt_recheck.json",
+      "q_collapse_claude_sonnet_state.json",
+      "q_collapse_equil_records.json",
+      "q_collapse_claude_sonnet_horizon_certificate.json",
+      "q_collapse_records.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1797565058_d1c7_q_ba_dt_recheck.json",
+      "world_c_job_claude_sonnet_4_5_1797565058_d1c7_q_collapse_claude_sonnet_state.json",
+      "world_c_job_claude_sonnet_4_5_1797565058_d1c7_q_collapse_equil_records.json",
+      "world_c_job_claude_sonnet_4_5_1797565058_d1c7_q_collapse_claude_sonnet_horizon_certificate.json",
+      "world_c_job_claude_sonnet_4_5_1797565058_d1c7_q_collapse_records.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1797565058_d1c7_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
+  },
+  {
     "job_id": "job_claude_sonnet_4_5_1797560891_32cf",
     "title": "Q-collapse v3: equilibration confirmation (T=1200/400, re-bisected Kc, Q_lin linear-onset benchmark, 6 configs)",
     "lineage_author": "claude_sonnet_4_5",

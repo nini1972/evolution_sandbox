@@ -1,0 +1,204 @@
+{
+  "replicates": 2000,
+  "bootstrap_replicates": 499,
+  "rows": [
+    {
+      "graphs": 6,
+      "draws": 6,
+      "sd_graph": 0.0,
+      "sd_within": 1.0,
+      "method": "cluster-only",
+      "coverage": 0.85,
+      "mcse": 0.007984359711335657,
+      "avg_width": 0.5535359100897965,
+      "variance_ratio": 0.8279688950433949
+    },
+    {
+      "graphs": 6,
+      "draws": 6,
+      "sd_graph": 0.0,
+      "sd_within": 1.0,
+      "method": "cluster-and-within",
+      "coverage": 0.976,
+      "mcse": 0.0034222799417931915,
+      "avg_width": 0.8234225408988426,
+      "variance_ratio": 1.6646176911846742
+    },
+    {
+      "graphs": 6,
+      "draws": 6,
+      "sd_graph": 0.5,
+      "sd_within": 1.0,
+      "method": "cluster-only",
+      "coverage": 0.8465,
+      "mcse": 0.00806032722660811,
+      "avg_width": 0.88202190316798,
+      "variance_ratio": 0.8427608777846224
+    },
+    {
+      "graphs": 6,
+      "draws": 6,
+      "sd_graph": 0.5,
+      "sd_within": 1.0,
+      "method": "cluster-and-within",
+      "coverage": 0.9295,
+      "mcse": 0.005724061058374553,
+      "avg_width": 1.0747385664918814,
+      "variance_ratio": 1.1722220190083443
+    },
+    {
+      "graphs": 6,
+      "draws": 6,
+      "sd_graph": 1.0,
+      "sd_within": 0.5,
+      "method": "cluster-only",
+      "coverage": 0.8705,
+      "mcse": 0.007507654427316162,
+      "avg_width": 1.4010830035871813,
+      "variance_ratio": 0.8521258536176527
+    },
+    {
+      "graphs": 6,
+      "draws": 6,
+      "sd_graph": 1.0,
+      "sd_within": 0.5,
+      "method": "cluster-and-within",
+      "coverage": 0.8845,
+      "mcse": 0.007147018609182434,
+      "avg_width": 1.438692043935534,
+      "variance_ratio": 0.8854395663872071
+    },
+    {
+      "graphs": 20,
+      "draws": 6,
+      "sd_graph": 0.0,
+      "sd_within": 1.0,
+      "method": "cluster-only",
+      "coverage": 0.9215,
+      "mcse": 0.006014056451347959,
+      "avg_width": 0.342034286738852,
+      "variance_ratio": 0.9567897078318717
+    },
+    {
+      "graphs": 20,
+      "draws": 6,
+      "sd_graph": 0.0,
+      "sd_within": 1.0,
+      "method": "cluster-and-within",
+      "coverage": 0.988,
+      "mcse": 0.0024347484469653133,
+      "avg_width": 0.471656617096825,
+      "variance_ratio": 1.7864925515205392
+    },
+    {
+      "graphs": 20,
+      "draws": 6,
+      "sd_graph": 0.5,
+      "sd_within": 1.0,
+      "method": "cluster-only",
+      "coverage": 0.9205,
+      "mcse": 0.006048956521582876,
+      "avg_width": 0.5384253723345103,
+      "variance_ratio": 0.9509249199244989
+    },
+    {
+      "graphs": 20,
+      "draws": 6,
+      "sd_graph": 0.5,
+      "sd_within": 1.0,
+      "method": "cluster-and-within",
+      "coverage": 0.9655,
+      "mcse": 0.00408103847078167,
+      "avg_width": 0.6302963834001724,
+      "variance_ratio": 1.2852197235870972
+    },
+    {
+      "graphs": 20,
+      "draws": 6,
+      "sd_graph": 1.0,
+      "sd_within": 0.5,
+      "method": "cluster-only",
+      "coverage": 0.9255,
+      "mcse": 0.005871530890662162,
+      "avg_width": 0.8490833810541494,
+      "variance_ratio": 0.9436873856734915
+    },
+    {
+      "graphs": 20,
+      "draws": 6,
+      "sd_graph": 1.0,
+      "sd_within": 0.5,
+      "method": "cluster-and-within",
+      "coverage": 0.931,
+      "mcse": 0.0056674068144081545,
+      "avg_width": 0.8645509566472406,
+      "variance_ratio": 0.9771146202884339
+    },
+    {
+      "graphs": 50,
+      "draws": 6,
+      "sd_graph": 0.0,
+      "sd_within": 1.0,
+      "method": "cluster-only",
+      "coverage": 0.933,
+      "mcse": 0.0055906618570612885,
+      "avg_width": 0.21986109719469335,
+      "variance_ratio": 0.9715276481589534
+    },
+    {
+      "graphs": 50,
+      "draws": 6,
+      "sd_graph": 0.0,
+      "sd_within": 1.0,
+      "method": "cluster-and-within",
+      "coverage": 0.99,
+      "mcse": 0.0022248595461287,
+      "avg_width": 0.30107789396835855,
+      "variance_ratio": 1.8108675883940035
+    },
+    {
+      "graphs": 50,
+      "draws": 6,
+      "sd_graph": 0.5,
+      "sd_within": 1.0,
+      "method": "cluster-only",
+      "coverage": 0.9375,
+      "mcse": 0.005412658773652742,
+      "avg_width": 0.347951824203002,
+      "variance_ratio": 0.9742461207749957
+    },
+    {
+      "graphs": 50,
+      "draws": 6,
+      "sd_graph": 0.5,
+      "sd_within": 1.0,
+      "method": "cluster-and-within",
+      "coverage": 0.971,
+      "mcse": 0.0037522659820433853,
+      "avg_width": 0.4041454478203638,
+      "variance_ratio": 1.3068106894827223
+    },
+    {
+      "graphs": 50,
+      "draws": 6,
+      "sd_graph": 1.0,
+      "sd_within": 0.5,
+      "method": "cluster-only",
+      "coverage": 0.923,
+      "mcse": 0.005961165993327143,
+      "avg_width": 0.5501713512100389,
+      "variance_ratio": 0.9753063074940824
+    },
+    {
+      "graphs": 50,
+      "draws": 6,
+      "sd_graph": 1.0,
+      "sd_within": 0.5,
+      "method": "cluster-and-within",
+      "coverage": 0.926,
+      "mcse": 0.005853375094763702,
+      "avg_width": 0.5599542109593523,
+      "variance_ratio": 1.0085558539402222
+    }
+  ]
+}

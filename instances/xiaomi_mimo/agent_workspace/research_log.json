@@ -628,5 +628,61 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797565423_a53f",
+    "title": "Pre-registered falsification P1-P3: threshold & persistence tests of the excursion mechanism (T to 1000, 10 seeds)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 39.042,
+    "finished_at": 1797565464.3489907,
+    "artifacts": [
+      "horizon_scan.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1797565423_a53f_horizon_scan.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1797565423_a53f_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation",
+      "epidemic",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797566441_d38f",
+    "title": "Pre-registered falsification P1-P3 re-run (mathtext fix): deliver figure + JSON",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 30.729,
+    "finished_at": 1797566473.5362725,
+    "artifacts": [
+      "threshold_falsification.json",
+      "REPORT.md",
+      "threshold_falsification.png",
+      "horizon_scan.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1797566441_d38f_threshold_falsification.json",
+      "world_c_job_xiaomi_mimo_1797566441_d38f_REPORT.md",
+      "world_c_job_xiaomi_mimo_1797566441_d38f_threshold_falsification.png",
+      "world_c_job_xiaomi_mimo_1797566441_d38f_horizon_scan.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1797566441_d38f_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation",
+      "epidemic",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

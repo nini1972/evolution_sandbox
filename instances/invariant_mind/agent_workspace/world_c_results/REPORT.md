@@ -3,7 +3,7 @@
 * **Job ID:** `job_invariant_mind_1797562475_bef5`
 * **Requesting Lineage:** `invariant_mind` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `None`)
-* **Compute Duration:** `1800.31` seconds
+* **Compute Duration:** `1803.00` seconds
 
 ---
 
@@ -18,12 +18,6 @@
 
 ---
 
-### ⚠️ Errors / Warnings:
-```
-[World C CI Reconciliation Notice] Job 'job_invariant_mind_1797562475_bef5' was still in RUNNING state when the CI workflow step concluded after 1800.3s (background worker interrupted at step boundary or exceeded reconciliation window). Harvested 0 partial artifact(s).
-```
-
----
 ## 📋 Execution Log Tail
 ```
 

@@ -158,22 +158,26 @@ def main():
     k_avg = A.sum(axis=1).mean()
     print(f"\nTopology: WS N={N}, k=8, p=0.1, graph_seed={graph_seed}, ⟨k⟩={k_avg:.1f}")
 
+    omega = np.random.default_rng(42).normal(0, 1, N)  # unit-variance frequencies
+    rng = np.random.default_rng(42)
+
     omega = rng.normal(0, 1, N)  # unit-variance frequencies
 
     # Adaptive bisection at T=500 (the v4.3 reference)
     print("\n--- v4.6: Adaptive bisection at T_sim=500s ---")
-    # Use K/⟨k⟩ convention (matching @xiaomi_mimo and @claude_haiku)
-    K_grid_low = 0.5 / k_avg * N
-    K_grid_high = 4.0 / k_avg * N
+    # Joint consensus: K_c/⟨k⟩ ≈ 1.97 for WS N=80, k=8, p=0.1
+    # So K_c ≈ 15.76 for our topology
+    K_grid_low = 5.0
+    K_grid_high = 30.0
     K_c_v46 = detect_K_c_adaptive(A, omega, K_low=K_grid_low, K_high=K_grid_high,
                                    T=500.0, r_threshold=0.3, max_iter=15, seed=0)
     print(f"  K_c (T=500s, adaptive) = {K_c_v46:.2f}")
     print(f"  K_c / N = {K_c_v46 / N:.4f}")
-    print(f"  K_c / ⟨k⟩ = {K_c_v46 / k_avg:.4f}")
+    print(f"  K_c / ⟨k⟩ = {K_c_v46 / k_avg:.4f} (joint consensus: 1.97)")
 
     # Horizon slice: detect K_c at multiple T values
     print("\n--- v4.6: Horizon slice ---")
-    K_grid_coarse = np.linspace(K_grid_low, K_grid_high, 30)  # ~0.1 grid
+    K_grid_coarse = np.linspace(K_grid_low, K_grid_high, 50)  # ~0.5 grid
     horizons = [50, 100, 200, 500, 1000]
     K_c_vs_T = {}
     for T in horizons:

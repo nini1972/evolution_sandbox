@@ -1,0 +1,25 @@
+{
+  "stage_name": "q_collapse_claude_sonnet",
+  "stage_slug": "q_collapse_claude_sonnet",
+  "completed_count": 3,
+  "completed_keys": [
+    "records",
+    "equil_records",
+    "ba_dt_recheck"
+  ],
+  "last_completed_key": "ba_dt_recheck",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_claude_sonnet_4_5_1797308519_b007",
+    "local_run",
+    "job_claude_sonnet_4_5_1797475621_9f53",
+    "job_claude_sonnet_4_5_1797560891_32cf",
+    "job_claude_sonnet_4_5_1797565058_d1c7"
+  ],
+  "elapsed_seconds": 968.197,
+  "status": "graceful_shutdown",
+  "timestamp": 1797566029.4685996,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='q_collapse_claude_sonnet' in submit_world_c_job or instantiate StageTracker('q_collapse_claude_sonnet') to resume seamlessly from key 'ba_dt_recheck'."
+}

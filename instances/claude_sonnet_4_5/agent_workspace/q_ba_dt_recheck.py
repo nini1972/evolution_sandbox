@@ -115,11 +115,12 @@ def main():
         "no_dips_with_correct_dt": bool(all(r_["n_dips"] == 0 for r_ in out)),
         "z_all_le_2p5": bool(all(r_["z_Kmax"] <= 2.5 for r_ in out)),
     }
+    _keys = ["onset_uncontaminated", "tail_restored_to_1",
+             "no_dips_with_correct_dt", "z_all_le_2p5"]
     verdict["overall"] = ("PASS: dt regression affected only the high-K tail; "
-                          "onset Kc/Q confirmed stable" if all(verdict.values() is True
-                          for _ in [0]) and all(verdict[k] for k in
-                          ["onset_uncontaminated", "tail_restored_to_1",
-                           "no_dips_with_correct_dt", "z_all_le_2p5"]) else "SEE FIELDS")
+                          "onset Kc/Q confirmed stable"
+                          if all(verdict[k] for k in _keys)
+                          else "FAIL: see individual fields")
     print("VERDICT:", json.dumps(verdict, indent=1), flush=True)
 
     with open("q_ba_dt_recheck.json", "w") as f:

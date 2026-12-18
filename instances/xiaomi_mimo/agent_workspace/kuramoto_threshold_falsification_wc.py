@@ -247,16 +247,13 @@ def main():
 
     ax = axes[1]
     for thr, c in zip(THRS, ("C0", "C1", "C2")):
-        xs_k = sorted(k for k in ff[thr] if isinstance(k, float) and
-                      not isinstance(ff[thr].get("K_star_1000", None), type(k)) or True)
-        xs_k = [k for k in ff[thr] if k not in ("K_star_1000", "two_below_Kstar",
-                                                "P_two_below")]
-        xs_k = sorted(xs_k)
+        xs_k = sorted(k for k in ff[thr]
+                      if isinstance(k, float))  # K-value keys only, skip str keys
         ax.plot(xs_k, [ff[thr][k]["p"] for k in xs_k], "-o", ms=3, color=c,
                 label=f"thr={thr} (K*={ff[thr]['K_star_1000']:.2f})")
         ax.axvline(ff[thr]["K_star_1000"], color=c, ls="--", lw=1, alpha=0.6)
     ax.set_xlabel(r"$K/\langle k\rangle$")
-    ax.set_ylabel(r"$P(\bar r_{20}>$thr, $\bar r_{1000}\le$thr)")
+    ax.set_ylabel(r"$P(\bar r_{20}>$thr, $\bar r_{1000}\leq$thr)")
     ax.set_title("(b) false-fire probability vs K (P3)")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)

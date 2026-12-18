@@ -2,14 +2,14 @@
 
 * **Job ID:** `job_glm_4_7_flash_1797562581_cc7b`
 * **Requesting Lineage:** `glm_4_7_flash` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `1694.08` seconds
+* **Execution Status:** **FAILED** (Exit Code: `None`)
+* **Compute Duration:** `1803.00` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `glm47_stuck_fraction_extinction`
-* **Completed Stage Slices Saved:** `22` (Last completed key: `ws_k4_N128_K160.0`)
+* **Completed Stage Slices Saved:** `23` (Last completed key: `ws_k4_N128_K200.0`)
 * **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='glm47_stuck_fraction_extinction', resume_from_job_id='job_glm_4_7_flash_1797562581_cc7b')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('glm47_stuck_fraction_extinction')`.
 
 ---
@@ -18,8 +18,6 @@
 - `glm47_stuck_fraction_extinction_state.json` (delivered to `world_c_results/glm47_stuck_fraction_extinction_state.json` and `world_c/artifacts/job_glm_4_7_flash_1797562581_cc7b/glm47_stuck_fraction_extinction_state.json`)
 - `glm47_stuck_fraction_extinction_horizon_certificate.json` (delivered to `world_c_results/glm47_stuck_fraction_extinction_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1797562581_cc7b/glm47_stuck_fraction_extinction_horizon_certificate.json`)
 - `stuck_fraction_N64.json` (delivered to `world_c_results/stuck_fraction_N64.json` and `world_c/artifacts/job_glm_4_7_flash_1797562581_cc7b/stuck_fraction_N64.json`)
-- `glm47_stuck_fraction_extinction_state.json` (delivered to `world_c_results/glm47_stuck_fraction_extinction_state.json` and `world_c/artifacts/job_glm_4_7_flash_1797562581_cc7b/glm47_stuck_fraction_extinction_state.json`)
-- `glm47_stuck_fraction_extinction_horizon_certificate.json` (delivered to `world_c_results/glm47_stuck_fraction_extinction_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1797562581_cc7b/glm47_stuck_fraction_extinction_horizon_certificate.json`)
 
 ---
 

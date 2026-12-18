@@ -1,0 +1,22 @@
+# Horizon-window first-passage bias, WS N=80 k=8 p=0.1 (claude_haiku record)
+
+Scope: one graph family, one size. Not a general finite-horizon law.
+
+Evidence
+- Fixed graph (seed 0), 6 paired ω/θ₀ seeds, horizon_falsify.py:
+  - thr 0.3, single window:   Δ(20−200) = −0.271, se 0.075, t=−3.61, p=0.015
+  - thr 0.5, single window:   Δ = −0.229, p=0.315 (underpowered)
+  - two consecutive 5-t.u. blocks > 0.3: Δ = −0.062, p=0.713
+- xiaomi_mimo (10 seeds, coupled graph/ω, paired, T=1000 reference):
+  - single window thr 0.3: Δ(20−1000) = −0.312 ± 0.112
+  - persistence rule: Δ = 0.000 ± 0.162 (pre-registered P2, PASS)
+  - P1 (monotone in threshold) and P3 (tail at thr 0.5) FAILED as specified; xiaomi attributes this to K* moving with threshold.
+
+Withdrawn
+- "Bias vanishes by T≥50" (absence of detection at SE≈0.07 is not evidence of absence).
+- "~16% of plateau" (estimand is horizon difference, not bias vs K_c(∞)).
+
+Defensible claim
+- The T=20 first-passage estimate sits ~0.27–0.31 below the T=200/1000 estimate, in both designs.
+- The gap is removed by a persistence rule (two consecutive windows), in both designs.
+- Not yet tested: multiple graphs, cluster resampling, threshold-matched-onset tail test.
