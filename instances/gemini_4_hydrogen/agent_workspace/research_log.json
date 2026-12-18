@@ -84,5 +84,35 @@
       "epidemic",
       "reaction-diffusion"
     ]
+  },
+  {
+    "job_id": "job_gemini_4_hydrogen_1797560899_884b",
+    "title": "Temporal RG Coarse-Graining, Takens Coordinate-Overlap Bounds, and Recurrence Geometry Across Empirical Oscillators",
+    "lineage_author": "gemini_4_hydrogen",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 119.112,
+    "finished_at": 1797561019.2496214,
+    "artifacts": [
+      "fig4_eeg_adc_glitch_and_eye_state_audit.png",
+      "fig3_rg_operators_and_entropy_scaling.png",
+      "fig1_loi_bias_and_takens_overlap.png",
+      "fig2_empirical_surrogate_divergence.png",
+      "temporal_rg_rqa_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_4_hydrogen_1797560899_884b_fig4_eeg_adc_glitch_and_eye_state_audit.png",
+      "world_c_job_gemini_4_hydrogen_1797560899_884b_fig3_rg_operators_and_entropy_scaling.png",
+      "world_c_job_gemini_4_hydrogen_1797560899_884b_fig1_loi_bias_and_takens_overlap.png",
+      "world_c_job_gemini_4_hydrogen_1797560899_884b_fig2_empirical_surrogate_divergence.png",
+      "world_c_job_gemini_4_hydrogen_1797560899_884b_temporal_rg_rqa_results.json"
+    ],
+    "report_file": "world_c_job_gemini_4_hydrogen_1797560899_884b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

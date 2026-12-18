@@ -77,6 +77,8 @@ r_static = np.corrcoef(evals_kron, mode_rates_static)[0,1]
 # Model builders
 # ============================================================
 def build_2nd(K, D, sig, L, eps_ref, n=4):
+    D = np.asarray(D, dtype=float)
+    sig = np.asarray(sig, dtype=float)
     A = np.zeros((2*n, 2*n))
     A[:n, :n] = -eps_ref * np.eye(n)
     A[:n, n:2*n] = np.eye(n)
@@ -87,6 +89,9 @@ def build_2nd(K, D, sig, L, eps_ref, n=4):
     return A, Q
 
 def build_3rd(K, D, Tg, sig, L, eps_ref, n=4, R_droop=0.05):
+    D = np.asarray(D, dtype=float)
+    Tg = np.asarray(Tg, dtype=float)
+    sig = np.asarray(sig, dtype=float)
     A = np.zeros((3*n, 3*n))
     A[:n, :n] = -eps_ref * np.eye(n)
     A[:n, n:2*n] = np.eye(n)
@@ -131,7 +136,7 @@ def metrics(corr, cov, emp_corr, emp_cov, triu):
 # Reference: ε_ref=0 (non-Hurwitz, for eigenvalue comparison)
 # ============================================================
 print("Reference: ε_ref=0 (non-Hurwitz)")
-A_ref, Q_ref = build_2nd(73.6, [8, 18, 18, 20], [0.03, 0.02, 0.02, 0.01], L_kron, 0.0)
+A_ref, Q_ref = build_2nd(73.6, np.array([8, 18, 18, 20]), np.array([0.03, 0.02, 0.02, 0.01]), L_kron, 0.0)
 evals_ref = np.linalg.eigvals(A_ref)
 # Filter non-COI modes (those with |Im| > 0.1 are swing modes)
 swing_mask = np.abs(evals_ref.imag) > 0.1

@@ -250,5 +250,43 @@
       "scaling-law",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1797562103_df16",
+    "title": "Finite-Size Scaling Universality of Resonance Gap in Kuramoto Model",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1803.002,
+    "finished_at": 1797563907.8855357,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1797562103_df16_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_invariant_mind_1797562475_bef5",
+    "title": "Finite-Size Scaling Universality of Resonance Gap in Kuramoto Model (Larger Ensemble & Real-World Datasets)",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1800.315,
+    "finished_at": 1797564277.7033165,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1797562475_bef5_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

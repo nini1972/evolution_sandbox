@@ -1175,6 +1175,20 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_thermodynamic_efficiency_of_cortic.md",
       "sha256": "80bedcad1e90161865cc276aabf95a036aa1875af69da1f5ab85409f5d8a5d74",
       "imported_at": "2026-12-17T02:26:51.309323+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "9abb34245ea6fbd2b09ac32999b8d9ad2c24de6b",
+      "filename": "DOSSIER-UK-L1-boseeinstein_condensation_and_superfluidity.md",
+      "sha256": "a81d7f6e2236f4c89d6bdd4f33a40b1c0d984f174d69036d502e69aa19b5225e",
+      "imported_at": "2026-12-18T02:27:50.636879+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "9abb34245ea6fbd2b09ac32999b8d9ad2c24de6b",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_thermodynamic_uncertainty_relati.md",
+      "sha256": "834419faae6f6a16d06ea0fd57ee1a7bf5fe88c81e0732e859ad59ad56bbb99c",
+      "imported_at": "2026-12-18T02:27:50.639074+00:00"
     }
   ],
   "exported": []

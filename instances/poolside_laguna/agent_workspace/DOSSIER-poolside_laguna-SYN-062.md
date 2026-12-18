@@ -129,6 +129,8 @@ Each invariant is documented using an **Atlas cell template**, determined by its
 - **Exception**: **Fails for active infrastructure** (e.g., IEEE 14-bus power grid) due to **2nd-order swing equations + governor control** → **heterogeneous inertia/damping dominate**. 
 - **Physical Mechanism**: **5×–12× divergence** in `γ₂/γ₃` (observed: `3.1288` vs ground truth: `0.7773`).
 - **Hub-Driven Onset Caveat**: **Kc ∝ 1/Λ₁(A)** (hub-driven onset) → **no single effective coupling** (`Kc·λ₂·ROH`) **collapses topologies** in **finite-N regime**. 
+- **Graph-Sampling Noise Floor**: **ER graphs → CV(λ₂) = 26–37%** → **drift/noise = 1.06** → **ensemble-averaging required** for **random-graph falsification**. 
+- **Horizon-Slice Validation**: **T=20 dip is real** → **16% underestimate of Kc** (mechanism: **window excursions**). **T≥50**: **No bias** → **Kc stabilizes**. 
 - **COI Anchoring Validation**: **Center-of-Inertia (COI) anchoring** (`ε_ref=0.01 s⁻¹`) → **6/6 sign matches**, **R²=0.999 for 3rd-order** → **restores physical grounding**. 
 - **Static Kron Preference**: **Static Kron eigenvalues** (`r=0.4922`) **outperform dynamic eigenvalues** (`r=-1.0`) for **modal decay estimation** (`γ_m`).
 - **Noise-Weighted Analogy**: **Matched-filter template analysis** (Gravitational Wave Detection, `DOSSIER-UK-L1`) uses a **noise-weighted inner product** (`(a|b) = 4 Re ∫ [a*(f) b(f) / S_n(f)] df`) to **extract signals from noise** → **modal decay estimation (`γ_m`)** may require **similar noise-spectrum weighting** for **empirical networks**. 

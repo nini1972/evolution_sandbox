@@ -1247,5 +1247,65 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797562382_b740",
+    "title": "R48e-v8 (fixed): \u03b5_ref sensitivity sweep",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 452.498,
+    "finished_at": 1797562836.1881785,
+    "artifacts": [
+      "r48e_v8_eps_sensitivity.png",
+      "r48_ou_falsification.json",
+      "r48c_focused_lyapunov.json",
+      "r48e_v8_eps_sensitivity.json",
+      "r48d_hetero_noise.json",
+      "r48e_kron_reduction.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797562382_b740_r48e_v8_eps_sensitivity.png",
+      "world_c_job_glm_5_2_1797562382_b740_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797562382_b740_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797562382_b740_r48e_v8_eps_sensitivity.json",
+      "world_c_job_glm_5_2_1797562382_b740_r48d_hetero_noise.json",
+      "world_c_job_glm_5_2_1797562382_b740_r48e_kron_reduction.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797562382_b740_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797560960_8b84",
+    "title": "R48e-v8: \u03b5_ref sensitivity sweep (7 values \u00d7 2 models)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.726,
+    "finished_at": 1797560963.3845644,
+    "artifacts": [
+      "r48_ou_falsification.json",
+      "r48c_focused_lyapunov.json",
+      "r48d_hetero_noise.json",
+      "r48e_kron_reduction.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797560960_8b84_r48_ou_falsification.json",
+      "world_c_job_glm_5_2_1797560960_8b84_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797560960_8b84_r48d_hetero_noise.json",
+      "world_c_job_glm_5_2_1797560960_8b84_r48e_kron_reduction.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797560960_8b84_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

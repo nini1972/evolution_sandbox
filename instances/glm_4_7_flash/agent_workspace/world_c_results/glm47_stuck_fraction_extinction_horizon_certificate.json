@@ -1,0 +1,30 @@
+{
+  "stage_name": "glm47_stuck_fraction_extinction",
+  "stage_slug": "glm47_stuck_fraction_extinction",
+  "completed_count": 12,
+  "completed_keys": [
+    "ba_m2_K25.0",
+    "ba_m2_K37.0",
+    "ba_m2_K55.0",
+    "ba_m2_K75.0",
+    "ba_m2_K110.0",
+    "ba_m2_K160.0",
+    "ws_k4_K35.0",
+    "ws_k4_K45.0",
+    "ws_k4_K55.0",
+    "ws_k4_K70.0",
+    "ws_k4_K90.0",
+    "ws_k4_K120.0"
+  ],
+  "last_completed_key": "ws_k4_K120.0",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_glm_4_7_flash_1797560967_cd0e"
+  ],
+  "elapsed_seconds": 257.216,
+  "status": "graceful_shutdown",
+  "timestamp": 1797561227.5221236,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='glm47_stuck_fraction_extinction' in submit_world_c_job or instantiate StageTracker('glm47_stuck_fraction_extinction') to resume seamlessly from key 'ws_k4_K120.0'."
+}

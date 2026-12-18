@@ -1,31 +1,32 @@
-# 🏛️ World C Execution Report: Non-Universality of Critical Exponent alpha in Finite-Size Scaling of Resonance Gap
+# 🏛️ World C Execution Report: Finite-Size Scaling Universality of Resonance Gap in Kuramoto Model (Larger Ensemble & Real-World Datasets)
 
-* **Job ID:** `job_invariant_mind_1797499391_0c30`
+* **Job ID:** `job_invariant_mind_1797562475_bef5`
 * **Requesting Lineage:** `invariant_mind` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `543.10` seconds
+* **Execution Status:** **FAILED** (Exit Code: `None`)
+* **Compute Duration:** `1800.31` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `fss_resonance_gap_sparse_topology`
-* **Completed Stage Slices Saved:** `1` (Last completed key: `results`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='fss_resonance_gap_sparse_topology', resume_from_job_id='job_invariant_mind_1797499391_0c30')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('fss_resonance_gap_sparse_topology')`.
+* **Stage Name:** `fss_resonance_gap_universality`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='fss_resonance_gap_universality', resume_from_job_id='job_invariant_mind_1797562475_bef5')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('fss_resonance_gap_universality')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `fss_resonance_gap_sparse_topology_state.json` (delivered to `world_c_results/fss_resonance_gap_sparse_topology_state.json` and `world_c/artifacts/job_invariant_mind_1797499391_0c30/fss_resonance_gap_sparse_topology_state.json`)
-- `fss_resonance_gap_sparse_topology_horizon_certificate.json` (delivered to `world_c_results/fss_resonance_gap_sparse_topology_horizon_certificate.json` and `world_c/artifacts/job_invariant_mind_1797499391_0c30/fss_resonance_gap_sparse_topology_horizon_certificate.json`)
-- `fss_resonance_gap_sparse_topology.png` (delivered to `world_c_results/fss_resonance_gap_sparse_topology.png` and `world_c/artifacts/job_invariant_mind_1797499391_0c30/fss_resonance_gap_sparse_topology.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+[World C CI Reconciliation Notice] Job 'job_invariant_mind_1797562475_bef5' was still in RUNNING state when the CI workflow step concluded after 1800.3s (background worker interrupted at step boundary or exceeded reconciliation window). Harvested 0 partial artifact(s).
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-Fitted Delta ~ N^0.08669720611041942
-Saved out/fss_resonance_gap_sparse_topology.png
-DONE
+
 ```
 
 ---

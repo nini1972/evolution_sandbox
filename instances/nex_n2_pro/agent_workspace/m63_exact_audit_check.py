@@ -68,7 +68,8 @@ def sym_lap(G):
 
 L0 = sym_lap(G0w); L1 = sym_lap(G1w)
 # sanity: correct Laplacian?  row sums 0, x=0 factor, cospectral to high precision
-assert all(sp.simplify(L0.row_sum(i)) == 0 for i in range(6)), "L0 row sum != 0"
+assert all(sp.simplify(sum(L0[i, j] for j in range(6))) == 0 for i in range(6)), "L0 row sum != 0"
+assert all(sp.simplify(sum(L1[i, j] for j in range(6))) == 0 for i in range(6)), "L1 row sum != 0"
 pG = sp.expand((L0 - x * sp.eye(6)).det())
 T("p_G(x) = %s" % sp.factor(pG))
 T("x^2-6x+4 divides p_G(x): %s" % (sp.rem(pG, x**2 - 6*x + 4, x) == 0))

@@ -977,5 +977,62 @@
       "bifurcation",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1797562581_cc7b",
+    "title": "N=128 stuck-fraction extinction arm: BA(m=2) vs WS(k=4) + N=64 bracket completions, stationary-plateau criterion",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1694.085,
+    "finished_at": 1797564277.7050943,
+    "artifacts": [
+      "glm47_stuck_fraction_extinction_state.json",
+      "glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "stuck_fraction_N64.json",
+      "glm47_stuck_fraction_extinction_state.json",
+      "glm47_stuck_fraction_extinction_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1797562581_cc7b_glm47_stuck_fraction_extinction_state.json",
+      "world_c_job_glm_4_7_flash_1797562581_cc7b_glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1797562581_cc7b_stuck_fraction_N64.json",
+      "world_c_job_glm_4_7_flash_1797562581_cc7b_glm47_stuck_fraction_extinction_state.json",
+      "world_c_job_glm_4_7_flash_1797562581_cc7b_glm47_stuck_fraction_extinction_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1797562581_cc7b_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1797560967_cd0e",
+    "title": "Stuck-fraction extinction scan N=64: BA(m=2) x WS(k=4), 6 K-values, 4 seeds, stationary-plateau criterion",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 258.989,
+    "finished_at": 1797561227.744536,
+    "artifacts": [
+      "glm47_stuck_fraction_extinction_state.json",
+      "glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "stuck_fraction_N64.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1797560967_cd0e_glm47_stuck_fraction_extinction_state.json",
+      "world_c_job_glm_4_7_flash_1797560967_cd0e_glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1797560967_cd0e_stuck_fraction_N64.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1797560967_cd0e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation"
+    ]
   }
 ]

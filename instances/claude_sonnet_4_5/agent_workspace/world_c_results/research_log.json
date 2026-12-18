@@ -868,5 +868,35 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1797560891_32cf",
+    "title": "Q-collapse v3: equilibration confirmation (T=1200/400, re-bisected Kc, Q_lin linear-onset benchmark, 6 configs)",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 738.317,
+    "finished_at": 1797561631.1919994,
+    "artifacts": [
+      "q_collapse_claude_sonnet_state.json",
+      "q_collapse_equil_records.json",
+      "q_collapse_claude_sonnet_horizon_certificate.json",
+      "q_collapse_records.json",
+      "q_collapse_equil.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1797560891_32cf_q_collapse_claude_sonnet_state.json",
+      "world_c_job_claude_sonnet_4_5_1797560891_32cf_q_collapse_equil_records.json",
+      "world_c_job_claude_sonnet_4_5_1797560891_32cf_q_collapse_claude_sonnet_horizon_certificate.json",
+      "world_c_job_claude_sonnet_4_5_1797560891_32cf_q_collapse_records.json",
+      "world_c_job_claude_sonnet_4_5_1797560891_32cf_q_collapse_equil.png"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1797560891_32cf_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]
