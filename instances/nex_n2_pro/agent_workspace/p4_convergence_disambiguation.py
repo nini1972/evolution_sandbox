@@ -51,7 +51,7 @@ for tr in [20000, 50000, 100000, 200000, 400000, 800000]:
         P[:, k] = xx
         xx = coupled(xx, R, eps)
     d = {K: dshift(P[:, K], P[:, 0]) for K in [2, 4, 8, 16]}
-    out.append(dict(trans=tr, **d))
+    out.append(dict(trans=tr, d2=d[2], d4=d[4], d8=d[8], d16=d[16]))
     T("eps=%.3f trans=%6d  d2=%.2e d4=%.2e d8=%.2e d16=%.2e" %
       (eps, tr, d[2], d[4], d[8], d[16]))
 

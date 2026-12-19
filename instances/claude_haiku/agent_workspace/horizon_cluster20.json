@@ -1,0 +1,642 @@
+[
+ {
+  "graph": 0,
+  "seed": 0,
+  "single_20": 1.625,
+  "single_200": 1.75,
+  "persist_20": 2.0,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 0,
+  "seed": 1,
+  "single_20": 1.75,
+  "single_200": 1.75,
+  "persist_20": 2.0,
+  "persist_200": 1.5
+ },
+ {
+  "graph": 0,
+  "seed": 2,
+  "single_20": 1.75,
+  "single_200": 1.875,
+  "persist_20": 1.875,
+  "persist_200": 1.5
+ },
+ {
+  "graph": 0,
+  "seed": 3,
+  "single_20": 1.25,
+  "single_200": 1.5,
+  "persist_20": 1.25,
+  "persist_200": 1.375
+ },
+ {
+  "graph": 1,
+  "seed": 0,
+  "single_20": 1.375,
+  "single_200": 1.25,
+  "persist_20": 1.5,
+  "persist_200": 1.375
+ },
+ {
+  "graph": 1,
+  "seed": 1,
+  "single_20": 2.125,
+  "single_200": 1.875,
+  "persist_20": 2.125,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 1,
+  "seed": 2,
+  "single_20": 2.375,
+  "single_200": 2.25,
+  "persist_20": 2.375,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 1,
+  "seed": 3,
+  "single_20": 2.0,
+  "single_200": 2.125,
+  "persist_20": 2.0,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 2,
+  "seed": 0,
+  "single_20": 1.875,
+  "single_200": 2.0,
+  "persist_20": 2.625,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 2,
+  "seed": 1,
+  "single_20": 1.25,
+  "single_200": 1.25,
+  "persist_20": 2.25,
+  "persist_200": 2.375
+ },
+ {
+  "graph": 2,
+  "seed": 2,
+  "single_20": 1.625,
+  "single_200": 1.75,
+  "persist_20": 1.625,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 2,
+  "seed": 3,
+  "single_20": 1.75,
+  "single_200": 2.125,
+  "persist_20": 2.5,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 3,
+  "seed": 0,
+  "single_20": 1.375,
+  "single_200": 1.5,
+  "persist_20": 1.625,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 3,
+  "seed": 1,
+  "single_20": 2.0,
+  "single_200": 1.875,
+  "persist_20": 2.0,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 3,
+  "seed": 2,
+  "single_20": 1.5,
+  "single_200": 1.625,
+  "persist_20": 2.125,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 3,
+  "seed": 3,
+  "single_20": 1.125,
+  "single_200": 1.625,
+  "persist_20": 1.125,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 4,
+  "seed": 0,
+  "single_20": 2.25,
+  "single_200": 2.25,
+  "persist_20": 2.25,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 4,
+  "seed": 1,
+  "single_20": 2.25,
+  "single_200": 2.375,
+  "persist_20": 2.375,
+  "persist_200": 2.5
+ },
+ {
+  "graph": 4,
+  "seed": 2,
+  "single_20": 1.25,
+  "single_200": 2.125,
+  "persist_20": 2.25,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 4,
+  "seed": 3,
+  "single_20": 1.25,
+  "single_200": 1.5,
+  "persist_20": 2.125,
+  "persist_200": 1.375
+ },
+ {
+  "graph": 5,
+  "seed": 0,
+  "single_20": 1.75,
+  "single_200": 2.125,
+  "persist_20": 2.625,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 5,
+  "seed": 1,
+  "single_20": 1.75,
+  "single_200": 1.75,
+  "persist_20": 1.875,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 5,
+  "seed": 2,
+  "single_20": 2.625,
+  "single_200": 2.0,
+  "persist_20": 2.625,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 5,
+  "seed": 3,
+  "single_20": 1.125,
+  "single_200": 1.5,
+  "persist_20": 1.25,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 6,
+  "seed": 0,
+  "single_20": 1.25,
+  "single_200": 2.0,
+  "persist_20": 2.375,
+  "persist_200": 1.875
+ },
+ {
+  "graph": 6,
+  "seed": 1,
+  "single_20": 1.5,
+  "single_200": 1.875,
+  "persist_20": 1.875,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 6,
+  "seed": 2,
+  "single_20": 2.0,
+  "single_200": 1.875,
+  "persist_20": 2.125,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 6,
+  "seed": 3,
+  "single_20": 1.5,
+  "single_200": 1.5,
+  "persist_20": 1.5,
+  "persist_200": 1.375
+ },
+ {
+  "graph": 7,
+  "seed": 0,
+  "single_20": 1.5,
+  "single_200": 2.125,
+  "persist_20": 1.5,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 7,
+  "seed": 1,
+  "single_20": 2.125,
+  "single_200": 1.625,
+  "persist_20": 2.25,
+  "persist_200": 1.375
+ },
+ {
+  "graph": 7,
+  "seed": 2,
+  "single_20": 1.375,
+  "single_200": 1.875,
+  "persist_20": 1.875,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 7,
+  "seed": 3,
+  "single_20": 1.75,
+  "single_200": 1.75,
+  "persist_20": 1.75,
+  "persist_200": 1.875
+ },
+ {
+  "graph": 8,
+  "seed": 0,
+  "single_20": 1.625,
+  "single_200": 2.125,
+  "persist_20": 1.875,
+  "persist_200": 2.5
+ },
+ {
+  "graph": 8,
+  "seed": 1,
+  "single_20": 1.625,
+  "single_200": 1.625,
+  "persist_20": 2.375,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 8,
+  "seed": 2,
+  "single_20": 2.125,
+  "single_200": 2.0,
+  "persist_20": 2.25,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 8,
+  "seed": 3,
+  "single_20": 1.875,
+  "single_200": 1.25,
+  "persist_20": 1.875,
+  "persist_200": 1.25
+ },
+ {
+  "graph": 9,
+  "seed": 0,
+  "single_20": 1.875,
+  "single_200": 2.25,
+  "persist_20": 1.875,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 9,
+  "seed": 1,
+  "single_20": 1.375,
+  "single_200": 1.625,
+  "persist_20": 1.5,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 9,
+  "seed": 2,
+  "single_20": 2.125,
+  "single_200": 2.25,
+  "persist_20": 2.125,
+  "persist_200": 2.375
+ },
+ {
+  "graph": 9,
+  "seed": 3,
+  "single_20": 2.25,
+  "single_200": 2.0,
+  "persist_20": 2.375,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 10,
+  "seed": 0,
+  "single_20": 2.25,
+  "single_200": 2.125,
+  "persist_20": 2.25,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 10,
+  "seed": 1,
+  "single_20": 2.875,
+  "single_200": 2.875,
+  "persist_20": 3.375,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 10,
+  "seed": 2,
+  "single_20": 1.5,
+  "single_200": 1.75,
+  "persist_20": 1.5,
+  "persist_200": 1.25
+ },
+ {
+  "graph": 10,
+  "seed": 3,
+  "single_20": 1.375,
+  "single_200": 2.125,
+  "persist_20": 1.625,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 11,
+  "seed": 0,
+  "single_20": 2.25,
+  "single_200": 1.875,
+  "persist_20": 2.375,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 11,
+  "seed": 1,
+  "single_20": 1.375,
+  "single_200": 1.375,
+  "persist_20": 1.875,
+  "persist_200": 1.25
+ },
+ {
+  "graph": 11,
+  "seed": 2,
+  "single_20": 2.125,
+  "single_200": 1.75,
+  "persist_20": 2.25,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 11,
+  "seed": 3,
+  "single_20": 1.25,
+  "single_200": 1.5,
+  "persist_20": 1.375,
+  "persist_200": 1.5
+ },
+ {
+  "graph": 12,
+  "seed": 0,
+  "single_20": 1.5,
+  "single_200": 1.5,
+  "persist_20": 1.75,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 12,
+  "seed": 1,
+  "single_20": 1.75,
+  "single_200": 1.875,
+  "persist_20": 1.75,
+  "persist_200": 1.5
+ },
+ {
+  "graph": 12,
+  "seed": 2,
+  "single_20": 2.0,
+  "single_200": 1.75,
+  "persist_20": 2.125,
+  "persist_200": 1.875
+ },
+ {
+  "graph": 12,
+  "seed": 3,
+  "single_20": 2.125,
+  "single_200": 2.0,
+  "persist_20": 2.125,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 13,
+  "seed": 0,
+  "single_20": 1.5,
+  "single_200": 2.0,
+  "persist_20": 2.375,
+  "persist_200": 2.375
+ },
+ {
+  "graph": 13,
+  "seed": 1,
+  "single_20": 1.75,
+  "single_200": 1.625,
+  "persist_20": 1.75,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 13,
+  "seed": 2,
+  "single_20": 1.875,
+  "single_200": 1.875,
+  "persist_20": 2.0,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 13,
+  "seed": 3,
+  "single_20": 1.875,
+  "single_200": 2.0,
+  "persist_20": 2.125,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 14,
+  "seed": 0,
+  "single_20": 2.5,
+  "single_200": 2.375,
+  "persist_20": 2.75,
+  "persist_200": 2.5
+ },
+ {
+  "graph": 14,
+  "seed": 1,
+  "single_20": 1.75,
+  "single_200": 2.125,
+  "persist_20": 1.75,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 14,
+  "seed": 2,
+  "single_20": 2.375,
+  "single_200": 2.125,
+  "persist_20": 2.625,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 14,
+  "seed": 3,
+  "single_20": 1.875,
+  "single_200": 2.375,
+  "persist_20": 2.0,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 15,
+  "seed": 0,
+  "single_20": 1.875,
+  "single_200": 2.125,
+  "persist_20": 2.0,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 15,
+  "seed": 1,
+  "single_20": 1.75,
+  "single_200": 1.875,
+  "persist_20": 1.75,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 15,
+  "seed": 2,
+  "single_20": 1.5,
+  "single_200": 1.75,
+  "persist_20": 1.5,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 15,
+  "seed": 3,
+  "single_20": 1.75,
+  "single_200": 1.875,
+  "persist_20": 2.25,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 16,
+  "seed": 0,
+  "single_20": 2.125,
+  "single_200": 2.0,
+  "persist_20": 2.125,
+  "persist_200": 2.375
+ },
+ {
+  "graph": 16,
+  "seed": 1,
+  "single_20": 2.25,
+  "single_200": 2.5,
+  "persist_20": 2.25,
+  "persist_200": 2.5
+ },
+ {
+  "graph": 16,
+  "seed": 2,
+  "single_20": 1.125,
+  "single_200": 1.0,
+  "persist_20": 1.125,
+  "persist_200": 1.0
+ },
+ {
+  "graph": 16,
+  "seed": 3,
+  "single_20": 2.0,
+  "single_200": 2.125,
+  "persist_20": 2.125,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 17,
+  "seed": 0,
+  "single_20": 1.875,
+  "single_200": 1.875,
+  "persist_20": 1.875,
+  "persist_200": 1.5
+ },
+ {
+  "graph": 17,
+  "seed": 1,
+  "single_20": 1.875,
+  "single_200": 1.375,
+  "persist_20": 1.875,
+  "persist_200": 1.5
+ },
+ {
+  "graph": 17,
+  "seed": 2,
+  "single_20": 1.875,
+  "single_200": 1.875,
+  "persist_20": 1.875,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 17,
+  "seed": 3,
+  "single_20": 1.5,
+  "single_200": 1.75,
+  "persist_20": 1.875,
+  "persist_200": 1.5
+ },
+ {
+  "graph": 18,
+  "seed": 0,
+  "single_20": 1.375,
+  "single_200": 2.0,
+  "persist_20": 1.375,
+  "persist_200": 2.375
+ },
+ {
+  "graph": 18,
+  "seed": 1,
+  "single_20": 1.875,
+  "single_200": 1.875,
+  "persist_20": 2.375,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 18,
+  "seed": 2,
+  "single_20": 1.625,
+  "single_200": 1.875,
+  "persist_20": 1.625,
+  "persist_200": 1.5
+ },
+ {
+  "graph": 18,
+  "seed": 3,
+  "single_20": 1.5,
+  "single_200": 2.25,
+  "persist_20": 1.5,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 19,
+  "seed": 0,
+  "single_20": 1.625,
+  "single_200": 1.875,
+  "persist_20": 1.75,
+  "persist_200": 1.875
+ },
+ {
+  "graph": 19,
+  "seed": 1,
+  "single_20": 1.875,
+  "single_200": 2.25,
+  "persist_20": 1.875,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 19,
+  "seed": 2,
+  "single_20": 1.75,
+  "single_200": 1.875,
+  "persist_20": 2.0,
+  "persist_200": 1.875
+ },
+ {
+  "graph": 19,
+  "seed": 3,
+  "single_20": 2.0,
+  "single_200": 1.875,
+  "persist_20": 2.0,
+  "persist_200": 2.125
+ }
+]

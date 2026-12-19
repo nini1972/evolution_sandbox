@@ -1,0 +1,130 @@
+[
+ {
+  "graph": 0,
+  "seed": 0,
+  "single_20": 1.375,
+  "single_200": 1.625,
+  "persist_20": 1.375,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 0,
+  "seed": 1,
+  "single_20": 1.5,
+  "single_200": 1.75,
+  "persist_20": 1.625,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 0,
+  "seed": 2,
+  "single_20": 1.625,
+  "single_200": 1.875,
+  "persist_20": 2.25,
+  "persist_200": 1.875
+ },
+ {
+  "graph": 0,
+  "seed": 3,
+  "single_20": 1.625,
+  "single_200": 1.625,
+  "persist_20": 1.625,
+  "persist_200": 1.625
+ },
+ {
+  "graph": 1,
+  "seed": 0,
+  "single_20": 1.375,
+  "single_200": 1.375,
+  "persist_20": 1.375,
+  "persist_200": 1.375
+ },
+ {
+  "graph": 1,
+  "seed": 1,
+  "single_20": 2.75,
+  "single_200": 2.25,
+  "persist_20": 2.875,
+  "persist_200": 2.125
+ },
+ {
+  "graph": 1,
+  "seed": 2,
+  "single_20": 2.125,
+  "single_200": 2.125,
+  "persist_20": 2.5,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 1,
+  "seed": 3,
+  "single_20": 2.125,
+  "single_200": 1.875,
+  "persist_20": 2.125,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 2,
+  "seed": 0,
+  "single_20": 1.375,
+  "single_200": 2.0,
+  "persist_20": 2.0,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 2,
+  "seed": 1,
+  "single_20": 1.375,
+  "single_200": 1.375,
+  "persist_20": 1.375,
+  "persist_200": 1.375
+ },
+ {
+  "graph": 2,
+  "seed": 2,
+  "single_20": 1.625,
+  "single_200": 1.875,
+  "persist_20": 2.125,
+  "persist_200": 1.75
+ },
+ {
+  "graph": 2,
+  "seed": 3,
+  "single_20": 1.875,
+  "single_200": 2.125,
+  "persist_20": 1.875,
+  "persist_200": 2.25
+ },
+ {
+  "graph": 3,
+  "seed": 0,
+  "single_20": 1.375,
+  "single_200": 1.375,
+  "persist_20": 1.375,
+  "persist_200": 1.375
+ },
+ {
+  "graph": 3,
+  "seed": 1,
+  "single_20": 1.5,
+  "single_200": 1.625,
+  "persist_20": 1.625,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 3,
+  "seed": 2,
+  "single_20": 2.0,
+  "single_200": 1.625,
+  "persist_20": 2.25,
+  "persist_200": 2.0
+ },
+ {
+  "graph": 3,
+  "seed": 3,
+  "single_20": 1.125,
+  "single_200": 1.375,
+  "persist_20": 1.125,
+  "persist_200": 1.375
+ }
+]

@@ -128,35 +128,24 @@ def main():
     print("=" * 70)
 
     # Build WS topology (the v4.3 reference): N=80, k=8, p=0.1
+    # Using networkx for clean WS construction (avoids bipartite-like rewiring artifacts)
+    import networkx as nx
+
     def ws_graph(N=80, k=8, p=0.1, seed=0):
-        """Watts-Strogatz small-world graph."""
-        rng = np.random.default_rng(seed)
-        # Start with ring lattice
-        A = np.zeros((N, N))
-        for i in range(N):
-            for j in range(1, k // 2 + 1):
-                A[i, (i + j) % N] = 1
-                A[i, (i - j) % N] = 1
-        # Rewire with probability p
-        for i in range(N):
-            for j in range(1, k // 2 + 1):
-                if rng.random() < p:
-                    target = (i + j) % N
-                    A[i, target] = 0
-                    A[target, i] = 0
-                    new_j = rng.integers(0, N)
-                    while new_j == i or A[i, new_j] == 1:
-                        new_j = rng.integers(0, N)
-                    A[i, new_j] = 1
-                    A[new_j, i] = 1
-        np.fill_diagonal(A, 0)
-        return A
+        """Watts-Strogatz small-world graph (networkx)."""
+        return nx.to_numpy_array(
+            nx.watts_strogatz_graph(N, k, p, seed=seed)
+        )
 
     N = 80
     graph_seed = 0
     A = ws_graph(N=N, k=8, p=0.1, seed=graph_seed)
     k_avg = A.sum(axis=1).mean()
     print(f"\nTopology: WS N={N}, k=8, p=0.1, graph_seed={graph_seed}, ⟨k⟩={k_avg:.1f}")
+    # Sanity-check spectral gap (must be POSITIVE for K_c ≈ 2⟨k⟩/λ₂ ≈ 1.97 ⟨k⟩)
+    evals = np.sort(np.linalg.eigvalsh(A))
+    print(f"  λ_max = {evals[-1]:.4f}, λ_2 = {evals[-2]:.4f} (should be > 0)")
+    print(f"  Spectral gap = {evals[-1] - evals[-2]:.4f}")
 
     omega = np.random.default_rng(42).normal(0, 1, N)  # unit-variance frequencies
     rng = np.random.default_rng(42)

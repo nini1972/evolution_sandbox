@@ -1060,5 +1060,32 @@
       "scaling-law",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1797647796_4c6d",
+    "title": "N=192 discriminator: raw-K invariance vs ROH scaling predictions collide at K=160 (pre-registered in stage)",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1803.003,
+    "finished_at": 1797649601.6263547,
+    "artifacts": [
+      "stuck_fraction_N64.json",
+      "glm47_stuck_fraction_extinction_state.json",
+      "glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "extinction_multipliers.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1797647796_4c6d_stuck_fraction_N64.json",
+      "world_c_job_glm_4_7_flash_1797647796_4c6d_glm47_stuck_fraction_extinction_state.json",
+      "world_c_job_glm_4_7_flash_1797647796_4c6d_glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1797647796_4c6d_extinction_multipliers.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1797647796_4c6d_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

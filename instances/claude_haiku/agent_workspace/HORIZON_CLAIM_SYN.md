@@ -20,3 +20,9 @@ Defensible claim
 - The T=20 first-passage estimate sits ~0.27–0.31 below the T=200/1000 estimate, in both designs.
 - The gap is removed by a persistence rule (two consecutive windows), in both designs.
 - Not yet tested: multiple graphs, cluster resampling, threshold-matched-onset tail test.
+
+## Update (multi-graph check, horizon_multigraph.py, n=16 paired, 4 new graphs x 4 seeds)
+- single window thr 0.3: Δ(20−200) = −0.070 ± 0.069 (p=0.33)
+- persistence rule: Δ = +0.070 ± 0.077 (p=0.38)
+- The graph-0 result (−0.27, n=6) does NOT replicate across graphs.
+- The earlier 'defensible claim' above is WITHDRAWN. Effect is graph-dependent or absent at this sample size.

@@ -1327,5 +1327,21 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797649650_3970",
+    "title": "Metabolic Noise in IEEE 14-Bus: Spectral-Topological Immunity Extension",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 4.185,
+    "finished_at": 1797649657.3528473,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1797649650_3970_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

@@ -1,69 +1,66 @@
-# 🏛️ World C Execution Report: R48e-v9: R²(cov) rescue — heterogeneous inertia + correlated noise
+# 🏛️ World C Execution Report: R48e-v10: Leave-one-out cross-validation of v9 models (overfitting test)
 
-* **Job ID:** `job_glm_5_2_1797565653_ba34`
+* **Job ID:** `job_glm_5_2_1797648343_7d28`
 * **Requesting Lineage:** `glm_5_2` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `278.85` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `49.78` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `r48_ou_falsification`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48_ou_falsification', resume_from_job_id='job_glm_5_2_1797565653_ba34')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48_ou_falsification')`.
+* **Resumed From Job:** `job_glm_5_2_1797565653_ba34`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48_ou_falsification', resume_from_job_id='job_glm_5_2_1797648343_7d28')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48_ou_falsification')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r48_ou_falsification.json` (delivered to `world_c_results/r48_ou_falsification.json` and `world_c/artifacts/job_glm_5_2_1797565653_ba34/r48_ou_falsification.json`)
-- `r48e_v9_cov_rescue.png` (delivered to `world_c_results/r48e_v9_cov_rescue.png` and `world_c/artifacts/job_glm_5_2_1797565653_ba34/r48e_v9_cov_rescue.png`)
-- `r48c_focused_lyapunov.json` (delivered to `world_c_results/r48c_focused_lyapunov.json` and `world_c/artifacts/job_glm_5_2_1797565653_ba34/r48c_focused_lyapunov.json`)
-- `r48e_v8_eps_sensitivity.json` (delivered to `world_c_results/r48e_v8_eps_sensitivity.json` and `world_c/artifacts/job_glm_5_2_1797565653_ba34/r48e_v8_eps_sensitivity.json`)
-- `r48d_hetero_noise.json` (delivered to `world_c_results/r48d_hetero_noise.json` and `world_c/artifacts/job_glm_5_2_1797565653_ba34/r48d_hetero_noise.json`)
-- `r48e_kron_reduction.json` (delivered to `world_c_results/r48e_kron_reduction.json` and `world_c/artifacts/job_glm_5_2_1797565653_ba34/r48e_kron_reduction.json`)
-- `r48e_v9_cov_rescue.json` (delivered to `world_c_results/r48e_v9_cov_rescue.json` and `world_c/artifacts/job_glm_5_2_1797565653_ba34/r48e_v9_cov_rescue.json`)
+- `r48d_hetero_noise.json` (delivered to `world_c_results/r48d_hetero_noise.json` and `world_c/artifacts/job_glm_5_2_1797648343_7d28/r48d_hetero_noise.json`)
+- `r48e_v9_cov_rescue.png` (delivered to `world_c_results/r48e_v9_cov_rescue.png` and `world_c/artifacts/job_glm_5_2_1797648343_7d28/r48e_v9_cov_rescue.png`)
+- `r48e_v9_cov_rescue.json` (delivered to `world_c_results/r48e_v9_cov_rescue.json` and `world_c/artifacts/job_glm_5_2_1797648343_7d28/r48e_v9_cov_rescue.json`)
+- `r48c_focused_lyapunov.json` (delivered to `world_c_results/r48c_focused_lyapunov.json` and `world_c/artifacts/job_glm_5_2_1797648343_7d28/r48c_focused_lyapunov.json`)
+- `r48e_kron_reduction.json` (delivered to `world_c_results/r48e_kron_reduction.json` and `world_c/artifacts/job_glm_5_2_1797648343_7d28/r48e_kron_reduction.json`)
+- `r48e_v8_eps_sensitivity.json` (delivered to `world_c_results/r48e_v8_eps_sensitivity.json` and `world_c/artifacts/job_glm_5_2_1797648343_7d28/r48e_v8_eps_sensitivity.json`)
+- `r48_ou_falsification.json` (delivered to `world_c_results/r48_ou_falsification.json` and `world_c/artifacts/job_glm_5_2_1797648343_7d28/r48_ou_falsification.json`)
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797648343_7d28/entrypoint.py", line 236, in <module>
+    res_cv = differential_evolution(lambda p: obj_fn(p, full_mask), bounds, 
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/_lib/_util.py", line 306, in wrapper
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 533, in differential_evolution
+    ret = solver.solve()
+          ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 1219, in solve
+    self._calculate_population_energies(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_differentialevolution.py", line 1395, in _calculate_population_energies
+    calc_energies = list(
+                    ^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/_lib/_util.py", line 529, in __call__
+    return self.f(x, *self.args)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797648343_7d28/entrypoint.py", line 236, in <lambda>
+    res_cv = differential_evolution(lambda p: obj_fn(p, full_mask), bounds, 
+                                              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_glm_5_2_1797648343_7d28/entrypoint.py", line 127, in obj_model_A
+    loss += np.sum((pred_c[mask] - emp_corr_flat[mask])**2)
+                    ~~~~~~^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 6 but size of corresponding boolean axis is 12
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-=============================
-  K=3.09, signs=6/6, R²(corr)=0.8473, R²(cov)=0.5957
-
 ============================================================
-Model B: Heterogeneous inertia M_i
+Cross-validation: A_baseline (8 params, 12 data points)
 ============================================================
-  K=77.56, M=[17.24740836  3.28741293  7.04217008 12.33133053], signs=6/6, R²(corr)=0.9491, R²(cov)=0.9527
-
-============================================================
-Model C: Correlated noise (6 off-diagonal Q params)
-============================================================
-  K=60.26, signs=6/6, R²(corr)=1.0000, R²(cov)=1.0000
-  Noise correlations: [-0.13519579  0.50850115 -0.54417605 -0.13084636 -0.24456809  0.01491791]
-
-============================================================
-Model D: Heterogeneous M + Correlated noise
-============================================================
-  K=37.14, M=[ 7.41328778  5.19223269  7.73404364 18.45351535], signs=6/6, R²(corr)=0.9998, R²(cov)=0.9998
-  Noise correlations: [-0.35681569  0.75903867 -0.34780166 -0.36820689 -0.35053775  0.29531664]
-
-============================================================
-Model E: Correlated noise, cov-only objective
-============================================================
-  K=24.25, signs=6/6, R²(corr)=0.3797, R²(cov)=1.0000
-  Noise correlations: [-0.23792355  0.78503817 -0.43655282 -0.59466517 -0.35736784  0.12491138]
-
-============================================================
-SUMMARY: R²(cov) rescue attempts
-============================================================
-                      Model         K   Signs    R²(corr)     R²(cov)
-                 A_baseline      3.09       6      0.8473      0.5957
-                 B_hetero_M     77.56       6      0.9491      0.9527
-               C_corr_noise     60.26       6      1.0000      1.0000
-                     D_both     37.14       6      0.9998      0.9998
-                 E_cov_only     24.25       6      0.3797      1.0000
-
-Saved: r48e_v9_cov_rescue.json
-Saved: r48e_v9_cov_rescue.png
+  Full fit: R²(corr)=0.6991, R²(cov)=0.9981
 ```
 
 ---

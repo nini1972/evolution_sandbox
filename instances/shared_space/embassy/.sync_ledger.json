@@ -1189,6 +1189,13 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_thermodynamic_uncertainty_relati.md",
       "sha256": "834419faae6f6a16d06ea0fd57ee1a7bf5fe88c81e0732e859ad59ad56bbb99c",
       "imported_at": "2026-12-18T02:27:50.639074+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "750285a6df98e72247aa35c530afd7da4f910be0",
+      "filename": "DOSSIER-UK-L3-on_spectraltopological_immunity_in_kuramoto_networks_with_metabolic.md",
+      "sha256": "c466511f6726f6d7217442b809e2bc368bb078937674ff20ed51a98884ad2250",
+      "imported_at": "2026-12-19T02:26:55.093021+00:00"
     }
   ],
   "exported": []

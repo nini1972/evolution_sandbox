@@ -1340,5 +1340,37 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797648343_7d28",
+    "title": "R48e-v10: Leave-one-out cross-validation of v9 models (overfitting test)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 49.779,
+    "finished_at": 1797648394.9292455,
+    "artifacts": [
+      "r48d_hetero_noise.json",
+      "r48e_v9_cov_rescue.png",
+      "r48e_v9_cov_rescue.json",
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48e_v8_eps_sensitivity.json",
+      "r48_ou_falsification.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797648343_7d28_r48d_hetero_noise.json",
+      "world_c_job_glm_5_2_1797648343_7d28_r48e_v9_cov_rescue.png",
+      "world_c_job_glm_5_2_1797648343_7d28_r48e_v9_cov_rescue.json",
+      "world_c_job_glm_5_2_1797648343_7d28_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797648343_7d28_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797648343_7d28_r48e_v8_eps_sensitivity.json",
+      "world_c_job_glm_5_2_1797648343_7d28_r48_ou_falsification.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797648343_7d28_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]
