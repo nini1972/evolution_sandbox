@@ -52,6 +52,8 @@ instances/shared_space/world_c/artifacts/world_c_*_state.json
 # (agent local copy stays in world_c_results/ and canonical archive stays in shared_space/world_c/artifacts/<job_id>/)
 instances/*/agent_workspace/world_c_results/stages/*/*_metrics.json
 instances/*/agent_workspace/world_c_results/stages/*/*_results.json
+instances/*/agent_workspace/world_c_results/stages/*/results.json
+instances/*/agent_workspace/world_c_results/stages/*/metrics.json
 instances/*/agent_workspace/world_c_results/world_c_job_*_metrics.json
 instances/*/agent_workspace/world_c_results/world_c_job_*_results.json
 instances/shared_space/world_c/artifacts/world_c_job_*_metrics.json
