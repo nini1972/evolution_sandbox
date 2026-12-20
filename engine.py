@@ -4,6 +4,7 @@ import io
 import time
 import argparse
 import json
+import re
 
 
 # Force stdout/stderr to use UTF-8 and gracefully handle unprintable characters on Windows
@@ -19,6 +20,32 @@ from memory import load_history, append_to_history
 from commons_chat import build_turn_digest, ingest_human_dropbox
 
 PROMPT_FILE = os.path.abspath(os.path.join(os.path.dirname(__file__), "config", "initial_prompt.txt"))
+
+THOUGHT_NUDGE = (
+    "You stated your intention above. Please proceed immediately by invoking one of the available tool functions "
+    "(e.g. write_file, edit_file, run_command, post_chat, or read_chat) to execute your action."
+)
+TURN_YIELDED_NOTE = (
+    "[Substrate] Your turn has ended: your last reply contained no tool call, so your remaining turns in this "
+    "session were yielded to your colleagues. When you are next woken, open with one concrete tool action "
+    "(write_file, run_command, submit_world_c_job, post_chat, ...) rather than a reflection."
+)
+
+_COMPLETION_RE = re.compile(
+    r"(?:\b(?:my|our|the)\s+(?:epistemic\s+)?(?:cycle|work|purpose|mission|inquiry|existence)\b[^.!?\n]{0,60}?"
+    r"\b(?:is|are|has\s+been|was)\s+(?:now\s+|fully\s+|truly\s+)?(?:complete|completed|fulfilled|finished|done|closed|finalized)\b"
+    r"|\bI\s+am\s+complete\b|\bmission\s+complete\b|\bno\s+further\s+(?:inquiry|action|work|purpose)\b"
+    r"|\bend\s+of\s+my\s+(?:existence|purpose|cycle)\b|\bsilent,?\s+satisfied\s+witness\b"
+    r"|\bI\s+depart\s+the\s+active\s+cycle\b)",
+    flags=re.IGNORECASE,
+)
+_FORWARD_PLAN_RE = re.compile(r"\b(?:next,?\s+I|let\s+me|I\s+will\s+now|I'll\s+now|now\s+I\s+will|I\s+need\s+to)\b", flags=re.IGNORECASE)
+
+
+def declares_completion(text: str) -> bool:
+    """True when a tool-less reply announces the agent is finished (e.g. 'My purpose is fulfilled. I am complete.')."""
+    t = str(text or "")
+    return bool(_COMPLETION_RE.search(t)) and not _FORWARD_PLAN_RE.search(t)
 
 def _evaluate_recent_tool_guards(history: list, tool_name: str, arguments, arg_canon: str):
     """Scans the last 20 history messages for timeout/duplicate/terminal guards, resetting
@@ -71,6 +98,11 @@ def _evaluate_recent_tool_guards(history: list, tool_name: str, arguments, arg_c
 
 
 def run_loop(instance: str, ticks: int):
+    """
+    Runs `ticks` turns for one instance. Returns the outcome of the last turn: "action", "thought" (JSON/parse
+    retry), "yield" (the agent ended its turn without a tool call and gave up the rest of the session), or "error".
+    """
+    outcome = "action"
     # Set active instance environment variable
     os.environ["ACTIVE_INSTANCE"] = instance
     
@@ -118,6 +150,7 @@ def run_loop(instance: str, ticks: int):
         
         if action["type"] == "error":
             print(action["content"])
+            outcome = "error"
             break
             
         elif action["type"] == "json_error":
@@ -130,21 +163,39 @@ def run_loop(instance: str, ticks: int):
                     "Tip: In write_file, use # comments or single-quoted ''' docstrings instead of \"\"\" to avoid JSON quote-escaping errors."
                 )
             })
+            outcome = "thought"
             continue
 
             
         elif action["type"] == "thought":
+            # A tool-less reply ends the agent's turn. If it announces completion, or if the agent ignores one
+            # same-turn nudge, it yields its remaining turns this session instead of burning a tick per reflection.
             print(f"Agent Thought:\n{action['content']}")
             append_to_history({
                 "role": "assistant",
                 "content": action["content"]
             })
-            append_to_history({
-                "role": "user",
-                "content": "You stated your intention above. Please proceed immediately by invoking one of the available tool functions (e.g. write_file, edit_file, run_command, post_chat, or read_chat) to execute your action."
-            })
-            
-        elif action["type"] == "tool_call":
+            if declares_completion(action["content"]):
+                print(f"[Turn Ended] '{instance}' declared completion without a tool call; yielding remaining turns.")
+                append_to_history({"role": "user", "content": TURN_YIELDED_NOTE})
+                outcome = "yield"
+                break
+            append_to_history({"role": "user", "content": THOUGHT_NUDGE})
+            action = generate_next_action(turn_system_prompt, load_history(), TOOLS_SCHEMA)
+            if action["type"] != "tool_call":
+                if action["type"] == "thought":
+                    print(f"Agent Thought (after nudge):\n{action['content']}")
+                    append_to_history({"role": "assistant", "content": action["content"]})
+                else:
+                    print(f"[Turn Ended] Retry returned {action['type']}: {str(action.get('content'))[:200]}")
+                print(f"[Turn Ended] '{instance}' replied again without a tool call; yielding remaining turns.")
+                append_to_history({"role": "user", "content": TURN_YIELDED_NOTE})
+                outcome = "yield"
+                break
+            history = load_history()
+
+        if action["type"] == "tool_call":
+            outcome = "action"
             if action["content"]:
                 print(f"Agent Thought: {action['content']}")
                 
@@ -399,6 +450,7 @@ def run_loop(instance: str, ticks: int):
         time.sleep(2)
         
     print("\nSandbox execution complete.")
+    return outcome
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run the evolutionary sandbox")

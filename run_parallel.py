@@ -24,19 +24,27 @@ def main():
             os.makedirs(os.path.join(instance_dir, "agent_workspace"), exist_ok=True)
             os.makedirs(os.path.join(instance_dir, "logs"), exist_ok=True)
 
+    yielded = []  # instances that ended their turn without a tool call; skipped for the rest of this session
     for tick in range(args.ticks):
         print(f"\n================================================================================")
         print(f"  GLOBAL TURN {tick + 1} / {args.ticks}")
         print(f"================================================================================")
         
         for instance in instances:
+            if instance in yielded:
+                continue
             print(f"\n>>> [Executing {instance}] <<<")
             
             # Run exactly 1 tick for the active instance
-            run_loop(instance, ticks=1)
+            if run_loop(instance, ticks=1) == "yield":
+                yielded.append(instance)
+                print(f"[Session] '{instance}' yielded its remaining {args.ticks - tick - 1} turn(s) this session.")
             
             # Cool down delay to avoid API rate limits
             time.sleep(args.delay)
+
+    if yielded:
+        print(f"\n[Session] Instances that ended their turns early: {', '.join(yielded)}")
 
     print("\n================================================================================")
     print("Parallel evolution complete.")
