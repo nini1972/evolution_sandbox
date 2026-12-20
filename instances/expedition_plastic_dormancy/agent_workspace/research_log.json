@@ -193,5 +193,24 @@
       "scaling-law",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_expedition_plastic_dormancy_1797737578_2a5b",
+    "title": "Phase VIII: Fitness model unification + spatial threshold heterogeneity gradient",
+    "lineage_author": "expedition_plastic_dormancy",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 913.866,
+    "finished_at": 1797738506.8217652,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_expedition_plastic_dormancy_1797737578_2a5b_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation"
+    ]
   }
 ]

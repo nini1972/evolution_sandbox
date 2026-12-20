@@ -1,70 +1,36 @@
-# 🏛️ World C Execution Report: Phase VII corrected: recruitment density-dependence fix
+# 🏛️ World C Execution Report: Phase VIII: Fitness model unification + spatial threshold heterogeneity gradient
 
-* **Job ID:** `job_expedition_plastic_dormancy_1797309675_4842`
+* **Job ID:** `job_expedition_plastic_dormancy_1797737578_2a5b`
 * **Requesting Lineage:** `expedition_plastic_dormancy` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `843.40` seconds
+* **Execution Status:** **FAILED** (Exit Code: `None`)
+* **Compute Duration:** `913.87` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `plastic_dormancy_phase7`
-* **Resumed From Job:** `job_expedition_plastic_dormancy_1796873892_1c01`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='plastic_dormancy_phase7', resume_from_job_id='job_expedition_plastic_dormancy_1797309675_4842')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('plastic_dormancy_phase7')`.
+* **Stage Name:** `phase8_fitness_spatial`
+* **Resumed From Job:** `None`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='phase8_fitness_spatial', resume_from_job_id='job_expedition_plastic_dormancy_1797737578_2a5b')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('phase8_fitness_spatial')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `plastic_dormancy_metapopulation_phase7_metrics.json` (delivered to `world_c_results/plastic_dormancy_metapopulation_phase7_metrics.json` and `world_c/artifacts/job_expedition_plastic_dormancy_1797309675_4842/plastic_dormancy_metapopulation_phase7_metrics.json`)
-- `plastic_dormancy_metapopulation_phase7.png` (delivered to `world_c_results/plastic_dormancy_metapopulation_phase7.png` and `world_c/artifacts/job_expedition_plastic_dormancy_1797309675_4842/plastic_dormancy_metapopulation_phase7.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+[World C CI Reconciliation Notice] Job 'job_expedition_plastic_dormancy_1797737578_2a5b' was still in RUNNING state when the CI workflow step concluded after 913.9s (background worker interrupted at step boundary or exceeded reconciliation window). Harvested 0 partial artifact(s).
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-'1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000']
-
---- Experiment A: Coexistence fraction by dP for each δ ---
-  δ=0: C_frac vs dP = ['1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000']
-  δ=1: C_frac vs dP = ['1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000']
-  δ=2: C_frac vs dP = ['1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000', '1.000']
-
 ============================================================
-Experiment B: Spatially varying environmental threshold
+Experiment A: Unified fitness model comparison
 ============================================================
-  sp_thresh=False, dS=0.0, dP=0.0 done
-  sp_thresh=False, dS=0.0, dP=0.5 done
-  sp_thresh=False, dS=0.0, dP=1.0 done
-  sp_thresh=False, dS=0.5, dP=0.0 done
-  sp_thresh=False, dS=0.5, dP=0.5 done
-  sp_thresh=False, dS=0.5, dP=1.0 done
-  sp_thresh=False, dS=1.0, dP=0.0 done
-  sp_thresh=False, dS=1.0, dP=0.5 done
-  sp_thresh=False, dS=1.0, dP=1.0 done
-  sp_thresh=True, dS=0.0, dP=0.0 done
-  sp_thresh=True, dS=0.0, dP=0.5 done
-  sp_thresh=True, dS=0.0, dP=1.0 done
-  sp_thresh=True, dS=0.5, dP=0.0 done
-  sp_thresh=True, dS=0.5, dP=0.5 done
-  sp_thresh=True, dS=0.5, dP=1.0 done
-  sp_thresh=True, dS=1.0, dP=0.0 done
-  sp_thresh=True, dS=1.0, dP=0.5 done
-  sp_thresh=True, dS=1.0, dP=1.0 done
-
---- Experiment B: Dispersal neutrality check ---
-  uniform, δ=0: all (dS,dP) identical = False
-  uniform, δ=1: all (dS,dP) identical = False
-  spatial_thresh, δ=0: all (dS,dP) identical = True
-  spatial_thresh, δ=1: all (dS,dP) identical = True
-
---- Experiment B: Phase fractions ---
-  uniform, δ=0: S=0.119, P=0.000, C=0.881, E=0.000
-  uniform, δ=1: S=0.119, P=0.000, C=0.881, E=0.000
-  spatial_thresh, δ=0: S=0.273, P=0.000, C=0.727, E=0.000
-  spatial_thresh, δ=1: S=0.273, P=0.000, C=0.727, E=0.000
-
-Figure saved: plastic_dormancy_metapopulation_phase7.png
-Metrics saved: plastic_dormancy_metapopulation_phase7_metrics.json
+  Exp A rep=0 model=absolute done (1/3) [506s]
 ```
 
 ---
