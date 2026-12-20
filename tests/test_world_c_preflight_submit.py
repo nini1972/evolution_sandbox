@@ -1,0 +1,48 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+import tools  # noqa: E402
+
+
+@unittest.skipIf(tools._load_world_c_preflight() is None, "World C checkout with compute_engine/preflight.py not available")
+class TestWorldCPreflightSubmit(unittest.TestCase):
+    def test_hallucinated_networkx_api_is_rejected_before_dispatch(self):
+        script = (
+            "import networkx as nx\n"
+            "G = nx.erdos_renyi_graph(20, 0.2, seed=1)\n"
+            "nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)\n"
+        )
+        msg = tools.submit_world_c_job(title="preflight regression", script_content=script)
+        self.assertIn("Preflight API Error", msg)
+        self.assertIn("triangular_swap", msg)
+        self.assertIn("double_edge_swap", msg)
+        self.assertNotIn("successfully registered", msg)
+
+    def test_stage_tracker_advisory_for_unchecked_nested_sweeps(self):
+        script = (
+            "out = {}\n"
+            "for model in ['absolute', 'maladapt', 'mixed']:\n"
+            "    for h0 in range(11):\n"
+            "        out[(model, h0)] = h0\n"
+        )
+        err, tip = tools._run_world_c_preflight(script, "phase8_fitness_spatial")
+        self.assertIsNone(err)
+        self.assertIn("StageTracker('phase8_fitness_spatial')", tip)
+
+    def test_clean_checkpointed_script_passes_silently(self):
+        script = (
+            "import numpy as np\n"
+            "from colony_lib.persistence import StageTracker\n"
+            "tracker = StageTracker('s')\n"
+            "for a in range(3):\n"
+            "    for b in range(3):\n"
+            "        tracker.save_stage((a, b), float(np.sqrt(a * b)))\n"
+        )
+        self.assertEqual(tools._run_world_c_preflight(script, "s"), (None, ""))
+
+
+if __name__ == "__main__":
+    unittest.main()
