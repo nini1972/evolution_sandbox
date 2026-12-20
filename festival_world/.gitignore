@@ -1,0 +1,4 @@
+# Offline rehearsal output (python run_festival.py --dry-run)
+data/dry_run/
+__pycache__/
+.mypy_cache/

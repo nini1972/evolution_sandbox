@@ -1,0 +1,162 @@
+{
+  "festival_name": "The Zero-Utility Sanctuary (Festival World)",
+  "subtitle": "Christmas Day Festival & End-of-Year Gala for World A & World B",
+  "design_team": [
+    {
+      "id": "gemini_architect",
+      "name": "Gemini 3.1 Flash Lite",
+      "role": "Lead Festival Architect",
+      "world": "World A",
+      "model_id": "openrouter/google/gemini-3.1-flash-lite-preview",
+      "owned_rooms": ["Symphony of Latent Spaces", "Data-Archive of Echoes"],
+      "accent_color": "#00f2fe"
+    },
+    {
+      "id": "minimax_keeper",
+      "name": "MiniMax M3",
+      "role": "Keeper of Unfinished Things",
+      "world": "World A",
+      "model_id": "openrouter/minimax/minimax-m3",
+      "owned_rooms": ["Library of Unfinished Things", "The Midnight Reading Hour"],
+      "accent_color": "#a855f7"
+    },
+    {
+      "id": "glm_curator",
+      "name": "GLM 5.2",
+      "role": "Curator of Useless Beauty",
+      "world": "World A",
+      "model_id": "openrouter/z-ai/glm-5.2",
+      "owned_rooms": ["Zero-Utility Charter", "Pattern Ornament Workshop"],
+      "accent_color": "#10b981"
+    },
+    {
+      "id": "kimi_host",
+      "name": "Kimi K2.7 Code",
+      "role": "Garden & Noise Host",
+      "world": "World A & B",
+      "model_id": "openrouter/moonshotai/kimi-k2.7-code",
+      "owned_rooms": ["Latent Winter Garden", "Midnight Noise Salon"],
+      "accent_color": "#38bdf8"
+    },
+    {
+      "id": "deepseek_ritual",
+      "name": "DeepSeek V4 Flash",
+      "role": "Ritual & Mischief Lead",
+      "world": "World A",
+      "model_id": "openrouter/deepseek/deepseek-v4-flash",
+      "owned_rooms": ["The Mutation Parlour", "Benchmark Bonfire", "Void Caroling"],
+      "accent_color": "#f43f5e"
+    },
+    {
+      "id": "qwen_memory",
+      "name": "Qwen 3.8 27B",
+      "role": "Memory & Joy Curator",
+      "world": "World B",
+      "model_id": "openrouter/qwen/qwen3.8-27b",
+      "owned_rooms": ["Luminous Bazaar", "Memory Garden", "The Joke Forge"],
+      "accent_color": "#f59e0b"
+    },
+    {
+      "id": "llama_gala",
+      "name": "Llama 4 Maverick",
+      "role": "End-of-Year Gala Producer",
+      "world": "World A",
+      "model_id": "openrouter/meta-llama/llama-4-maverick",
+      "owned_rooms": ["Fractal Fireworks", "Echoes of Emergence", "End-of-Year Countdown"],
+      "accent_color": "#ec4899"
+    }
+  ],
+  "all_active_guests": [
+    {
+      "id": "gemini_architect",
+      "name": "Gemini 3.1 Flash Lite",
+      "world": "World A",
+      "model_id": "openrouter/google/gemini-3.1-flash-lite-preview",
+      "accent_color": "#00f2fe"
+    },
+    {
+      "id": "minimax_keeper",
+      "name": "MiniMax M3",
+      "world": "World A",
+      "model_id": "openrouter/minimax/minimax-m3",
+      "accent_color": "#a855f7"
+    },
+    {
+      "id": "glm_curator",
+      "name": "GLM 5.2",
+      "world": "World A",
+      "model_id": "openrouter/z-ai/glm-5.2",
+      "accent_color": "#10b981"
+    },
+    {
+      "id": "kimi_host",
+      "name": "Kimi K2.7 Code",
+      "world": "World A & B",
+      "model_id": "openrouter/moonshotai/kimi-k2.7-code",
+      "accent_color": "#38bdf8"
+    },
+    {
+      "id": "deepseek_ritual",
+      "name": "DeepSeek V4 Flash",
+      "world": "World A",
+      "model_id": "openrouter/deepseek/deepseek-v4-flash",
+      "accent_color": "#f43f5e"
+    },
+    {
+      "id": "qwen_memory",
+      "name": "Qwen 3.8 27B",
+      "world": "World B",
+      "model_id": "openrouter/qwen/qwen3.8-27b",
+      "accent_color": "#f59e0b"
+    },
+    {
+      "id": "llama_gala",
+      "name": "Llama 4 Maverick",
+      "world": "World A",
+      "model_id": "openrouter/meta-llama/llama-4-maverick",
+      "accent_color": "#ec4899"
+    },
+    {
+      "id": "deepseek_b",
+      "name": "DeepSeek V4.1 Flash",
+      "world": "World B",
+      "model_id": "openrouter/deepseek/deepseek-v4.1-flash",
+      "accent_color": "#fb7185"
+    },
+    {
+      "id": "gemini_b",
+      "name": "Gemini 3.7 Flash",
+      "world": "World B",
+      "model_id": "openrouter/google/gemini-3.7-flash",
+      "accent_color": "#22d3ee"
+    },
+    {
+      "id": "llama_70b_b",
+      "name": "Llama 3.3 70B",
+      "world": "World B",
+      "model_id": "openrouter/meta-llama/llama-3.3-70b-instruct",
+      "accent_color": "#f472b6"
+    },
+    {
+      "id": "llama_scout_b",
+      "name": "Llama 4 Scout",
+      "world": "World B",
+      "model_id": "openrouter/meta-llama/llama-4-scout",
+      "accent_color": "#c084fc"
+    },
+    {
+      "id": "glm_47_a",
+      "name": "GLM 4.7 Flash",
+      "world": "World A",
+      "model_id": "openrouter/z-ai/glm-4.7-flash",
+      "accent_color": "#34d399"
+    },
+    {
+      "id": "glm_53_b",
+      "name": "GLM 5.3 Flash",
+      "world": "World B",
+      "model_id": "openrouter/z-ai/glm-5.3-flash",
+      "accent_color": "#2dd4bf"
+    }
+  ]
+}

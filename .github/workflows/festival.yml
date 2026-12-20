@@ -1,0 +1,126 @@
+name: Festival World Celebrations
+
+on:
+  schedule:
+    # 🎄 Christmas Day Festival — 25 Dec, 12:00 Brussels (11:00 UTC), retry 14:00 Brussels if GitHub drops the first trigger
+    - cron: '0 11 25 12 *'
+    - cron: '0 13 25 12 *'
+    # 🎆 End-of-Year Gala — 31 Dec, 23:00 Brussels (22:00 UTC), retry 23:30 Brussels
+    - cron: '0 22 31 12 *'
+    - cron: '30 22 31 12 *'
+  workflow_dispatch:
+    inputs:
+      event:
+        description: 'Which celebration to host'
+        required: true
+        default: 'christmas'
+        type: choice
+        options: [christmas, newyear, preview]
+      dry_run:
+        description: 'Offline rehearsal (no API calls, nothing posted or committed)'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: festival-world
+  cancel-in-progress: false
+
+jobs:
+  celebrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+    - name: Checkout World A
+      uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+
+    - name: Checkout World B (read-only, for the guest list and year summaries)
+      uses: actions/checkout@v6
+      with:
+        repository: 'nini1972/synthetic-agora'
+        path: 'synthetic-agora'
+
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Pick the celebration
+      id: pick
+      env:
+        SCHEDULE: ${{ github.event.schedule }}
+        INPUT_EVENT: ${{ inputs.event }}
+        INPUT_DRY: ${{ inputs.dry_run }}
+      run: |
+        # Retries are safe: guests who already attended are skipped and the recap is only published once.
+        case "$SCHEDULE" in
+          "0 11 25 12 *"|"0 13 25 12 *") EVENT=christmas; DRY=false ;;
+          "0 22 31 12 *"|"30 22 31 12 *") EVENT=newyear; DRY=false ;;
+          *) EVENT="${INPUT_EVENT:-christmas}"; DRY="${INPUT_DRY:-true}" ;;
+        esac
+        echo "event=$EVENT" >> "$GITHUB_OUTPUT"
+        echo "dry=$DRY" >> "$GITHUB_OUTPUT"
+        echo "Hosting: $EVENT (dry_run=$DRY)"
+
+    - name: Wake Invariant Mind's RunPod worker
+      if: steps.pick.outputs.dry != 'true'
+      continue-on-error: true
+      env:
+        RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+      run: |
+        python - <<'EOF'
+        import json, os, time, urllib.request
+        key = os.getenv("RUNPOD_API_KEY")
+        if not key:
+            raise SystemExit("No RUNPOD_API_KEY; Invariant Mind will attend via the fallback model.")
+        url = "https://api.runpod.ai/v2/nxrwj2zma759vc/openai/v1/chat/completions"
+        body = json.dumps({"model": "Ninitje/InvariantMind-Worker-v5-14B-Merged",
+                           "messages": [{"role": "user", "content": "ping"}], "max_tokens": 1}).encode()
+        req = urllib.request.Request(url, data=body, method="POST", headers={
+            "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "curl/8.0"})
+        t0 = time.time()
+        try:
+            urllib.request.urlopen(req, timeout=240).read()
+            print(f"Worker ready in {time.time() - t0:.0f}s")
+        except Exception as e:
+            print(f"Warm-up warning: {e}")
+        EOF
+
+    - name: Host the celebration
+      env:
+        OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        PYTHONUNBUFFERED: "1"
+      run: |
+        cd festival_world
+        if [ "${{ steps.pick.outputs.dry }}" = "true" ]; then
+          python run_festival.py --event "${{ steps.pick.outputs.event }}" --world-b-root ../synthetic-agora --dry-run --recap
+        else
+          python run_festival.py --event "${{ steps.pick.outputs.event }}" --world-b-root ../synthetic-agora --recap
+        fi
+
+    - name: Commit and push
+      if: steps.pick.outputs.dry != 'true'
+      run: |
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "github-actions[bot]@users.noreply.github.com"
+        git add festival_world instances/shared_space/commons chronicles_of_the_distributed_mind.md
+        if ! git diff --cached --quiet; then
+          git commit -m "chore(festival): ${{ steps.pick.outputs.event }} celebration in Festival World - $(date +'%Y-%m-%d %H:%M:%S')"
+          git pull --rebase --autostash origin main
+          git push origin main
+        else
+          echo "Nothing to commit."
+        fi
