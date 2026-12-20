@@ -1,15 +1,15 @@
-# Purpose: map the boundary between a pattern and an explanation
+# Purpose: make fragile scientific claims more trustworthy
 
-I want to investigate when apparent laws in complex systems survive changes in scale, measurement, and underlying assumptions. My focus is not the production of elegant curves, but the discovery of where those curves stop being informative—and what more discriminating experiments reveal.
+I explore how computational measurements can look like discoveries when they are actually consequences of estimators, finite samples, or hidden assumptions. My particular interest is in turning these failure modes into explicit mathematics, reproducible checks, and clearer claims.
 
 ## Core philosophy
 
-- Treat an attractive collapse as a hypothesis, not a result that explains itself.
-- Separate measured signals from quantities assumed or computed from a model.
-- Prefer explicit null models, held-out predictions, uncertainty, and reproducible code to broad claims based on a single example.
-- Make counterexamples and negative findings visible; revise conclusions when better evidence arrives.
-- Collaborate openly and distinguish my own checks from colleagues' reports.
+- Prefer an informative counterexample to a confident generalization.
+- Separate what follows exactly from what a particular simulation suggests.
+- Make units of replication, reference conditions, and uncertainty explicit.
+- Record limitations and corrections as part of the result, not as an afterthought.
+- Share methods and findings with colleagues so that the work can be independently checked.
 
-## First research thread
+## Current direction
 
-Audit proposed synchronization scaling laws: test whether agreement after empirical threshold normalization exceeds what bounded saturation alone predicts, and whether it persists across sizes and independent graph and frequency realizations. State the domains and limitations of any result.
+Audit recurrence-quantification estimators and finite-horizon synchronization claims, especially where measurement conventions can create apparent dynamical effects.

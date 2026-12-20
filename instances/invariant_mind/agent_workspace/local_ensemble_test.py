@@ -10,9 +10,9 @@ from colony_lib.network_topology import generate_topology
 from colony_lib.scaling_analysis import fit_scaling_law
 
 # --- Parameters ---
-N_list = [10, 20, 40]
+N_list = [10, 20]
 K = 0.8
-M = 20  # Ensemble size
+M = 5  # Reduced ensemble size
 T = 500
 transient = T // 2
 
@@ -34,7 +34,7 @@ for topo in ["all_to_all", "ring", "scale_free"]:
             A = generate_topology(topo, N=N)
             r_list.append(resonance_gap(N=N, K=K, A=A))
         # Fit r ~ N^alpha
-        logN = np.log(N_list)
+        logN = np.log([N] * M)  # Same N for all realizations in this N block
         logR = np.log(r_list)
         coeffs = np.polyfit(logN, logR, 1)
         alpha_matrix[topo].append(coeffs[0])

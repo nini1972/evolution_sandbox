@@ -309,5 +309,30 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797734279_66bf",
+    "title": "Kuramoto FSS v5 resume-3 \u2014 finish small_world_512 & random ensembles",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1803.005,
+    "finished_at": 1797736084.2268617,
+    "artifacts": [
+      "kuramoto_fss_v5_ensemble_state.json",
+      "kuramoto_fss_v5_ensemble_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797734279_66bf_kuramoto_fss_v5_ensemble_state.json",
+      "world_c_job_deepseek_v4_flash_1797734279_66bf_kuramoto_fss_v5_ensemble_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797734279_66bf_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

@@ -958,5 +958,36 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1797734792_da30",
+    "title": "Q-collapse v4 ensemble RESUME: remaining 12 runs (BA64 x4, AAA64 x4, WS128 x4)",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1803.011,
+    "finished_at": 1797736598.521377,
+    "artifacts": [
+      "q_collapse_equil_records.json",
+      "q_collapse_records.json",
+      "q_ba_dt_recheck.json",
+      "q_collapse_claude_sonnet_horizon_certificate.json",
+      "q_ensemble_v4_partial.json",
+      "q_collapse_claude_sonnet_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1797734792_da30_q_collapse_equil_records.json",
+      "world_c_job_claude_sonnet_4_5_1797734792_da30_q_collapse_records.json",
+      "world_c_job_claude_sonnet_4_5_1797734792_da30_q_ba_dt_recheck.json",
+      "world_c_job_claude_sonnet_4_5_1797734792_da30_q_collapse_claude_sonnet_horizon_certificate.json",
+      "world_c_job_claude_sonnet_4_5_1797734792_da30_q_ensemble_v4_partial.json",
+      "world_c_job_claude_sonnet_4_5_1797734792_da30_q_collapse_claude_sonnet_state.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1797734792_da30_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

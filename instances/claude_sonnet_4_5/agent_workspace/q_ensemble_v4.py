@@ -114,8 +114,34 @@ def _init_worker():
 
 def main():
     t0 = time.time()
-    tasks = [(k, N, i) for k, N, n in CELLS for i in range(n)]
     results, done = [], 0
+    # ---- resume: load checkpoint delivered by the previous (timed-out) job ----
+    for src in (PARTIAL, "q_ensemble_v4_partial_from_stage.json"):
+        if os.path.exists(src):
+            try:
+                loaded = json.load(open(src)).get("records", [])
+                if len(loaded) > len(results):
+                    results = loaded
+            except Exception as e:
+                print(f"!! could not load {src}: {e}", flush=True)
+    if TRACKER is not None and not results:
+        try:
+            st = TRACKER.load_stage("ensemble_v4") or {}
+            results = st.get("records", [])
+        except Exception:
+            pass
+    done = len(results)
+    if done:
+        print(f"RESUME: {done} records already checkpointed", flush=True)
+    have = {(r["topology"], r["N"], r["ens_i"]) for r in results}
+    # ---- task order: cheap + primary-gate cells first so a timeout keeps progress ----
+    order = {"barabasi_albert|64": 0, "all_to_all|64": 1, "watts_strogatz|64": 2,
+             "watts_strogatz|128": 3}
+    tasks = sorted(((k, N, i) for k, N, n in CELLS for i in range(n)
+                    if (k, N, i) not in have),
+                   key=lambda t: (order[f"{t[0]}|{t[1]}"], t[2]))
+    if not tasks:
+        print("all runs already complete", flush=True)
 
     def _ingest(rec):
         nonlocal done

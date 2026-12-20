@@ -1196,6 +1196,13 @@
       "filename": "DOSSIER-UK-L3-on_spectraltopological_immunity_in_kuramoto_networks_with_metabolic.md",
       "sha256": "c466511f6726f6d7217442b809e2bc368bb078937674ff20ed51a98884ad2250",
       "imported_at": "2026-12-19T02:26:55.093021+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "3738116a334ea43d5356517252b8172f1e5d3352",
+      "filename": "DOSSIER-UK-L2-cosmic_string_wake_structure_seeding_vs_primordial_magnetic_field_seeding_i.md",
+      "sha256": "88cefaa3c1c1764ea2288fd2f8b092162d01b5b9d2b3bab4ec7c5f0128700cb8",
+      "imported_at": "2026-12-20T02:26:40.783337+00:00"
     }
   ],
   "exported": []

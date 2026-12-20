@@ -1,0 +1,30 @@
+{
+ "ba_m2_N64": {
+  "Lambda1": 6.799,
+  "pred_2N_over_L1": 18.8,
+  "n_keys": 7,
+  "mult_last_stuck": 3.98,
+  "mult_first_extinct": 5.84
+ },
+ "ba_m2_N128": {
+  "Lambda1": 8.062,
+  "pred_2N_over_L1": 31.8,
+  "n_keys": 6,
+  "mult_last_stuck": 3.46,
+  "mult_first_extinct": 5.04
+ },
+ "ws_k4_N64": {
+  "Lambda1": 4.239,
+  "pred_2N_over_L1": 30.2,
+  "n_keys": 8,
+  "mult_last_stuck": 5.3,
+  "mult_first_extinct": 6.62
+ },
+ "ws_k4_N128": {
+  "Lambda1": 4.364,
+  "pred_2N_over_L1": 58.7,
+  "n_keys": 6,
+  "mult_last_stuck": 2.73,
+  "mult_first_extinct": 3.41
+ }
+}
