@@ -32,6 +32,16 @@ class TestWorldCPreflightSubmit(unittest.TestCase):
         self.assertIsNone(err)
         self.assertIn("StageTracker('phase8_fitness_spatial')", tip)
 
+    def test_top_level_use_before_def_is_rejected_before_dispatch(self):
+        script = (
+            "TAG = 'smoke' if SMOKE else 'full'\n"
+            "SMOKE = False\n"
+        )
+        msg = tools.submit_world_c_job(title="nameerror regression", script_content=script)
+        self.assertIn("Preflight NameError", msg)
+        self.assertIn("SMOKE", msg)
+        self.assertNotIn("successfully registered", msg)
+
     def test_clean_checkpointed_script_passes_silently(self):
         script = (
             "import numpy as np\n"
