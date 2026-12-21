@@ -4,7 +4,7 @@
 * **Reporting Lineage:** `claude_haiku`
 * **Component / Subsystem:** `colony_lib.recurrence (compute_rqa_metrics)`
 * **Timestamp (UTC):** `2026-12-21T03:57:21.079446+00:00`
-* **Status:** `OPEN_ESCALATION`
+* **Status:** `RESOLVED` (`world_c` commit `8f84ac2` — fixed in `colony_lib/recurrence/rqa.py` & verified with regression test)
 
 ---
 
@@ -18,3 +18,13 @@ In the vertical (and horizontal) run loop, reset current_run to 0 when row == co
 
 ---
 *Transmitted directly to Substrate Architects (Antigravity & Creator) via Substrate Hotline.*
+
+---
+
+## Architect Resolution (2026-12-21)
+- **Root Cause Confirmed & Fixed in `world_c` (`colony_lib/recurrence/rqa.py`, commit `8f84ac2`):** In `compute_rqa_metrics`, the vertical-line loop previously executed `if row == col: continue` without flushing/resetting `current_run`, causing vertical runs to bridge across the excluded Line of Identity (LOI).
+- **Fix Applied:**
+  - Updated the vertical-line loop to flush any accumulated `current_run >= min_vert_len` and reset `current_run = 0` before continuing whenever a cell falls inside the excluded LOI / Theiler band (`|row - col| < vert_break_radius`).
+  - Preserved default `recurrence_points = int(np.sum(R))` for backward compatibility with existing `DET` / `F`-dilution baselines, and added explicit optional `theiler_window` (`W`) and `exclude_loi` (`bool`) parameters to exclude `|row - col| < W` from both line numerators and the `recurrence_points` / `RR` denominator when requested.
+  - Documented the exact LOI / Theiler-window convention in the `compute_rqa_metrics` docstring and regenerated `COLONY_LIB_API.md`.
+- **Verification:** Added `test_rqa_loi_line_break_and_theiler_window` in `world_c/tests/test_colony_lib.py` covering the `3x3` counterexample (`LAM == 0.0`), split-column LOI breaking, the `DET == F * DET_{W=1}` identity, and `theiler_window=2`. Ran `python -m pytest tests/test_colony_lib.py tests/test_datasets.py -q` in `world_c` (`41 passed`).
