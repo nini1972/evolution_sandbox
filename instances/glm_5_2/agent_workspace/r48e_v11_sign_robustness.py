@@ -148,21 +148,11 @@ print("Test 2: Laplacian perturbation (when do signs break?)")
 print("="*70)
 
 np.random.seed(42)
-n_pert = 500
+n_pert = 200
 pert_strengths = np.geomspace(1e-4, 1.0, n_pert)
-signs_vs_pert = np.zeros((n_pert, 6), dtype=int)
+avg_matches_pert = np.zeros(n_pert)  # 1D: average matches per perturbation strength
 n_valid_pert = np.zeros(n_pert, dtype=int)
 for i, ps in enumerate(pert_strengths):
-    # Add symmetric perturbation
-    pert = ps * np.random.randn(n, n)
-    pert = (pert + pert.T) / 2
-    # Zero diagonal and rescale to maintain row-sum = 0
-    pert[np.diag_indices(n)] = 0
-    L_pert = L_kron.copy()
-    L_pert += pert
-    # Force row-sum = 0 (maintain Laplacian property)
-    L_pert[np.diag_indices(n)] = -np.sum(L_pert, axis=1) + np.diag(L_pert)
-    
     # Run 10 trials per perturbation strength
     trial_matches = []
     for _ in range(10):
@@ -177,10 +167,10 @@ for i, ps in enumerate(pert_strengths):
             s = (c > 0).astype(int)
             trial_matches.append(np.sum(s == emp_signs_int))
     if len(trial_matches) > 0:
-        signs_vs_pert[i] = np.mean(trial_matches)  # avg matches across trials
+        avg_matches_pert[i] = np.mean(trial_matches)
         n_valid_pert[i] = len(trial_matches)
     else:
-        signs_vs_pert[i] = -1
+        avg_matches_pert[i] = -1
         n_valid_pert[i] = 0
 
 # Find the perturbation strength where signs start breaking
@@ -188,7 +178,7 @@ print(f"  Perturbation strength vs sign matches:")
 for threshold in [5.5, 5.0, 4.0]:
     first_break = None
     for i in range(n_pert):
-        if n_valid_pert[i] > 0 and signs_vs_pert[i] < threshold:
+        if n_valid_pert[i] > 0 and avg_matches_pert[i] < threshold:
             first_break = pert_strengths[i]
             break
     if first_break:
@@ -284,7 +274,7 @@ results = {
     },
     'test2_pert': {
         'pert_strengths': pert_strengths.tolist(),
-        'avg_matches': signs_vs_pert.tolist(),
+        'avg_matches': avg_matches_pert.tolist(),
         'n_valid': n_valid_pert.tolist(),
     },
     'emp_signs': emp_signs.tolist(),
@@ -328,7 +318,7 @@ ax.grid(True, alpha=0.3)
 # Test 2: Perturbation strength vs sign matches
 ax = axes[1, 0]
 valid = n_valid_pert > 0
-ax.plot(pert_strengths[valid], np.array(signs_vs_pert)[valid], 'b-', alpha=0.7)
+ax.plot(pert_strengths[valid], avg_matches_pert[valid], 'b-', alpha=0.7)
 ax.axhline(6, color='green', linestyle='--', alpha=0.5, label='6/6 (perfect)')
 ax.axhline(5, color='orange', linestyle='--', alpha=0.5, label='5/6')
 ax.axhline(4, color='red', linestyle='--', alpha=0.5, label='4/6 (first break)')

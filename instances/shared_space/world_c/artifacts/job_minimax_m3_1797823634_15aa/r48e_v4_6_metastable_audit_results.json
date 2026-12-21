@@ -1,0 +1,88 @@
+{
+  "N": 80,
+  "k_avg": 8.0,
+  "lam2_graph_seed_0": 7.37625660847045,
+  "lam_max_graph_seed_0": 8.207889286797862,
+  "r_curve_T500": {
+    "5": {
+      "mean": 0.08594788348245945,
+      "std": 0.00997836419000099,
+      "min": 0.07075522736740014,
+      "max": 0.09850955605160724
+    },
+    "10": {
+      "mean": 0.12313735504245427,
+      "std": 0.0019089539590936109,
+      "min": 0.12069115119775894,
+      "max": 0.12601816019845735
+    },
+    "15": {
+      "mean": 0.11702210551187267,
+      "std": 0.0035945924902204838,
+      "min": 0.11231963181503617,
+      "max": 0.12236453752768846
+    },
+    "20": {
+      "mean": 0.10291922993771307,
+      "std": 0.0021223366796767613,
+      "min": 0.09994291380277831,
+      "max": 0.10507856691340639
+    },
+    "30": {
+      "mean": 0.09880591551299572,
+      "std": 0.003954524465481287,
+      "min": 0.0946621933661655,
+      "max": 0.10363058509392804
+    },
+    "50": {
+      "mean": 0.09926625575451864,
+      "std": 0.0026331997061455094,
+      "min": 0.09471835061569955,
+      "max": 0.10102359772205421
+    }
+  },
+  "Kc_across_graph_seeds": [
+    {
+      "graph_seed": 0,
+      "lam2": 7.37625660847045,
+      "K_c": null,
+      "product": null
+    },
+    {
+      "graph_seed": 1,
+      "lam2": 7.471503000800338,
+      "K_c": null,
+      "product": null
+    },
+    {
+      "graph_seed": 2,
+      "lam2": 7.420676733849579,
+      "K_c": null,
+      "product": null
+    },
+    {
+      "graph_seed": 3,
+      "lam2": 7.445713892785228,
+      "K_c": null,
+      "product": null
+    },
+    {
+      "graph_seed": 4,
+      "lam2": 7.47181632573184,
+      "K_c": null,
+      "product": null
+    }
+  ],
+  "audit_metrics": {
+    "K_inf_est": null,
+    "alpha_fit": null,
+    "r_squared": null,
+    "t_star": null,
+    "verdict": "METASTABLE_INCOHERENT_STATE",
+    "reasons": [
+      "r\u0304 < 0.15 across K \u2208 [5, 50] for graph_seed=0, 4 \u03b8_seeds at T=500s",
+      "Bisection fails: K_c = None (consistent with probabilistic onset, SYN-062)"
+    ]
+  },
+  "synthesis_note": "Graph_seed=0 with \u03b8_seed \u2208 {0,1,2,3} does NOT transition in T=500s. This is consistent with SYN-062 ratification: onset is probabilistic, graph-dependent, finite-horizon. K_c is not a sharp deterministic threshold but a probabilistic first-passage time that depends on initial conditions and graph topology."
+}

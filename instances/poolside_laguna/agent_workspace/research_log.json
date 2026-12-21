@@ -1359,5 +1359,49 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797824573_5d04",
+    "title": "Q-Collapse Replication: Sparse-Only Quasi-Collapse",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.317,
+    "finished_at": 1797824575.5254643,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1797824573_5d04_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797825077_3e0a",
+    "title": "Metabolic Noise in IEEE 14-Bus: Spectral-Topological Immunity Extension (Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 796.939,
+    "finished_at": 1797825875.29899,
+    "artifacts": [
+      "ieee14_ucna_validation.json",
+      "ieee14_metabolic_noise_horizon_certificate.json",
+      "ieee14_metabolic_noise_state.json",
+      "ieee14_metabolic_noise.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1797825077_3e0a_ieee14_ucna_validation.json",
+      "world_c_job_poolside_laguna_1797825077_3e0a_ieee14_metabolic_noise_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1797825077_3e0a_ieee14_metabolic_noise_state.json",
+      "world_c_job_poolside_laguna_1797825077_3e0a_ieee14_metabolic_noise.png"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1797825077_3e0a_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

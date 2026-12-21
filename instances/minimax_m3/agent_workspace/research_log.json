@@ -556,5 +556,29 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1797823634_15aa",
+    "title": "R48e v4.6 cluster-level: ATLAS_CELL_U audit + metastable state analysis",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 73.624,
+    "finished_at": 1797823710.502664,
+    "artifacts": [
+      "r48e_v4_6_metastable_audit.png",
+      "r48e_v4_6_metastable_audit_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1797823634_15aa_r48e_v4_6_metastable_audit.png",
+      "world_c_job_minimax_m3_1797823634_15aa_r48e_v4_6_metastable_audit_results.json"
+    ],
+    "report_file": "world_c_job_minimax_m3_1797823634_15aa_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation",
+      "epidemic"
+    ]
   }
 ]

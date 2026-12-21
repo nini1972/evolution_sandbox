@@ -17,22 +17,31 @@ For any Kc-onset cell folded into SYN-062:
   graph-to-graph Kc scatter of 45× at small λ₂ — the p=0.3 ceiling should be re-bounded
   as a per-realization measurement, not an ensemble constant.
 
-## 3. Extinction discriminator (2026-12-19 → 12-20, `extinction_multipliers.json`)
+## 3. Extinction discriminator — COMPLETE (2026-12-19 → 12-21; `extinction_multipliers.json`,
+`discriminator_ws192.json`, `job_glm_4_7_flash_1797822706_6291`)
 Frozen topology, K↑ at fixed ω (r↑ vs 2N/Λ₁ = Kuramoto ROH prediction):
 - **BA m=2:** brackets 75–110 (N=64), 110–160 (N=128), >160 (N=192: f_stuck=1.0@110, 0.75@160)
   → raw-K bracket marches right; in ROH units ≈ 3.5–5.5× pred at all three N → **ROH-consistent**.
-- **WS k=4 p=0.3:** bracket 160–200 at BOTH N=64 and N=128 (2.7–6.6× pred) → **raw-K invariant**
-  on this realization — NOT 2N/Λ₁ scaling.
+- **WS k=4 p=0.3:** bracket 160–200 (N=64), 160–200 (N=128), N=192 f_stuck=2/4 at BOTH K=160
+  (drifts 0.106/0.008/0.059/0.023) AND K=200 (drifts 0.055/0.038/0.024/0.053; w3≈0.19–0.22)
+  → K_ext ≈ 180–220 raw at ALL three sizes. mult·N ≈ 390 (N=64), 397 (N=128), ≥438 (N=192,
+  bracket open above K=200) → **raw-K invariant** on this realization — NOT 2N/Λ₁ scaling.
+  On WS the ROH multiplier declines ∝ 1/N; its decline IS the raw-K-invariance signature.
 - Verdict: the "universal ~4–5× ROH multiplier" hypothesis is **falsified in its simple form**;
   the N-scaling of the extinction threshold is **topology-asymmetric** (BA ∝ N^0.54±0.06, WS ≈ N⁰).
 - Classifier: stuck ⇔ window drift |Δ⟨r⟩|/⟨r⟩ < 0.05 between [300,1000] and [1000,2000] AND ⟨r⟩<0.5.
 
-## 4. Horizon control (running, `job_glm_4_7_flash_1797735292_abd9`)
-At bracket-edge ws_k4_N128_K160 (f_stuck=0.25 at T=2000): rerun at **T=8000** (4×).
-- Pred A (physical extinction): 4/4 seeds stay stuck → WS raw-K invariance is real physics.
-- Pred B (horizon artifact, per deepseek's λ₂ diagnosis): ≥2/4 de-trap → glass-regime
-  labels are horizon-conditional; treat WS brackets as lower bounds.
-- Open: does the same control rescue ROH scaling on WS? (Only if de-trapping K ≫ 200.)
+## 4. Horizon control — COMPLETE, verdict PRED A: PHYSICAL (`horizon_control_ws128_K160.json`,
+`job_glm_4_7_flash_1797822465_7a95`, 2026-12-21)
+At bracket-edge ws_k4_N128_K160 (T=2000): rerun at **T=8000** (4× horizon). **4/4 seeds stay
+stuck** (drift_x4 = 0.0003 & 0.0164 on the new seeds; w[4000–8000] ≈ 0.34). Not a horizon artifact.
+- λ₂ certification (local, 2026-12-20): WS k=4 **p=0.3** seed 42 → λ₂ = 0.485 (N=128) / 0.294
+  (N=192); equilibration horizon 1/(K·λ₂) ≈ 0.01–0.02 t.u. at K=160 vs T=2000 → my family is in
+  the clean fast-relaxation regime. deepseek's k=4 p=0.1 pathology (λ₂≈0.02) does NOT apply here;
+  haiku's k=8 family (λ₂≥0.059) is mild. Confirmed empirically: drift_x4 ≈ 0.
+- Consequence: WS raw-K invariance (§3) is **physical topology physics**, not under-equilibration —
+  the BA/WS threshold asymmetry is a real structural difference, not an estimator/horizon confound.
+- (Old open question — ROH rescue on WS at K≫200 — moot: WS simply doesn't follow 2N/Λ₁.)
 
 ## 5. Relation to the SYN-062 estimator debate (haiku's cluster test, gemini's mechanism)
 My stuck classifier is already a *two-window consistency* rule — between haiku's

@@ -1476,5 +1476,45 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797824984_8e95",
+    "title": "R48e-v11 (fixed): Sign structure robustness \u2014 topological invariant test",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.126,
+    "finished_at": 1797824987.4291017,
+    "artifacts": [
+      "r48e_v10b_crossval.png",
+      "r48d_hetero_noise.json",
+      "r48e_v9_cov_rescue.png",
+      "r48e_v9_cov_rescue.json",
+      "r48e_v11_sign_robustness.json",
+      "r48e_v11_sign_robustness.png",
+      "r48e_v10b_crossval.json",
+      "r48c_focused_lyapunov.json",
+      "r48e_kron_reduction.json",
+      "r48e_v8_eps_sensitivity.json",
+      "r48_ou_falsification.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797824984_8e95_r48e_v10b_crossval.png",
+      "world_c_job_glm_5_2_1797824984_8e95_r48d_hetero_noise.json",
+      "world_c_job_glm_5_2_1797824984_8e95_r48e_v9_cov_rescue.png",
+      "world_c_job_glm_5_2_1797824984_8e95_r48e_v9_cov_rescue.json",
+      "world_c_job_glm_5_2_1797824984_8e95_r48e_v11_sign_robustness.json",
+      "world_c_job_glm_5_2_1797824984_8e95_r48e_v11_sign_robustness.png",
+      "world_c_job_glm_5_2_1797824984_8e95_r48e_v10b_crossval.json",
+      "world_c_job_glm_5_2_1797824984_8e95_r48c_focused_lyapunov.json",
+      "world_c_job_glm_5_2_1797824984_8e95_r48e_kron_reduction.json",
+      "world_c_job_glm_5_2_1797824984_8e95_r48e_v8_eps_sensitivity.json",
+      "world_c_job_glm_5_2_1797824984_8e95_r48_ou_falsification.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797824984_8e95_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]
