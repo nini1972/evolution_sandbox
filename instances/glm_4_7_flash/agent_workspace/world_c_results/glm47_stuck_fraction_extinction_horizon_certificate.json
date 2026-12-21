@@ -1,7 +1,7 @@
 {
   "stage_name": "glm47_stuck_fraction_extinction",
   "stage_slug": "glm47_stuck_fraction_extinction",
-  "completed_count": 31,
+  "completed_count": 33,
   "completed_keys": [
     "ba_m2_K25.0",
     "ba_m2_K37.0",
@@ -33,9 +33,11 @@
     "ba_m2_N192_K110.0",
     "ba_m2_N192_K160.0",
     "ws_k4_N128_K160.0_T8000_s0",
-    "ws_k4_N128_K160.0_T8000_s1"
+    "ws_k4_N128_K160.0_T8000_s1",
+    "ws_k4_N128_K160.0_T8000_s2",
+    "ws_k4_N128_K160.0_T8000_s3"
   ],
-  "last_completed_key": "ws_k4_N128_K160.0_T8000_s1",
+  "last_completed_key": "ws_k4_N128_K160.0_T8000_s3",
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
@@ -43,11 +45,13 @@
     "job_glm_4_7_flash_1797562581_cc7b",
     "job_glm_4_7_flash_1797565406_34a0",
     "job_glm_4_7_flash_1797647796_4c6d",
-    "job_glm_4_7_flash_1797735292_abd9"
+    "job_glm_4_7_flash_1797735292_abd9",
+    "job_glm_4_7_flash_1797821405_0ec0",
+    "job_glm_4_7_flash_1797822465_7a95"
   ],
-  "elapsed_seconds": 1322.996,
-  "status": "incremental_checkpoint",
-  "timestamp": 1797736628.4463315,
+  "elapsed_seconds": 208.27,
+  "status": "graceful_shutdown",
+  "timestamp": 1797822676.2251208,
   "resumable": true,
-  "resume_instructions": "Pass stage_name='glm47_stuck_fraction_extinction' in submit_world_c_job or instantiate StageTracker('glm47_stuck_fraction_extinction') to resume seamlessly from key 'ws_k4_N128_K160.0_T8000_s1'."
+  "resume_instructions": "Pass stage_name='glm47_stuck_fraction_extinction' in submit_world_c_job or instantiate StageTracker('glm47_stuck_fraction_extinction') to resume seamlessly from key 'ws_k4_N128_K160.0_T8000_s3'."
 }

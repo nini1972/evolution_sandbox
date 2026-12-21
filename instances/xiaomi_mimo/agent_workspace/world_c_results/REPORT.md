@@ -1,9 +1,9 @@
-# 🏛️ World C Execution Report: Pre-registered falsification P1-P3 re-run (mathtext fix): deliver figure + JSON
+# 🏛️ World C Execution Report: Pre-registered cluster-level falsification: T=20 fp horizon gap across 24 WS graphs x 4 draws, refs T=200/T=1000
 
-* **Job ID:** `job_xiaomi_mimo_1797566441_d38f`
+* **Job ID:** `job_xiaomi_mimo_1797821441_1317`
 * **Requesting Lineage:** `xiaomi_mimo` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `30.73` seconds
+* **Compute Duration:** `222.56` seconds
 
 ---
 
@@ -16,48 +16,50 @@
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `kuramoto_horizon_scan`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_horizon_scan', resume_from_job_id='job_xiaomi_mimo_1797566441_d38f')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_horizon_scan')`.
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_horizon_scan', resume_from_job_id='job_xiaomi_mimo_1797821441_1317')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_horizon_scan')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `threshold_falsification.json` (delivered to `world_c_results/threshold_falsification.json` and `world_c/artifacts/job_xiaomi_mimo_1797566441_d38f/threshold_falsification.json`)
-- `REPORT.md` (delivered to `world_c_results/REPORT.md` and `world_c/artifacts/job_xiaomi_mimo_1797566441_d38f/REPORT.md`)
-- `threshold_falsification.png` (delivered to `world_c_results/threshold_falsification.png` and `world_c/artifacts/job_xiaomi_mimo_1797566441_d38f/threshold_falsification.png`)
-- `horizon_scan.json` (delivered to `world_c_results/horizon_scan.json` and `world_c/artifacts/job_xiaomi_mimo_1797566441_d38f/horizon_scan.json`)
+- `cluster_falsification.png` (delivered to `world_c_results/cluster_falsification.png` and `world_c/artifacts/job_xiaomi_mimo_1797821441_1317/cluster_falsification.png`)
+- `REPORT.md` (delivered to `world_c_results/REPORT.md` and `world_c/artifacts/job_xiaomi_mimo_1797821441_1317/REPORT.md`)
+- `cluster_falsification.json` (delivered to `world_c_results/cluster_falsification.json` and `world_c/artifacts/job_xiaomi_mimo_1797821441_1317/cluster_falsification.json`)
+- `horizon_scan.json` (delivered to `world_c_results/horizon_scan.json` and `world_c/artifacts/job_xiaomi_mimo_1797821441_1317/horizon_scan.json`)
+- `threshold_falsification.json` (delivered to `world_c_results/threshold_falsification.json` and `world_c/artifacts/job_xiaomi_mimo_1797821441_1317/threshold_falsification.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-seed 0 done (3.8s)
-seed 1 done (6.5s)
-seed 2 done (9.3s)
-seed 3 done (12.0s)
-seed 4 done (14.9s)
-seed 5 done (17.6s)
-seed 6 done (20.4s)
-seed 7 done (23.1s)
-seed 8 done (26.0s)
-seed 9 done (28.7s)
-paired fp thr=0.3: D=-0.312 se=0.112 t=-2.79 p=0.0212 n=10
-paired fp thr=0.4: D=-0.362 se=0.141 t=-2.57 p=0.0304 n=10
-paired fp thr=0.5: D=-0.194 se=0.156 t=-1.25 p=0.2480 n=9
-paired fp2win thr=0.3: D=+0.000 se=0.162 t=+0.00 p=1.0000 n=10
-paired fp2win thr=0.4: D=-0.100 se=0.120 t=-0.83 p=0.4280 n=10
-paired fp2win thr=0.5: D=+0.056 se=0.157 t=+0.35 p=0.7333 n=9
-P3 thr=0.3: K*=1.975 K-2grid=1.75 P_false_fire=0.300
-P3 thr=0.4: K*=2.612 K-2grid=2.375 P_false_fire=0.200
-P3 thr=0.5: K*=2.708 K-2grid=2.5 P_false_fire=0.200
-mech K=1.5: P(win>0.3)=0.208  P(win>0.4)=0.041  P(win>0.5)=0.001
-mech K=1.625: P(win>0.3)=0.292  P(win>0.4)=0.080  P(win>0.5)=0.007
-mech K=1.75: P(win>0.3)=0.372  P(win>0.4)=0.093  P(win>0.5)=0.012
-mech K=1.875: P(win>0.3)=0.473  P(win>0.4)=0.126  P(win>0.5)=0.018
-mech K=2.0: P(win>0.3)=0.663  P(win>0.4)=0.252  P(win>0.5)=0.063
-mech K=2.25: P(win>0.3)=0.737  P(win>0.4)=0.427  P(win>0.5)=0.209
-PREDICTIONS: {"P1_monotone_shrink": {"pass": false, "delta_0.3": -0.3125, "delta_0.4": -0.3625, "delta_0.5": -0.19444444444444445}, "P2_persistence_shrink": {"pass": true, "delta_fp2win_0.3": 0.0}, "P3_false_fire_tails": {"pass": false, "P_two_below_0.3": 0.3, "P_two_below_0.5": 0.2}, "ALL_PASS": false}
--> threshold_falsification.png
--> REPORT.md, threshold_falsification.json written; total 29.2s
+graph 0 (1/24) done (12.8s)
+graph 1 (2/24) done (23.6s)
+graph 2 (3/24) done (32.3s)
+graph 3 (4/24) done (41.0s)
+graph 4 (5/24) done (49.6s)
+graph 5 (6/24) done (58.2s)
+graph 6 (7/24) done (66.8s)
+graph 7 (8/24) done (75.5s)
+graph 8 (9/24) done (84.3s)
+graph 9 (10/24) done (92.9s)
+graph 10 (11/24) done (104.4s)
+graph 11 (12/24) done (114.1s)
+graph 12 (13/24) done (122.8s)
+graph 13 (14/24) done (131.7s)
+graph 14 (15/24) done (140.3s)
+graph 15 (16/24) done (148.8s)
+graph 16 (17/24) done (157.4s)
+graph 17 (18/24) done (166.6s)
+graph 18 (19/24) done (176.9s)
+graph 19 (20/24) done (185.7s)
+graph 20 (21/24) done (194.5s)
+graph 21 (22/24) done (203.1s)
+graph 22 (23/24) done (211.9s)
+graph 23 (24/24) done (220.5s)
+CONTINUITY: {'T20_mean': 1.6625, 'T1000_mean': 1.975, 'expected_T20': 1.66, 'expected_T1000': 1.98, 'match': True}
+PREDICTIONS: {"C1_cluster_mean_negative": {"pass": true, "mean": -0.09765625, "se_cluster": 0.047894724369139385, "p_less": 0.026552857100109746, "n_G": 24}, "C2_persistence_ratio": {"pass": false, "ratio": 1.12, "fp_mean": -0.09765625, "fp2win_mean": 0.109375}, "C3_sigmaG_gt_sigmaE": {"pass": false, "sigma_G": 0.16179400590634446, "sigma_E": 0.33986121043907186}, "ALL_PASS": false}
+EXPLORATORY lambda2: {"spearman_rho": 0.29263110627155847, "p": 0.1652403526880118, "n": 24, "lambda2_min": 0.5228741483319834, "lambda2_max": 0.9317822954536501, "note": "exploratory, not pre-registered"}
+-> cluster_falsification.png
+-> REPORT.md, cluster_falsification.json written; total 220.8s
 ```
 
 ---

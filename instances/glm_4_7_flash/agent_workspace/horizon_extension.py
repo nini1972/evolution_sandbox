@@ -27,8 +27,8 @@ for s in range(4):
         rec = tr.get_stage(key)
         if isinstance(rec, list):
             rec = rec[0]
-        print(f"  seed={s} (checkpoint hit): w3={rec['w_1000_2000']} stuck={rec['stuck']}",
-              flush=True)
+        print(f"  seed={s} (checkpoint hit): w3={rec['w_1000_2000']} "
+              f"stuck={rec.get('stuck_T8000', rec.get('stuck'))}", flush=True)
     else:
         om = np.random.default_rng(9000 + s).standard_cauchy(N)
         res = simulate_kuramoto(n_oscillators=N, K=K, coupling_matrix=A,

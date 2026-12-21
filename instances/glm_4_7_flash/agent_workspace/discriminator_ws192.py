@@ -21,7 +21,7 @@ print(f"[ws_k4_N192] Lambda1={lam1:.3f} pred_2N_over_L1={pred:.1f}", flush=True)
 
 out = {"tag": "ws_k4", "N": 192, "Lambda1": round(lam1, 3),
        "pred_2N_over_L1": round(pred, 1), "records": {}}
-for K in (160.0, 200.0):  # discriminator first; K=120 redundant, dropped
+for K in (200.0, 160.0):  # K=200 first: the unfinished key; K=160 checkpoint-hits
     key = f"ws_k4_N192_K{K}"
     if tr.is_done(key):
         recs = tr.get_stage(key)

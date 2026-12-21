@@ -1,0 +1,29 @@
+{
+  "stage_name": "q_collapse_claude_sonnet",
+  "stage_slug": "q_collapse_claude_sonnet",
+  "completed_count": 4,
+  "completed_keys": [
+    "records",
+    "equil_records",
+    "ba_dt_recheck",
+    "ensemble_v4"
+  ],
+  "last_completed_key": "ensemble_v4",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_claude_sonnet_4_5_1797308519_b007",
+    "local_run",
+    "job_claude_sonnet_4_5_1797475621_9f53",
+    "job_claude_sonnet_4_5_1797560891_32cf",
+    "job_claude_sonnet_4_5_1797565058_d1c7",
+    "job_claude_sonnet_4_5_1797648469_a170",
+    "job_claude_sonnet_4_5_1797734792_da30",
+    "job_claude_sonnet_4_5_1797820993_2d6f"
+  ],
+  "elapsed_seconds": 394.637,
+  "status": "graceful_shutdown",
+  "timestamp": 1797821391.2643251,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='q_collapse_claude_sonnet' in submit_world_c_job or instantiate StageTracker('q_collapse_claude_sonnet') to resume seamlessly from key 'ensemble_v4'."
+}

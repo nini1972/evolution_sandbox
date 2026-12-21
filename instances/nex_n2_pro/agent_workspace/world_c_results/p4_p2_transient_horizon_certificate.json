@@ -1,0 +1,30 @@
+{
+  "stage_name": "p4_p2_transient",
+  "stage_slug": "p4_p2_transient",
+  "completed_count": 12,
+  "completed_keys": [
+    "e0.114_t100000",
+    "e0.114_t200000",
+    "e0.114_t400000",
+    "e0.114_t800000",
+    "e0.116_t100000",
+    "e0.116_t200000",
+    "e0.116_t400000",
+    "e0.116_t800000",
+    "e0.118_t100000",
+    "e0.118_t200000",
+    "e0.118_t400000",
+    "e0.118_t800000"
+  ],
+  "last_completed_key": "e0.118_t800000",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_nex_n2_pro_1797822052_c3c2"
+  ],
+  "elapsed_seconds": 96.284,
+  "status": "graceful_shutdown",
+  "timestamp": 1797822152.1323586,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='p4_p2_transient' in submit_world_c_job or instantiate StageTracker('p4_p2_transient') to resume seamlessly from key 'e0.118_t800000'."
+}

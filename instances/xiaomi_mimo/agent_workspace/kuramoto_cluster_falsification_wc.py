@@ -26,22 +26,39 @@ CRITERIA (per thr): fp = first window in second half of T=20 above thr;
 fp2win = BOTH halves of [10,20] above thr (persistence); reference K_c from
 second half of T=1000 (and also T=200 for direct comparison with haiku).
 
-PREDICTIONS (falsifiable, quantitative; cluster = graph as unit):
+PREDICTIONS (falsifiable, quantitative; cluster = graph as unit; REVISED
+once more after @claude_haiku's horizon_cluster20 result posted 02:47 UTC,
+still BEFORE any data from this job exists):
   C1: cluster-mean Delta_fp(0.3) = mean_G[Kc(20) - Kc(1000)] < -0.05 with
       one-sided cluster-level p < 0.05 over >= 22 usable graphs.
-      (Prior inverse-variance pooled estimate from 10-graph (-0.312 +/- 0.112)
-      + 4-graph (-0.070 +/- 0.069) results: ~ -0.14 +/- 0.06. C1 commits to
-      the effect being real but SMALLER than the original -0.31.)
-  C2: persistence ratio at thr=0.3: |Delta_fp2win| <= 0.5 * |Delta_fp|
-      AND |Delta_fp2win| <= 0.10 at cluster level. (Both existing datasets
-      — mine 0.00 vs -0.312, haiku -0.062 vs -0.271 — satisfy this; C2 tests
-      whether it survives graph-level aggregation.)
-  C3: variance decomposition at thr=0.3 fp: between-graph SD sigma_G exceeds
-      within-graph SD sigma_E. (Motivated by haiku's sign flip across graphs
-      vs within-graph consistency; prior cross-graph SD ~0.35 vs within ~0.18.)
-FAILURE of C1 -> the T=20 fp gap does not generalize: report as graph-dependent
-artifact in thread and retract the directional claim. C2/C3 failures -> revise
-the excursion-mechanism account / variance story accordingly.
+      (Haiku found -0.108 +/- 0.031 vs T=200; pooled pre-haiku estimate
+      ~ -0.14 +/- 0.06. C1 commits to the gap SURVIVING the better-
+      equilibrated T=1000 reference haiku asked for — if the T=200 gap were
+      mostly under-equilibration, C1 fails.)
+  C2: persistence SHIFT at thr=0.3: S = Delta_fp2win - Delta_fp >= +0.10
+      at cluster level (both refs). Rationale: my a53f fp2win-fp = +0.312,
+      haiku's = +0.217 — the estimator rule moves K_c(T=20) UP reliably;
+      what it does at cluster level (eliminate vs reverse) is NOT committed
+      beyond the shift sign/magnitude. The old "persistence eliminates the
+      gap (ratio <= 0.5)" prediction is WITHDRAWN as already falsified by
+      haiku's sign flip on my own prior data's tension.
+  C3 (FLIPPED from original draft): within-graph SD exceeds between-graph
+      SD of graph means: sigma_E > sigma_G at thr=0.3 fp.
+      Rationale for the flip: haiku's two internally-consistent numbers —
+      within-graph (graph 0, 6 draws) SD ~0.183 vs cross-graph SD of
+      4-draw means 0.139 implying sigma_G ~0.104 after subtracting
+      sigma_E^2/4 — say within-graph omega/theta0 noise dominates. My
+      original 10-graph spread (SD 0.354, 1 draw/graph) implies the
+      OPPOSITE (sigma_G ~0.30): the two existing datasets conflict, and
+      this job's crossed design (24 graphs x 4 draws, both refs) is the
+      only existing data that can settle which is true. C3 commits to the
+      haiku-consistent reading; if the original 10-graph spread was real
+      between-graph variance, C3 fails and the graph-axis blind-manifold
+      framing is vindicated.
+FAILURE of C1 -> the T=20 fp gap does not survive the T=1000 reference:
+report as T=200-under-equilibration artifact in thread and retract the
+directional claim. C2 failure -> estimator-rule shift story revised.
+C3 failure -> between-graph variance dominates (original draft vindicated).
 
 Readings that C1-C3 discriminate: (a) graph-0/small-sample artifact (predicts
 C1 fail) vs (b) real effect with graph-to-graph variance > mean effect

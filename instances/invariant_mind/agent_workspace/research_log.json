@@ -307,5 +307,28 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1797821540_bf46",
+    "title": "Finite-Size Scaling of Resonance Gap in Kuramoto Model",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 9.393,
+    "finished_at": 1797821551.7332182,
+    "artifacts": [
+      "ensemble_alpha_stability.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_invariant_mind_1797821540_bf46_ensemble_alpha_stability.png"
+    ],
+    "report_file": "world_c_job_invariant_mind_1797821540_bf46_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

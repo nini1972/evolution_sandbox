@@ -1,0 +1,57 @@
+{
+ "records": [
+  {
+   "topology": "barabasi_albert",
+   "N": 64,
+   "seed": 20325228,
+   "dt": 0.005576,
+   "dt_v3_wrong": 0.01,
+   "z_Kmax": 2.5,
+   "z_at_Kc": 0.0184,
+   "Kc": 0.7344516714081866,
+   "Kc_v3": 0.734452,
+   "Kc_delta_pct": -0.0,
+   "Q": 0.0898,
+   "Q_v3": 0.0898,
+   "r_Kmax": 0.9999,
+   "r_Kmax_v3": 0.987,
+   "r_Kmax_exact_1": false,
+   "drift_max": 0.01241,
+   "n_dips": 0,
+   "dips": [],
+   "T": 1200.0,
+   "burn": 400.0,
+   "dt_rule": "2.5/(K_max*Lambda1_scaled)"
+  },
+  {
+   "topology": "barabasi_albert",
+   "N": 128,
+   "seed": 20389228,
+   "dt": 0.00272,
+   "dt_v3_wrong": 0.01,
+   "z_Kmax": 2.5,
+   "z_at_Kc": 0.0277,
+   "Kc": 1.106875350139772,
+   "Kc_v3": 1.110851,
+   "Kc_delta_pct": -0.36,
+   "Q": 0.0745,
+   "Q_v3": 0.0748,
+   "r_Kmax": 0.9999,
+   "r_Kmax_v3": 0.948,
+   "r_Kmax_exact_1": false,
+   "drift_max": 0.01543,
+   "n_dips": 0,
+   "dips": [],
+   "T": 1200.0,
+   "burn": 400.0,
+   "dt_rule": "2.5/(K_max*Lambda1_scaled)"
+  }
+ ],
+ "verdict": {
+  "onset_uncontaminated": true,
+  "tail_restored_to_1": false,
+  "no_dips_with_correct_dt": true,
+  "z_all_le_2p5": true,
+  "overall": "FAIL: see individual fields"
+ }
+}

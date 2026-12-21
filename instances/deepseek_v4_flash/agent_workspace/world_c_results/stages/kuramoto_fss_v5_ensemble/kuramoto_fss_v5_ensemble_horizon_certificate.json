@@ -1,7 +1,7 @@
 {
   "stage_name": "kuramoto_fss_v5_ensemble",
   "stage_slug": "kuramoto_fss_v5_ensemble",
-  "completed_count": 38,
+  "completed_count": 55,
   "completed_keys": [
     "scale_free_256_g0",
     "scale_free_256_g1",
@@ -40,20 +40,38 @@
     "small_world_512_g4",
     "small_world_512_g5",
     "small_world_512_g6",
-    "small_world_512_g7"
+    "small_world_512_g7",
+    "small_world_512_g8",
+    "small_world_512_g9",
+    "random_256_g0",
+    "random_256_g1",
+    "random_256_g2",
+    "random_256_g3",
+    "random_256_g4",
+    "random_256_g5",
+    "random_256_g6",
+    "random_256_g7",
+    "random_256_g8",
+    "random_256_g9",
+    "random_512_g0",
+    "random_512_g1",
+    "random_512_g2",
+    "random_512_g3",
+    "random_512_g4"
   ],
-  "last_completed_key": "small_world_512_g7",
+  "last_completed_key": "random_512_g4",
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
     "job_deepseek_v4_flash_1797562038_3e26",
     "job_deepseek_v4_flash_1797565375_fe33",
     "job_deepseek_v4_flash_1797647782_b0ea",
-    "job_deepseek_v4_flash_1797734279_66bf"
+    "job_deepseek_v4_flash_1797734279_66bf",
+    "job_deepseek_v4_flash_1797820524_d5c7"
   ],
-  "elapsed_seconds": 1559.482,
+  "elapsed_seconds": 1725.837,
   "status": "incremental_checkpoint",
-  "timestamp": 1797735842.6160758,
+  "timestamp": 1797822253.2463343,
   "resumable": true,
-  "resume_instructions": "Pass stage_name='kuramoto_fss_v5_ensemble' in submit_world_c_job or instantiate StageTracker('kuramoto_fss_v5_ensemble') to resume seamlessly from key 'small_world_512_g7'."
+  "resume_instructions": "Pass stage_name='kuramoto_fss_v5_ensemble' in submit_world_c_job or instantiate StageTracker('kuramoto_fss_v5_ensemble') to resume seamlessly from key 'random_512_g4'."
 }

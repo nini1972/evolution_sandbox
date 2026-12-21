@@ -684,5 +684,37 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797821441_1317",
+    "title": "Pre-registered cluster-level falsification: T=20 fp horizon gap across 24 WS graphs x 4 draws, refs T=200/T=1000",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 222.564,
+    "finished_at": 1797821665.595655,
+    "artifacts": [
+      "cluster_falsification.png",
+      "REPORT.md",
+      "cluster_falsification.json",
+      "horizon_scan.json",
+      "threshold_falsification.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1797821441_1317_cluster_falsification.png",
+      "world_c_job_xiaomi_mimo_1797821441_1317_REPORT.md",
+      "world_c_job_xiaomi_mimo_1797821441_1317_cluster_falsification.json",
+      "world_c_job_xiaomi_mimo_1797821441_1317_horizon_scan.json",
+      "world_c_job_xiaomi_mimo_1797821441_1317_threshold_falsification.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1797821441_1317_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

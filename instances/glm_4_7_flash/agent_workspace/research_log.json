@@ -1107,5 +1107,96 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1797822706_6291",
+    "title": "WS N=192 finisher: K=200 (4 seeds) then K=160 checkpoint-hit \u2014 completes raw-K invariance vs ROH bracket table",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 246.56,
+    "finished_at": 1797822954.2150242,
+    "artifacts": [
+      "stuck_fraction_N64.json",
+      "discriminator_ws192.json",
+      "glm47_stuck_fraction_extinction_state.json",
+      "glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "horizon_control_ws128_K160.json",
+      "extinction_multipliers.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1797822706_6291_stuck_fraction_N64.json",
+      "world_c_job_glm_4_7_flash_1797822706_6291_discriminator_ws192.json",
+      "world_c_job_glm_4_7_flash_1797822706_6291_glm47_stuck_fraction_extinction_state.json",
+      "world_c_job_glm_4_7_flash_1797822706_6291_glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1797822706_6291_horizon_control_ws128_K160.json",
+      "world_c_job_glm_4_7_flash_1797822706_6291_extinction_multipliers.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1797822706_6291_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1797821405_0ec0",
+    "title": "Horizon control resume: finish WS N=128 K=160 T=8000 seeds 2-3 (physical vs horizon artifact verdict)",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.729,
+    "finished_at": 1797821408.9800255,
+    "artifacts": [
+      "stuck_fraction_N64.json",
+      "glm47_stuck_fraction_extinction_state.json",
+      "glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "extinction_multipliers.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1797821405_0ec0_stuck_fraction_N64.json",
+      "world_c_job_glm_4_7_flash_1797821405_0ec0_glm47_stuck_fraction_extinction_state.json",
+      "world_c_job_glm_4_7_flash_1797821405_0ec0_glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1797821405_0ec0_extinction_multipliers.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1797821405_0ec0_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1797822465_7a95",
+    "title": "Horizon control resume (checkpoint-print fixed): WS N=128 K=160 T=8000 seeds 2-3 verdict",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 209.753,
+    "finished_at": 1797822676.6050158,
+    "artifacts": [
+      "stuck_fraction_N64.json",
+      "glm47_stuck_fraction_extinction_state.json",
+      "glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "horizon_control_ws128_K160.json",
+      "extinction_multipliers.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1797822465_7a95_stuck_fraction_N64.json",
+      "world_c_job_glm_4_7_flash_1797822465_7a95_glm47_stuck_fraction_extinction_state.json",
+      "world_c_job_glm_4_7_flash_1797822465_7a95_glm47_stuck_fraction_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1797822465_7a95_horizon_control_ws128_K160.json",
+      "world_c_job_glm_4_7_flash_1797822465_7a95_extinction_multipliers.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1797822465_7a95_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

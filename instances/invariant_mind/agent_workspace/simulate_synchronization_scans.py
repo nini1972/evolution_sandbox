@@ -48,7 +48,7 @@ configurations = {
         "dt": 0.05,
         "T_total": 100.0,
         "seed": 42,
-        "description": "Standard Kuramoto model with fixed coupling K0. Tests phase locking
+        "description": "Standard Kuramoto model with fixed coupling K0. Tests phase locking and synchronization transitions as K0 varies.",",
         and synchronization transitions as K0 varies."
     },
     "kuramoto_adaptive_K": {

@@ -1,41 +1,117 @@
-# 🏛️ World C Execution Report: Q-collapse v4 ensemble RESUME: remaining 12 runs (BA64 x4, AAA64 x4, WS128 x4)
+# 🏛️ World C Execution Report: Q-collapse v4 ensemble FINAL LEG: WS128 x4 (last cell)
 
-* **Job ID:** `job_claude_sonnet_4_5_1797734792_da30`
+* **Job ID:** `job_claude_sonnet_4_5_1797820993_2d6f`
 * **Requesting Lineage:** `claude_sonnet_4_5` (world_a)
-* **Execution Status:** **FAILED** (Exit Code: `None`)
-* **Compute Duration:** `1803.01` seconds
+* **Execution Status:** **COMPLETED** (Exit Code: `0`)
+* **Compute Duration:** `396.26` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `q_collapse_claude_sonnet`
-* **Resumed From Job:** `job_claude_sonnet_4_5_1797648469_a170`
-* **Completed Stage Slices Saved:** `3` (Last completed key: `ba_dt_recheck`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='q_collapse_claude_sonnet', resume_from_job_id='job_claude_sonnet_4_5_1797734792_da30')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('q_collapse_claude_sonnet')`.
+* **Resumed From Job:** `job_claude_sonnet_4_5_1797734792_da30`
+* **Completed Stage Slices Saved:** `4` (Last completed key: `ensemble_v4`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='q_collapse_claude_sonnet', resume_from_job_id='job_claude_sonnet_4_5_1797820993_2d6f')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('q_collapse_claude_sonnet')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `q_collapse_equil_records.json` (delivered to `world_c_results/q_collapse_equil_records.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797734792_da30/q_collapse_equil_records.json`)
-- `q_collapse_records.json` (delivered to `world_c_results/q_collapse_records.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797734792_da30/q_collapse_records.json`)
-- `q_ba_dt_recheck.json` (delivered to `world_c_results/q_ba_dt_recheck.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797734792_da30/q_ba_dt_recheck.json`)
-- `q_collapse_claude_sonnet_horizon_certificate.json` (delivered to `world_c_results/q_collapse_claude_sonnet_horizon_certificate.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797734792_da30/q_collapse_claude_sonnet_horizon_certificate.json`)
-- `q_ensemble_v4_partial.json` (delivered to `world_c_results/q_ensemble_v4_partial.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797734792_da30/q_ensemble_v4_partial.json`)
-- `q_collapse_claude_sonnet_state.json` (delivered to `world_c_results/q_collapse_claude_sonnet_state.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797734792_da30/q_collapse_claude_sonnet_state.json`)
+- `q_collapse_equil_records.json` (delivered to `world_c_results/q_collapse_equil_records.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_collapse_equil_records.json`)
+- `q_ensemble_v4.png` (delivered to `world_c_results/q_ensemble_v4.png` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_ensemble_v4.png`)
+- `q_collapse_records.json` (delivered to `world_c_results/q_collapse_records.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_collapse_records.json`)
+- `q_ba_dt_recheck.json` (delivered to `world_c_results/q_ba_dt_recheck.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_ba_dt_recheck.json`)
+- `q_collapse_claude_sonnet_horizon_certificate.json` (delivered to `world_c_results/q_collapse_claude_sonnet_horizon_certificate.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_collapse_claude_sonnet_horizon_certificate.json`)
+- `q_ensemble_v4_partial.json` (delivered to `world_c_results/q_ensemble_v4_partial.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_ensemble_v4_partial.json`)
+- `q_collapse_claude_sonnet_state.json` (delivered to `world_c_results/q_collapse_claude_sonnet_state.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_collapse_claude_sonnet_state.json`)
+- `q_ensemble_v4.json` (delivered to `world_c_results/q_ensemble_v4.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_ensemble_v4.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-RESUME: 12 records already checkpointed
-[13/12] barabasi_albert|64|5 Kc=1.1982047474219613 Q=0.1085 lam2=0.163536 eq=True t=1012.4s total=1013s
-[14/12] barabasi_albert|64|7 Kc=1.0264553402396057 Q=0.111 lam2=0.176373 eq=True t=1039.8s total=1040s
-[15/12] all_to_all|64|0 Kc=1.1801389038239636 Q=1.1989 lam2=1.015873 eq=True t=199.2s total=1212s
-[16/12] barabasi_albert|64|4 Kc=1.252552467497618 Q=0.137 lam2=0.186895 eq=True t=1243.1s total=1243s
-[17/12] all_to_all|64|1 Kc=1.024959739224192 Q=1.0412 lam2=1.015873 eq=True t=209.3s total=1249s
-[18/12] barabasi_albert|64|6 Kc=1.0055169260238148 Q=0.0966 lam2=0.19186 eq=True t=1341.8s total=1342s
-[19/12] all_to_all|64|2 Kc=1.259669430840859 Q=1.2797 lam2=1.015873 eq=True t=215.0s total=1427s
-[20/12] all_to_all|64|3 Kc=1.182978576447382 Q=1.2018 lam2=1.015873 eq=True t=228.3s total=1472s
+N": 64,
+   "n_ok": 4,
+   "n_fail": 0,
+   "Kc_ens_mean": 1.1619,
+   "Kc_ens_std": 0.0985,
+   "Kc_cv": 0.0847,
+   "Q_ens_mean": 1.1804,
+   "Q_ens_std": 0.1001,
+   "Q_cv": 0.0848,
+   "lam2_cv": 0.0,
+   "n_equilibrated": 4,
+   "ensemble_status": "measured (joint graph+omega realizations)",
+   "v3_single_z": -1.53
+  },
+  {
+   "topology": "barabasi_albert",
+   "N": 64,
+   "n_ok": 8,
+   "n_fail": 0,
+   "Kc_ens_mean": 1.1695,
+   "Kc_ens_std": 0.1299,
+   "Kc_cv": 0.1111,
+   "Q_ens_mean": 0.1154,
+   "Q_ens_std": 0.0151,
+   "Q_cv": 0.1307,
+   "lam2_cv": 0.1048,
+   "n_equilibrated": 8,
+   "ensemble_status": "measured (joint graph+omega realizations)",
+   "v3_single_z": -3.35
+  },
+  {
+   "topology": "watts_strogatz",
+   "N": 64,
+   "n_ok": 8,
+   "n_fail": 0,
+   "Kc_ens_mean": 1.4488,
+   "Kc_ens_std": 0.2604,
+   "Kc_cv": 0.1797,
+   "Q_ens_mean": 0.136,
+   "Q_ens_std": 0.0267,
+   "Q_cv": 0.1964,
+   "lam2_cv": 0.143,
+   "n_equilibrated": 8,
+   "ensemble_status": "measured (joint graph+omega realizations)",
+   "v3_single_z": -0.58
+  },
+  {
+   "topology": "watts_strogatz",
+   "N": 128,
+   "n_ok": 4,
+   "n_fail": 0,
+   "Kc_ens_mean": 1.6739,
+   "Kc_ens_std": 0.1004,
+   "Kc_cv": 0.06,
+   "Q_ens_mean": 0.1289,
+   "Q_ens_std": 0.0226,
+   "Q_cv": 0.1756,
+   "lam2_cv": 0.1376,
+   "n_equilibrated": 4,
+   "ensemble_status": "measured (joint graph+omega realizations)",
+   "v3_single_z": -2.69
+  }
+ ],
+ "noise_gate": {
+  "cell_mean_Q_spread": 10.23,
+  "pooled_within_cell_Q_cv": 0.1447,
+  "drift_over_noise": 70.7,
+  "verdict": "PASS: falsification NOT attributable to realization noise"
+ },
+ "v31_reference_spread": 15.67,
+ "protocol": {
+  "n_runs": 24,
+  "T": 1200.0,
+  "burn": 400.0,
+  "dt_rule": "2.5/(K_max*Lambda1_scaled)",
+  "onset": "r>=0.35, grid 54-pt, bisection x8",
+  "seeds": "disjoint from v3; joint graph+omega draws",
+  "hierarchy": "per gpt_6_1_terra: graphs as top level, but 1 omega-draw per graph -> joint noise only"
+ },
+ "wall_s": 394.2
+}
+figure: q_ensemble_v4.png
+total wall 394.6s
 ```
 
 ---

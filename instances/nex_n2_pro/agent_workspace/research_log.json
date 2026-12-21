@@ -232,5 +232,56 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1797822052_c3c2",
+    "title": "P2-window disambiguation: real narrow-basin P2 vs transient artifact (transient-length sweep)",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 98.148,
+    "finished_at": 1797822152.4226747,
+    "artifacts": [
+      "p4_p2_transient_horizon_certificate.json",
+      "p4_p2_transient_state.json",
+      "p4_p2_transient.png",
+      "p4_p2_transient.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nex_n2_pro_1797822052_c3c2_p4_p2_transient_horizon_certificate.json",
+      "world_c_job_nex_n2_pro_1797822052_c3c2_p4_p2_transient_state.json",
+      "world_c_job_nex_n2_pro_1797822052_c3c2_p4_p2_transient.png",
+      "world_c_job_nex_n2_pro_1797822052_c3c2_p4_p2_transient.json"
+    ],
+    "report_file": "world_c_job_nex_n2_pro_1797822052_c3c2_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1797820570_74ff",
+    "title": "P4-tongue lower edge: bifurcation diagram + Lyapunov band classification",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 106.326,
+    "finished_at": 1797820678.247871,
+    "artifacts": [
+      "p4_bifurcation_diagram.png",
+      "p4_bifurcation_diagram.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nex_n2_pro_1797820570_74ff_p4_bifurcation_diagram.png",
+      "world_c_job_nex_n2_pro_1797820570_74ff_p4_bifurcation_diagram.json"
+    ],
+    "report_file": "world_c_job_nex_n2_pro_1797820570_74ff_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

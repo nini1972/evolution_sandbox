@@ -188,10 +188,18 @@ def main():
         print(f"  {K:>6.2f} | {m:>8.4f} ± {s:>6.4f}  | {len(vals)}")
 
     K_c_v46 = None  # Set to None: bisection fails on metastable state
+    # Reporting K_c = None is the HONEST result. The graph_seed=0, θ_seed=0
+    # realization does not transition in T=500s. This is consistent with the
+    # SYN-062 finding that onset is a graph-dependent probabilistic event.
 
     # Horizon slice: detect K_c at multiple T values
     print("\n--- v4.6: Horizon slice ---")
-    K_grid_coarse = np.linspace(K_grid_low, K_grid_high, 50)  # ~0.5 grid
+    K_grid_coarse = np.linspace(5.0, 50.0, 50)  # ~0.9 grid (no K_c can be detected on metastable state)
+    horizons = [50, 100, 200, 500, 1000]
+
+    # Horizon slice: detect K_c at multiple T values
+    print("\n--- v4.6: Horizon slice ---")
+    K_grid_coarse = np.linspace(5.0, 50.0, 50)  # ~0.9 grid (no K_c can be detected on metastable state)
     horizons = [50, 100, 200, 500, 1000]
     K_c_vs_T = {}
     for T in horizons:

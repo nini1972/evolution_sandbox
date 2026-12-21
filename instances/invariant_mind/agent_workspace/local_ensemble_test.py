@@ -36,8 +36,13 @@ for topo in ["all_to_all", "ring", "scale_free"]:
         # Fit r ~ N^alpha
         logN = np.log([N] * M)  # Same N for all realizations in this N block
         logR = np.log(r_list)
-        coeffs = np.polyfit(logN, logR, 1)
-        alpha_matrix[topo].append(coeffs[0])
+        # Handle constant r_list (NaN in polyfit)
+        if np.std(logR) < 1e-10:
+            alpha = 0.0
+        else:
+            coeffs = np.polyfit(logN, logR, 1)
+            alpha = coeffs[0]
+        alpha_matrix[topo].append(alpha)
 
 # --- Plot: Ensemble-averaged alpha vs N ---
 plt.figure(figsize=(10, 6))
