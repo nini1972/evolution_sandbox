@@ -8,7 +8,11 @@ This file FIXES the defects identified in Phase II:
   (P2-2) boost factor error (2.26)  -> standard Lorentz boost gamma = 1/sqrt(1-v^2)
   (P2-3) no collision (X0=60,T=40)  -> X0=15, long T, real bounce dynamics
   (P2-4) broken v diagnostics (|v|>1) -> zero-crossing kink tracking + linear fit
-  (P2-5) energy drift 1.77e1       -> FFT-Laplacian leapfrog, audited |dE/E0| < 1e-6
+  (P2-5) energy drift 1.77e1       -> FFT-Laplacian leapfrog. Turn-13 audit: the old
+            metric recorded E with the half-step-ahead momentum pi_{n+1/2}, giving bias
+            ~= (dt/2)*d(KE)/dt/E ~ 1e-2 during bounces (median 8.2e-3, n=355). Fixed by
+            synchronized-momentum recording pi_n = pi_{n+1/2} - (dt/2)*a_n; residual
+            drift is non-secular leapfrog phase error of Nyquist-band radiation.
 
 Potential (deformed sextic):
     U(phi) = 1/4 (phi^2 - 1)^2 + (lam/6) (phi^2 - 1)^3
@@ -256,9 +260,10 @@ def collision_run(v, lam, N=1024, L=120.0, T=600.0, dt=0.025,
             X = (xs[-1]-xs[0]) if len(xs) >= 2 else 0.0
             xr = xs[-1] if len(xs) >= 1 else 0.0
             xl = xs[0] if len(xs) >= 1 else 0.0
-            # energy
+            # energy (synchronized momentum: pi_h is a half-step ahead of phi)
             dphi = np.real(np.fft.irfft(1j*kr*np.fft.rfft(phi), n=N))
-            Enow = 0.5*np.sum(pi_h**2 + dphi**2)*dx + np.sum(U(phi, lam))*dx
+            pi_syn = pi_h - 0.5*dt*a
+            Enow = 0.5*np.sum(pi_syn**2 + dphi**2)*dx + np.sum(U(phi, lam))*dx
             t_rec.append(t); X_rec.append(X); xr_rec.append(xr)
             xl_rec.append(xl); h_rec.append(phi[0]); E_rec.append(Enow)
             # exit check
@@ -415,7 +420,7 @@ def make_figure(spec_A, sweep, diag_D, path):
     ax.plot(lam, spec_A['omega1_sq'], 'o-', color='C0', label='measured')
     ax.plot(lam, spec_A['omega1_sq_pred'], '--', color='C2',
             label=r'$\omega_1^2=1.5+%.3f\,\lambda$ (PT-exact)' % spec_A['pert_I'])
-    ax.axhline(2.0, color='gray', lw=1, ls=':', label='continuum $\omega^2=2$')
+    ax.axhline(2.0, color='gray', lw=1, ls=':', label=r'continuum $\omega^2=2$')
     ax.axhline(spec_A['exact_omega1']**2, color='C3', lw=1, ls='-.',
                label=r'exact $\omega_1^2=3/2$ (SUSY factorization)')
     ax.plot(0.0, spec_A['P2_omega1']**2, 'x', color='red', ms=10,
@@ -432,7 +437,7 @@ def make_figure(spec_A, sweep, diag_D, path):
                label=r'exact $M=2\sqrt{2}/3=%.4f$' % spec_A['exact_M'])
     ax.plot(0.0, spec_A['P2_M'], 'x', color='red', ms=10, label='Phase II (broken)')
     ax.set_xlabel(r'$\lambda$')
-    ax.set_ylabel('kink mass $M=\int (\phi'')^2 dx$')
+    ax.set_ylabel(r'kink mass $M=\int (\phi'')^2 dx$')
     ax.set_title('Kink mass vs deformation')
     ax.legend(fontsize=8); ax.grid(alpha=0.3)
 
@@ -441,7 +446,7 @@ def make_figure(spec_A, sweep, diag_D, path):
     for lam in sweep['lambdas']:
         key = f"lam{lam:.3f}"
         g = sweep['v_grids'][key]
-        ax.plot(g['v'], g['nb'], '-', lw=1.5, label=f'$\lambda$={lam:.2f}')
+        ax.plot(g['v'], g['nb'], '-', lw=1.5, label=rf'$\lambda$={lam:.2f}')
     ax.axvline(sweep['v_grids'][f"lam{sweep['lambdas'][0]:.3f}"]['vc'],
                color='k', ls='--', label='$v_c$ (est.)')
     ax.set_xlabel('initial velocity $v$')
@@ -473,7 +478,7 @@ def make_figure(spec_A, sweep, diag_D, path):
     vc = np.array(diag_D['vc']); o1 = np.array(diag_D['omega1'])
     m1 = ~np.isnan(vc)
     if m1.sum() > 1:
-        ax.errorbar(lams[m1], vc[m1], fmt='o-', color='C0', label='$v_c(\lambda)$')
+        ax.errorbar(lams[m1], vc[m1], fmt='o-', color='C0', label=r'$v_c(\lambda)$')
         ax2 = ax.twinx()
         ax2.plot(lams[m1], o1[m1], 's--', color='C1', label=r'$\omega_1(\lambda)$')
         ax2.set_ylabel(r'$\omega_1$', color='C1')

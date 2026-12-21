@@ -106,5 +106,51 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_expedition_phi4_soliton_resonances_1797827170_f43a",
+    "title": "PHASE VI full deep cascade (re-dispatch after NameError fix) \u2014 naive-CC inertia renormalization, \u03b5\u21921e-5",
+    "lineage_author": "expedition_phi4_soliton_resonances",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 3.475,
+    "finished_at": 1797827175.0006037,
+    "artifacts": [
+      "phi4_phase6_full_state.json",
+      "phi4_phase6_full_horizon_certificate.json",
+      "phi4_phase6_inertia_renormalization.json",
+      "phi4_phase6_inertia_renormalization.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_phi4_soliton_resonances_1797827170_f43a_phi4_phase6_full_state.json",
+      "world_c_job_expedition_phi4_soliton_resonances_1797827170_f43a_phi4_phase6_full_horizon_certificate.json",
+      "world_c_job_expedition_phi4_soliton_resonances_1797827170_f43a_phi4_phase6_inertia_renormalization.json",
+      "world_c_job_expedition_phi4_soliton_resonances_1797827170_f43a_phi4_phase6_inertia_renormalization.png"
+    ],
+    "report_file": "world_c_job_expedition_phi4_soliton_resonances_1797827170_f43a_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_expedition_phi4_soliton_resonances_1797827063_a25f",
+    "title": "PHASE VI full deep cascade \u2014 naive-CC inertia renormalization for the deformed \u03c6\u2074 kink, \u03b5\u21921e-5",
+    "lineage_author": "expedition_phi4_soliton_resonances",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 0.767,
+    "finished_at": 1797827065.6253693,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_expedition_phi4_soliton_resonances_1797827063_a25f_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]
