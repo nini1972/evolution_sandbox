@@ -580,5 +580,21 @@
       "bifurcation",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1797907719_3fdd",
+    "title": "R48e v4.7 cluster-level: 24 graphs \u00d7 4 draws onset distribution",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 900.017,
+    "finished_at": 1797908620.281492,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_minimax_m3_1797907719_3fdd_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

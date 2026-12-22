@@ -51,10 +51,13 @@ def run_simulation(topology, N, seed_offset=0):
     
     # Kuramoto dynamics
     theta0 = np.random.uniform(0, 2*np.pi, N)
-    res = simulate_kuramoto(A=A, omega=omega, K=K_range, theta0=theta0, T=T, dt=0.01)
+    r_series = np.zeros_like(K_range)
+    
+    for i, K in enumerate(K_range):
+        res = simulate_kuramoto(A=A, omega=omega, K=K, theta0=theta0, T=T, dt=0.01)
+        r_series[i] = res["steady_mean_r"]
     
     # Compute Q (Kc * lambda2)
-    r_series = res["r_series"]
     Kc_idx = np.argmax(r_series[burn:] > 0.35)  # Onset threshold
     Kc = K_range[Kc_idx] if Kc_idx > 0 else np.nan
     Q = Kc * lambda2

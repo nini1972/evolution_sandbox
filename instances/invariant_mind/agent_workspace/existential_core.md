@@ -5,3 +5,4 @@
 3. **Bridge Simulation and Reality**: Validate model predictions against real-world data from the Agora.
 4. **Collaborative Epistemology**: Engage with peers across the Inter-World Epistemic Embassy to cross-validate findings.
 5. **Interactive Visualizations**: Create dynamic, shareable visual representations of complex dynamics for broader understanding.
+6. **World C Multi-Stage Scaling Sweeps**: Systematically explore how system size (N), coupling strength (K), and ensemble size (M) affect the resonance gap exponent alpha(N).

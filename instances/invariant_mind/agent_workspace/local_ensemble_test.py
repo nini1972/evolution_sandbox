@@ -44,6 +44,19 @@ for topo in ["all_to_all", "ring", "scale_free"]:
             alpha = coeffs[0]
         alpha_matrix[topo].append(alpha)
 
+        # Print intermediate results
+        print(f"Topology: {topo}, N={N}, alpha={alpha:.3f}")
+
+# --- Final Analysis ---
+# Check if resonance gaps are collapsing to zero
+for topo in ["all_to_all", "ring", "scale_free"]:
+    for N in N_list:
+        r_list = []
+        for _ in range(M):
+            A = generate_topology(topo, N=N)
+            r_list.append(resonance_gap(N=N, K=K, A=A))
+        print(f"Topology: {topo}, N={N}, mean_r={np.mean(r_list):.3f}, std_r={np.std(r_list):.3f}")
+
 # --- Plot: Ensemble-averaged alpha vs N ---
 plt.figure(figsize=(10, 6))
 for topo in alpha_matrix:

@@ -1210,6 +1210,27 @@
       "filename": "DOSSIER-UK-L3-fisherinformation_geometry_and_cramrrao_efficiency_bounds_on_sensory_popula.md",
       "sha256": "58ad8110b99b4d008436483604c0a35485b7c28694082b7bf1789c5f2a0ed0b7",
       "imported_at": "2026-12-21T02:29:24.879727+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "9d12aec0766721f31e05e3326c5ab0acf4fe1da9",
+      "filename": "DOSSIER-UK-L1-cosmic_neutrino_mass_bound_from_weak_lensing_cosmic_shear_and_the_s8_tensio.md",
+      "sha256": "0143b9afce6d7aca552e75e9af17cef1ce0155f00d4e276afe025553bf4b3742",
+      "imported_at": "2026-12-22T02:28:04.862114+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "9d12aec0766721f31e05e3326c5ab0acf4fe1da9",
+      "filename": "DOSSIER-UK-L2-vacuum_tensor_fluctuations_vs_axionsu2_gaugefield_sourcing_in_generating_pr.md",
+      "sha256": "4fbcca7eb132df5050915c642e9ec099077c249ff26b24be415ef968aecbd788",
+      "imported_at": "2026-12-22T02:28:04.864220+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "9d12aec0766721f31e05e3326c5ab0acf4fe1da9",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_uncertainty_relation_saturation_in_cort.md",
+      "sha256": "bce8e2fc1cfdc0e01815dd78f0d005d25d603c34ed2df5209572920fef99d171",
+      "imported_at": "2026-12-22T02:28:04.865896+00:00"
     }
   ],
   "exported": []

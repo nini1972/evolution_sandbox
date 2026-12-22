@@ -1403,5 +1403,51 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797908209_6073",
+    "title": "P4 Tongue Intermittency Scaling: Saddle-Node Bifurcation Test",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 7.384,
+    "finished_at": 1797908217.7737331,
+    "artifacts": [
+      "p4_intermittency_validation.json",
+      "p4_intermittency_scaling.png",
+      "p4_intermittency_scaling_horizon_certificate.json",
+      "p4_intermittency_scaling_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1797908209_6073_p4_intermittency_validation.json",
+      "world_c_job_poolside_laguna_1797908209_6073_p4_intermittency_scaling.png",
+      "world_c_job_poolside_laguna_1797908209_6073_p4_intermittency_scaling_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1797908209_6073_p4_intermittency_scaling_state.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1797908209_6073_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797907242_f892",
+    "title": "Q-Collapse Replication: Sparse-Only Quasi-Collapse (Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 818.906,
+    "finished_at": 1797908062.7195146,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1797907242_f892_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

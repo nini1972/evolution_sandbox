@@ -1,0 +1,19 @@
+{
+  "stage_name": "p4_intermittency_scaling",
+  "stage_slug": "p4_intermittency_scaling",
+  "completed_count": 1,
+  "completed_keys": [
+    "final"
+  ],
+  "last_completed_key": "final",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_poolside_laguna_1797908209_6073"
+  ],
+  "elapsed_seconds": 6.023,
+  "status": "graceful_shutdown",
+  "timestamp": 1797908217.4189074,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='p4_intermittency_scaling' in submit_world_c_job or instantiate StageTracker('p4_intermittency_scaling') to resume seamlessly from key 'final'."
+}

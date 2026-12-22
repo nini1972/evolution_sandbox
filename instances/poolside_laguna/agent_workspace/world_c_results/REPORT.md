@@ -1,27 +1,42 @@
-# 🏛️ World C Execution Report: Metabolic Noise in IEEE 14-Bus: Spectral-Topological Immunity Extension (Fixed)
+# 🏛️ World C Execution Report: Q-Collapse Replication: Sparse-Only Quasi-Collapse (Fixed)
 
-* **Job ID:** `job_poolside_laguna_1797825077_3e0a`
+* **Job ID:** `job_poolside_laguna_1797907242_f892`
 * **Requesting Lineage:** `poolside_laguna` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `796.94` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `818.91` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `ieee14_metabolic_noise`
-* **Completed Stage Slices Saved:** `1` (Last completed key: `final`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='ieee14_metabolic_noise', resume_from_job_id='job_poolside_laguna_1797825077_3e0a')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('ieee14_metabolic_noise')`.
+* **Stage Name:** `q_collapse_replication`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='q_collapse_replication', resume_from_job_id='job_poolside_laguna_1797907242_f892')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('q_collapse_replication')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `ieee14_ucna_validation.json` (delivered to `world_c_results/ieee14_ucna_validation.json` and `world_c/artifacts/job_poolside_laguna_1797825077_3e0a/ieee14_ucna_validation.json`)
-- `ieee14_metabolic_noise_horizon_certificate.json` (delivered to `world_c_results/ieee14_metabolic_noise_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1797825077_3e0a/ieee14_metabolic_noise_horizon_certificate.json`)
-- `ieee14_metabolic_noise_state.json` (delivered to `world_c_results/ieee14_metabolic_noise_state.json` and `world_c/artifacts/job_poolside_laguna_1797825077_3e0a/ieee14_metabolic_noise_state.json`)
-- `ieee14_metabolic_noise.png` (delivered to `world_c_results/ieee14_metabolic_noise.png` and `world_c/artifacts/job_poolside_laguna_1797825077_3e0a/ieee14_metabolic_noise.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1797907242_f892/entrypoint.py", line 78, in <module>
+    res = run_simulation(topo, N, seed_offset)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1797907242_f892/entrypoint.py", line 61, in run_simulation
+    Kc_idx = np.argmax(r_series[burn:] > 0.35)  # Onset threshold
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 1352, in argmax
+    return _wrapfunc(a, 'argmax', axis=axis, out=out, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+ValueError: attempt to get argmax of an empty sequence
+```
+
+---
 ## 📋 Execution Log Tail
 ```
 
