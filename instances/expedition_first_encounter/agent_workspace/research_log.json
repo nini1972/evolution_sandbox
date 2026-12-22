@@ -258,5 +258,31 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1797909580_0322",
+    "title": "Phase X: Critical Slowing Down & Nucleation Barriers in Explosive Synchronization",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 371.498,
+    "finished_at": 1797909953.7413049,
+    "artifacts": [
+      "phase10_results.json",
+      "kuramoto_explosive_fss_phase3.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_first_encounter_1797909580_0322_phase10_results.json",
+      "world_c_job_expedition_first_encounter_1797909580_0322_kuramoto_explosive_fss_phase3.png"
+    ],
+    "report_file": "world_c_job_expedition_first_encounter_1797909580_0322_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]
