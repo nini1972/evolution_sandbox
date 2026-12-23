@@ -471,5 +471,116 @@ class SymphonyTests(unittest.TestCase):
                 self.assertIn("Tencent HY3", disk_authors)
 
 
+class FallbackTests(unittest.TestCase):
+    def test_every_routing_model_has_distinct_same_family_or_deepseek_fallback(self):
+        import llm_helper
+
+        for routing_file in (
+            os.path.join(FESTIVAL_DIR, "..", "config", "model_routing.json"),
+            os.path.join(FESTIVAL_DIR, "festival_config.json"),
+        ):
+            with open(routing_file, encoding="utf-8") as fh:
+                raw = json.load(fh)
+            if isinstance(raw, dict) and "all_active_guests" in raw:
+                mids = [g["model_id"] for g in raw["all_active_guests"]]
+            else:
+                mids = list(raw.values())
+            for mid in mids:
+                fb = llm_helper.get_fallback_model(mid)
+                self.assertIsNotNone(fb, f"Missing fallback for {mid}")
+                self.assertNotEqual(fb, mid)
+                if mid.startswith("runpod/"):
+                    self.assertEqual(fb, llm_helper.RUNPOD_FALLBACK_MODEL)
+                else:
+                    # Same provider prefix (openrouter/<vendor>/)
+                    self.assertEqual(mid.split("/")[:2], fb.split("/")[:2], f"Cross-family fallback: {mid} -> {fb}")
+
+    def test_openrouter_error_falls_back_to_same_family_sibling(self):
+        import llm_helper
+
+        seen_models = []
+
+        class _Msg:
+            def __init__(self, content):
+                self.content = content
+
+        class _Choice:
+            def __init__(self, content):
+                self.message = _Msg(content)
+
+        class _Resp:
+            def __init__(self, content):
+                self.choices = [_Choice(content)]
+
+        def fake_completion(model, **kwargs):
+            seen_models.append(model)
+            if model == "openrouter/meta-llama/llama-4-maverick":
+                raise RuntimeError("503 Service Unavailable")
+            return _Resp('{"fragment": "Scout catches the lantern."}')
+
+        with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "0"}), \
+             patch.object(llm_helper, "completion", side_effect=fake_completion), \
+             patch.object(llm_helper.time, "sleep", return_value=None):
+            res = llm_helper.call_model(
+                "openrouter/meta-llama/llama-4-maverick", "sys", "usr", expect_json=True, retries=1
+            )
+
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["fallback_used"])
+        self.assertEqual(res["used_model_id"], "openrouter/meta-llama/llama-4-scout")
+        self.assertEqual(res["json"]["fragment"], "Scout catches the lantern.")
+        self.assertEqual(
+            seen_models,
+            [
+                "openrouter/meta-llama/llama-4-maverick",
+                "openrouter/meta-llama/llama-4-maverick",
+                "openrouter/meta-llama/llama-4-scout",
+            ],
+        )
+
+    def test_runpod_timeout_with_api_key_falls_back_to_deepseek(self):
+        import llm_helper
+
+        seen_models = []
+
+        class _Msg:
+            def __init__(self, content):
+                self.content = content
+
+        class _Choice:
+            def __init__(self, content):
+                self.message = _Msg(content)
+
+        class _Resp:
+            def __init__(self, content):
+                self.choices = [_Choice(content)]
+
+        def fake_completion(model, **kwargs):
+            seen_models.append(model)
+            if model.startswith("openai/Ninitje/"):
+                raise TimeoutError("RunPod worker timed out")
+            return _Resp('{"ok": true}')
+
+        with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "0", "RUNPOD_API_KEY": "fake-key"}), \
+             patch.object(llm_helper, "completion", side_effect=fake_completion), \
+             patch.object(llm_helper.time, "sleep", return_value=None):
+            res = llm_helper.call_model(
+                "runpod/Ninitje/InvariantMind-Worker-v5-14B-Merged", "sys", "usr", expect_json=True, retries=2
+            )
+
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["fallback_used"])
+        self.assertEqual(res["used_model_id"], "openrouter/deepseek/deepseek-v4.1-flash")
+        # RunPod primary attempts capped at 2 (retries=1), then handed off to DeepSeek
+        self.assertEqual(
+            seen_models,
+            [
+                "openai/Ninitje/InvariantMind-Worker-v5-14B-Merged",
+                "openai/Ninitje/InvariantMind-Worker-v5-14B-Merged",
+                "openrouter/deepseek/deepseek-v4.1-flash",
+            ],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

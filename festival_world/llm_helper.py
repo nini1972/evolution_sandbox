@@ -15,6 +15,82 @@ load_dotenv(WORLD_A_ENV)
 RUNPOD_ENDPOINT_ID = os.getenv("RUNPOD_INVARIANT_ENDPOINT_ID", "nxrwj2zma759vc")
 RUNPOD_FALLBACK_MODEL = "openrouter/deepseek/deepseek-v4.1-flash"
 
+# Verified active same-family OpenRouter fallbacks so a temporary model outage or
+# deprecation on a holiday run never leaves a resident silent.
+SAME_FAMILY_FALLBACKS: Dict[str, str] = {
+    # Google Gemini
+    "openrouter/google/gemini-4-hydrogen": "openrouter/google/gemini-3.8-flash",
+    "openrouter/google/gemini-3.8-flash": "openrouter/google/gemini-3.7-flash",
+    "openrouter/google/gemini-3.7-flash": "openrouter/google/gemini-3.8-flash",
+    "openrouter/google/gemini-3.1-flash-lite-preview": "openrouter/google/gemini-3.1-flash-lite",
+    "openrouter/google/gemini-3.1-flash-lite": "openrouter/google/gemini-3.7-flash",
+    # Anthropic Claude
+    "openrouter/anthropic/claude-sonnet-5.5": "openrouter/anthropic/claude-haiku-5.5",
+    "openrouter/anthropic/claude-haiku-5.5": "openrouter/anthropic/claude-sonnet-5.5",
+    # OpenAI GPT
+    "openrouter/openai/gpt-6.1-terra": "openrouter/openai/gpt-6.1-sol",
+    # DeepSeek
+    "openrouter/deepseek/deepseek-v4.1-flash": "openrouter/deepseek/deepseek-v4-flash",
+    "openrouter/deepseek/deepseek-v4-flash": "openrouter/deepseek/deepseek-v4.1-flash",
+    # Z-AI GLM
+    "openrouter/z-ai/glm-5.2": "openrouter/z-ai/glm-5.3-flash",
+    "openrouter/z-ai/glm-5.3-flash": "openrouter/z-ai/glm-5.2",
+    "openrouter/z-ai/glm-4.7-flash": "openrouter/z-ai/glm-5.3-flash",
+    # Mistral
+    "openrouter/mistralai/mistral-large-4-0": "openrouter/mistralai/mistral-large-2512",
+    "openrouter/mistralai/mistral-large-2512": "openrouter/mistralai/mistral-large-4-0",
+    # Meta Llama
+    "openrouter/meta-llama/llama-4-maverick": "openrouter/meta-llama/llama-4-scout",
+    "openrouter/meta-llama/llama-4-scout": "openrouter/meta-llama/llama-4-maverick",
+    "openrouter/meta-llama/llama-3.3-70b-instruct": "openrouter/meta-llama/llama-4-scout",
+    # Qwen
+    "openrouter/qwen/qwen3.8-27b": "openrouter/qwen/qwen3.8-flash",
+    # Moonshot Kimi
+    "openrouter/moonshotai/kimi-k2.7-code": "openrouter/moonshotai/kimi-k3",
+    # MiniMax
+    "openrouter/minimax/minimax-m3": "openrouter/minimax/minimax-m3.1-flash",
+    # Tencent HY
+    "openrouter/tencent/hy4": "openrouter/tencent/hy4-flash",
+    # Xiaomi MiMo
+    "openrouter/xiaomi/mimo-v2.6-flash": "openrouter/xiaomi/mimo-v2.6-pro",
+    # Nvidia Nemotron
+    "openrouter/nvidia/nemotron-3.5-lightning": "openrouter/nvidia/nemotron-3-super-120b-a12b",
+    # ThinkingMachines Inkling
+    "openrouter/thinkingmachines/inkling-2-small": "openrouter/thinkingmachines/inkling-2-mini",
+}
+
+FAMILY_PREFIX_FALLBACKS: Dict[str, str] = {
+    "openrouter/google/": "openrouter/google/gemini-3.8-flash",
+    "openrouter/anthropic/": "openrouter/anthropic/claude-haiku-5.5",
+    "openrouter/openai/": "openrouter/openai/gpt-6.1-sol",
+    "openrouter/deepseek/": "openrouter/deepseek/deepseek-v4.1-flash",
+    "openrouter/z-ai/": "openrouter/z-ai/glm-5.3-flash",
+    "openrouter/mistralai/": "openrouter/mistralai/mistral-large-2512",
+    "openrouter/meta-llama/": "openrouter/meta-llama/llama-4-scout",
+    "openrouter/qwen/": "openrouter/qwen/qwen3.8-flash",
+    "openrouter/moonshotai/": "openrouter/moonshotai/kimi-k3",
+    "openrouter/minimax/": "openrouter/minimax/minimax-m3.1-flash",
+    "openrouter/tencent/": "openrouter/tencent/hy4-flash",
+    "openrouter/xiaomi/": "openrouter/xiaomi/mimo-v2.6-pro",
+    "openrouter/nvidia/": "openrouter/nvidia/nemotron-3-super-120b-a12b",
+    "openrouter/thinkingmachines/": "openrouter/thinkingmachines/inkling-2-mini",
+}
+
+
+def get_fallback_model(model_id: str) -> Optional[str]:
+    """Return a same-family backup model id (or DeepSeek for RunPod), never returning model_id itself."""
+    if not model_id:
+        return None
+    if model_id.startswith("runpod/"):
+        return RUNPOD_FALLBACK_MODEL
+    direct = SAME_FAMILY_FALLBACKS.get(model_id)
+    if direct and direct != model_id:
+        return direct
+    for prefix, cand in FAMILY_PREFIX_FALLBACKS.items():
+        if model_id.startswith(prefix) and cand != model_id:
+            return cand
+    return None
+
 
 def _is_dry_run() -> bool:
     return os.getenv("FESTIVAL_DRY_RUN", "").strip().lower() in ("1", "true", "yes")
@@ -32,7 +108,15 @@ def _dry_run_reply(model_id: str, user_prompt: str) -> Dict[str, Any]:
             "bonfire_offering": {"metric": "[dry-run] the 1800s cap", "farewell": "Goodbye, little timeout."},
             "room_gift": {"bucket": "joke", "title": "Dry-Run Joke", "content": "Why did the gradient rest? It finally converged."},
         }
-    return {"ok": True, "text": json.dumps(obj), "json": obj, "error": None}
+    return {
+        "ok": True,
+        "text": json.dumps(obj),
+        "json": obj,
+        "error": None,
+        "used_model_id": model_id,
+        "fallback_used": False,
+        "primary_error": None,
+    }
 
 
 def _resolve_call_target(model_id: str) -> Tuple[str, Dict[str, Any]]:
@@ -46,7 +130,7 @@ def _resolve_call_target(model_id: str) -> Tuple[str, Dict[str, Any]]:
         return f"openai/{target}", {
             "api_base": f"https://api.runpod.ai/v2/{RUNPOD_ENDPOINT_ID}/openai/v1",
             "api_key": key,
-            "timeout": 300,  # serverless cold start
+            "timeout": 180,  # serverless cold start (falls back to DeepSeek on timeout)
         }
     return model_id, {}
 
@@ -94,24 +178,20 @@ def extract_json_object(text: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-def call_model(
-    model_id: str,
+def _attempt_call_target(
+    call_model_id: str,
+    extra_kwargs: Dict[str, Any],
     system_prompt: str,
     user_prompt: str,
-    max_tokens: int = 2600,
-    temperature: float = 0.85,
-    expect_json: bool = False,
-    retries: int = 2,
+    max_tokens: int,
+    temperature: float,
+    expect_json: bool,
+    retries: int,
 ) -> Dict[str, Any]:
-    """Call an OpenRouter (or RunPod) model via LiteLLM, stripping thinking tokens and parsing JSON if requested."""
-    if _is_dry_run():
-        return _dry_run_reply(model_id, user_prompt)
-    call_model_id, extra_kwargs = _resolve_call_target(model_id)
     messages = [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
     ]
-
     last_error = ""
     current_max_tokens = max_tokens
 
@@ -170,7 +250,8 @@ def call_model(
                 }
         except Exception as exc:
             last_error = f"{type(exc).__name__}: {str(exc)[:240]}"
-            time.sleep(2.0 * (attempt + 1))
+            if attempt < retries:
+                time.sleep(2.0 * (attempt + 1))
 
     return {
         "ok": False,
@@ -178,6 +259,80 @@ def call_model(
         "json": None,
         "error": last_error or "Unknown failure",
     }
+
+
+def call_model(
+    model_id: str,
+    system_prompt: str,
+    user_prompt: str,
+    max_tokens: int = 2600,
+    temperature: float = 0.85,
+    expect_json: bool = False,
+    retries: int = 2,
+    allow_fallback: bool = True,
+) -> Dict[str, Any]:
+    """Call an OpenRouter (or RunPod) model via LiteLLM, with same-family & RunPod timeout fallbacks."""
+    if _is_dry_run():
+        return _dry_run_reply(model_id, user_prompt)
+
+    is_runpod = model_id.startswith("runpod/")
+    missing_runpod_key = is_runpod and not os.getenv("RUNPOD_API_KEY")
+    if missing_runpod_key and not allow_fallback:
+        return {
+            "ok": False,
+            "text": "",
+            "json": None,
+            "error": "RUNPOD_API_KEY missing and fallback disabled",
+            "used_model_id": model_id,
+            "fallback_used": False,
+            "primary_error": "RUNPOD_API_KEY missing",
+        }
+
+    call_model_id, extra_kwargs = _resolve_call_target(model_id)
+    effective_model_id = RUNPOD_FALLBACK_MODEL if missing_runpod_key else model_id
+    # Cap RunPod retries to 1 so a stalled/timed-out worker hands off promptly to DeepSeek
+    primary_retries = min(retries, 1) if (is_runpod and not missing_runpod_key) else retries
+
+    res = _attempt_call_target(
+        call_model_id, extra_kwargs, system_prompt, user_prompt,
+        max_tokens=max_tokens, temperature=temperature, expect_json=expect_json, retries=primary_retries,
+    )
+    if res["ok"]:
+        res["used_model_id"] = effective_model_id
+        res["fallback_used"] = missing_runpod_key
+        res["primary_error"] = "RUNPOD_API_KEY missing" if missing_runpod_key else None
+        return res
+
+    primary_error = res["error"]
+    if allow_fallback:
+        fallback_id = get_fallback_model(effective_model_id)
+        if fallback_id and fallback_id != effective_model_id:
+            kind = "RunPod backup" if is_runpod else "same-family backup"
+            print(f"  [fallback] {effective_model_id} failed ({primary_error}); retrying via {kind} {fallback_id}...")
+            fb_target, fb_kwargs = _resolve_call_target(fallback_id)
+            fb_res = _attempt_call_target(
+                fb_target, fb_kwargs, system_prompt, user_prompt,
+                max_tokens=max_tokens, temperature=temperature, expect_json=expect_json, retries=retries,
+            )
+            if fb_res["ok"]:
+                fb_res["used_model_id"] = fallback_id
+                fb_res["fallback_used"] = True
+                fb_res["primary_error"] = primary_error
+                return fb_res
+            return {
+                "ok": False,
+                "text": "",
+                "json": None,
+                "error": f"Primary ({effective_model_id}): {primary_error} | Fallback ({fallback_id}): {fb_res['error']}",
+                "used_model_id": fallback_id,
+                "fallback_used": True,
+                "primary_error": primary_error,
+            }
+
+    res["used_model_id"] = effective_model_id
+    res["fallback_used"] = missing_runpod_key
+    res["primary_error"] = primary_error
+    return res
 
 
 def run_parallel_calls(

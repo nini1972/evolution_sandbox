@@ -229,7 +229,8 @@ def run_guest_visits(
                 continue
             data = res["json"]
             joined_guests.append(g)
-            print(f"  [JOINED] {g['name']} ({g['world']})")
+            fb_note = f" [via fallback {res.get('used_model_id')}]" if res.get("fallback_used") else ""
+            print(f"  [JOINED] {g['name']} ({g['world']}){fb_note}")
 
             orn = sanitize_ornament(data.get("ornament"), g["name"], g["accent_color"])
             orn.update({"creator": g["name"], "world": g["world"], "event": event_label, "created_at": now_iso})
