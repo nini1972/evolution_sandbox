@@ -977,6 +977,8 @@ def _compose_single_seat(
         return {"ok": False, "error": res.get("error") or "No JSON returned"}
 
     data = res["json"]
+    used_model_id = res.get("used_model_id") or seat["model_id"]
+    fallback_used = bool(res.get("fallback_used"))
     notes, stats = sanitize_notes(
         data.get("notes"), allowed_bars, bpb, seat["oct_min"], seat["oct_max"],
         scale_pcs, snap_out_of_scale=False,
@@ -1006,7 +1008,8 @@ def _compose_single_seat(
             f"Please revise YOUR OWN part so every note lands inside your assigned bars and uses pitches in {spec['key']} "
             f"({', '.join(spec['scale_notes'])}) within octaves {seat['oct_min']}..{seat['oct_max']}. Return valid JSON only."
         )
-        res2 = call_model(seat["model_id"], sys_prompt, feedback_prompt, max_tokens=2800, temperature=0.75, expect_json=True)
+        # If take 1 already fell back from a down/timed-out primary, retry directly on the working backup
+        res2 = call_model(used_model_id, sys_prompt, feedback_prompt, max_tokens=2800, temperature=0.75, expect_json=True)
         if res2.get("ok") and res2.get("json"):
             data2 = res2["json"]
             notes2, stats2 = sanitize_notes(
@@ -1016,6 +1019,8 @@ def _compose_single_seat(
             v1, v2 = _violation_count(stats), _violation_count(stats2)
             if notes2 and (len(notes) == 0 or v2 < v1 or (v2 == v1 and len(notes2) >= len(notes))):
                 data, notes, stats = data2, notes2, stats2
+                used_model_id = res2.get("used_model_id") or used_model_id
+                fallback_used = fallback_used or bool(res2.get("fallback_used"))
 
     # Final gentle scale safety on the selected take if any out-of-key notes remain after retry
     if notes and not is_percussive and stats["out_of_scale"] > 0:
@@ -1034,11 +1039,13 @@ def _compose_single_seat(
         "notes": notes,
         "stats": stats,
         "retried": retried,
+        "used_model_id": used_model_id,
+        "fallback_used": fallback_used,
     }
 
 
 def _track_from_result(seat: Dict[str, Any], res: Dict[str, Any], now_iso: str) -> Dict[str, Any]:
-    return {
+    track: Dict[str, Any] = {
         "id": seat["id"],
         "author": seat["author"],
         "world": seat["world"],
@@ -1059,8 +1066,12 @@ def _track_from_result(seat: Dict[str, Any], res: Dict[str, Any], now_iso: str) 
         "notes": res["notes"],
         "note_count": len(res["notes"]),
         "retried": bool(res.get("retried")),
+        "fallback_used": bool(res.get("fallback_used")),
         "created_at": now_iso,
     }
+    if track["fallback_used"] and res.get("used_model_id"):
+        track["actual_model_id"] = res["used_model_id"]
+    return track
 
 
 def compose_symphony(
