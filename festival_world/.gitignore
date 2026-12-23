@@ -1,4 +1,6 @@
 # Offline rehearsal output (python run_festival.py --dry-run)
 data/dry_run/
+# Large rendered WAV recordings (uploaded as workflow artifacts; MIDI & JSON stay tracked)
+data/symphonies/*.wav
 __pycache__/
 .mypy_cache/

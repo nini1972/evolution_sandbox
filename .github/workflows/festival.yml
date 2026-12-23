@@ -106,10 +106,23 @@ jobs:
       run: |
         cd festival_world
         if [ "${{ steps.pick.outputs.dry }}" = "true" ]; then
-          python run_festival.py --event "${{ steps.pick.outputs.event }}" --world-b-root ../synthetic-agora --dry-run --recap
+          python run_festival.py --event "${{ steps.pick.outputs.event }}" --world-b-root ../synthetic-agora --dry-run --recap --render-wav
         else
-          python run_festival.py --event "${{ steps.pick.outputs.event }}" --world-b-root ../synthetic-agora --recap
+          python run_festival.py --event "${{ steps.pick.outputs.event }}" --world-b-root ../synthetic-agora --recap --render-wav
         fi
+
+    - name: Upload Symphony audio & MIDI artifacts
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: festival-symphony-${{ steps.pick.outputs.event }}-${{ steps.pick.outputs.dry == 'true' && 'dry-run' || 'live' }}
+        path: |
+          festival_world/data/symphonies/*.mid
+          festival_world/data/symphonies/*.wav
+          festival_world/data/dry_run/symphonies/*.mid
+          festival_world/data/dry_run/symphonies/*.wav
+        if-no-files-found: ignore
+        retention-days: 90
 
     - name: Commit and push
       if: steps.pick.outputs.dry != 'true'

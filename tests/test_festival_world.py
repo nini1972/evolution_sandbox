@@ -11,6 +11,7 @@ sys.path.insert(0, FESTIVAL_DIR)
 import recap  # noqa: E402
 import residents  # noqa: E402
 import run_festival  # noqa: E402
+import symphony  # noqa: E402
 
 
 def _write(path, text):
@@ -122,7 +123,63 @@ class DryRunTests(unittest.TestCase):
         self.assertEqual(first["event_label"], "End-of-Year Gala 2026 🎆")
         self.assertEqual(len(first["joined"]), 4)
         self.assertEqual(first["recap"]["event_id"], "2026-newyear")
+        self.assertEqual(first["symphony"]["style"], "march")
+        self.assertEqual(first["symphony"]["time_signature"], "4/4")
+        self.assertEqual(first["symphony"]["musicians"], 4)
+        self.assertGreater(first["symphony"]["notes"], 20)
         self.assertNotIn("recap", second)  # recap already published for this event
+
+
+class SymphonyTests(unittest.TestCase):
+    def test_christmas_waltz_and_newyear_march_specs_and_exports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = _make_worlds(tmp)
+            guests = residents.build_guests(a, b, CONFIG)
+            with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "1"}):
+                xmas = symphony.compose_symphony(
+                    guests, "christmas", "2026-christmas", "Christmas Day Festival 2026 🎄",
+                    symphony_dir=os.path.join(tmp, "sym"), render_wav_file=True,
+                )
+                ny = symphony.compose_symphony(
+                    guests, "newyear", "2026-newyear", "End-of-Year Gala 2026 🎆",
+                    symphony_dir=os.path.join(tmp, "sym"), render_wav_file=False,
+                )
+            self.assertEqual(xmas["style"], "waltz")
+            self.assertEqual(xmas["time_signature"], "3/4")
+            self.assertEqual(xmas["beats_per_bar"], 3)
+            self.assertEqual(xmas["total_musicians"], len(guests))
+            self.assertGreater(xmas["total_notes"], 40)
+
+            self.assertEqual(ny["style"], "march")
+            self.assertEqual(ny["time_signature"], "4/4")
+            self.assertEqual(ny["beats_per_bar"], 4)
+            self.assertEqual(ny["total_musicians"], len(guests))
+
+            with open(os.path.join(tmp, "sym", "2026-christmas.mid"), "rb") as fh:
+                midi_bytes = fh.read()
+            self.assertTrue(midi_bytes.startswith(b"MThd"))
+            self.assertIn(b"MTrk", midi_bytes)
+
+            with open(os.path.join(tmp, "sym", "2026-christmas.wav"), "rb") as fh:
+                wav_bytes = fh.read()
+            self.assertTrue(wav_bytes.startswith(b"RIFF"))
+            self.assertEqual(wav_bytes[8:12], b"WAVE")
+
+    def test_sanitize_notes_clamps_octaves_bars_and_snaps_scale(self):
+        raw = [
+            {"bar": 1, "beat": 1.12, "pitch": "G1", "dur": 1.0, "vel": 100},   # octave too low -> lifted to G4
+            {"bar": 2, "beat": 2.5, "pitch": "C#5", "dur": 0.5, "vel": 0.8},   # outside G major -> snapped when enabled
+            {"bar": 99, "beat": 1.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},   # outside allowed bars -> dropped
+        ]
+        cleaned, stats = symphony.sanitize_notes(
+            raw, allowed_bars=[1, 2], beats_per_bar=3, oct_min=4, oct_max=5,
+            scale_pcs=symphony.SCORE_SPECS["christmas"]["scale_pcs"], snap_out_of_scale=True,
+        )
+        self.assertEqual(len(cleaned), 2)
+        self.assertEqual(cleaned[0]["pitch"], "G4")
+        self.assertEqual(cleaned[0]["beat"], 1.0)
+        self.assertIn(cleaned[1]["midi"] % 12, symphony.SCORE_SPECS["christmas"]["scale_pcs"])
+        self.assertEqual(stats["out_of_scale"], 1)
 
 
 if __name__ == "__main__":

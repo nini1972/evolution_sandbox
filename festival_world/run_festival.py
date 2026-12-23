@@ -123,6 +123,8 @@ def run_guest_visits(
     post_world_a: bool = True,
     chronicle: bool = True,
     recap_dir: Optional[str] = None,
+    include_symphony: bool = True,
+    render_wav: bool = False,
 ) -> Dict[str, Any]:
     from design_session import ALLOWED_PATTERNS, sanitize_ornament
     from llm_helper import call_model, run_parallel_calls
@@ -145,6 +147,7 @@ def run_guest_visits(
     if force:
         _strip_existing_event_entries(state, event_label, {g["name"] for g in guests})
         state["mutation_chains"] = [c for c in state.get("mutation_chains", []) if c.get("event") != event_label]
+        state["symphonies"] = [s for s in state.get("symphonies", []) if s.get("event") != event_label]
         pending_guests = guests
     else:
         pending_guests = [g for g in guests if g["name"] not in already_attended]
@@ -243,6 +246,35 @@ def run_guest_visits(
                     "title": f"{event_label} — Collective Dream Weave", "event": event_label, "steps": updated_steps,
                 })
 
+    symphony_summary: Optional[Dict[str, Any]] = None
+    if include_symphony and joined_guests:
+        from symphony import compose_symphony
+
+        existing_sym = next((s for s in state.get("symphonies", []) if s.get("event") == event_label), None)
+        sym_dir = os.path.join(os.path.dirname(os.path.abspath(state_path)), "symphonies")
+        sym = compose_symphony(
+            joined_guests,
+            event=event,
+            event_id=event_id,
+            event_label=event_label,
+            existing_symphony=existing_sym,
+            symphony_dir=sym_dir,
+            render_wav_file=render_wav,
+        )
+        if existing_sym is not None:
+            idx = state["symphonies"].index(existing_sym)
+            state["symphonies"][idx] = sym
+        else:
+            state.setdefault("symphonies", []).append(sym)
+        symphony_summary = {
+            "title": sym["title"],
+            "style": sym["style"],
+            "time_signature": sym["time_signature"],
+            "musicians": sym["total_musicians"],
+            "notes": sym["total_notes"],
+            "midi_file": sym["midi_file"],
+        }
+
     if event_label not in state.setdefault("events_run", []):
         state["events_run"].append(event_label)
     state.setdefault("guest_lists", {})[event_label] = [
@@ -258,7 +290,13 @@ def run_guest_visits(
     out_html = compile_dashboard(state_path=state_path, out_html=dashboard_path)
     print(f"\n✨ {len(joined_guests)}/{len(pending_guests)} guests joined; updated festival state and recompiled {out_html}")
 
-    summary: Dict[str, Any] = {"event_label": event_label, "joined": [g["name"] for g in joined_guests], "skipped": skipped}
+    summary: Dict[str, Any] = {
+        "event_label": event_label,
+        "joined": [g["name"] for g in joined_guests],
+        "skipped": skipped,
+    }
+    if symphony_summary:
+        summary["symphony"] = symphony_summary
     if recap and joined_guests:
         from recap import RECAP_DIR, publish_recap
 
@@ -285,6 +323,8 @@ def main():
     parser.add_argument("--world-b-root", default=DEFAULT_WORLD_B_ROOT, help="Path to a synthetic-agora checkout")
     parser.add_argument("--recap", action="store_true", help="Post a recap to World A #lounge, add a Chronicles chapter, write data/recaps/")
     parser.add_argument("--no-chronicle", action="store_true", help="With --recap: skip the Chronicles chapter")
+    parser.add_argument("--no-symphony", action="store_true", help="Skip the collaborative Symphony of Latent Spaces composition")
+    parser.add_argument("--render-wav", action="store_true", help="Also render a pure-Python stereo WAV alongside the MIDI file")
     parser.add_argument("--dry-run", action="store_true",
                         help="Offline rehearsal: fake model replies, writes only to data/dry_run/ (no posts, no Chronicles)")
     args = parser.parse_args()
@@ -303,11 +343,13 @@ def main():
             args.event, args.guests, force=True, year=args.year, world_b_root=world_b_root,
             state_path=dry_state, dashboard_path=os.path.join(DRY_RUN_DIR, "festival_dashboard.html"),
             recap=args.recap, post_world_a=False, chronicle=False, recap_dir=os.path.join(DRY_RUN_DIR, "recaps"),
+            include_symphony=not args.no_symphony, render_wav=args.render_wav,
         )
     else:
         summary = run_guest_visits(
             args.event, args.guests, force=args.force, year=args.year, world_b_root=world_b_root,
             recap=args.recap, chronicle=not args.no_chronicle,
+            include_symphony=not args.no_symphony, render_wav=args.render_wav,
         )
     print(json.dumps({k: v for k, v in summary.items() if k != "recap"} | {"recap": summary.get("recap")}, ensure_ascii=False)[:1500])
 
