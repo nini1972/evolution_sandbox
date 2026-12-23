@@ -144,15 +144,31 @@ def run_guest_visits(
     guests = resolve_guests(guest_scope, config, world_a_root, world_b_root)
 
     already_attended = {o.get("creator") for o in state.get("ornaments", []) if o.get("event") == event_label}
+    selected_names = {g["name"] for g in guests}
     if force:
-        _strip_existing_event_entries(state, event_label, {g["name"] for g in guests})
+        _strip_existing_event_entries(state, event_label, selected_names)
         state["mutation_chains"] = [c for c in state.get("mutation_chains", []) if c.get("event") != event_label]
-        state["symphonies"] = [s for s in state.get("symphonies", []) if s.get("event") != event_label]
-        already_attended = set()
+        if include_symphony:
+            updated_syms = []
+            for s in state.get("symphonies", []):
+                if s.get("event") != event_label:
+                    updated_syms.append(s)
+                    continue
+                kept_tracks = [t for t in s.get("tracks", []) if t.get("author") not in selected_names]
+                if kept_tracks:
+                    kept_skipped = [sk for sk in s.get("skipped", []) if sk.get("author") not in selected_names]
+                    s = dict(s, tracks=kept_tracks, skipped=kept_skipped)
+                    s["total_musicians"] = len(kept_tracks)
+                    s["total_notes"] = sum(len(t.get("notes", [])) for t in kept_tracks)
+                    updated_syms.append(s)
+            state["symphonies"] = updated_syms
+        already_attended -= selected_names
         pending_guests = guests
     else:
         pending_guests = [g for g in guests if g["name"] not in already_attended]
 
+    sym_dir = os.path.join(os.path.dirname(os.path.abspath(state_path)), "symphonies")
+    wav_path = os.path.join(sym_dir, f"{event_id}.wav")
     existing_sym = next((s for s in state.get("symphonies", []) if s.get("event") == event_label), None)
     already_composed = {t.get("author") for t in (existing_sym or {}).get("tracks", [])}
     pending_musicians = (
@@ -160,8 +176,11 @@ def run_guest_visits(
         if include_symphony
         else []
     )
+    needs_wav_render = bool(
+        include_symphony and render_wav and existing_sym is not None and not os.path.exists(wav_path)
+    )
 
-    if not pending_guests and not pending_musicians:
+    if not pending_guests and not pending_musicians and not needs_wav_render:
         print(f"\n✅ All {len(guests)} guests have already celebrated {event_label}! (Pass --force to re-run.)")
         return {"event_label": event_label, "joined": [], "skipped": []}
 
@@ -265,7 +284,6 @@ def run_guest_visits(
     if include_symphony and symphony_guests and (existing_sym is None or needs_symphony_work):
         from symphony import compose_symphony
 
-        sym_dir = os.path.join(os.path.dirname(os.path.abspath(state_path)), "symphonies")
         sym = compose_symphony(
             symphony_guests,
             event=event,
@@ -287,6 +305,21 @@ def run_guest_visits(
             "musicians": sym["total_musicians"],
             "notes": sym["total_notes"],
             "midi_file": sym["midi_file"],
+        }
+    elif needs_wav_render and existing_sym is not None:
+        from symphony import render_wav as render_symphony_wav
+
+        render_symphony_wav(existing_sym, wav_path)
+        existing_sym["wav_file"] = f"data/symphonies/{event_id}.wav"
+        print(f"   🔊 Rendered stereo WAV from existing score -> {wav_path}")
+        symphony_summary = {
+            "title": existing_sym["title"],
+            "style": existing_sym["style"],
+            "time_signature": existing_sym["time_signature"],
+            "musicians": existing_sym.get("total_musicians", len(existing_sym.get("tracks", []))),
+            "notes": existing_sym.get("total_notes", 0),
+            "midi_file": existing_sym.get("midi_file", f"data/symphonies/{event_id}.mid"),
+            "wav_file": existing_sym["wav_file"],
         }
 
     if event_label not in state.setdefault("events_run", []):

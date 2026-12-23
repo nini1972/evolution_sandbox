@@ -1700,8 +1700,25 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (el) el.textContent = msg;
       }
 
+      let isDraining = false;
+
+      function finishNaturalPlayback() {
+        const sym = currentSym();
+        isPlaying = false;
+        isDraining = false;
+        if (schedulerTimer) { clearInterval(schedulerTimer); schedulerTimer = null; }
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        currentBeat = 0;
+        const playBtn = document.getElementById("sym-play-btn");
+        if (playBtn) playBtn.textContent = "▶ Play";
+        setStatus(`Finished "${sym.title}". Press Play to listen again!`);
+        drawStage();
+        syncNowPlayingUI(true);
+      }
+
       function stopPlayback(resetPos = true) {
         isPlaying = false;
+        isDraining = false;
         if (schedulerTimer) { clearInterval(schedulerTimer); schedulerTimer = null; }
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         stopActiveVoices();
@@ -1712,13 +1729,36 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         syncNowPlayingUI(true);
       }
 
+      function scheduleInProgressNotes(fromBeat, startSec) {
+        if (!audioCtx) return;
+        const sym = currentSym();
+        const spb = getSecPerBeat(sym);
+        for (const tr of sym.tracks || []) {
+          const trackBus = getTrackBus(tr);
+          for (const n of tr.notes || []) {
+            const sb = noteStartBeat(sym, n);
+            const dur = n.dur || 1;
+            if (sb < fromBeat && sb + dur > fromBeat) {
+              const remBeats = (sb + dur) - fromBeat;
+              if (remBeats >= 0.05) {
+                triggerSynthNote(
+                  audioCtx, trackBus, noiseBuffer,
+                  tr.instrument, n.midi, Math.max(audioCtx.currentTime, startSec),
+                  remBeats * spb, n.vel, activeSources
+                );
+              }
+            }
+          }
+        }
+      }
+
       function scheduleAhead() {
-        if (!isPlaying || !audioCtx) return;
+        if (!isPlaying || isDraining || !audioCtx) return;
         const sym = currentSym();
         const spb = getSecPerBeat(sym);
         const totalBeats = getTotalBeats(sym);
         const nowBeat = playStartBeat + (audioCtx.currentTime - playStartCtxTime) / spb;
-        currentBeat = nowBeat;
+        currentBeat = Math.min(totalBeats, nowBeat);
 
         if (nowBeat >= totalBeats) {
           if (loopEnabled) {
@@ -1730,8 +1770,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             setStatus(`Looped "${sym.title}" back to Bar 1.`);
             return;
           } else {
-            stopPlayback(true);
-            setStatus(`Finished "${sym.title}". Press Play to listen again!`);
+            // Stop scheduling new notes, but let final-bar chords and release tails ring out naturally
+            isDraining = true;
+            if (schedulerTimer) { clearInterval(schedulerTimer); schedulerTimer = null; }
+            if (activeSources.size === 0) finishNaturalPlayback();
             return;
           }
         }
@@ -1768,9 +1810,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         stopActiveVoices();
         syncTrackGains();
         isPlaying = true;
+        isDraining = false;
         playStartBeat = currentBeat >= getTotalBeats(sym) - 0.2 ? 0 : currentBeat;
         playStartCtxTime = audioCtx.currentTime + 0.04;
         scheduledUpToBeat = playStartBeat - 0.0001;
+        scheduleInProgressNotes(playStartBeat, playStartCtxTime);
 
         const playBtn = document.getElementById("sym-play-btn");
         if (playBtn) playBtn.textContent = "⏸ Pause";
@@ -1782,7 +1826,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         function loopVisual(ts) {
           if (!isPlaying) return;
-          if (audioCtx) {
+          if (isDraining) {
+            if (activeSources.size === 0) {
+              finishNaturalPlayback();
+              return;
+            }
+          } else if (audioCtx) {
             const spb = getSecPerBeat(currentSym());
             currentBeat = Math.min(getTotalBeats(currentSym()), playStartBeat + (audioCtx.currentTime - playStartCtxTime) / spb);
           }
@@ -1802,9 +1851,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         currentBeat = clamped;
         if (isPlaying && audioCtx) {
           stopActiveVoices();
+          isDraining = false;
           playStartBeat = clamped;
           playStartCtxTime = audioCtx.currentTime + 0.03;
           scheduledUpToBeat = clamped - 0.0001;
+          scheduleInProgressNotes(clamped, playStartCtxTime);
+          if (!schedulerTimer) schedulerTimer = setInterval(scheduleAhead, 25);
+          scheduleAhead();
         }
         drawStage();
         syncNowPlayingUI(true);
@@ -2034,6 +2087,42 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         const audibleTracks = (sym.tracks || []).filter(isTrackAudible);
         const allocations = allocateMidiChannels(audibleTracks);
+        const perTrackNotes = audibleTracks.map(() => []);
+        const byChPitch = new Map();
+
+        audibleTracks.forEach((tr, idx) => {
+          const { ch } = allocations[idx];
+          for (const n of tr.notes || []) {
+            const midi = n.midi & 0x7f;
+            const sb = noteStartBeat(sym, n);
+            const st = Math.max(0, Math.round(sb * ppq));
+            const et = Math.max(st + 12, Math.round((sb + (n.dur || 1)) * ppq));
+            const vel = Math.max(20, Math.min(127, Math.round((n.vel || 0.78) * 127)));
+            const key = `${ch}:${midi}`;
+            if (!byChPitch.has(key)) byChPitch.set(key, []);
+            byChPitch.get(key).push({ trackIdx: idx, st, et, midi, vel });
+          }
+        });
+
+        for (const entries of byChPitch.values()) {
+          entries.sort((a, b) => (a.st - b.st) || (b.et - a.et) || (b.vel - a.vel));
+          const resolved = [];
+          for (const cur of entries) {
+            if (!resolved.length) { resolved.push({ ...cur }); continue; }
+            const prev = resolved[resolved.length - 1];
+            if (cur.st === prev.st) {
+              if (cur.et > prev.et) prev.et = cur.et;
+              if (cur.vel > prev.vel) prev.vel = cur.vel;
+              continue;
+            }
+            if (prev.et > cur.st) {
+              prev.et = Math.max(prev.st + 1, cur.st - 1);
+            }
+            resolved.push({ ...cur });
+          }
+          for (const item of resolved) perTrackNotes[item.trackIdx].push(item);
+        }
+
         const initializedCh = new Set();
 
         audibleTracks.forEach((tr, idx) => {
@@ -2047,13 +2136,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             ev.push([0, [0xb0 | ch, 0x07, 104]]);
             initializedCh.add(ch);
           }
-          for (const n of tr.notes || []) {
-            const sb = noteStartBeat(sym, n);
-            const st = Math.round(sb * ppq);
-            const et = Math.max(st + 12, Math.round((sb + (n.dur || 1)) * ppq));
-            const vel = Math.max(20, Math.min(127, Math.round((n.vel || 0.78) * 127)));
-            ev.push([st, [0x90 | ch, n.midi & 0x7f, vel]]);
-            ev.push([et, [0x80 | ch, n.midi & 0x7f, 0]]);
+          for (const item of perTrackNotes[idx]) {
+            ev.push([item.st, [0x90 | ch, item.midi, item.vel]]);
+            ev.push([item.et, [0x80 | ch, item.midi, 0]]);
           }
           chunks.push(trackChunk(ev));
         });
@@ -2330,11 +2415,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         document.getElementById("sym-tempo").addEventListener("input", (e) => {
           tempoScale = Number(e.target.value);
           document.getElementById("sym-tempo-val").textContent = `${Math.round((sym.bpm || 114) * tempoScale)} BPM`;
-          if (isPlaying && audioCtx) {
+          if (isPlaying && !isDraining && audioCtx) {
             stopActiveVoices();
             playStartBeat = currentBeat;
             playStartCtxTime = audioCtx.currentTime + 0.02;
             scheduledUpToBeat = currentBeat - 0.0001;
+            scheduleInProgressNotes(currentBeat, playStartCtxTime);
           }
         });
 

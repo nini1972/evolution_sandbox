@@ -327,6 +327,133 @@ class SymphonyTests(unittest.TestCase):
                 self.assertEqual(r3["joined"], [])
                 self.assertEqual(r3["symphony"]["musicians"], 4)
 
+    def test_sanitize_notes_rejects_non_finite_and_tracks_range_violations(self):
+        raw = [
+            {"bar": 1, "beat": "NaN", "pitch": "G4", "dur": 1.0, "vel": 0.8},
+            {"bar": "1e309", "beat": 1.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},
+            {"bar": 1, "beat": 1.0, "pitch": float("inf"), "dur": 1.0, "vel": 0.8},
+            {"bar": 99, "beat": 1.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},
+            {"bar": 1, "beat": 1.0, "pitch": "G1", "dur": 1.0, "vel": 0.8},
+            {"bar": 2, "beat": 1.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},
+        ]
+        cleaned, stats = symphony.sanitize_notes(
+            raw, allowed_bars=[1, 2], beats_per_bar=3, oct_min=4, oct_max=5,
+            scale_pcs=symphony.SCORE_SPECS["christmas"]["scale_pcs"],
+        )
+        self.assertEqual(len(cleaned), 2)
+        self.assertEqual(stats["out_of_bar_range"], 1)
+        self.assertEqual(stats["out_of_octave_range"], 1)
+
+    def test_out_of_register_take_triggers_feedback_retry(self):
+        spec = symphony.get_score_spec("christmas")
+        chord_map = symphony.build_chord_map(spec)
+        seat = {
+            "id": "gpt_6_1_terra", "author": "GPT-6.1 Terra", "world": "World A & B",
+            "model_id": "openrouter/openai/gpt-6.1-terra", "accent_color": "#00f2fe",
+            "instrument": "piano", "instrument_label": "Grand Piano", "instrument_emoji": "🎹",
+            "section": "melody", "gm_program": 0, "stage": 2, "pan": 0.0,
+            "windows": [(17, 18)], "relay_window": None, "role_title": "Main Theme Grand Piano",
+            "oct_min": 4, "oct_max": 5,
+        }
+        calls = []
+        take1 = {"ok": True, "json": {"motif_name": "Low Take", "notes": [
+            {"bar": 17, "beat": 1.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},
+            {"bar": 18, "beat": 1.0, "pitch": "G1", "dur": 1.0, "vel": 0.8},  # out of octave range!
+        ]}}
+        take2 = {"ok": True, "json": {"motif_name": "In-Range Take", "notes": [
+            {"bar": 17, "beat": 1.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},
+            {"bar": 18, "beat": 1.0, "pitch": "B4", "dur": 1.0, "vel": 0.8},
+        ]}}
+
+        def fake_call_model(*args, **kwargs):
+            calls.append(args)
+            return take1 if len(calls) == 1 else take2
+
+        with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "0"}), patch("llm_helper.call_model", side_effect=fake_call_model):
+            res = symphony._compose_single_seat(seat, spec, chord_map, "Christmas Day Festival 2026 🎄")
+
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["retried"])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(res["motif_name"], "In-Range Take")
+
+    def test_midnight_relay_defers_subsequent_seats_after_failure(self):
+        guests = [
+            {"id": "deepseek_v4_flash", "name": "DeepSeek V4 Flash", "world": "World A & B", "model_id": "m1", "accent_color": "#f43f5e"},
+            {"id": "claude_haiku", "name": "Claude Haiku", "world": "World A", "model_id": "m2", "accent_color": "#00f2fe"},
+            {"id": "llama_gala", "name": "Llama 4 Maverick", "world": "Festival Design Team", "model_id": "m3", "accent_color": "#ec4899"},
+        ]
+        called_authors = []
+
+        def fake_compose(seat, spec, chord_map, event_label, stage1_summary="", relay_prev=None):
+            called_authors.append(seat["author"])
+            return {"ok": False, "error": "timeout"}
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(symphony, "_compose_single_seat", side_effect=fake_compose):
+            sym = symphony.compose_symphony(
+                guests, "christmas", "2026-christmas", "Christmas Day Festival 2026 🎄",
+                symphony_dir=tmp, render_wav_file=False,
+            )
+
+        self.assertEqual(called_authors, ["DeepSeek V4 Flash"])  # Haiku & Llama deferred
+        self.assertEqual(len(sym["tracks"]), 0)
+
+    def test_shared_midi_channel_coordinates_overlapping_same_pitch_notes(self):
+        tracks = [
+            {"gm_program": 48, "pan": 0.0, "notes": [
+                {"bar": 1, "beat": 1.0, "midi": 67, "dur": 2.0, "vel": 0.8},   # ticks 0..960
+                {"bar": 3, "beat": 1.0, "midi": 67, "dur": 1.0, "vel": 0.7},   # ticks 2880..3360 (simultaneous)
+            ]},
+            {"gm_program": 48, "pan": 0.0, "notes": [
+                {"bar": 1, "beat": 2.0, "midi": 67, "dur": 2.0, "vel": 0.85},  # ticks 480..1440 (staggered overlap)
+                {"bar": 3, "beat": 1.0, "midi": 67, "dur": 2.0, "vel": 0.9},   # ticks 2880..3840 (longer simultaneous)
+            ]},
+        ]
+        allocs = [(0, 48, 64), (0, 48, 64)]
+        coord = symphony.coordinate_shared_channel_notes(tracks, allocs, bpb=3, ppq=480)
+        # Track 0's staggered note trimmed to 479 (1 tick before Track 1's 480 onset); simultaneous shorter dup dropped
+        self.assertEqual(coord[0], [(0, 479, 67, 102)])
+        self.assertEqual(sorted(coord[1]), [(480, 1440, 67, 108), (2880, 3840, 67, 114)])
+
+    def test_force_no_symphony_scoped_force_and_completed_wav_rerender(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = _make_worlds(tmp)
+            state_path = os.path.join(tmp, "state.json")
+            with open(run_festival.STATE_PATH, encoding="utf-8") as fh:
+                base = json.load(fh)
+            with open(state_path, "w", encoding="utf-8") as fh:
+                json.dump(base, fh)
+            kw = dict(year=2026, world_a_root=a, world_b_root=b, state_path=state_path,
+                      dashboard_path=os.path.join(tmp, "dash.html"), recap=False,
+                      post_world_a=False, chronicle=False)
+            with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "1"}):
+                # 1. Full 4-guest run without WAV
+                r1 = run_festival.run_guest_visits("christmas", "all", render_wav=False, **kw)
+                self.assertEqual(r1["symphony"]["musicians"], 4)
+                wav_path = os.path.join(tmp, "symphonies", "2026-christmas.wav")
+                self.assertFalse(os.path.exists(wav_path))
+
+                # 2. --force --no-symphony preserves the existing 4-track symphony
+                run_festival.run_guest_visits("christmas", "all", force=True, include_symphony=False, **kw)
+                with open(state_path, encoding="utf-8") as fh:
+                    st_after_nosym = json.load(fh)
+                self.assertEqual(len(st_after_nosym["symphonies"][0]["tracks"]), 4)
+
+                # 3. Scoped --force --guests design_team preserves non-design-team residents' tracks
+                run_festival.run_guest_visits("christmas", "design_team", force=True, include_symphony=True, **kw)
+                with open(state_path, encoding="utf-8") as fh:
+                    st_scoped = json.load(fh)
+                authors = {t["author"] for t in st_scoped["symphonies"][0]["tracks"]}
+                self.assertIn("Tencent HY3", authors)
+                self.assertIn("Mistral Large", authors)
+                self.assertIn("Llama 4 Maverick", authors)
+
+                # 4. --render-wav on completed score renders WAV without re-invoking compose_symphony
+                with patch("symphony.compose_symphony", side_effect=AssertionError("should not recompose")):
+                    r_wav = run_festival.run_guest_visits("christmas", "all", force=False, render_wav=True, **kw)
+                self.assertTrue(os.path.exists(wav_path))
+                self.assertIn("wav_file", r_wav["symphony"])
+
 
 if __name__ == "__main__":
     unittest.main()

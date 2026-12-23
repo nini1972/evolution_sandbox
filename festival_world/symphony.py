@@ -432,7 +432,12 @@ def build_chord_map(spec: Dict[str, Any]) -> Dict[int, str]:
 
 def pitch_to_midi(pitch: Any) -> Optional[int]:
     if isinstance(pitch, (int, float)) and not isinstance(pitch, bool):
-        val = int(round(pitch))
+        if not math.isfinite(pitch):
+            return None
+        try:
+            val = int(round(pitch))
+        except (ValueError, OverflowError):
+            return None
         return val if 24 <= val <= 108 else None
     if not isinstance(pitch, str):
         return None
@@ -557,13 +562,21 @@ def sanitize_notes(
     max_notes: int = 160,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """Validate and quantize model-authored note events without inventing notes."""
+    empty_stats = {
+        "raw_count": 0, "valid_count": 0, "out_of_scale": 0, "out_of_scale_ratio": 0.0,
+        "out_of_bar_range": 0, "out_of_octave_range": 0,
+    }
     if not isinstance(raw_notes, list):
-        return [], {"raw_count": 0, "valid_count": 0, "out_of_scale": 0, "out_of_scale_ratio": 0.0}
+        return [], empty_stats
 
     allowed_set = set(allowed_bars)
+    lo_midi = (oct_min + 1) * 12
+    hi_midi = (oct_max + 2) * 12 - 1
     cleaned: List[Dict[str, Any]] = []
     seen = set()
     out_of_scale = 0
+    out_of_bar_range = 0
+    out_of_octave_range = 0
 
     for item in raw_notes:
         if len(cleaned) >= max_notes:
@@ -582,20 +595,26 @@ def sanitize_notes(
             continue
 
         try:
-            bar_i = int(round(float(bar)))
+            bar_f = float(bar)
             beat_f = float(beat)
             dur_f = float(dur)
             vel_f = float(vel)
-        except (TypeError, ValueError):
+            if not all(math.isfinite(x) for x in (bar_f, beat_f, dur_f, vel_f)):
+                continue
+            bar_i = int(round(bar_f))
+        except (TypeError, ValueError, OverflowError):
             continue
 
         if bar_i not in allowed_set:
+            out_of_bar_range += 1
             continue
 
-        midi = pitch_to_midi(pitch)
-        if midi is None:
+        raw_midi = pitch_to_midi(pitch)
+        if raw_midi is None:
             continue
-        midi = clamp_midi_to_octaves(midi, oct_min, oct_max)
+        if raw_midi < lo_midi or raw_midi > hi_midi:
+            out_of_octave_range += 1
+        midi = clamp_midi_to_octaves(raw_midi, oct_min, oct_max)
 
         in_scale = (midi % 12) in scale_pcs
         if not in_scale:
@@ -636,6 +655,8 @@ def sanitize_notes(
         "valid_count": len(cleaned),
         "out_of_scale": out_of_scale,
         "out_of_scale_ratio": round(ratio, 3),
+        "out_of_bar_range": out_of_bar_range,
+        "out_of_octave_range": out_of_octave_range,
     }
     return cleaned, stats
 
@@ -961,15 +982,24 @@ def _compose_single_seat(
         scale_pcs, snap_out_of_scale=False,
     )
 
+    def _violation_count(st: Dict[str, Any]) -> int:
+        scale_v = 0 if is_percussive else int(st.get("out_of_scale", 0))
+        return scale_v + int(st.get("out_of_bar_range", 0)) + int(st.get("out_of_octave_range", 0))
+
     retried = False
-    needs_retry = (len(notes) == 0) or (not is_percussive and stats["out_of_scale"] > 0)
+    needs_retry = (len(notes) == 0) or (_violation_count(stats) > 0)
     if needs_retry:
         retried = True
-        reason = (
-            f"None of your notes landed inside your assigned bars {allowed_bars[0]}..{allowed_bars[-1]}."
-            if len(notes) == 0
-            else f"{stats['out_of_scale']} of your {len(notes)} notes landed outside {spec['key']} ({', '.join(spec['scale_notes'])})."
-        )
+        reasons: List[str] = []
+        if len(notes) == 0:
+            reasons.append(f"none of your notes landed inside your assigned bars {allowed_bars[0]}..{allowed_bars[-1]}")
+        if stats.get("out_of_bar_range", 0) > 0:
+            reasons.append(f"{stats['out_of_bar_range']} note(s) fell outside your assigned bars {allowed_bars[0]}..{allowed_bars[-1]}")
+        if stats.get("out_of_octave_range", 0) > 0:
+            reasons.append(f"{stats['out_of_octave_range']} note(s) fell outside octaves {seat['oct_min']}..{seat['oct_max']}")
+        if not is_percussive and stats.get("out_of_scale", 0) > 0:
+            reasons.append(f"{stats['out_of_scale']} note(s) landed outside {spec['key']} ({', '.join(spec['scale_notes'])})")
+        reason = "; ".join(reasons) + "."
         feedback_prompt = (
             user_prompt
             + f"\n\nGentle bandmate feedback on your first take: {reason} "
@@ -983,11 +1013,8 @@ def _compose_single_seat(
                 data2.get("notes"), allowed_bars, bpb, seat["oct_min"], seat["oct_max"],
                 scale_pcs, snap_out_of_scale=False,
             )
-            if notes2 and (
-                len(notes) == 0
-                or stats2["out_of_scale"] < stats["out_of_scale"]
-                or (stats2["out_of_scale"] == stats["out_of_scale"] and len(notes2) >= len(notes))
-            ):
+            v1, v2 = _violation_count(stats), _violation_count(stats2)
+            if notes2 and (len(notes) == 0 or v2 < v1 or (v2 == v1 and len(notes2) >= len(notes))):
                 data, notes, stats = data2, notes2, stats2
 
     # Final gentle scale safety on the selected take if any out-of-key notes remain after retry
@@ -1131,7 +1158,7 @@ def compose_symphony(
                 return None
             return dict(pred, notes=relay_notes)
 
-        for s in stage3_seats:
+        for idx_r, s in enumerate(stage3_seats):
             prev_relay_track = _preceding_relay_baton(s)
             res = _compose_single_seat(
                 s, spec, chord_map, event_label, stage1_summary=stage1_summary, relay_prev=prev_relay_track
@@ -1143,6 +1170,11 @@ def compose_symphony(
             else:
                 print(f"     ✗ [RELAY] {s['author']} ({s['instrument_label']}): {res.get('error')}")
                 skipped.append({"author": s["author"], "instrument": s["instrument_label"], "error": res.get("error")})
+                remaining = stage3_seats[idx_r + 1:]
+                if remaining:
+                    deferred = ", ".join(r["author"] for r in remaining)
+                    print(f"     ⏸ Deferring subsequent relay seats ({deferred}) so the next run preserves baton order.")
+                break
 
     # Drop stale skipped records for any resident that succeeded on retry
     composed_authors = {t["author"] for t in tracks}
@@ -1285,6 +1317,61 @@ def _midi_track_chunk(events: List[Tuple[int, bytes]]) -> bytes:
     return b"MTrk" + struct.pack(">I", len(body)) + bytes(body)
 
 
+def coordinate_shared_channel_notes(
+    tracks: Sequence[Dict[str, Any]],
+    allocations: Sequence[Tuple[int, int, int]],
+    bpb: int,
+    ppq: int,
+) -> List[List[Tuple[int, int, int, int]]]:
+    """
+    Resolve overlapping same-(channel, pitch) notes across tracks that share a MIDI channel.
+
+    Returns per-track lists of (start_tick, end_tick, midi_note, vel) such that no track's
+    Note Off prematurely cuts off another track's overlapping Note On on the same channel & pitch.
+    """
+    per_track: List[List[Tuple[int, int, int, int]]] = [[] for _ in tracks]
+    # Group all notes by (channel, midi_note)
+    by_ch_pitch: Dict[Tuple[int, int], List[Dict[str, int]]] = {}
+    for idx, tr in enumerate(tracks):
+        ch = allocations[idx][0]
+        for n in tr.get("notes", []):
+            midi_note = int(n.get("midi", pitch_to_midi(n.get("pitch")) or 60)) & 0x7F
+            start_beats = (int(n["bar"]) - 1) * bpb + (float(n["beat"]) - 1.0)
+            dur_beats = max(0.2, float(n.get("dur", 1.0)))
+            st = max(0, int(round(start_beats * ppq)))
+            et = max(st + 12, int(round((start_beats + dur_beats) * ppq)))
+            vel = max(20, min(127, int(round(float(n.get("vel", 0.78)) * 127))))
+            by_ch_pitch.setdefault((ch, midi_note), []).append({
+                "track_idx": idx, "st": st, "et": et, "midi": midi_note, "vel": vel,
+            })
+
+    for entries in by_ch_pitch.values():
+        # Sort by start tick asc; for identical start tick, keep the longest (then loudest) first
+        entries.sort(key=lambda e: (e["st"], -e["et"], -e["vel"]))
+        resolved: List[Dict[str, int]] = []
+        for cur in entries:
+            if not resolved:
+                resolved.append(dict(cur))
+                continue
+            prev = resolved[-1]
+            if cur["st"] == prev["st"]:
+                # Exact simultaneous duplicate on the same channel+pitch: extend prev if needed and drop duplicate
+                if cur["et"] > prev["et"]:
+                    prev["et"] = cur["et"]
+                if cur["vel"] > prev["vel"]:
+                    prev["vel"] = cur["vel"]
+                continue
+            if prev["et"] > cur["st"]:
+                # Trim previous note-off to 1 tick before the new onset so it never cuts off the new note
+                prev["et"] = max(prev["st"] + 1, cur["st"] - 1)
+            resolved.append(dict(cur))
+
+        for item in resolved:
+            per_track[item["track_idx"]].append((item["st"], item["et"], item["midi"], item["vel"]))
+
+    return per_track
+
+
 def export_midi(symphony: Dict[str, Any], out_path: str, ppq: int = 480) -> str:
     """Write a multi-track Standard MIDI File (Type 1) with one named track per resident."""
     bpm = max(40, min(240, int(symphony.get("bpm", 114))))
@@ -1303,6 +1390,7 @@ def export_midi(symphony: Dict[str, Any], out_path: str, ppq: int = 480) -> str:
 
     tracks = symphony.get("tracks", [])
     allocations = allocate_midi_channels(tracks)
+    coordinated = coordinate_shared_channel_notes(tracks, allocations, bpb, ppq)
     initialized_channels = set()
 
     for idx, tr in enumerate(tracks):
@@ -1319,13 +1407,7 @@ def export_midi(symphony: Dict[str, Any], out_path: str, ppq: int = 480) -> str:
                 (0, bytes([0xB0 | ch, 0x07, 104])),
             ])
             initialized_channels.add(ch)
-        for n in tr.get("notes", []):
-            midi_note = int(n.get("midi", pitch_to_midi(n.get("pitch")) or 60)) & 0x7F
-            start_beats = (int(n["bar"]) - 1) * bpb + (float(n["beat"]) - 1.0)
-            dur_beats = max(0.2, float(n.get("dur", 1.0)))
-            start_tick = int(round(start_beats * ppq))
-            end_tick = max(start_tick + 12, int(round((start_beats + dur_beats) * ppq)))
-            vel = max(20, min(127, int(round(float(n.get("vel", 0.78)) * 127))))
+        for start_tick, end_tick, midi_note, vel in coordinated[idx]:
             ev.append((start_tick, bytes([0x90 | ch, midi_note, vel])))
             ev.append((end_tick, bytes([0x80 | ch, midi_note, 0])))
 
