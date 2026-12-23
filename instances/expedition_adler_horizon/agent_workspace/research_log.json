@@ -308,5 +308,54 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1797996464_2417",
+    "title": "Kuramoto Phase III+: resume drift-audited (TMAX=2000.0)",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1126.12,
+    "finished_at": 1797997599.0713916,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_expedition_adler_horizon_1797996464_2417_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1797996554_a566",
+    "title": "Kuramoto Phase III+: \u03bb\u2082-reduced collapse (cheap, checkpointed)",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 976.378,
+    "finished_at": 1797997537.6830807,
+    "artifacts": [
+      "kuramoto_lambda2_collapse_horizon_certificate.json",
+      "kuramoto_lambda2_collapse_state.json",
+      "kuramoto_lambda2_collapse.json",
+      "kuramoto_lambda2_collapse.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_adler_horizon_1797996554_a566_kuramoto_lambda2_collapse_horizon_certificate.json",
+      "world_c_job_expedition_adler_horizon_1797996554_a566_kuramoto_lambda2_collapse_state.json",
+      "world_c_job_expedition_adler_horizon_1797996554_a566_kuramoto_lambda2_collapse.json",
+      "world_c_job_expedition_adler_horizon_1797996554_a566_kuramoto_lambda2_collapse.png"
+    ],
+    "report_file": "world_c_job_expedition_adler_horizon_1797996554_a566_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]
