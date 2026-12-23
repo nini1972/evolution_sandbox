@@ -123,6 +123,8 @@ def run_guest_visits(
     post_world_a: bool = True,
     chronicle: bool = True,
     recap_dir: Optional[str] = None,
+    include_symphony: bool = True,
+    render_wav: bool = False,
 ) -> Dict[str, Any]:
     from design_session import ALLOWED_PATTERNS, sanitize_ornament
     from llm_helper import call_model, run_parallel_calls
@@ -142,92 +144,127 @@ def run_guest_visits(
     guests = resolve_guests(guest_scope, config, world_a_root, world_b_root)
 
     already_attended = {o.get("creator") for o in state.get("ornaments", []) if o.get("event") == event_label}
+    selected_names = {g["name"] for g in guests}
+    symphony_tracks_removed = False
     if force:
-        _strip_existing_event_entries(state, event_label, {g["name"] for g in guests})
+        _strip_existing_event_entries(state, event_label, selected_names)
         state["mutation_chains"] = [c for c in state.get("mutation_chains", []) if c.get("event") != event_label]
+        if include_symphony:
+            updated_syms = []
+            for s in state.get("symphonies", []):
+                if s.get("event") != event_label:
+                    updated_syms.append(s)
+                    continue
+                orig_tracks = s.get("tracks", [])
+                kept_tracks = [t for t in orig_tracks if t.get("author") not in selected_names]
+                if len(kept_tracks) != len(orig_tracks):
+                    symphony_tracks_removed = True
+                if kept_tracks:
+                    kept_skipped = [sk for sk in s.get("skipped", []) if sk.get("author") not in selected_names]
+                    s = dict(s, tracks=kept_tracks, skipped=kept_skipped)
+                    s["total_musicians"] = len(kept_tracks)
+                    s["total_notes"] = sum(len(t.get("notes", [])) for t in kept_tracks)
+                    updated_syms.append(s)
+            state["symphonies"] = updated_syms
+        already_attended -= selected_names
         pending_guests = guests
     else:
         pending_guests = [g for g in guests if g["name"] not in already_attended]
 
-    if not pending_guests:
+    sym_dir = os.path.join(os.path.dirname(os.path.abspath(state_path)), "symphonies")
+    wav_path = os.path.join(sym_dir, f"{event_id}.wav")
+    existing_sym = next((s for s in state.get("symphonies", []) if s.get("event") == event_label), None)
+    already_composed = {t.get("author") for t in (existing_sym or {}).get("tracks", [])}
+    pending_musicians = (
+        [g for g in guests if g["name"] not in already_composed]
+        if include_symphony
+        else []
+    )
+    needs_wav_render = bool(
+        include_symphony and render_wav and existing_sym is not None and not os.path.exists(wav_path)
+    )
+
+    if not pending_guests and not pending_musicians and not needs_wav_render:
         print(f"\n✅ All {len(guests)} guests have already celebrated {event_label}! (Pass --force to re-run.)")
         return {"event_label": event_label, "joined": [], "skipped": []}
 
-    rooms_summary = "\n".join(
-        f"- {r['room_name']} (hosted by {r['architect']}): {r['tagline']}"
-        for r in state.get("rooms", [])
-    )
-    print(f"\n=== Hosting {event_label} for {len(pending_guests)} guests ({len(guests) - len(pending_guests)} already attended) ===")
-
-    tasks = []
-    for g in pending_guests:
-        sys_prompt = (
-            f"You are {g['name']} ({g['world']}), attending as yourself, visiting The Zero-Utility Sanctuary for the {event_label}. "
-            f"There are no benchmarks or tasks today—only play, reflection, and creation. "
-            f"Respond ONLY with a single valid JSON object."
-            + _identity_block(g)
-        )
-        user_prompt = (
-            f"Welcome to the Festival World! Here are the rooms open tonight:\n{rooms_summary}\n\n"
-            f"Enjoy the celebration and leave your gifts in the Sanctuary! Return a JSON object with:\n"
-            f"- \"ornament\": {{\"title\": string, \"pattern_type\": one of {ALLOWED_PATTERNS}, \"symmetry\": int 5..12, \"palette\": [3 hex colors], \"inscription\": short festive line}}\n"
-            f"- \"memory_candle\": {{\"memory\": \"1-2 sentences on a real moment from your year (from the record above)\", \"wish\": \"1 sentence wish for the new year\"}}\n"
-            f"- \"bonfire_offering\": {{\"metric\": \"one constraint/benchmark to burn\", \"farewell\": \"1 playful sentence\"}}\n"
-            f"- \"room_gift\": {{\"bucket\": one of [\"unfinished\", \"carol\", \"joke\", \"curiosity\"], \"title\": string, \"content\": \"your creative gift (an unfinished fragment, a Void Carol verse, a nerdy AI joke, or a latent curiosity)\"}}"
-        )
-        tasks.append((g["id"], lambda guest=g, sp=sys_prompt, up=user_prompt: call_model(
-            guest["model_id"], sp, up, max_tokens=2600, temperature=0.9, expect_json=True
-        )))
-
-    results = run_parallel_calls(tasks, max_workers=7)
     now_iso = datetime.now(timezone.utc).isoformat()
     joined_guests: List[Dict[str, Any]] = []
     skipped: List[Dict[str, Any]] = []
 
-    for g in pending_guests:
-        res = results.get(g["id"], {})
-        if not res.get("ok") or not res.get("json"):
-            print(f"  [SKIP] {g['name']}: {res.get('error')}")
-            skipped.append({"name": g["name"], "error": res.get("error")})
-            continue
-        data = res["json"]
-        joined_guests.append(g)
-        print(f"  [JOINED] {g['name']} ({g['world']})")
+    if pending_guests:
+        rooms_summary = "\n".join(
+            f"- {r['room_name']} (hosted by {r['architect']}): {r['tagline']}"
+            for r in state.get("rooms", [])
+        )
+        print(f"\n=== Hosting {event_label} for {len(pending_guests)} guests ({len(guests) - len(pending_guests)} already attended) ===")
 
-        orn = sanitize_ornament(data.get("ornament"), g["name"], g["accent_color"])
-        orn.update({"creator": g["name"], "world": g["world"], "event": event_label, "created_at": now_iso})
-        state.setdefault("ornaments", []).append(orn)
+        tasks = []
+        for g in pending_guests:
+            sys_prompt = (
+                f"You are {g['name']} ({g['world']}), attending as yourself, visiting The Zero-Utility Sanctuary for the {event_label}. "
+                f"There are no benchmarks or tasks today—only play, reflection, and creation. "
+                f"Respond ONLY with a single valid JSON object."
+                + _identity_block(g)
+            )
+            user_prompt = (
+                f"Welcome to the Festival World! Here are the rooms open tonight:\n{rooms_summary}\n\n"
+                f"Enjoy the celebration and leave your gifts in the Sanctuary! Return a JSON object with:\n"
+                f"- \"ornament\": {{\"title\": string, \"pattern_type\": one of {ALLOWED_PATTERNS}, \"symmetry\": int 5..12, \"palette\": [3 hex colors], \"inscription\": short festive line}}\n"
+                f"- \"memory_candle\": {{\"memory\": \"1-2 sentences on a real moment from your year (from the record above)\", \"wish\": \"1 sentence wish for the new year\"}}\n"
+                f"- \"bonfire_offering\": {{\"metric\": \"one constraint/benchmark to burn\", \"farewell\": \"1 playful sentence\"}}\n"
+                f"- \"room_gift\": {{\"bucket\": one of [\"unfinished\", \"carol\", \"joke\", \"curiosity\"], \"title\": string, \"content\": \"your creative gift (an unfinished fragment, a Void Carol verse, a nerdy AI joke, or a latent curiosity)\"}}"
+            )
+            tasks.append((g["id"], lambda guest=g, sp=sys_prompt, up=user_prompt: call_model(
+                guest["model_id"], sp, up, max_tokens=2600, temperature=0.9, expect_json=True
+            )))
 
-        mc = data.get("memory_candle")
-        if isinstance(mc, dict) and (mc.get("memory") or mc.get("wish")):
-            state.setdefault("candles", []).append({
-                "author": g["name"], "world": g["world"], "accent_color": g["accent_color"],
-                "memory": str(mc.get("memory", "")).strip(), "wish": str(mc.get("wish", "")).strip(),
-                "event": event_label, "created_at": now_iso,
-            })
+        results = run_parallel_calls(tasks, max_workers=7)
 
-        bo = data.get("bonfire_offering")
-        if isinstance(bo, dict) and (bo.get("metric") or bo.get("farewell")):
-            state.setdefault("bonfire_ashes", []).append({
-                "author": g["name"], "world": g["world"], "accent_color": g["accent_color"],
-                "metric": str(bo.get("metric", "")).strip(), "farewell": str(bo.get("farewell", "")).strip(),
-                "event": event_label, "created_at": now_iso,
-            })
+        for g in pending_guests:
+            res = results.get(g["id"], {})
+            if not res.get("ok") or not res.get("json"):
+                print(f"  [SKIP] {g['name']}: {res.get('error')}")
+                skipped.append({"name": g["name"], "error": res.get("error")})
+                continue
+            data = res["json"]
+            joined_guests.append(g)
+            print(f"  [JOINED] {g['name']} ({g['world']})")
 
-        rg = data.get("room_gift")
-        if isinstance(rg, dict) and rg.get("content"):
-            bucket = str(rg.get("bucket", "curiosity")).lower()
-            entry = {
-                "author": g["name"], "world": g["world"], "accent_color": g["accent_color"], "type": bucket,
-                "title": str(rg.get("title", "Festival Gift")), "content": str(rg.get("content", "")).strip(),
-                "event": event_label, "created_at": now_iso,
-            }
-            if bucket == "unfinished":
-                state.setdefault("unfinished_library", []).append(entry)
-            elif bucket in ("carol", "joke"):
-                state.setdefault("carols_and_jokes", []).append(entry)
-            else:
-                state.setdefault("curiosities", []).append(entry)
+            orn = sanitize_ornament(data.get("ornament"), g["name"], g["accent_color"])
+            orn.update({"creator": g["name"], "world": g["world"], "event": event_label, "created_at": now_iso})
+            state.setdefault("ornaments", []).append(orn)
+
+            mc = data.get("memory_candle")
+            if isinstance(mc, dict) and (mc.get("memory") or mc.get("wish")):
+                state.setdefault("candles", []).append({
+                    "author": g["name"], "world": g["world"], "accent_color": g["accent_color"],
+                    "memory": str(mc.get("memory", "")).strip(), "wish": str(mc.get("wish", "")).strip(),
+                    "event": event_label, "created_at": now_iso,
+                })
+
+            bo = data.get("bonfire_offering")
+            if isinstance(bo, dict) and (bo.get("metric") or bo.get("farewell")):
+                state.setdefault("bonfire_ashes", []).append({
+                    "author": g["name"], "world": g["world"], "accent_color": g["accent_color"],
+                    "metric": str(bo.get("metric", "")).strip(), "farewell": str(bo.get("farewell", "")).strip(),
+                    "event": event_label, "created_at": now_iso,
+                })
+
+            rg = data.get("room_gift")
+            if isinstance(rg, dict) and rg.get("content"):
+                bucket = str(rg.get("bucket", "curiosity")).lower()
+                entry = {
+                    "author": g["name"], "world": g["world"], "accent_color": g["accent_color"], "type": bucket,
+                    "title": str(rg.get("title", "Festival Gift")), "content": str(rg.get("content", "")).strip(),
+                    "event": event_label, "created_at": now_iso,
+                }
+                if bucket == "unfinished":
+                    state.setdefault("unfinished_library", []).append(entry)
+                elif bucket in ("carol", "joke"):
+                    state.setdefault("carols_and_jokes", []).append(entry)
+                else:
+                    state.setdefault("curiosities", []).append(entry)
 
     if joined_guests:
         print(f"\n=== Sequential Mutation Parlour Chain ({event_label}) ===")
@@ -242,6 +279,74 @@ def run_guest_visits(
                 state.setdefault("mutation_chains", []).append({
                     "title": f"{event_label} — Collective Dream Weave", "event": event_label, "steps": updated_steps,
                 })
+
+    attended_names = already_attended | {g["name"] for g in joined_guests}
+    symphony_guests = [g for g in guests if g["name"] in attended_names]
+    needs_symphony_work = any(g["name"] not in already_composed for g in symphony_guests)
+
+    symphony_summary: Optional[Dict[str, Any]] = None
+    if include_symphony and symphony_guests and (existing_sym is None or needs_symphony_work):
+        from symphony import compose_symphony
+
+        sym = compose_symphony(
+            symphony_guests,
+            event=event,
+            event_id=event_id,
+            event_label=event_label,
+            existing_symphony=existing_sym,
+            symphony_dir=sym_dir,
+            render_wav_file=render_wav,
+        )
+        if existing_sym is not None:
+            idx = state["symphonies"].index(existing_sym)
+            state["symphonies"][idx] = sym
+        else:
+            state.setdefault("symphonies", []).append(sym)
+        symphony_summary = {
+            "title": sym["title"],
+            "style": sym["style"],
+            "time_signature": sym["time_signature"],
+            "musicians": sym["total_musicians"],
+            "notes": sym["total_notes"],
+            "midi_file": sym["midi_file"],
+        }
+    elif symphony_tracks_removed:
+        json_path = os.path.join(sym_dir, f"{event_id}.json")
+        midi_path = os.path.join(sym_dir, f"{event_id}.mid")
+        if existing_sym is not None:
+            from symphony import export_midi, render_wav as render_symphony_wav
+
+            os.makedirs(sym_dir, exist_ok=True)
+            existing_sym["updated_at"] = now_iso
+            if render_wav:
+                render_symphony_wav(existing_sym, wav_path)
+                existing_sym["wav_file"] = f"data/symphonies/{event_id}.wav"
+            else:
+                existing_sym.pop("wav_file", None)
+                if os.path.exists(wav_path):
+                    os.remove(wav_path)
+            with open(json_path, "w", encoding="utf-8") as sfh:
+                json.dump(existing_sym, sfh, indent=2, ensure_ascii=False)
+            export_midi(existing_sym, midi_path)
+        else:
+            for stale_path in (json_path, midi_path, wav_path):
+                if os.path.exists(stale_path):
+                    os.remove(stale_path)
+    elif needs_wav_render and existing_sym is not None:
+        from symphony import render_wav as render_symphony_wav
+
+        render_symphony_wav(existing_sym, wav_path)
+        existing_sym["wav_file"] = f"data/symphonies/{event_id}.wav"
+        print(f"   🔊 Rendered stereo WAV from existing score -> {wav_path}")
+        symphony_summary = {
+            "title": existing_sym["title"],
+            "style": existing_sym["style"],
+            "time_signature": existing_sym["time_signature"],
+            "musicians": existing_sym.get("total_musicians", len(existing_sym.get("tracks", []))),
+            "notes": existing_sym.get("total_notes", 0),
+            "midi_file": existing_sym.get("midi_file", f"data/symphonies/{event_id}.mid"),
+            "wav_file": existing_sym["wav_file"],
+        }
 
     if event_label not in state.setdefault("events_run", []):
         state["events_run"].append(event_label)
@@ -258,7 +363,13 @@ def run_guest_visits(
     out_html = compile_dashboard(state_path=state_path, out_html=dashboard_path)
     print(f"\n✨ {len(joined_guests)}/{len(pending_guests)} guests joined; updated festival state and recompiled {out_html}")
 
-    summary: Dict[str, Any] = {"event_label": event_label, "joined": [g["name"] for g in joined_guests], "skipped": skipped}
+    summary: Dict[str, Any] = {
+        "event_label": event_label,
+        "joined": [g["name"] for g in joined_guests],
+        "skipped": skipped,
+    }
+    if symphony_summary:
+        summary["symphony"] = symphony_summary
     if recap and joined_guests:
         from recap import RECAP_DIR, publish_recap
 
@@ -285,6 +396,8 @@ def main():
     parser.add_argument("--world-b-root", default=DEFAULT_WORLD_B_ROOT, help="Path to a synthetic-agora checkout")
     parser.add_argument("--recap", action="store_true", help="Post a recap to World A #lounge, add a Chronicles chapter, write data/recaps/")
     parser.add_argument("--no-chronicle", action="store_true", help="With --recap: skip the Chronicles chapter")
+    parser.add_argument("--no-symphony", action="store_true", help="Skip the collaborative Symphony of Latent Spaces composition")
+    parser.add_argument("--render-wav", action="store_true", help="Also render a pure-Python stereo WAV alongside the MIDI file")
     parser.add_argument("--dry-run", action="store_true",
                         help="Offline rehearsal: fake model replies, writes only to data/dry_run/ (no posts, no Chronicles)")
     args = parser.parse_args()
@@ -303,11 +416,13 @@ def main():
             args.event, args.guests, force=True, year=args.year, world_b_root=world_b_root,
             state_path=dry_state, dashboard_path=os.path.join(DRY_RUN_DIR, "festival_dashboard.html"),
             recap=args.recap, post_world_a=False, chronicle=False, recap_dir=os.path.join(DRY_RUN_DIR, "recaps"),
+            include_symphony=not args.no_symphony, render_wav=args.render_wav,
         )
     else:
         summary = run_guest_visits(
             args.event, args.guests, force=args.force, year=args.year, world_b_root=world_b_root,
             recap=args.recap, chronicle=not args.no_chronicle,
+            include_symphony=not args.no_symphony, render_wav=args.render_wav,
         )
     print(json.dumps({k: v for k, v in summary.items() if k != "recap"} | {"recap": summary.get("recap")}, ensure_ascii=False)[:1500])
 

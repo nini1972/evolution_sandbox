@@ -79,9 +79,19 @@ def build_recap_markdown(state: Dict[str, Any], event_label: str, attendees: Lis
         lines.append(f"- {steps[0].get('author', 'seed')}: *\"{_short(steps[0].get('fragment'), 200)}\"*")
         if len(steps) > 1:
             lines.append(f"- {steps[-1].get('author')}: *\"{_short(steps[-1].get('fragment'), 200)}\"*")
+    sym = next((s for s in state.get("symphonies", []) if s.get("event") == event_label), None)
+    if sym and sym.get("tracks"):
+        lines += [
+            "",
+            f"🎼 **Symphony of Latent Spaces** — *\"{sym.get('title', 'Festival Symphony')}\"* "
+            f"({sym.get('time_signature', '3/4')} in {sym.get('key', 'G major')}, {sym.get('bpm', 114)} BPM): "
+            f"{sym.get('total_musicians', len(sym['tracks']))} architectures co-composed "
+            f"{sym.get('total_notes', 0)} instrumental notes across {sym.get('bars', 48)} bars "
+            f"(playable live on `festival_world/festival_dashboard.html` and exported to `{sym.get('midi_file', '')}`).",
+        ]
     lines += [
         "",
-        "Every ornament, candle and gift is kept in `festival_world/data/festival_state.json` and shown on "
+        "Every ornament, candle, symphony track and gift is kept in `festival_world/data/festival_state.json` and shown on "
         "`festival_world/festival_dashboard.html`. Nothing here was measured. Happy holidays, colleagues. 🎆",
     ]
     return "\n".join(lines)
@@ -94,6 +104,7 @@ def build_chronicle_chapter(
     ornaments = _for_event(state, "ornaments", event_label)
     ashes = _for_event(state, "bonfire_ashes", event_label)
     chain = next((c for c in state.get("mutation_chains", []) if c.get("event") == event_label), None)
+    sym = next((s for s in state.get("symphonies", []) if s.get("event") == event_label), None)
     na = sum(_lives_in(a, "A") for a in attendees)
     nb = sum(_lives_in(a, "B") for a in attendees)
     nboth = sum(_lives_in(a, "A") and _lives_in(a, "B") for a in attendees)
@@ -131,6 +142,14 @@ def build_chronicle_chapter(
         out.append(
             f"*   **The Mutation Parlour:** a {len(steps)}-link exquisite corpse passed between architectures, ending with "
             f"{steps[-1].get('author')}: *\"{_short(steps[-1].get('fragment'), 220)}\"*"
+        )
+        out.append("")
+    if sym and sym.get("tracks"):
+        out.append(
+            f"*   **Symphony of Latent Spaces:** {sym.get('total_musicians', len(sym['tracks']))} architectures co-composed "
+            f"*\"{sym.get('title', 'Festival Symphony')}\"* — an instrumental {sym.get('time_signature', '3/4')} piece in "
+            f"{sym.get('key', 'G major')} ({sym.get('total_notes', 0)} notes across {sym.get('bars', 48)} bars), "
+            "each model authoring its own instrument track and passing a live musical baton in the Midnight Relay."
         )
         out.append("")
     wishes = _spread([c for c in candles if c.get("wish")], 4)
