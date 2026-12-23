@@ -403,17 +403,19 @@ class SymphonyTests(unittest.TestCase):
             {"gm_program": 48, "pan": 0.0, "notes": [
                 {"bar": 1, "beat": 1.0, "midi": 67, "dur": 2.0, "vel": 0.8},   # ticks 0..960
                 {"bar": 3, "beat": 1.0, "midi": 67, "dur": 1.0, "vel": 0.7},   # ticks 2880..3360 (simultaneous)
+                {"bar": 5, "beat": 1.0, "midi": 67, "dur": 1.0, "vel": 0.8},   # ticks 5760..6240 (adjacent equal-tick)
             ]},
             {"gm_program": 48, "pan": 0.0, "notes": [
                 {"bar": 1, "beat": 2.0, "midi": 67, "dur": 2.0, "vel": 0.85},  # ticks 480..1440 (staggered overlap)
                 {"bar": 3, "beat": 1.0, "midi": 67, "dur": 2.0, "vel": 0.9},   # ticks 2880..3840 (longer simultaneous)
+                {"bar": 5, "beat": 2.0, "midi": 67, "dur": 1.0, "vel": 0.85},  # ticks 6240..6720 (starts exactly at 6240!)
             ]},
         ]
         allocs = [(0, 48, 64), (0, 48, 64)]
         coord = symphony.coordinate_shared_channel_notes(tracks, allocs, bpb=3, ppq=480)
-        # Track 0's staggered note trimmed to 479 (1 tick before Track 1's 480 onset); simultaneous shorter dup dropped
-        self.assertEqual(coord[0], [(0, 479, 67, 102)])
-        self.assertEqual(sorted(coord[1]), [(480, 1440, 67, 108), (2880, 3840, 67, 114)])
+        # Track 0's staggered note trimmed to 479, equal-tick adjacent note trimmed to 6239; simultaneous shorter dup dropped
+        self.assertEqual(sorted(coord[0]), [(0, 479, 67, 102), (5760, 6239, 67, 102)])
+        self.assertEqual(sorted(coord[1]), [(480, 1440, 67, 108), (2880, 3840, 67, 114), (6240, 6720, 67, 108)])
 
     def test_force_no_symphony_scoped_force_and_completed_wav_rerender(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -453,6 +455,10 @@ class SymphonyTests(unittest.TestCase):
                     r_wav = run_festival.run_guest_visits("christmas", "all", force=False, render_wav=True, **kw)
                 self.assertTrue(os.path.exists(wav_path))
                 self.assertIn("wav_file", r_wav["symphony"])
+
+                # 5. Recomposing without --render-wav removes the stale WAV so later runs won't distribute outdated audio
+                run_festival.run_guest_visits("christmas", "all", force=True, render_wav=False, **kw)
+                self.assertFalse(os.path.exists(wav_path))
 
 
 if __name__ == "__main__":

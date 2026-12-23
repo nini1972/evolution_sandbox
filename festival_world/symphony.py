@@ -1225,6 +1225,8 @@ def compose_symphony(
         render_wav(symphony, wav_path)
         symphony["wav_file"] = f"data/symphonies/{event_id}.wav"
         print(f"   🔊 Rendered stereo WAV -> {wav_path}")
+    elif os.path.exists(wav_path):
+        os.remove(wav_path)
 
     return symphony
 
@@ -1302,9 +1304,23 @@ def _midi_meta(meta_type: int, payload: bytes) -> bytes:
     return bytes([0xFF, meta_type]) + _vlq(len(payload)) + payload
 
 
+def _midi_event_priority(data: bytes) -> int:
+    """Order same-tick events cleanly: Meta/Program/CC first, then Note Off, then Note On."""
+    if not data:
+        return 3
+    status = data[0]
+    if status == 0xFF or (0xB0 <= status <= 0xDF):
+        return 0
+    if 0x80 <= status <= 0x8F:
+        return 1
+    if 0x90 <= status <= 0x9F:
+        return 2
+    return 3
+
+
 def _midi_track_chunk(events: List[Tuple[int, bytes]]) -> bytes:
     """Build a MTrk chunk from absolute-tick events."""
-    events_sorted = sorted(events, key=lambda e: e[0])
+    events_sorted = sorted(events, key=lambda e: (e[0], _midi_event_priority(e[1])))
     body = bytearray()
     last_tick = 0
     for tick, data in events_sorted:
@@ -1324,10 +1340,10 @@ def coordinate_shared_channel_notes(
     ppq: int,
 ) -> List[List[Tuple[int, int, int, int]]]:
     """
-    Resolve overlapping same-(channel, pitch) notes across tracks that share a MIDI channel.
+    Resolve overlapping and adjacent equal-tick same-(channel, pitch) notes across tracks sharing a MIDI channel.
 
     Returns per-track lists of (start_tick, end_tick, midi_note, vel) such that no track's
-    Note Off prematurely cuts off another track's overlapping Note On on the same channel & pitch.
+    Note Off occurs at or after another track's Note On on the same channel & pitch.
     """
     per_track: List[List[Tuple[int, int, int, int]]] = [[] for _ in tracks]
     # Group all notes by (channel, midi_note)
@@ -1361,8 +1377,8 @@ def coordinate_shared_channel_notes(
                 if cur["vel"] > prev["vel"]:
                     prev["vel"] = cur["vel"]
                 continue
-            if prev["et"] > cur["st"]:
-                # Trim previous note-off to 1 tick before the new onset so it never cuts off the new note
+            if prev["et"] >= cur["st"]:
+                # Trim previous note-off to 1 tick before the new onset so it never collides with or silences cur
                 prev["et"] = max(prev["st"] + 1, cur["st"] - 1)
             resolved.append(dict(cur))
 

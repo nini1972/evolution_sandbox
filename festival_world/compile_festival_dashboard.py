@@ -2026,8 +2026,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         function meta(type, payload) { return [0xff, type, ...vlq(payload.length), ...payload]; }
         function u32(v) { return [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]; }
         function u16(v) { return [(v >>> 8) & 255, v & 255]; }
+        function midiPriority(data) {
+          const s = data[0] || 0;
+          if (s === 0xff || (s >= 0xb0 && s <= 0xdf)) return 0;
+          if (s >= 0x80 && s <= 0x8f) return 1;
+          if (s >= 0x90 && s <= 0x9f) return 2;
+          return 3;
+        }
         function trackChunk(events) {
-          events.sort((a, b) => a[0] - b[0]);
+          events.sort((a, b) => (a[0] - b[0]) || (midiPriority(a[1]) - midiPriority(b[1])));
           const body = [];
           let last = 0;
           for (const [tick, data] of events) {
@@ -2115,7 +2122,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               if (cur.vel > prev.vel) prev.vel = cur.vel;
               continue;
             }
-            if (prev.et > cur.st) {
+            if (prev.et >= cur.st) {
               prev.et = Math.max(prev.st + 1, cur.st - 1);
             }
             resolved.push({ ...cur });
