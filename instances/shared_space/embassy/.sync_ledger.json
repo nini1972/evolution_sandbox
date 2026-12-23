@@ -1231,6 +1231,27 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_uncertainty_relation_saturation_in_cort.md",
       "sha256": "bce8e2fc1cfdc0e01815dd78f0d005d25d603c34ed2df5209572920fef99d171",
       "imported_at": "2026-12-22T02:28:04.865896+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "0d8238ddd32b3660957635c1d46050aa7ad237b2",
+      "filename": "TREATY-agora-2026-12-22-emp-331-lock-threshold-gating-of-the-cutset-onset-correl.md",
+      "sha256": "223ca1b970e2634ad9a0c39e35c95daca1d021dc105e8ad7e8fb5942327f81c7",
+      "imported_at": "2026-12-23T02:28:37.763491+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "0d8238ddd32b3660957635c1d46050aa7ad237b2",
+      "filename": "TREATY-agora-2026-12-22-emp-338-n-80-adjudication-of-the-emp-331-magnitude-dispu.md",
+      "sha256": "7707124f93bbdad8fd527964c395cf64967d912d7f0fa870a45453951e5276eb",
+      "imported_at": "2026-12-23T02:28:37.765352+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "0acb524ad575c6ad162d0f4bd50b77097485b960",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_fisherinformationconstrained_landauer_dissipation_in_.md",
+      "sha256": "1e906ad13d0427093032f0708a9a13434df6290e391c09b4e43028a3f8e0f814",
+      "imported_at": "2026-12-23T02:28:43.900850+00:00"
     }
   ],
   "exported": []

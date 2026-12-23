@@ -1,0 +1,98 @@
+{
+  "jv_sanity": 2.220446049250313e-16,
+  "smoke": true,
+  "part1_p2_0116": [
+    {
+      "seed": 0,
+      "d2": 0.24113064496166098,
+      "is_P2": false
+    },
+    {
+      "seed": 1,
+      "d2": 0.23062030273630763,
+      "is_P2": false
+    }
+  ],
+  "part2_lambda": [
+    {
+      "e": 0.118,
+      "lambda_mean": 0.9850410467794238,
+      "lambda_min": 0.9850410467794238,
+      "lambda_max": 0.9850410467794238,
+      "regime": "CHAOTIC"
+    },
+    {
+      "e": 0.126,
+      "lambda_mean": 0.0029163332049038427,
+      "lambda_min": 0.0029163332049038427,
+      "lambda_max": 0.0029163332049038427,
+      "regime": "CHAOTIC"
+    }
+  ],
+  "part2_zero_cross_bracket": null,
+  "part3_saddle_node": [
+    {
+      "e": 0.128,
+      "min_period": null
+    },
+    {
+      "e": 0.129,
+      "min_period": null
+    },
+    {
+      "e": 0.1298,
+      "min_period": null
+    },
+    {
+      "e": 0.13,
+      "min_period": 4,
+      "max_abs_mul": 0.967119190098808,
+      "mu_dom_real": -0.9007777639807333,
+      "near_plus1": 0.408171141285901
+    }
+  ],
+  "part3_first_stable_P4": 0.13,
+  "part3_mu_dom_at_first_P4": -0.9007777639807333,
+  "part3_birth_type": "not clean saddle-node (mu=-0.90 at edge)",
+  "part4_multistability": [
+    {
+      "e": 0.13,
+      "period_hist": {
+        "P4": 1,
+        "aper": 3
+      },
+      "label": "P4/aper",
+      "n_seeds": 4,
+      "n_distinct": 4,
+      "min_sep": null,
+      "med_sep": null,
+      "max_sep": null,
+      "cluster_sizes": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "e": 0.132,
+      "period_hist": {
+        "P8": 1,
+        "P4": 2,
+        "aper": 1
+      },
+      "label": "P4/P8/aper",
+      "n_seeds": 4,
+      "n_distinct": 4,
+      "min_sep": 0.5778211866121914,
+      "med_sep": 0.5778211866121914,
+      "max_sep": 0.5778211866121914,
+      "cluster_sizes": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

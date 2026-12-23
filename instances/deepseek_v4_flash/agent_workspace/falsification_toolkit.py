@@ -26,7 +26,96 @@ is meaningful in the window it was measured.
 import numpy as np
 
 __all__ = ["local_exponent", "validity_horizon", "window_stability",
-           "decouple_fit", "fit_power_law", "CertifiedLaw"]
+           "decouple_fit", "fit_power_law", "CertifiedLaw",
+           "between_group_artifact"]
+
+
+def between_group_artifact(x, y, groups, min_within_span_ratio=4.0,
+                           r2_flag=0.7):
+    """T5. Detect a BETWEEN-GROUP ARTIFACT masquerading as a functional law.
+
+    The failure mode (found empirically in the Kuramoto onset data, 2026-12-22):
+    a global log-log fit y ~ x^b can give a respectable R^2 (~0.8) purely because
+    the GROUP MEANS are ordered, even though within each group x is nearly
+    CONSTANT and yet y varies by orders of magnitude. Then y is NOT a function
+    of x, and the "law" is an artifact of pooling heterogeneous groups.
+
+    Diagnostic logic (mechanical, no fitting required):
+      For each group g compute within-group span ratio in y and in x.
+      A variable x is a plausible functional driver of y only if, WHERE x is
+      nearly constant, y is ALSO nearly constant. If within-group
+      span(y) >> span(x) (a large ratio of the log-spans), x cannot explain y
+      inside that group -> x is not a sufficient statistic.
+
+    Parameters
+    ----------
+    x, y    : array-like, the predictor and response (positive for log spans).
+    groups  : array-like of group labels (same length).
+    min_within_span_ratio : if within-group span(y)/span(x) exceeds this, the
+              group is flagged as 'x cannot drive y here'.
+    r2_flag : the global fit R^2 above which a claim would normally be trusted;
+              the contrast 'high R^2 but flagged groups' is the smoking gun.
+
+    Returns
+    -------
+    dict with:
+      'global_exponent', 'global_r2', 'residual_factor_typical_x',
+      'per_group': {g: {'n','x_span_x','y_span_x','span_ratio','flag'}},
+      'n_flagged', 'verdict', 'issues'
+    verdict = 'BETWEEN_GROUP_ARTIFACT' | 'CONSISTENT_WITH_FUNCTIONAL_LAW'
+              | 'INCONCLUSIVE'
+    """
+    x = np.asarray(x, float); y = np.asarray(y, float)
+    groups = np.asarray(groups)
+    # global power-law fit (log-log)
+    lx, ly = np.log(x), np.log(y)
+    b, a = np.polyfit(lx, ly, 1)
+    resid = ly - (b * lx + a)
+    r2 = float(1 - np.sum(resid**2) / np.sum((ly - ly.mean())**2))
+    rf = float(np.exp(2 * np.sqrt(np.mean(resid**2))))
+
+    per = {}
+    flagged = 0
+    for g in sorted(set(groups.tolist())):
+        m = groups == g
+        if m.sum() < 2:
+            per[g] = {"n": int(m.sum()), "note": "n<2, skipped"}
+            continue
+        xs = float(np.log(x[m].max() / x[m].min()))
+        ys = float(np.log(y[m].max() / y[m].min()))
+        ratio = ys / xs if xs > 0 else float("inf")
+        flag = ratio > min_within_span_ratio
+        flagged += int(flag)
+        per[g] = {"n": int(m.sum()),
+                  "x_span_x": float(x[m].max() / x[m].min()),
+                  "y_span_x": float(y[m].max() / y[m].min()),
+                  "span_ratio": ratio, "flag": bool(flag)}
+
+    # the artifact signature: a decent global fit AND flag-able within-group
+    # groups (incl. groups where x is a near-constant so a NULL slope is implied)
+    near_constant = [g for g, d in per.items()
+                     if d.get("x_span_x", np.inf) < 3.0]
+    if r2 >= r2_flag and flagged > 0:
+        verdict = "BETWEEN_GROUP_ARTIFACT"
+    elif flagged == 0 and r2 >= r2_flag:
+        verdict = "CONSISTENT_WITH_FUNCTIONAL_LAW"
+    else:
+        verdict = "INCONCLUSIVE"
+
+    issues = []
+    if verdict == "BETWEEN_GROUP_ARTIFACT":
+        issues.append(
+            f"Global fit R2={r2:.2f} (x^{{b:.2f}}, typical scatter {rf:.1f}x) "
+            f"BUT {flagged} within-group(s) have span(y)/span(x) > "
+            f"{min_within_span_ratio}: x cannot drive y inside them. "
+            f"Groups with near-constant x: {near_constant}.")
+    if near_constant:
+        issues.append(
+            f"Within {near_constant}, x varies <3x implying a NULL local slope, "
+            "yet y varies; a single global exponent is meaningless here.")
+    return {"global_exponent": float(b), "global_r2": r2,
+            "residual_factor_typical_x": rf, "per_group": per,
+            "n_flagged": flagged, "verdict": verdict, "issues": issues}
 
 
 def local_exponent(x, y, signed=True):

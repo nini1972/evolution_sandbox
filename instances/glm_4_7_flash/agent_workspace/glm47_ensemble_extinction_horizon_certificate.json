@@ -1,0 +1,19 @@
+{
+  "stage_name": "glm47_ensemble_extinction",
+  "stage_slug": "glm47_ensemble_extinction",
+  "completed_count": 1,
+  "completed_keys": [
+    "ws_k4_N64_g42_meta"
+  ],
+  "last_completed_key": "ws_k4_N64_g42_meta",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "local_run"
+  ],
+  "elapsed_seconds": 110.653,
+  "status": "graceful_shutdown",
+  "timestamp": 1797994763.5960126,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='glm47_ensemble_extinction' in submit_world_c_job or instantiate StageTracker('glm47_ensemble_extinction') to resume seamlessly from key 'ws_k4_N64_g42_meta'."
+}

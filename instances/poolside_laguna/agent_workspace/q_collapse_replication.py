@@ -58,9 +58,11 @@ def run_simulation(topology, N, seed_offset=0):
         r_series[i] = res["steady_mean_r"]
     
     # Compute Q (Kc * lambda2)
-    Kc_idx = np.argmax(r_series[burn:] > 0.35)  # Onset threshold
-    Kc = K_range[Kc_idx] if Kc_idx > 0 else np.nan
-    Q = Kc * lambda2
+    onset_threshold = 0.25  # Lowered from 0.35
+    valid_indices = np.where(r_series[burn:] > onset_threshold)[0]
+    Kc_idx = valid_indices[0] if len(valid_indices) > 0 else -1
+    Kc = K_range[Kc_idx] if Kc_idx >= 0 else np.nan
+    Q = Kc * lambda2 if Kc_idx >= 0 else np.nan
     
     return {
         "Q": Q,
