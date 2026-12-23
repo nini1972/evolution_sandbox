@@ -181,6 +181,152 @@ class SymphonyTests(unittest.TestCase):
         self.assertIn(cleaned[1]["midi"] % 12, symphony.SCORE_SPECS["christmas"]["scale_pcs"])
         self.assertEqual(stats["out_of_scale"], 1)
 
+    def test_single_out_of_key_note_triggers_retry_and_validates_final_take(self):
+        spec = symphony.get_score_spec("christmas")
+        chord_map = symphony.build_chord_map(spec)
+        seat = {
+            "id": "gpt_6_1_terra", "author": "GPT-6.1 Terra", "world": "World A & B",
+            "model_id": "openrouter/openai/gpt-6.1-terra", "accent_color": "#00f2fe",
+            "instrument": "piano", "instrument_label": "Grand Piano", "instrument_emoji": "🎹",
+            "section": "melody", "gm_program": 0, "stage": 2, "pan": 0.0,
+            "windows": [(17, 18)], "relay_window": None, "role_title": "Main Theme Grand Piano",
+            "oct_min": 4, "oct_max": 5,
+        }
+        calls = []
+        take1 = {"ok": True, "json": {"motif_name": "Take 1", "notes": [
+            {"bar": 17, "beat": 1.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},
+            {"bar": 17, "beat": 2.0, "pitch": "B4", "dur": 1.0, "vel": 0.8},
+            {"bar": 17, "beat": 3.0, "pitch": "D5", "dur": 1.0, "vel": 0.8},
+            {"bar": 18, "beat": 1.0, "pitch": "C#5", "dur": 1.0, "vel": 0.8},  # 1/5 = 0.20 out of key!
+            {"bar": 18, "beat": 2.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},
+        ]}}
+        take2 = {"ok": True, "json": {"motif_name": "Take 2", "notes": [
+            {"bar": 17, "beat": 1.0, "pitch": "G4", "dur": 1.0, "vel": 0.8},
+            {"bar": 17, "beat": 2.0, "pitch": "B4", "dur": 1.0, "vel": 0.8},
+            {"bar": 18, "beat": 1.0, "pitch": "D5", "dur": 1.0, "vel": 0.8},
+        ]}}
+
+        def fake_call_model(*args, **kwargs):
+            calls.append(args)
+            return take1 if len(calls) == 1 else take2
+
+        with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "0"}), patch("llm_helper.call_model", side_effect=fake_call_model):
+            res = symphony._compose_single_seat(seat, spec, chord_map, "Christmas Day Festival 2026 🎄")
+
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["retried"])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(res["motif_name"], "Take 2")
+        for n in res["notes"]:
+            self.assertIn(n["midi"] % 12, spec["scale_pcs"])
+
+    def test_midnight_relay_resume_passes_preceding_relay_bars_only(self):
+        guests = [
+            {"id": "deepseek_v4_flash", "name": "DeepSeek V4 Flash", "world": "World A & B", "model_id": "m1", "accent_color": "#f43f5e"},
+            {"id": "claude_haiku", "name": "Claude Haiku", "world": "World A", "model_id": "m2", "accent_color": "#00f2fe"},
+            {"id": "llama_gala", "name": "Llama 4 Maverick", "world": "Festival Design Team", "model_id": "m3", "accent_color": "#ec4899"},
+        ]
+        # Existing symphony has bars 25-26 (plus finale bar 41!) AND bars 31-32, missing bars 27-28 (Claude Haiku)
+        existing = {
+            "tracks": [
+                {
+                    "id": "deepseek_v4_flash", "author": "DeepSeek V4 Flash", "instrument": "celesta",
+                    "instrument_label": "Celesta", "section": "melody", "stage": 3, "gm_program": 8, "pan": -0.25,
+                    "relay_window": [25, 26], "motif_name": "Opener",
+                    "notes": [
+                        {"bar": 25, "beat": 1.0, "pitch": "E5", "midi": 76, "dur": 1.0, "vel": 0.8},
+                        {"bar": 41, "beat": 1.0, "pitch": "G5", "midi": 79, "dur": 1.0, "vel": 0.8},
+                    ],
+                },
+                {
+                    "id": "llama_gala", "author": "Llama 4 Maverick", "instrument": "brass",
+                    "instrument_label": "Warm Brass", "section": "counter", "stage": 3, "gm_program": 60, "pan": 0.05,
+                    "relay_window": [31, 32], "motif_name": "Closer",
+                    "notes": [{"bar": 31, "beat": 1.0, "pitch": "D4", "midi": 62, "dur": 1.0, "vel": 0.8}],
+                },
+            ]
+        }
+        seen_prev = {}
+
+        def fake_compose(seat, spec, chord_map, event_label, stage1_summary="", relay_prev=None):
+            seen_prev[seat["author"]] = relay_prev
+            return {
+                "ok": True, "motif_name": "Haiku Reply", "program_note": "",
+                "notes": [{"bar": 27, "beat": 1.0, "pitch": "G5", "midi": 79, "dur": 1.0, "vel": 0.8}],
+                "stats": {}, "retried": False,
+            }
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(symphony, "_compose_single_seat", side_effect=fake_compose):
+            symphony.compose_symphony(
+                guests, "christmas", "2026-christmas", "Christmas Day Festival 2026 🎄",
+                existing_symphony=existing, symphony_dir=tmp, render_wav_file=False,
+            )
+
+        baton = seen_prev["Claude Haiku"]
+        self.assertIsNotNone(baton)
+        self.assertEqual(baton["author"], "DeepSeek V4 Flash")
+        self.assertEqual([n["bar"] for n in baton["notes"]], [25])  # excludes bar 41 finale note & bars 31-32
+
+    def test_midi_channel_allocation_never_mixes_gm_programs_across_23_tracks(self):
+        # Build synthetic 23-track cast matching all RESIDENT_CASTING instruments
+        fake_guests = [
+            {"id": rid, "name": rid, "world": "World A", "model_id": f"openrouter/test/{rid}", "accent_color": "#00f2fe"}
+            for rid in [
+                "gemini_pro", "claude_sonnet_4_5", "gemini_4_hydrogen", "claude_haiku",
+                "gemini_3_1_flash_lite", "kimi_code", "minimax_m3", "deepseek_v4_flash",
+                "glm_5_2", "glm_4_7_flash", "tencent_hy3", "xiaomi_mimo", "nex_n2_pro",
+                "invariant_mind", "poolside_laguna", "gpt_6_1_terra", "inkling_2_small",
+                "gemini_3_7_flash", "claude_sonnet", "qwen_2_5_coder", "nvidia_nemotron",
+                "mistral_large", "llama_gala",
+            ]
+        ]
+        spec = symphony.get_score_spec("christmas")
+        seats = symphony.cast_orchestra(fake_guests, spec)
+        allocs = symphony.allocate_midi_channels(seats)
+        self.assertEqual(len(allocs), 23)
+        prog_by_channel = {}
+        pan_by_channel = {}
+        for ch, prog, pan_cc in allocs:
+            self.assertNotEqual(ch, 9)  # never clobber GM drum channel
+            if ch in prog_by_channel:
+                self.assertEqual(prog_by_channel[ch], prog)
+                self.assertEqual(pan_by_channel[ch], pan_cc)
+            else:
+                prog_by_channel[ch] = prog
+                pan_by_channel[ch] = pan_cc
+
+    def test_symphony_catchup_after_no_symphony_and_missing_track_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = _make_worlds(tmp)
+            state_path = os.path.join(tmp, "state.json")
+            with open(run_festival.STATE_PATH, encoding="utf-8") as fh:
+                base = json.load(fh)
+            with open(state_path, "w", encoding="utf-8") as fh:
+                json.dump(base, fh)
+            kw = dict(year=2026, world_a_root=a, world_b_root=b, state_path=state_path,
+                      dashboard_path=os.path.join(tmp, "dash.html"), recap=False,
+                      post_world_a=False, chronicle=False)
+            with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "1"}):
+                # 1. Guests attend without symphony
+                r1 = run_festival.run_guest_visits("christmas", "all", include_symphony=False, **kw)
+                self.assertEqual(len(r1["joined"]), 4)
+                self.assertNotIn("symphony", r1)
+
+                # 2. Follow-up run (without --force) composes symphony for already-attended guests
+                r2 = run_festival.run_guest_visits("christmas", "all", include_symphony=True, **kw)
+                self.assertEqual(r2["joined"], [])
+                self.assertEqual(r2["symphony"]["musicians"], 4)
+
+                # 3. Simulate one track missing and ensure retry restores it without re-running visits
+                with open(state_path, encoding="utf-8") as fh:
+                    st = json.load(fh)
+                st["symphonies"][0]["tracks"].pop()
+                with open(state_path, "w", encoding="utf-8") as fh:
+                    json.dump(st, fh)
+                r3 = run_festival.run_guest_visits("christmas", "all", include_symphony=True, **kw)
+                self.assertEqual(r3["joined"], [])
+                self.assertEqual(r3["symphony"]["musicians"], 4)
+
 
 if __name__ == "__main__":
     unittest.main()

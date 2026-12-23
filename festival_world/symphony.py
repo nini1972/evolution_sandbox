@@ -962,7 +962,7 @@ def _compose_single_seat(
     )
 
     retried = False
-    needs_retry = (len(notes) == 0) or (not is_percussive and stats["out_of_scale_ratio"] > 0.35)
+    needs_retry = (len(notes) == 0) or (not is_percussive and stats["out_of_scale"] > 0)
     if needs_retry:
         retried = True
         reason = (
@@ -981,13 +981,17 @@ def _compose_single_seat(
             data2 = res2["json"]
             notes2, stats2 = sanitize_notes(
                 data2.get("notes"), allowed_bars, bpb, seat["oct_min"], seat["oct_max"],
-                scale_pcs, snap_out_of_scale=True,
+                scale_pcs, snap_out_of_scale=False,
             )
-            if len(notes2) >= len(notes):
+            if notes2 and (
+                len(notes) == 0
+                or stats2["out_of_scale"] < stats["out_of_scale"]
+                or (stats2["out_of_scale"] == stats["out_of_scale"] and len(notes2) >= len(notes))
+            ):
                 data, notes, stats = data2, notes2, stats2
 
-    # Final gentle scale safety if model still had a few stray accidentals after retry
-    if notes and not is_percussive and stats["out_of_scale_ratio"] > 0.25:
+    # Final gentle scale safety on the selected take if any out-of-key notes remain after retry
+    if notes and not is_percussive and stats["out_of_scale"] > 0:
         notes, stats = sanitize_notes(
             notes, allowed_bars, bpb, seat["oct_min"], seat["oct_max"],
             scale_pcs, snap_out_of_scale=True,
@@ -1109,27 +1113,40 @@ def compose_symphony(
     )
     if stage3_seats:
         print(f"   [Stage 3 — Midnight Relay] {len(stage3_seats)} musicians passing the 2-bar baton sequentially...")
-        prev_relay_track: Optional[Dict[str, Any]] = None
-        # If retrying, pick the last already-recorded relay track as context
-        prev_candidates = [t for t in tracks if t.get("relay_window")]
-        if prev_candidates:
-            prev_relay_track = sorted(prev_candidates, key=lambda t: t["relay_window"][0])[-1]
+
+        def _preceding_relay_baton(seat_obj: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+            rw_cur = seat_obj.get("relay_window")
+            if not rw_cur:
+                return None
+            preds = [
+                t for t in tracks
+                if t.get("relay_window") and int(t["relay_window"][0]) < int(rw_cur[0])
+            ]
+            if not preds:
+                return None
+            pred = max(preds, key=lambda t: int(t["relay_window"][0]))
+            prw = pred["relay_window"]
+            relay_notes = [n for n in pred.get("notes", []) if int(prw[0]) <= int(n["bar"]) <= int(prw[1])]
+            if not relay_notes:
+                return None
+            return dict(pred, notes=relay_notes)
 
         for s in stage3_seats:
+            prev_relay_track = _preceding_relay_baton(s)
             res = _compose_single_seat(
                 s, spec, chord_map, event_label, stage1_summary=stage1_summary, relay_prev=prev_relay_track
             )
             if res.get("ok"):
                 tr = _track_from_result(s, res, now_iso)
                 tracks.append(tr)
-                # Filter to just the relay bars when passing the baton to the next model
-                rw = s.get("relay_window")
-                if rw:
-                    prev_relay_track = dict(tr, notes=[n for n in tr["notes"] if rw[0] <= n["bar"] <= rw[1]] or tr["notes"][:12])
                 print(f"     ✓ [RELAY] {s['author']} ({s['instrument_label']}): {tr['note_count']} notes — \"{tr['motif_name']}\"")
             else:
                 print(f"     ✗ [RELAY] {s['author']} ({s['instrument_label']}): {res.get('error')}")
                 skipped.append({"author": s["author"], "instrument": s["instrument_label"], "error": res.get("error")})
+
+    # Drop stale skipped records for any resident that succeeded on retry
+    composed_authors = {t["author"] for t in tracks}
+    skipped = [item for item in skipped if item.get("author") not in composed_authors]
 
     # Sort tracks in pleasant score order (leads -> counter -> harmony -> rhythm -> bass)
     section_order = {"melody": 0, "counter": 1, "harmony": 2, "rhythm": 3, "bass": 4}
@@ -1184,6 +1201,59 @@ def compose_symphony(
 # Pure-Python Standard MIDI File (SMF Type 1) Exporter
 # ---------------------------------------------------------------------------
 
+MELODIC_MIDI_CHANNELS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15]
+
+
+def allocate_midi_channels(tracks: Sequence[Dict[str, Any]]) -> List[Tuple[int, int, int]]:
+    """
+    Assign (channel, gm_program, pan_cc10) per track without cross-instrument collisions.
+
+    Tracks with different GM programs never share a MIDI channel (up to 15 melodic channels).
+    Spare channels split multi-track same-instrument groups by pan spread; any tracks that still
+    share a same-instrument channel use a consistent averaged pan so CC10 events never clobber.
+    """
+    if not tracks:
+        return []
+
+    # Group track indices by GM program (preserving order)
+    groups_by_prog: Dict[int, List[int]] = {}
+    for idx, tr in enumerate(tracks):
+        prog = int(tr.get("gm_program", 0)) & 0x7F
+        groups_by_prog.setdefault(prog, []).append(idx)
+
+    # Start with one bucket per distinct GM program: list of (prog, [track_indices])
+    buckets: List[Tuple[int, List[int]]] = [(prog, idxs) for prog, idxs in groups_by_prog.items()]
+
+    # Use remaining melodic channels to split multi-track buckets with largest pan spread
+    while len(buckets) < len(MELODIC_MIDI_CHANNELS):
+        splittable = [
+            (bi, prog, idxs)
+            for bi, (prog, idxs) in enumerate(buckets)
+            if len(idxs) > 1
+        ]
+        if not splittable:
+            break
+
+        def _pan_spread(item: Tuple[int, int, List[int]]) -> Tuple[float, int]:
+            pans = [float(tracks[i].get("pan", 0.0)) for i in item[2]]
+            return (max(pans) - min(pans), len(item[2]))
+
+        bi, prog, idxs = max(splittable, key=_pan_spread)
+        sorted_idxs = sorted(idxs, key=lambda i: float(tracks[i].get("pan", 0.0)))
+        mid = len(sorted_idxs) // 2
+        buckets[bi] = (prog, sorted_idxs[:mid])
+        buckets.append((prog, sorted_idxs[mid:]))
+
+    assignments: List[Tuple[int, int, int]] = [(0, 0, 64)] * len(tracks)
+    for b_idx, (prog, idxs) in enumerate(buckets):
+        ch = MELODIC_MIDI_CHANNELS[b_idx % len(MELODIC_MIDI_CHANNELS)]
+        avg_pan = sum(float(tracks[i].get("pan", 0.0)) for i in idxs) / len(idxs)
+        pan_cc = max(0, min(127, int(round((avg_pan + 1.0) * 63.5))))
+        for i in idxs:
+            assignments[i] = (ch, prog, pan_cc)
+    return assignments
+
+
 def _vlq(value: int) -> bytes:
     """Encode a non-negative integer as a MIDI Variable-Length Quantity."""
     value = max(0, int(value))
@@ -1231,20 +1301,24 @@ def export_midi(symphony: Dict[str, Any], out_path: str, ppq: int = 480) -> str:
     ]
     chunks = [_midi_track_chunk(meta_events)]
 
-    # Melodic channels: 0..8 and 10..15 (skip channel 9 = GM drums)
-    melodic_channels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15]
-    for idx, tr in enumerate(symphony.get("tracks", [])):
-        ch = melodic_channels[idx % len(melodic_channels)]
-        prog = int(tr.get("gm_program", 0)) & 0x7F
-        pan_val = max(0, min(127, int(round((float(tr.get("pan", 0.0)) + 1.0) * 63.5))))
+    tracks = symphony.get("tracks", [])
+    allocations = allocate_midi_channels(tracks)
+    initialized_channels = set()
+
+    for idx, tr in enumerate(tracks):
+        ch, prog, pan_val = allocations[idx]
         label = f"{tr.get('author', 'Guest')} ({tr.get('instrument_label', tr.get('instrument', 'Synth'))})"
 
         ev: List[Tuple[int, bytes]] = [
             (0, _midi_meta(0x03, label.encode("utf-8")[:120])),
-            (0, bytes([0xC0 | ch, prog])),
-            (0, bytes([0xB0 | ch, 0x0A, pan_val])),
-            (0, bytes([0xB0 | ch, 0x07, 104])),
         ]
+        if ch not in initialized_channels:
+            ev.extend([
+                (0, bytes([0xC0 | ch, prog])),
+                (0, bytes([0xB0 | ch, 0x0A, pan_val])),
+                (0, bytes([0xB0 | ch, 0x07, 104])),
+            ])
+            initialized_channels.add(ch)
         for n in tr.get("notes", []):
             midi_note = int(n.get("midi", pitch_to_midi(n.get("pitch")) or 60)) & 0x7F
             start_beats = (int(n["bar"]) - 1) * bpb + (float(n["beat"]) - 1.0)

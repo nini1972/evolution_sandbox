@@ -1340,11 +1340,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       let schedulerTimer = null;
       let rafId = null;
       let lastUiSync = 0;
+      const activeSources = new Set();
+      const trackGains = new Map();
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function currentSym() { return symphonies[activeSymIdx]; }
 
       function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+      function livesInWorld(worldStr, w) {
+        const s = String(worldStr || "");
+        return s.includes(`World ${w}`) || s === "World A & B";
+      }
 
       function ensureAudio(ctx) {
         if (ctx) return ctx;
@@ -1404,9 +1411,52 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         return dryNode;
       }
 
-      function triggerSynthNote(ctx, dryNode, wetNode, nBuf, inst, midi, startSec, durSec, vel, panVal) {
+      function getTrackBus(tr) {
+        if (trackGains.has(tr.id)) return trackGains.get(tr.id);
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.value = isTrackAudible(tr) ? 1.0 : 0.0;
+        const panDest = createPanDest(audioCtx, dryBus, wetBus, tr.pan);
+        gainNode.connect(panDest);
+        trackGains.set(tr.id, gainNode);
+        return gainNode;
+      }
+
+      function syncTrackGains() {
+        if (!audioCtx) return;
+        const sym = currentSym();
+        const now = audioCtx.currentTime;
+        for (const tr of sym.tracks || []) {
+          const g = trackGains.get(tr.id);
+          if (g) {
+            g.gain.cancelScheduledValues(now);
+            g.gain.setTargetAtTime(isTrackAudible(tr) ? 1.0 : 0.0, now, 0.015);
+          }
+        }
+      }
+
+      function resetTrackBuses() {
+        for (const g of trackGains.values()) {
+          try { g.disconnect(); } catch {}
+        }
+        trackGains.clear();
+      }
+
+      function trackVoiceSource(src, sourceSet) {
+        if (!sourceSet) return;
+        sourceSet.add(src);
+        src.onended = () => { sourceSet.delete(src); };
+      }
+
+      function stopActiveVoices() {
+        for (const src of Array.from(activeSources)) {
+          try { src.onended = null; src.stop(0); } catch {}
+          try { src.disconnect(); } catch {}
+        }
+        activeSources.clear();
+      }
+
+      function triggerSynthNote(ctx, dest, nBuf, inst, midi, startSec, durSec, vel, sourceSet) {
         const freq = midiToFreq(midi);
-        const dest = createPanDest(ctx, dryNode, wetNode, panVal);
         const v = Math.max(0.15, Math.min(1.0, vel || 0.78));
 
         if (inst === "sleigh_bells") {
@@ -1424,6 +1474,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           bp.Q.value = 3.0;
           src.connect(bp);
           bp.connect(g);
+          trackVoiceSource(src, sourceSet);
           src.start(startSec);
           src.stop(startSec + 0.44);
 
@@ -1436,6 +1487,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           bg.gain.exponentialRampToValueAtTime(0.0001, startSec + 0.36);
           bell.connect(bg);
           bg.connect(dest);
+          trackVoiceSource(bell, sourceSet);
           bell.start(startSec);
           bell.stop(startSec + 0.38);
           return;
@@ -1456,6 +1508,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             g.gain.exponentialRampToValueAtTime(0.0001, startSec + durSec + rel / (idx + 1));
             osc.connect(g);
             g.connect(dest);
+            trackVoiceSource(osc, sourceSet);
             osc.start(startSec);
             osc.stop(startSec + durSec + rel + 0.05);
           });
@@ -1483,6 +1536,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             osc.frequency.setValueAtTime(freq, startSec);
             osc.detune.value = detune;
             osc.connect(filter);
+            trackVoiceSource(osc, sourceSet);
             osc.start(startSec);
             osc.stop(startSec + durSec + rel + 0.05);
           });
@@ -1519,6 +1573,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           osc2.connect(g2);
           g2.connect(g);
           g.connect(dest);
+          trackVoiceSource(lfo, sourceSet);
+          trackVoiceSource(osc, sourceSet);
+          trackVoiceSource(osc2, sourceSet);
           lfo.start(startSec);
           osc.start(startSec);
           osc2.start(startSec);
@@ -1550,6 +1607,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           osc.connect(flt);
           flt.connect(g);
           g.connect(dest);
+          trackVoiceSource(osc, sourceSet);
           osc.start(startSec);
           osc.stop(startSec + durSec + rel + 0.05);
           return;
@@ -1574,6 +1632,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           osc.connect(flt);
           flt.connect(g);
           g.connect(dest);
+          trackVoiceSource(osc, sourceSet);
           osc.start(startSec);
           osc.stop(startSec + durSec + rel + 0.05);
           return;
@@ -1606,6 +1665,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         g2.connect(flt);
         flt.connect(g);
         g.connect(dest);
+        trackVoiceSource(osc, sourceSet);
+        trackVoiceSource(osc2, sourceSet);
         osc.start(startSec);
         osc2.start(startSec);
         const stopAt = startSec + durSec + rel + 0.05;
@@ -1616,8 +1677,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       function isTrackAudible(tr) {
         if (mutedIds.has(tr.id)) return false;
         if (soloIds.size > 0 && !soloIds.has(tr.id)) return false;
-        if (worldFilter === "A") return String(tr.world || "").includes("World A");
-        if (worldFilter === "B") return String(tr.world || "").includes("World B");
+        if (worldFilter === "A") return livesInWorld(tr.world, "A");
+        if (worldFilter === "B") return livesInWorld(tr.world, "B");
         if (worldFilter === "relay") return Boolean(tr.relay_window);
         return true;
       }
@@ -1643,6 +1704,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         isPlaying = false;
         if (schedulerTimer) { clearInterval(schedulerTimer); schedulerTimer = null; }
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        stopActiveVoices();
         if (resetPos) currentBeat = 0;
         const playBtn = document.getElementById("sym-play-btn");
         if (playBtn) playBtn.textContent = "▶ Play";
@@ -1660,11 +1722,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         if (nowBeat >= totalBeats) {
           if (loopEnabled) {
+            stopActiveVoices();
             playStartBeat = 0;
             playStartCtxTime = audioCtx.currentTime + 0.05;
             scheduledUpToBeat = -0.001;
             currentBeat = 0;
             setStatus(`Looped "${sym.title}" back to Bar 1.`);
+            return;
           } else {
             stopPlayback(true);
             setStatus(`Finished "${sym.title}". Press Play to listen again!`);
@@ -1678,16 +1742,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         if (windowEnd > windowStart) {
           for (const tr of sym.tracks || []) {
-            if (!isTrackAudible(tr)) continue;
+            const trackBus = getTrackBus(tr);
             for (const n of tr.notes || []) {
               const sb = noteStartBeat(sym, n);
               if (sb >= windowStart && sb < windowEnd) {
                 const when = playStartCtxTime + (sb - playStartBeat) * spb;
                 if (when >= audioCtx.currentTime - 0.02) {
                   triggerSynthNote(
-                    audioCtx, dryBus, wetBus, noiseBuffer,
+                    audioCtx, trackBus, noiseBuffer,
                     tr.instrument, n.midi, Math.max(audioCtx.currentTime, when),
-                    (n.dur || 1) * spb, n.vel, tr.pan
+                    (n.dur || 1) * spb, n.vel, activeSources
                   );
                 }
               }
@@ -1701,6 +1765,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const sym = currentSym();
         ensureAudio(audioCtx);
         if (audioCtx.state === "suspended") audioCtx.resume();
+        stopActiveVoices();
+        syncTrackGains();
         isPlaying = true;
         playStartBeat = currentBeat >= getTotalBeats(sym) - 0.2 ? 0 : currentBeat;
         playStartCtxTime = audioCtx.currentTime + 0.04;
@@ -1735,6 +1801,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const clamped = Math.max(0, Math.min(getTotalBeats(sym) - 0.01, beat));
         currentBeat = clamped;
         if (isPlaying && audioCtx) {
+          stopActiveVoices();
           playStartBeat = clamped;
           playStartCtxTime = audioCtx.currentTime + 0.03;
           scheduledUpToBeat = clamped - 0.0001;
@@ -1925,17 +1992,61 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           [0, meta(0x58, [bpb, 2, 24, 8])],
         ]));
 
-        const channels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15];
-        (sym.tracks || []).forEach((tr, idx) => {
-          if (!isTrackAudible(tr)) return;
-          const ch = channels[idx % channels.length];
-          const prog = (tr.gm_program || 0) & 0x7f;
-          const pan = Math.max(0, Math.min(127, Math.round(((tr.pan || 0) + 1) * 63.5)));
+        const melodicChannels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15];
+        function allocateMidiChannels(trList) {
+          const byProg = new Map();
+          trList.forEach((tr, idx) => {
+            const prog = (tr.gm_program || 0) & 0x7f;
+            if (!byProg.has(prog)) byProg.set(prog, []);
+            byProg.get(prog).push(idx);
+          });
+          const buckets = Array.from(byProg.entries()).map(([prog, idxs]) => ({ prog, idxs }));
+          while (buckets.length < melodicChannels.length) {
+            let bestBi = -1;
+            let bestSpread = -1;
+            let bestLen = 0;
+            buckets.forEach((b, bi) => {
+              if (b.idxs.length <= 1) return;
+              const pans = b.idxs.map(i => Number(trList[i].pan || 0));
+              const spread = Math.max(...pans) - Math.min(...pans);
+              if (spread > bestSpread || (spread === bestSpread && b.idxs.length > bestLen)) {
+                bestBi = bi;
+                bestSpread = spread;
+                bestLen = b.idxs.length;
+              }
+            });
+            if (bestBi === -1) break;
+            const b = buckets[bestBi];
+            const sorted = [...b.idxs].sort((i, j) => Number(trList[i].pan || 0) - Number(trList[j].pan || 0));
+            const mid = Math.floor(sorted.length / 2);
+            buckets[bestBi] = { prog: b.prog, idxs: sorted.slice(0, mid) };
+            buckets.push({ prog: b.prog, idxs: sorted.slice(mid) });
+          }
+          const outAlloc = new Array(trList.length);
+          buckets.forEach((b, bi) => {
+            const ch = melodicChannels[bi % melodicChannels.length];
+            const avgPan = b.idxs.reduce((acc, i) => acc + Number(trList[i].pan || 0), 0) / b.idxs.length;
+            const panCc = Math.max(0, Math.min(127, Math.round((avgPan + 1) * 63.5)));
+            b.idxs.forEach(i => { outAlloc[i] = { ch, prog: b.prog, panCc }; });
+          });
+          return outAlloc;
+        }
+
+        const audibleTracks = (sym.tracks || []).filter(isTrackAudible);
+        const allocations = allocateMidiChannels(audibleTracks);
+        const initializedCh = new Set();
+
+        audibleTracks.forEach((tr, idx) => {
+          const { ch, prog, panCc } = allocations[idx];
           const ev = [
             [0, meta(0x03, strBytes(`${tr.author} (${tr.instrument_label})`))],
-            [0, [0xc0 | ch, prog]],
-            [0, [0xb0 | ch, 0x0a, pan]],
           ];
+          if (!initializedCh.has(ch)) {
+            ev.push([0, [0xc0 | ch, prog]]);
+            ev.push([0, [0xb0 | ch, 0x0a, panCc]]);
+            ev.push([0, [0xb0 | ch, 0x07, 104]]);
+            initializedCh.add(ch);
+          }
           for (const n of tr.notes || []) {
             const sb = noteStartBeat(sym, n);
             const st = Math.round(sb * ppq);
@@ -1985,9 +2096,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
           for (const tr of sym.tracks || []) {
             if (!isTrackAudible(tr)) continue;
+            const offDest = createPanDest(off, dry, null, tr.pan);
             for (const n of tr.notes || []) {
               const startSec = 0.05 + noteStartBeat(sym, n) * spb;
-              triggerSynthNote(off, dry, null, nBuf, tr.instrument, n.midi, startSec, (n.dur || 1) * spb, n.vel, tr.pan);
+              triggerSynthNote(off, offDest, nBuf, tr.instrument, n.midi, startSec, (n.dur || 1) * spb, n.vel, null);
             }
           }
           const rendered = await off.startRendering();
@@ -2057,6 +2169,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       function mountSymphonyView() {
         stopPlayback(true);
+        resetTrackBuses();
         mutedIds.clear();
         soloIds.clear();
         worldFilter = "all";
@@ -2200,6 +2313,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           btn.addEventListener("click", () => {
             worldFilter = btn.dataset.filter;
             document.querySelectorAll(".sym-filter-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+            syncTrackGains();
             drawStage();
             syncNowPlayingUI(true);
             setStatus(`Filter: ${btn.textContent.trim()}.`);
@@ -2217,6 +2331,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           tempoScale = Number(e.target.value);
           document.getElementById("sym-tempo-val").textContent = `${Math.round((sym.bpm || 114) * tempoScale)} BPM`;
           if (isPlaying && audioCtx) {
+            stopActiveVoices();
             playStartBeat = currentBeat;
             playStartCtxTime = audioCtx.currentTime + 0.02;
             scheduledUpToBeat = currentBeat - 0.0001;
@@ -2248,6 +2363,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             const id = btn.dataset.solo;
             if (soloIds.has(id)) soloIds.delete(id); else soloIds.add(id);
             btn.setAttribute("aria-pressed", String(soloIds.has(id)));
+            syncTrackGains();
             drawStage();
             syncNowPlayingUI(true);
             setStatus(soloIds.size ? `Soloing ${soloIds.size} musician(s).` : "All musicians un-soloed.");
@@ -2259,6 +2375,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             const id = btn.dataset.mute;
             if (mutedIds.has(id)) mutedIds.delete(id); else mutedIds.add(id);
             btn.setAttribute("aria-pressed", String(mutedIds.has(id)));
+            syncTrackGains();
             drawStage();
             syncNowPlayingUI(true);
           });
