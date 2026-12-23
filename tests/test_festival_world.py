@@ -460,6 +460,16 @@ class SymphonyTests(unittest.TestCase):
                 run_festival.run_guest_visits("christmas", "all", force=True, render_wav=False, **kw)
                 self.assertFalse(os.path.exists(wav_path))
 
+                # 6. If all selected guests fail during a scoped --force run, exports on disk stay synced with remaining tracks
+                sym_json = os.path.join(tmp, "symphonies", "2026-christmas.json")
+                with patch("llm_helper.call_model", return_value={"ok": False, "error": "down"}):
+                    run_festival.run_guest_visits("christmas", "design_team", force=True, render_wav=False, **kw)
+                with open(sym_json, encoding="utf-8") as fh:
+                    disk_sym = json.load(fh)
+                disk_authors = {t["author"] for t in disk_sym["tracks"]}
+                self.assertNotIn("Llama 4 Maverick", disk_authors)
+                self.assertIn("Tencent HY3", disk_authors)
+
 
 if __name__ == "__main__":
     unittest.main()

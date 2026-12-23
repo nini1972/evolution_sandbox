@@ -145,6 +145,7 @@ def run_guest_visits(
 
     already_attended = {o.get("creator") for o in state.get("ornaments", []) if o.get("event") == event_label}
     selected_names = {g["name"] for g in guests}
+    symphony_tracks_removed = False
     if force:
         _strip_existing_event_entries(state, event_label, selected_names)
         state["mutation_chains"] = [c for c in state.get("mutation_chains", []) if c.get("event") != event_label]
@@ -154,7 +155,10 @@ def run_guest_visits(
                 if s.get("event") != event_label:
                     updated_syms.append(s)
                     continue
-                kept_tracks = [t for t in s.get("tracks", []) if t.get("author") not in selected_names]
+                orig_tracks = s.get("tracks", [])
+                kept_tracks = [t for t in orig_tracks if t.get("author") not in selected_names]
+                if len(kept_tracks) != len(orig_tracks):
+                    symphony_tracks_removed = True
                 if kept_tracks:
                     kept_skipped = [sk for sk in s.get("skipped", []) if sk.get("author") not in selected_names]
                     s = dict(s, tracks=kept_tracks, skipped=kept_skipped)
@@ -306,6 +310,28 @@ def run_guest_visits(
             "notes": sym["total_notes"],
             "midi_file": sym["midi_file"],
         }
+    elif symphony_tracks_removed:
+        json_path = os.path.join(sym_dir, f"{event_id}.json")
+        midi_path = os.path.join(sym_dir, f"{event_id}.mid")
+        if existing_sym is not None:
+            from symphony import export_midi, render_wav as render_symphony_wav
+
+            os.makedirs(sym_dir, exist_ok=True)
+            existing_sym["updated_at"] = now_iso
+            if render_wav:
+                render_symphony_wav(existing_sym, wav_path)
+                existing_sym["wav_file"] = f"data/symphonies/{event_id}.wav"
+            else:
+                existing_sym.pop("wav_file", None)
+                if os.path.exists(wav_path):
+                    os.remove(wav_path)
+            with open(json_path, "w", encoding="utf-8") as sfh:
+                json.dump(existing_sym, sfh, indent=2, ensure_ascii=False)
+            export_midi(existing_sym, midi_path)
+        else:
+            for stale_path in (json_path, midi_path, wav_path):
+                if os.path.exists(stale_path):
+                    os.remove(stale_path)
     elif needs_wav_render and existing_sym is not None:
         from symphony import render_wav as render_symphony_wav
 
