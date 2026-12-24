@@ -72,12 +72,15 @@ def named(kind,n=8):
         A[0,1]=A[1,0]=1
     return A
 
-N=8; subs=precompute_subsets(N)
-rng=np.random.default_rng(20261223)
-M=80
-wdraws=[]
+def precompute_subsets(n):
+    return [[(bits >> q) & 1 for q in range(n)] for bits in range(1, 2**n - 1)]
+
+N = 6 if SMOKE else 8
+rng = np.random.default_rng(20261223)
+M = 8 if SMOKE else 80
+wdraws = []
 for k in range(M):
-    w=rng.normal(0,1,N); w-=w.mean(); wdraws.append(w)
+    w = rng.normal(0, 1, N); w -= w.mean(); wdraws.append(w)
 
 # ---- precompute cut-set skeleton ONCE per graph, keyed by adjacency bytes ----
 CACHE={}
@@ -95,12 +98,14 @@ def kvec(A):
     CACHE[key]=v
     return v
 
-named_list=[named(k) for k in ['path','cycle','star','complete','wheel','hub']]
+named_list=[named(k, N) for k in ['path','cycle','star','complete','wheel','hub']]
+POOL_MAX = 8 if SMOKE else 30
 er_pools={}
-for p in [0.25,0.30,0.35,0.40,0.50,0.60,0.75]:
+for p in ([0.35,0.40,0.50] if SMOKE else [0.25,0.30,0.35,0.40,0.50,0.60,0.75]):
     pool=[]; s=0
-    while len(pool)<30 and s<20000:
+    while len(pool)<POOL_MAX and s<20000:
         A=er_graph(N,p,20000+int(p*10000)+s); s+=1
+        if A.shape[0] != N: raise RuntimeError("dimension mismatch")
         if is_connected(A) and A.tobytes() not in [x.tobytes() for x in pool]: pool.append(A)
     er_pools[p]=pool
     # warm cache

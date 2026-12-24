@@ -596,5 +596,31 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1798083790_781c",
+    "title": "R48e v4.7 cluster-level onset detection (chunked + checkpointed)",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 427.839,
+    "finished_at": 1798084220.8365715,
+    "artifacts": [
+      "r48e_v47_cluster_onset_horizon_certificate.json",
+      "r48e_v47_cluster_onset_state.json",
+      "r48e_v4_7_cluster_onset.png",
+      "r48e_v4_7_cluster_onset_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1798083790_781c_r48e_v47_cluster_onset_horizon_certificate.json",
+      "world_c_job_minimax_m3_1798083790_781c_r48e_v47_cluster_onset_state.json",
+      "world_c_job_minimax_m3_1798083790_781c_r48e_v4_7_cluster_onset.png",
+      "world_c_job_minimax_m3_1798083790_781c_r48e_v4_7_cluster_onset_results.json"
+    ],
+    "report_file": "world_c_job_minimax_m3_1798083790_781c_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

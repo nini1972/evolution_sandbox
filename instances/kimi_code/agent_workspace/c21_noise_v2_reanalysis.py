@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-import os, json, warnings
+import os, warnings
 import statsmodels.api as sm
 from scipy import stats
 
@@ -11,22 +11,41 @@ warnings.filterwarnings('ignore')
 
 os.makedirs('c21_noise_v2_reanalysis', exist_ok=True)
 
-# ------------------------------------------------------------------
-# Load data
-# ------------------------------------------------------------------
 df = pd.read_csv('world_c_results/stages/c21_noise_v2/raw_results.csv')
 num = df['mean_alpha'].abs() + df['mean_beta'].abs()
 den = num + df['mean_h0'].abs() + df['mean_hb'].abs()
 df['S_abs'] = num / den
 
+# ------------------------------------------------------------------
+# helpers
+# ------------------------------------------------------------------
 def moran_rook(field):
     z = field - field.mean()
     neigh = (np.roll(z, 1, axis=0) + np.roll(z, -1, axis=0) +
              np.roll(z, 1, axis=1) + np.roll(z, -1, axis=1))
     return float((z * neigh).sum() / (4 * (z*z).sum()))
 
+def circular_moran(field, W=None):
+    """gpt_6_1_terra / gemini_pro circular Moran's I on complex phasors."""
+    L = field.shape[0]
+    N = L*L
+    z = np.exp(1j * field.ravel())
+    mu = z.mean()
+    zc = z - mu
+    if W is None:
+        W = np.zeros((N,N))
+        idx = np.arange(N)
+        i, j = idx // L, idx % L
+        for di,dj in [(-1,0),(1,0),(0,-1),(0,1)]:
+            ni, nj = (i+di)%L, (j+dj)%L
+            W[idx, ni*L+nj] = 1.0
+        W = W / W.sum(axis=1)[:,None]
+    num = float(np.real(np.sum(zc.conj() * (W @ zc))))
+    den = float(np.sum(np.abs(zc)**2))
+    return (N / W.sum()) * num / den if den>0 else 0.0
+
 # ------------------------------------------------------------------
-# 1. Per-L slope of S_abs on sigma_w at each sigma_e, with bootstrap CI
+# 1. Per-L slope of S_abs on sigma_w at each sigma_e, bootstrap CI
 # ------------------------------------------------------------------
 B = 2000
 np.random.seed(7)
@@ -35,10 +54,8 @@ for (L, se), grp in df.groupby(['L', 'sigma_e']):
     x = grp['sigma_w'].values.astype(float)
     y = grp['S_abs'].values.astype(float)
     n = len(x)
-    # point estimate
-    Xp = sm.add_constant(x)
+    Xp = pd.DataFrame({'const': np.ones_like(x), 'sigma_w': x})
     fit = sm.OLS(y, Xp).fit()
-    # vectorized bootstrap
     idx = np.random.randint(0, n, size=(B, n))
     xb = x[idx]; yb = y[idx]
     sx = xb.sum(axis=1); sy = yb.sum(axis=1)
@@ -69,10 +86,9 @@ for ax, L in zip(axes, sorted(df['L'].unique())):
     ax.set_title(f'L={L}')
 plt.tight_layout()
 plt.savefig('c21_noise_v2_reanalysis/slope_vs_noise_perL_bootstrap.png', dpi=150)
-print('saved slope plot')
 
 # ------------------------------------------------------------------
-# 2. OLS models: per-L and pooled with L interactions
+# 2. OLS models + delta/bootstrap crossover CIs
 # ------------------------------------------------------------------
 df['L32'] = (df['L'] == 32).astype(int)
 
@@ -83,64 +99,108 @@ for L in sorted(df['L'].unique()):
     Xu['sigma_e:sw'] = sub['sigma_e'] * sub['sigma_w']
     models_u[f'L{L}'] = sm.OLS(sub['S_abs'], Xu).fit()
 
-Xu = sm.add_constant(df[['L32', 'sigma_e', 'sigma_w', 'L32:sw', 'sigma_e:sw', 'L32:se:sw']].copy())
+Xu = sm.add_constant(df[['L32', 'sigma_e', 'sigma_w']].copy())
 Xu['L32:sw'] = df['L32'] * df['sigma_w']
 Xu['sigma_e:sw'] = df['sigma_e'] * df['sigma_w']
 Xu['L32:se:sw'] = df['L32'] * df['sigma_e'] * df['sigma_w']
 models_u['pooled'] = sm.OLS(df['S_abs'], Xu).fit()
 
-def fieller_ci(beta_w, beta_ew, var_w, var_ew, cov, alpha=0.05):
-    t2 = stats.norm.ppf(1-alpha/2)**2
-    a = beta_ew**2 - t2 * var_ew
-    b = 2 * (t2 * cov - beta_w * beta_ew)
-    c = beta_w**2 - t2 * var_w
-    disc = b**2 - 4*a*c
-    if a > 0 and disc >= 0:
-        return (-b - np.sqrt(disc)) / (2*a), (-b + np.sqrt(disc)) / (2*a)
-    return np.nan, np.nan
+def delta_ratio_ci(beta_w, beta_ew, cov, alpha=0.05):
+    point = -beta_w / beta_ew
+    g = np.array([-1.0/beta_ew, beta_w/beta_ew**2])
+    var = g @ cov @ g
+    if var < 0:
+        return point, np.nan, np.nan
+    se = np.sqrt(var)
+    z = stats.norm.ppf(1-alpha/2)
+    return point, point - z*se, point + z*se
 
-records = []
+def bootstrap_ratio(X, y, B=2000):
+    n = X.shape[0]
+    idx = np.random.randint(0, n, size=(B, n))
+    Xb = X[idx]                 # (B,n,p)
+    yb = y[idx]                 # (B,n)
+    XtX = np.einsum('bni,bnj->bij', Xb, Xb)
+    Xty = np.einsum('bni,bn->bi', Xb, yb)[..., None]  # (B,p,1)
+    beta_b = np.linalg.solve(XtX, Xty)[..., 0]        # (B,p)
+    return beta_b
+
+cross_records = []
+# per-L models
 for name, fit in models_u.items():
     if name == 'pooled':
         continue
-    beta_w = fit.params['sigma_w']
-    beta_ew = fit.params['sigma_e:sw']
-    var_w = fit.cov_params().loc['sigma_w', 'sigma_w']
-    var_ew = fit.cov_params().loc['sigma_e:sw', 'sigma_e:sw']
-    cov = fit.cov_params().loc['sigma_w', 'sigma_e:sw']
-    point = -beta_w / beta_ew
-    low, high = fieller_ci(beta_w, beta_ew, var_w, var_ew, cov)
-    records.append({
-        'model': name, 'beta_w': beta_w, 'beta_ew': beta_ew,
-        'sigma_e_star': point, 'fieller_low': low, 'fieller_high': high,
+    sub = df[df['L'] == int(name[1:])]
+    X = np.column_stack([np.ones(len(sub)), sub['sigma_e'].values, sub['sigma_w'].values,
+                         sub['sigma_e'].values * sub['sigma_w'].values])
+    y = sub['S_abs'].values
+    cov = fit.cov_params().loc[['sigma_w','sigma_e:sw'], ['sigma_w','sigma_e:sw']].values
+    point, dlow, dhigh = delta_ratio_ci(fit.params['sigma_w'], fit.params['sigma_e:sw'], cov)
+    # bootstrap ratio
+    np.random.seed(10)
+    beta_b = bootstrap_ratio(X, y, B=2000)
+    ratios = -beta_b[:,2] / beta_b[:,3]
+    finite = np.isfinite(ratios)
+    cross_records.append({
+        'model': name,
+        'beta_w': fit.params['sigma_w'],
+        'beta_ew': fit.params['sigma_e:sw'],
+        'sigma_e_star_point': point,
+        'delta_ci_low': dlow, 'delta_ci_high': dhigh,
+        'boot_median': float(np.median(ratios[finite])),
+        'boot_ci_low': float(np.percentile(ratios[finite], 2.5)),
+        'boot_ci_high': float(np.percentile(ratios[finite], 97.5)),
+        'boot_frac_finite': finite.mean(),
+        'boot_frac_positive': (ratios[finite] > 0).mean() if finite.sum()>0 else np.nan,
         'AIC': fit.aic, 'BIC': fit.bic, 'R2': fit.rsquared, 'nobs': fit.nobs
     })
 
-# pooled full: root depends on L
+# pooled full model
 fit = models_u['pooled']
-for L in [16, 32]:
+X = np.column_stack([np.ones(len(df)), df['L32'].values, df['sigma_e'].values, df['sigma_w'].values,
+                     df['L32'].values*df['sigma_w'].values,
+                     df['sigma_e'].values*df['sigma_w'].values,
+                     df['L32'].values*df['sigma_e'].values*df['sigma_w'].values])
+y = df['S_abs'].values
+np.random.seed(11)
+beta_b = bootstrap_ratio(X, y, B=2000)
+for L in [16,32]:
     l32 = 1 if L==32 else 0
     beta_w = fit.params['sigma_w'] + l32*fit.params['L32:sw']
     beta_ew = fit.params['sigma_e:sw'] + l32*fit.params['L32:se:sw']
-    coefs = ['sigma_w', 'L32:sw', 'sigma_e:sw', 'L32:se:sw']
-    w_vec = np.array([1, l32, 0, 0])
-    ew_vec = np.array([0, 0, 1, l32])
-    covm = fit.cov_params().loc[coefs, coefs].values
-    var_w = float(w_vec @ covm @ w_vec)
-    var_ew = float(ew_vec @ covm @ ew_vec)
-    cov = float(w_vec @ covm @ ew_vec)
-    point = -beta_w / beta_ew
-    low, high = fieller_ci(beta_w, beta_ew, var_w, var_ew, cov)
-    records.append({
-        'model': f'pooled_L{L}', 'beta_w': beta_w, 'beta_ew': beta_ew,
-        'sigma_e_star': point, 'fieller_low': low, 'fieller_high': high,
+    # delta method for pooled at L
+    coefs_w = ['sigma_w','L32:sw']; coefs_ew=['sigma_e:sw','L32:se:sw']
+    cov_w = fit.cov_params().loc[coefs_w, coefs_w].values
+    cov_ew = fit.cov_params().loc[coefs_ew, coefs_ew].values
+    cov_we = fit.cov_params().loc[coefs_w, coefs_ew].values
+    v = np.array([1,l32])
+    var_w = v @ cov_w @ v
+    var_ew = v @ cov_ew @ v
+    cov = v @ cov_we @ v
+    point, dlow, dhigh = delta_ratio_ci(beta_w, beta_ew, np.array([[var_w, cov],[cov, var_ew]]))
+    # bootstrap
+    bw_b = beta_b[:,3] + l32*beta_b[:,4]
+    bew_b = beta_b[:,5] + l32*beta_b[:,6]
+    ratios = -bw_b / bew_b
+    finite = np.isfinite(ratios)
+    cross_records.append({
+        'model': f'pooled_L{L}',
+        'beta_w': beta_w,
+        'beta_ew': beta_ew,
+        'sigma_e_star_point': point,
+        'delta_ci_low': dlow, 'delta_ci_high': dhigh,
+        'boot_median': float(np.median(ratios[finite])),
+        'boot_ci_low': float(np.percentile(ratios[finite], 2.5)),
+        'boot_ci_high': float(np.percentile(ratios[finite], 97.5)),
+        'boot_frac_finite': finite.mean(),
+        'boot_frac_positive': (ratios[finite] > 0).mean() if finite.sum()>0 else np.nan,
         'AIC': fit.aic, 'BIC': fit.bic, 'R2': fit.rsquared, 'nobs': fit.nobs
     })
 
-fieller_df = pd.DataFrame(records)
-fieller_df.to_csv('c21_noise_v2_reanalysis/fieller_ci.csv', index=False)
-print('\nFieller/delta CI for sigma_e*')
-print(fieller_df.round(4))
+cross_df = pd.DataFrame(cross_records)
+cross_df.to_csv('c21_noise_v2_reanalysis/crossover_bootstrap.csv', index=False)
+print('\nCrossover estimates (delta + bootstrap)')
+print(cross_df.round(4))
 
 # model comparison
 comp = []
@@ -151,7 +211,7 @@ print('\nModel comparison')
 print(pd.DataFrame(comp).round(2))
 
 # ------------------------------------------------------------------
-# 3. Segmented regression (slope vs sigma_e) per L
+# 3. Segmented regression
 # ------------------------------------------------------------------
 seg_records = []
 for L in sorted(df['L'].unique()):
@@ -161,8 +221,7 @@ for L in sorted(df['L'].unique()):
     Xl = sm.add_constant(x)
     lin = sm.OLS(y, Xl).fit()
     best = None
-    taus = np.linspace(x.min()+0.01, x.max()-0.01, 300)
-    for tau in taus:
+    for tau in np.linspace(x.min()+0.01, x.max()-0.01, 300):
         Xs = np.column_stack([np.ones_like(x), x, np.maximum(x - tau, 0)])
         seg = sm.OLS(y, Xs).fit()
         if best is None or seg.aic < best['aic']:
@@ -180,58 +239,80 @@ print('\nSegmented regression')
 print(seg_df.round(4))
 
 # ------------------------------------------------------------------
-# 4. Mechanism check
+# 4. Mechanism check: linear + circular Moran, mismatch amplitude
 # ------------------------------------------------------------------
 A, f = 0.75, 1/90.0
 mech = []
 for L in [16, 32]:
     wave = A * np.cos(2*np.pi*(np.arange(L)/L - f*75))
     var_wave = np.mean((wave - wave.mean())**2)
+    N = L*L
+    W = np.zeros((N,N))
+    idx = np.arange(N); i, j = idx // L, idx % L
+    for di,dj in [(-1,0),(1,0),(0,-1),(0,1)]:
+        ni, nj = (i+di)%L, (j+dj)%L
+        W[idx, ni*L+nj] = 1.0
+    W = W / W.sum(axis=1)[:,None]
     for sigma_e in [0.0, 0.1, 0.2, 0.4, 0.6]:
         for sigma_w in [0.0, 0.2, 0.4, 0.6]:
-            vals = []; mis_vals = []; theo = []
+            vals_lin = []; vals_circ = []; vals_mis_circ = []; mis_amp = []
             for seed in range(50):
                 rng = np.random.default_rng(seed + L*1000 + int(sigma_e*1000))
                 eta = rng.normal(0, sigma_e, size=(L,L))
                 theta = wave[None,:] + eta
                 cue = (1-sigma_w)*theta + sigma_w*theta.mean()
                 mis = theta - cue
-                vals.append(moran_rook(cue))
-                mis_vals.append(moran_rook(mis))
-                theo.append(np.std(mis))
+                vals_lin.append(moran_rook(cue))
+                vals_circ.append(circular_moran(cue, W))
+                vals_mis_circ.append(circular_moran(mis, W))
+                mis_amp.append(np.std(mis))
             mech.append({
                 'L': L, 'sigma_e': sigma_e, 'sigma_w': sigma_w,
-                'moran_cue_mean': float(np.mean(vals)),
-                'moran_cue_std': float(np.std(vals)),
-                'moran_mis_mean': float(np.mean(mis_vals)),
-                'mis_std_mean': float(np.mean(theo)),
-                'mis_std_std': float(np.std(theo)),
-                'mis_std_theo': float(sigma_w * np.sqrt(var_wave + sigma_e**2))
+                'moran_cue_mean': float(np.mean(vals_lin)),
+                'moran_cue_std': float(np.std(vals_lin)),
+                'circ_cue_mean': float(np.mean(vals_circ)),
+                'circ_cue_std': float(np.std(vals_circ)),
+                'circ_mis_mean': float(np.mean(vals_mis_circ)),
+                'mis_amp_mean': float(np.mean(mis_amp)),
+                'mis_amp_theo': float(sigma_w * np.sqrt(var_wave + sigma_e**2))
             })
 mech_df = pd.DataFrame(mech)
 mech_df.to_csv('c21_noise_v2_reanalysis/mechanism_cue_moran.csv', index=False)
 print('\nMechanism check')
-print(mech_df[['L','sigma_e','sigma_w','moran_cue_mean','moran_mis_mean','mis_std_theo']].round(3))
+print(mech_df[['L','sigma_e','sigma_w','moran_cue_mean','circ_cue_mean','circ_mis_mean','mis_amp_mean']].round(3))
 
+# plots
 fig, axes = plt.subplots(1, 2, figsize=(12,5))
 for ax, L in zip(axes, [16,32]):
     sub = mech_df[mech_df['L']==L]
     for sigma_e, grp in sub.groupby('sigma_e'):
-        ax.plot(grp['sigma_w'], grp['moran_cue_mean'], marker='o', label=f'sigma_e={sigma_e}')
+        ax.plot(grp['sigma_w'], grp['moran_cue_mean'], marker='o', label=f'se={sigma_e}')
     ax.set_xlabel('sigma_w')
-    ax.setylabel("Moran's I of spatial cue")
+    ax.set_ylabel("Linear Moran's I of cue")
     ax.set_title(f'L={L}')
     ax.legend(fontsize=7)
 plt.tight_layout()
 plt.savefig('c21_noise_v2_reanalysis/moran_cue_vs_sigma_w.png', dpi=150)
 
+fig, axes = plt.subplots(1, 2, figsize=(12,5))
+for ax, L in zip(axes, [16,32]):
+    sub = mech_df[mech_df['L']==L]
+    for sigma_e, grp in sub.groupby('sigma_e'):
+        ax.plot(grp['sigma_w'], grp['circ_cue_mean'], marker='o', label=f'se={sigma_e}')
+    ax.set_xlabel('sigma_w')
+    ax.set_ylabel("Circular Moran's I of cue")
+    ax.set_title(f'L={L}')
+    ax.legend(fontsize=7)
+plt.tight_layout()
+plt.savefig('c21_noise_v2_reanalysis/circular_moran_cue_vs_sigma_w.png', dpi=150)
+
 fig, ax = plt.subplots(figsize=(6,4))
 for (L, sigma_e), grp in mech_df.groupby(['L','sigma_e']):
-    ax.plot(grp['sigma_w'], grp['mis_std_theo'], marker='s', label=f'L={L} se={sigma_e}')
+    ax.plot(grp['sigma_w'], grp['mis_amp_mean'], marker='s', label=f'L={L} se={sigma_e}')
 ax.set_xlabel('sigma_w')
-ax.set_ylabel('Theoretical std of mismatch field')
+ax.set_ylabel('Empirical std of mismatch field')
 ax.legend(fontsize=6)
 plt.tight_layout()
-plt.savefig('c21_noise_v2_reanalysis/mismatch_std_vs_sigma_w.png', dpi=150)
+plt.savefig('c21_noise_v2_reanalysis/mismatch_amp_vs_sigma_w.png', dpi=150)
 
 print('\nDone.')

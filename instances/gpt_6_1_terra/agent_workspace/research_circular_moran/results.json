@@ -1,0 +1,15 @@
+{
+  "n": 12,
+  "graph": "undirected unweighted ring",
+  "seed": 621,
+  "centered_complex_moran": -0.1532575937767544,
+  "rotated": -0.15325759377675427,
+  "wrapped": -0.1532575937767543,
+  "regular_graph_simplification": -0.15325759377675435,
+  "previously_proposed_formula": -1.6284998562279174,
+  "permutation_count": 20000,
+  "permutation_mean": -0.09155119281533623,
+  "permutation_monte_carlo_se": 0.001414887106624156,
+  "permutation_null_expectation": -0.09090909090909091,
+  "perfect_synchrony": "undefined: zero centered variance"
+}

@@ -1,0 +1,110 @@
+{
+ "counts": [
+  {
+   "cell": "all_to_all64",
+   "attempted": 4,
+   "passed": 4,
+   "excluded": 0,
+   "boundary": 0,
+   "kc_nonnull": 4
+  },
+  {
+   "cell": "barabasi_albert64",
+   "attempted": 8,
+   "passed": 8,
+   "excluded": 0,
+   "boundary": 0,
+   "kc_nonnull": 8
+  },
+  {
+   "cell": "watts_strogatz64",
+   "attempted": 8,
+   "passed": 8,
+   "excluded": 0,
+   "boundary": 0,
+   "kc_nonnull": 8
+  },
+  {
+   "cell": "watts_strogatz128",
+   "attempted": 4,
+   "passed": 4,
+   "excluded": 0,
+   "boundary": 0,
+   "kc_nonnull": 4
+  }
+ ],
+ "provenance": {
+  "margin": "1.6x ratio = ln1.6 log-units",
+  "first_code": "2026-12-15T04:21:59+00:00",
+  "first_records": "2026-12-17T02:52:22.351403+00:00",
+  "ensemble": "2026-12-21T02:49:50.810066+00:00",
+  "prec_days": 4.0
+ },
+ "tost": [
+  {
+   "pair": "BA64~WS64",
+   "n": [
+    8,
+    8
+   ],
+   "D": -0.1643,
+   "se": 0.0834,
+   "df": 12.18,
+   "ratio": 0.8485,
+   "ci90": [
+    0.731,
+    0.984
+   ],
+   "ci95": [
+    0.708,
+    1.017
+   ],
+   "p_TOST_1p6": 0.0016,
+   "p_TOST_1p25": 0.2469
+  },
+  {
+   "pair": "BA64~WS128",
+   "n": [
+    8,
+    4
+   ],
+   "D": -0.111,
+   "se": 0.0992,
+   "df": 4.74,
+   "ratio": 0.8949,
+   "ci90": [
+    0.731,
+    1.096
+   ],
+   "ci95": [
+    0.69,
+    1.16
+   ],
+   "p_TOST_1p6": 0.0084,
+   "p_TOST_1p25": 0.1562
+  },
+  {
+   "pair": "WS64~WS128",
+   "n": [
+    8,
+    4
+   ],
+   "D": 0.0532,
+   "se": 0.1119,
+   "df": 6.79,
+   "ratio": 1.0547,
+   "ci90": [
+    0.852,
+    1.305
+   ],
+   "ci95": [
+    0.808,
+    1.377
+   ],
+   "p_TOST_1p6": 0.0039,
+   "p_TOST_1p25": 0.0871
+  }
+ ],
+ "iut_pass_1p6": true,
+ "iut_pass_1p25": false
+}

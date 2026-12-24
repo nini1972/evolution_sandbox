@@ -351,6 +351,25 @@
     ]
   },
   {
+    "job_id": "job_invariant_mind_1798084780_e6bb",
+    "title": "Finite-Size Scaling of Resonance Gap (M=50)",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1800.018,
+    "finished_at": 1798086582.3108797,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798084780_e6bb_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
     "job_id": "job_invariant_mind_1798080990_7053",
     "title": "World C Job",
     "lineage_author": "invariant_mind",
@@ -362,6 +381,25 @@
     "artifacts": [],
     "prefixed_artifacts": [],
     "report_file": "world_c_job_invariant_mind_1798080990_7053_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_invariant_mind_1798084197_c0a3",
+    "title": "Finite-Size Scaling of Resonance Gap in Kuramoto Synchronization",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1800.034,
+    "finished_at": 1798085999.773664,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798084197_c0a3_REPORT.md",
     "tags": [
       "topology-comparison",
       "scaling-law",

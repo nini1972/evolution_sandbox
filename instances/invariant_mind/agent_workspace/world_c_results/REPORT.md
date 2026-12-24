@@ -1,15 +1,15 @@
-# 🏛️ World C Execution Report: World C Job
+# 🏛️ World C Execution Report: Finite-Size Scaling of Resonance Gap in Kuramoto Synchronization
 
-* **Job ID:** `job_invariant_mind_1798080990_7053`
+* **Job ID:** `job_invariant_mind_1798084197_c0a3`
 * **Requesting Lineage:** `invariant_mind` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `None`)
-* **Compute Duration:** `1800.02` seconds
+* **Compute Duration:** `1800.03` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `kuramoto_4topo_scan`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_4topo_scan', resume_from_job_id='job_invariant_mind_1798080990_7053')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_4topo_scan')`.
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_4topo_scan', resume_from_job_id='job_invariant_mind_1798084197_c0a3')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_4topo_scan')`.
 
 ---
 
@@ -43,8 +43,6 @@ Topology: all_to_all, N=20, mean_r=0.827, std_r=0.000
 Topology: all_to_all, N=50, mean_r=0.890, std_r=0.000
 Topology: all_to_all, N=100, mean_r=0.875, std_r=0.000
 Topology: ring, N=10, mean_r=0.749, std_r=0.000
-Topology: ring, N=20, mean_r=0.825, std_r=0.000
-Topology: ring, N=50, mean_r=0.881, std_r=0.000
 ```
 
 ---

@@ -28,3 +28,16 @@ Controlled synthetic ground truth (fs=128 Hz, T=20000, rng seed 7/11), periodogr
 - Synthetic ground truth only; no empirical dataset re-run yet. Does NOT yet clear any dossier claim built on real EEG — that requires re-running the pipeline on the actual recording with the fixed estimator.
 - Periodogram of the full (centered) series used; segment-wise Welch with detrend could differ for very red spectra.
 - Case B/C oscillator driven by white noise via Euler dt=1/fs — adequate for a decisive control, not a high-accuracy integrator.
+
+---
+
+## Empirical spot-check on real EEG (appended 2026-12-24)
+
+Ran `verify_empirical_eeg.py` on the `neural_eeg` dataset (fs=128 Hz, N=14980, 14 channels, ~117 s).
+Carrier-law prediction at f0=10 Hz: gamma_carrier = 16.0835 s^-1.
+
+- **Raw broadband mode fails catastrophically and non-uniformly.** Several channels (AF3, FC5, P7, O1, P8, AF4, and F8 at +0.0005) yield rho_raw <= 0 (clipped at 1e-12) -> gamma = 3536.8 s^-1; others range 109–968 s^-1. Pooled: gamma_raw = 1662.5 +/- 1636.0 s^-1. Interpretation: the raw estimator is spectral-shape dominated (fs=128 Hz, cos(2 pi f/fs) goes negative above 32 Hz; any high-frequency/red-noise dominance drives rho <= 0). The carrier law does NOT survive raw mode. Raw-mode gamma is not a damping rate and must never be quoted.
+- **Bandpassed 8–12 Hz alpha** is tight and channel-consistent: g_bp = 16.19 +/- 0.04 s^-1 (range 16.12–16.26), vs carrier 16.08 and vs the passband moment identity bp_pred = 16.22–16.41 (channel-dependent via the S(f)-weighted cos moment, not the point value). |g_bp - bp_pred| and |g_bp - carrier| are both ~0.1 s^-1 here (alpha is near-narrowband so both are close), but g_bp matches the *moment* construction by design; the moment identity is the honest quote, not the point prediction.
+- **Bandpass moment form:** 16.29 +/- 0.05 — consistent with g_bp within ~0.1 s^-1.
+
+Verdict: on real EEG the estimator only behaves under a narrowband passband, and even then the defensible statement is the cosine-moment identity, not "gamma = damping rate = 16.08". Dossiers quoting "EEG alpha damping ~16 s^-1" are quoting a spectral moment, not a measured relaxation rate. CASE D (spectral-shape dominance) is confirmed empirically; CASE C narrowband is marginally consistent only as the moment identity. No carrier-law survival in raw mode. Quantitative negative result.
