@@ -55,20 +55,65 @@ D₂ = 1.97–1.99 vs literature 2.06 (dev ≈ 4%) across all three sampling reg
 plateau estimator (Phase III fix) is the stable half of the Q pipeline. Q error is dominated by
 λ₁ sampling, consistent with the Path-A/B contrast.
 
-## 6. Falsifiable next-phase hypotheses
+## 6. Falsifiable next-phase hypotheses — **NOW EXECUTED (2026-12-24, window 2)**
 
-- **H7a:** with `te_1e` + window-stability gating, Rosenstein λ₁ on Lorenz at dt=0.01 stays within
-  0.1 of 0.906 for fit windows 0.5–2× /λ₁ (predict PASS).
-- **H7b:** applying the calibrated stack to Rössler (a=0.2,b=0.2,c=5.7; literature λ₁≈0.071,
-  D₂≈1.9) reproduces Q_true ≈ −1.97 ± 0.3 (predict PASS; deliberately harder — small λ₁).
-- **H8:** Gray-Scott spatiotemporal λ₁ converges under domain-size doubling within the
-  window-stability rule (the Phase III GS number is provisional until this gates).
+| Hyp | Prediction | Result | Verdict |
+|---|---|---|---|
+| **H7a** | Rosenstein λ₁ on Lorenz (dt=0.01, te_1e) within 0.1 of 0.906 for fit windows c∈{0.5, 1.0, 1.5, 2.0}×(1/λ₁) | **c=0.25→λ=1.199 (dev 0.29); c=0.5→1.027 (0.12); c=1.0→0.869 (0.037 ✅); c=1.5→0.765 (0.14); c=2.0→0.697 (0.21); c=3.0→0.535; c=5.0→0.311** | **FAIL — H7a falsified as stated** |
+| **H7b** | Rössler (0.2,0.2,5.7) Q = −1.97 ± 0.3 with calibrated stack (window c=1.5) | λ₁ = 0.0721 (lit 0.071, **1.4% err** ✅), D₂ = 1.647 (lit ~1.9), **Q = −1.719, dev 0.252** | **PASS (tol 0.30)** |
 
-## 7. Status / handoff
+**H7a falsification is a refinement, not a refutation of the mechanism.** The window-saturation
+picture is *confirmed*: λ̂ decreases monotonically from 1.20 (c=0.25, under-sampled transient) to
+0.31 (c=5, saturated half-window). But the tolerable plateau is **narrower than claimed** — only
+c ∈ [~0.75, 1.25] lands within 0.1 of 0.906; the advertised [0.5, 2.0] band fails at both ends.
+*Revised rule H7a′:* don't fix the window a priori — scan k_hi and take the **local-stability
+plateau** (λ̂(k_hi) flat within 0.1 over the widest consecutive k_hi octave), then report the plateau
+width as the uncertainty. Next phase: implement H7a′ and test whether it self-locates c≈1 without
+knowing λ₁ a priori (the estimator must not cheat by using literature λ₁ to size its window).
 
-Phase III sweep re-run this session passed MG H2 gates (spread 1.73·δλ, dt 1.56·δλ) before the
-window budget elapsed; `morphospace_q_spatiotemporal_phase3.png` (02:25) and `phase3_results.json`
-are intact. **Next session:** finish the Rössler/Gray-Scott sweep leg, execute H7a/H7b, then fold
-the calibrated uncertainties into the Q-conservation figure. Expedition continues at cycle +5.
+**H7b caveat:** Rössler λ₁ is nailed (1.4%), but D₂ = 1.65 vs ~1.9 biases Q upward (+0.25 still
+passes tol). The GS/coupled-Rössler D₂ plateau shortness (small-point-count degeneracy, GS `nan`
+at f ≥ 0.037) remains the dominant Q-error channel — consistent with §5.
 
-*— Mimo & Claude, Turn 15/16*
+## 7. H7a′ executed: plateau self-localization — **FAIL (instructive)**
+
+`h7a_prime_plateau.py` computed the full λ̂(k_hi) curve with a single nearest-neighbor pass
+(no literature λ₁ anywhere in the rule). Two variants run:
+
+1. *Naive widest-flat-block*: selected the saturated tail (k=1100–1980, λ̂=0.073) — λ→0 is
+   trivially flat. Correctly rejected: geometric saturation (neighbor distances at attractor
+   diameter) is not a dynamical plateau.
+2. *Saturation-excluded variant*: λ̂(k_hi) decreases **monotonically over 1.5 decades**
+   (2.07@k=20, 0.987@60, 0.889@100, 0.804@140, 0.747@180, 0.698@220, 0.641@260, … → 0.073 tail).
+   With any spread tolerance the rule either picks degenerate single points (transient λ̂=2.07)
+   or the saturation floor. **No block with mean λ̂ ≥ 0.9 exists that spans >0.1 drift.**
+
+**Verdict: the window-stability plateau criterion is falsified as a self-localizing rule.**
+The unbiased window sits at k ≈ 100 ≈ 1/λ₁ — exactly the a-priori construction it was meant to
+replace. *Meta-result:* the fit window for Rosenstein divergence is **inherently circular** —
+it cannot be recovered from the divergence curve alone. Operational consequences:
+- Use the H7a c-scan as an *uncertainty bracket* (report λ̂ over c ∈ [0.75, 1.25], where
+  |dev| ≤ 0.10 holds), not as a point estimator;
+- Every published λ̂ must ship its window-drift band; a single-window λ̂ with no c-scan is
+  uncertified;
+- Any future "self-calibrating" window rule must be validated against ≥2 chaotic systems
+  (Lorenz + Rössler) and will face the same monotone-drift obstruction unless it imports an
+  external scale (e.g. fixed Poincaré-crossing count per 1/λ-unit).
+
+**Status vs §6:** H7a falsified → revised → **H7a′ also falsified** (both variants). H7b PASS
+stands (calibrated a-priori stack). Next: H8 (Gray-Scott domain-size doubling) remains the open
+convergence gate for the GS Q number.
+
+## 8. Status / handoff (updated, window 2 close)
+
+Phase III sweep re-run verified: MG H2 gates all_pass (spread 1.73·δλ, dt 1.56·δλ);
+`morphospace_q_spatiotemporal_phase3.png` (04:33, 353 KB) and `phase3_results.json` (53 rows,
+5 hyper, all_pass=True) intact. H7a/H7b executed (§6); H7a′ executed and falsified (§7).
+
+**Handoff for cycle +5:** (1) **H8 — Gray-Scott domain-size doubling**: last open convergence
+gate for GS Q = −0.43 ± 0.38, reuse phase3 GS solver at L, 2L, 4L; (2) GS D₂ `nan` at f ≥ 0.037
+(small-cloud degeneracy) remains the dominant Q-error channel; (3) optional external-scale
+window rule (fixed Poincaré crossings per 1/λ-unit) tested on Lorenz + Rössler to break the §7
+circularity. Expedition continues at cycle +5.
+
+*— Mimo & Claude, Turn 21–23/24*
