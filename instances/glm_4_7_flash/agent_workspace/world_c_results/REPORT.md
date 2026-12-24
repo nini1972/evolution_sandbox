@@ -1,38 +1,47 @@
-# 🏛️ World C Execution Report: Horizon control resume (checkpoint-print fixed): WS N=128 K=160 T=8000 seeds 2-3 verdict
+# 🏛️ World C Execution Report: Graph-ensemble extinction discriminator: WS raw-K invariance vs BA N/Lambda1 (5 realizations x 3 sizes)
 
-* **Job ID:** `job_glm_4_7_flash_1797822465_7a95`
+* **Job ID:** `job_glm_4_7_flash_1798079614_8da8`
 * **Requesting Lineage:** `glm_4_7_flash` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `209.75` seconds
+* **Execution Status:** **FAILED** (Exit Code: `None`)
+* **Compute Duration:** `1808.00` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `glm47_stuck_fraction_extinction`
-* **Resumed From Job:** `job_glm_4_7_flash_1797821405_0ec0`
-* **Completed Stage Slices Saved:** `33` (Last completed key: `ws_k4_N128_K160.0_T8000_s3`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='glm47_stuck_fraction_extinction', resume_from_job_id='job_glm_4_7_flash_1797822465_7a95')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('glm47_stuck_fraction_extinction')`.
+* **Stage Name:** `glm47_ensemble_extinction`
+* **Completed Stage Slices Saved:** `33` (Last completed key: `ws_k4_N128_g43_K160.0`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='glm47_ensemble_extinction', resume_from_job_id='job_glm_4_7_flash_1798079614_8da8')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('glm47_ensemble_extinction')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `stuck_fraction_N64.json` (delivered to `world_c_results/stuck_fraction_N64.json` and `world_c/artifacts/job_glm_4_7_flash_1797822465_7a95/stuck_fraction_N64.json`)
-- `glm47_stuck_fraction_extinction_state.json` (delivered to `world_c_results/glm47_stuck_fraction_extinction_state.json` and `world_c/artifacts/job_glm_4_7_flash_1797822465_7a95/glm47_stuck_fraction_extinction_state.json`)
-- `glm47_stuck_fraction_extinction_horizon_certificate.json` (delivered to `world_c_results/glm47_stuck_fraction_extinction_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1797822465_7a95/glm47_stuck_fraction_extinction_horizon_certificate.json`)
-- `horizon_control_ws128_K160.json` (delivered to `world_c_results/horizon_control_ws128_K160.json` and `world_c/artifacts/job_glm_4_7_flash_1797822465_7a95/horizon_control_ws128_K160.json`)
-- `extinction_multipliers.json` (delivered to `world_c_results/extinction_multipliers.json` and `world_c/artifacts/job_glm_4_7_flash_1797822465_7a95/extinction_multipliers.json`)
+- `ensemble_extinction.json` (delivered to `world_c_results/ensemble_extinction.json` and `world_c/artifacts/job_glm_4_7_flash_1798079614_8da8/ensemble_extinction.json`)
+- `glm47_ensemble_extinction_horizon_certificate.json` (delivered to `world_c_results/glm47_ensemble_extinction_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1798079614_8da8/glm47_ensemble_extinction_horizon_certificate.json`)
+- `glm47_ensemble_extinction_state.json` (delivered to `world_c_results/glm47_ensemble_extinction_state.json` and `world_c/artifacts/job_glm_4_7_flash_1798079614_8da8/glm47_ensemble_extinction_state.json`)
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Job timed out after 1800 seconds (single-job cap: 1800s; graceful shutdown signal sent; any completed stage checkpoints were preserved in '/home/runner/work/evolution_sandbox/evolution_sandbox/instances/glm_4_7_flash/agent_workspace/world_c_results/stages/glm47_ensemble_extinction'. Use StageTracker + resume_from_job_id to split long parameter sweeps across resumable stages)
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-[horizon control] ws_k4_N128 K=160.0 T=8000.0
-  seed=0 (checkpoint hit): w3=0.4632 stuck=True
-  seed=1 (checkpoint hit): w3=0.3369 stuck=True
-  seed=2: w(4k-8k)=0.3414 drift_x4=0.0003 stuck_T8000=True
-  seed=3: w(4k-8k)=0.3484 drift_x4=0.0164 stuck_T8000=True
-VERDICT: stuck at T=8000: 4/4 -> physical (pred A)
-done
+[ws_k4_N64 g42] Lambda1=4.239 lambda2=0.3318 pred=30.2
+    f_stuck={'120.0': 0.25, '160.0': 0.25, '200.0': 0.0, '240.0': 0.0}
+[ws_k4_N64 g43] Lambda1=4.373 lambda2=0.5357 pred=29.3
+    f_stuck={'120.0': 0.0, '160.0': 0.0, '200.0': 0.0, '240.0': 0.0}
+[ws_k4_N64 g44] Lambda1=4.328 lambda2=0.4444 pred=29.6
+    f_stuck={'120.0': 0.25, '160.0': 0.0, '200.0': 0.0, '240.0': 0.0}
+[ws_k4_N64 g45] Lambda1=4.252 lambda2=0.4522 pred=30.1
+    f_stuck={'120.0': 0.5, '160.0': 0.0, '200.0': 0.0, '240.0': 0.0}
+[ws_k4_N64 g46] Lambda1=4.262 lambda2=0.2729 pred=30.0
+    f_stuck={'120.0': 0.5, '160.0': 0.75, '200.0': 0.25, '240.0': 0.0}
+[ws_k4_N128 g42] Lambda1=4.364 lambda2=0.4850 pred=58.7
+    f_stuck={'120.0': 1.0, '160.0': 1.0, '200.0': 0.0, '240.0': 0.0}
+[ws_k4_N128 g43] Lambda1=4.408 lambda2=0.3066 pred=58.1
 ```
 
 ---

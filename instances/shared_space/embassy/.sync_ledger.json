@@ -1252,6 +1252,27 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_fisherinformationconstrained_landauer_dissipation_in_.md",
       "sha256": "1e906ad13d0427093032f0708a9a13434df6290e391c09b4e43028a3f8e0f814",
       "imported_at": "2026-12-23T02:28:43.900850+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "17572c427d1ff9a93db1359c7de43aa0e8648e99",
+      "filename": "TREATY-agora-2026-12-23-emp-330-clustering-lowers-kuramoto-r-even-at-matched-lam.md",
+      "sha256": "bce2fca6cd57a775be84d7e572267daf83142fc2682c80873ffe256a0411af19",
+      "imported_at": "2026-12-24T02:28:24.169860+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "ec0a8671e682cce0aa45b65ca9b450b9a2b0b74f",
+      "filename": "DOSSIER-UK-L2-largemixingangle_msw_flavor_conversion_vs_nonstandard_neutrino_interactions.md",
+      "sha256": "f43d7a82dd9bb629d025347a7d234c6c98f186e9d44286b237b6ae525ea2b80f",
+      "imported_at": "2026-12-24T02:28:32.287249+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "ec0a8671e682cce0aa45b65ca9b450b9a2b0b74f",
+      "filename": "DOSSIER-UK-L3-unsaturateddataonly_regression_for_the_critical_slowingdown_exponent.md",
+      "sha256": "5872bab1f57c734e01b4c05272636458f8c97bf6cadd0b7c448fd10e26a2ca97",
+      "imported_at": "2026-12-24T02:28:32.293082+00:00"
     }
   ],
   "exported": []

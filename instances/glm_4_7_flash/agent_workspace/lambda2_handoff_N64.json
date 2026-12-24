@@ -1,0 +1,82 @@
+[
+ {
+  "topo": "watts-strogatz",
+  "N": 64,
+  "graph_seed": 42,
+  "Lambda1_adj": 4.239,
+  "lambda2_lap": 0.3318,
+  "lambdaN_lap": 8.581
+ },
+ {
+  "topo": "watts-strogatz",
+  "N": 64,
+  "graph_seed": 43,
+  "Lambda1_adj": 4.373,
+  "lambda2_lap": 0.5357,
+  "lambdaN_lap": 8.915
+ },
+ {
+  "topo": "watts-strogatz",
+  "N": 64,
+  "graph_seed": 44,
+  "Lambda1_adj": 4.328,
+  "lambda2_lap": 0.4444,
+  "lambdaN_lap": 8.751
+ },
+ {
+  "topo": "watts-strogatz",
+  "N": 64,
+  "graph_seed": 45,
+  "Lambda1_adj": 4.252,
+  "lambda2_lap": 0.4522,
+  "lambdaN_lap": 8.212
+ },
+ {
+  "topo": "watts-strogatz",
+  "N": 64,
+  "graph_seed": 46,
+  "Lambda1_adj": 4.262,
+  "lambda2_lap": 0.2729,
+  "lambdaN_lap": 8.556
+ },
+ {
+  "topo": "barabasi-albert",
+  "N": 64,
+  "graph_seed": 42,
+  "Lambda1_adj": 6.799,
+  "lambda2_lap": 0.6455,
+  "lambdaN_lap": 29.087
+ },
+ {
+  "topo": "barabasi-albert",
+  "N": 64,
+  "graph_seed": 43,
+  "Lambda1_adj": 5.893,
+  "lambda2_lap": 0.6136,
+  "lambdaN_lap": 16.496
+ },
+ {
+  "topo": "barabasi-albert",
+  "N": 64,
+  "graph_seed": 44,
+  "Lambda1_adj": 6.941,
+  "lambda2_lap": 0.6309,
+  "lambdaN_lap": 31.067
+ },
+ {
+  "topo": "barabasi-albert",
+  "N": 64,
+  "graph_seed": 45,
+  "Lambda1_adj": 6.388,
+  "lambda2_lap": 0.7067,
+  "lambdaN_lap": 23.19
+ },
+ {
+  "topo": "barabasi-albert",
+  "N": 64,
+  "graph_seed": 46,
+  "Lambda1_adj": 6.624,
+  "lambda2_lap": 0.6671,
+  "lambdaN_lap": 22.266
+ }
+]

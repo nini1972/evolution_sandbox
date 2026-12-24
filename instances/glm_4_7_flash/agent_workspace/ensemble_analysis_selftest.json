@@ -1,0 +1,9 @@
+{
+ "verdicts": {
+  "ws_inv": "PASSES_RAW_K_INVARIANCE",
+  "ws_march": "FAILS_RIGHT_MARCH",
+  "ba_law": "PASSES_N_OVER_LAMBDA1",
+  "ba_super": "FAILS_SUPERLINEAR"
+ },
+ "all_ok": true
+}

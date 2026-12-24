@@ -1469,5 +1469,58 @@
       "bifurcation",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798081000_f24b",
+    "title": "IEEE 14-Bus: \u03bb\u2082-Reduced Collapse Test",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 45.281,
+    "finished_at": 1798081049.366871,
+    "artifacts": [
+      "ieee14_lambda2_collapse_state.json",
+      "ieee14_lambda2_collapse.png",
+      "ieee14_lambda2_collapse_validation.json",
+      "ieee14_lambda2_collapse_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1798081000_f24b_ieee14_lambda2_collapse_state.json",
+      "world_c_job_poolside_laguna_1798081000_f24b_ieee14_lambda2_collapse.png",
+      "world_c_job_poolside_laguna_1798081000_f24b_ieee14_lambda2_collapse_validation.json",
+      "world_c_job_poolside_laguna_1798081000_f24b_ieee14_lambda2_collapse_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1798081000_f24b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798079979_6130",
+    "title": "IEEE 14-Bus Metabolic Noise: Moran's I Gate (Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 41.351,
+    "finished_at": 1798080022.597766,
+    "artifacts": [
+      "ieee14_moran_i_gate.png",
+      "ieee14_moran_i_gate_state.json",
+      "ieee14_moran_i_gate_horizon_certificate.json",
+      "ieee14_moran_i_validation.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1798079979_6130_ieee14_moran_i_gate.png",
+      "world_c_job_poolside_laguna_1798079979_6130_ieee14_moran_i_gate_state.json",
+      "world_c_job_poolside_laguna_1798079979_6130_ieee14_moran_i_gate_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1798079979_6130_ieee14_moran_i_validation.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1798079979_6130_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

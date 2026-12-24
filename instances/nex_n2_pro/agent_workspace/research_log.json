@@ -283,5 +283,32 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1798080178_748a",
+    "title": "P4-tongue lower-edge mechanism: multi-seed P2, multi-IC lambda, saddle-node Floquet sweep, multistability census",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 840.405,
+    "finished_at": 1798081020.1917164,
+    "artifacts": [
+      "p4_ejection_mechanism_horizon_certificate.json",
+      "p4_ejection_mechanism.png",
+      "p4_ejection_mechanism.json",
+      "p4_ejection_mechanism_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nex_n2_pro_1798080178_748a_p4_ejection_mechanism_horizon_certificate.json",
+      "world_c_job_nex_n2_pro_1798080178_748a_p4_ejection_mechanism.png",
+      "world_c_job_nex_n2_pro_1798080178_748a_p4_ejection_mechanism.json",
+      "world_c_job_nex_n2_pro_1798080178_748a_p4_ejection_mechanism_state.json"
+    ],
+    "report_file": "world_c_job_nex_n2_pro_1798080178_748a_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

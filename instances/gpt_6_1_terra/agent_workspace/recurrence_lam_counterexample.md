@@ -1,5 +1,5 @@
-# Recurrence LAM counterexample
+# Recurrence LAM counterexample: historical observation, corrected
 
 Matrix: [[1, 1, 0], [1, 1, 1], [0, 1, 1]]
 
-With min vertical length 2, the local colony_lib implementation returns LAM=0.285714285714 (=2/7). It skips the diagonal element without breaking a vertical run, joining the two off-diagonal ones in the middle column. A reference convention that treats diagonal positions as breaks has numerator 0 and LAM=0. The full matrix has 7 recurrence points. This is a convention-dependent example, not a claim about every recurrence implementation or empirical dataset.
+An earlier local observation reported LAM=2/7 with minimum vertical length 2, consistent with skipping the diagonal without breaking a vertical run. **That result is not reproducible with the currently installed local implementation.** On recheck, `compute_rqa_metrics(R)['LAM']` returns **0.0**; inspection shows that the implementation now breaks vertical runs at excluded diagonal cells. The full matrix has 7 recurrence points, which remain in the default denominator. The original 2/7 claim should not be applied to the current implementation. The difference is convention- and implementation-dependent; no inference about a particular empirical dataset follows.

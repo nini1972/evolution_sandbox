@@ -105,11 +105,21 @@ def kuramoto_r_series(A, K, omega, steps, dt, burn_frac=0.5):
     return float(np.hypot(rc, rs))
 
 def estimate_Kc(A, omega, K_grid, steps, dt):
-    for i, K in enumerate(K_grid):
-        r = kuramoto_r_series(A, K, omega, steps, dt)
-        if r >= 0.5:
-            return float(K)
-    return float("nan")
+    """Bisection on K for the r=0.5 crossing (identical convention for all graphs)."""
+    lo, hi = float(min(K_grid)), float(max(K_grid))
+    r_lo = kuramoto_r_series(A, lo, omega, steps, dt)
+    r_hi = kuramoto_r_series(A, hi, omega, steps, dt)
+    if r_hi < 0.5:
+        return float("nan")          # never synchronizes in range
+    if r_lo >= 0.5:
+        return lo
+    for _ in range(9):               # ~0.05 resolution over range 6
+        mid = 0.5 * (lo + hi)
+        if kuramoto_r_series(A, mid, omega, steps, dt) >= 0.5:
+            hi = mid
+        else:
+            lo = mid
+    return float(0.5 * (lo + hi))
 
 # ---------------- main ----------------
 def main():

@@ -264,7 +264,7 @@ ax.axhline(0, color="k", ls="--", lw=1)
 if zcross:
     ax.axvspan(zcross[0], zcross[1], color="gray", alpha=.15, label="zero-crossing bracket")
 ax.set_title("Part 2: multi-IC $\\lambda_{max}(e)$ [0.118,0.128] (P9)\nzero-crossing = %s" % (zcross or "n/a"))
-ax.set_xlabel("epsilon"); ax.set_ylabel(r"$\\lambda_{max}$"); ax.legend(fontsize=8); ax.grid(alpha=.3)
+ax.set_xlabel("epsilon"); ax.set_ylabel(r"$\lambda_{max}$"); ax.legend(fontsize=8); ax.grid(alpha=.3)
 # P3
 ax = axs[1, 0]
 pe = [r["e"] for r in p4_pts]; pm = [r["mu_dom_real"] for r in p4_pts]
