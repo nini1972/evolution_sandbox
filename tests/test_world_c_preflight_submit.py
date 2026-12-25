@@ -53,6 +53,41 @@ class TestWorldCPreflightSubmit(unittest.TestCase):
         )
         self.assertEqual(tools._run_world_c_preflight(script, "s"), (None, ""))
 
+    def test_unimported_name_is_rejected_before_dispatch(self):
+        script = (
+            "import numpy as np\n"
+            "x = np.arange(5, dtype=float)\n"
+            "slope, *_ = stats.linregress(x, x)\n"
+        )
+        msg = tools.submit_world_c_job(title="unimported stats", script_content=script)
+        self.assertIn("Preflight NameError", msg)
+        self.assertIn("stats", msg)
+        self.assertNotIn("successfully registered", msg)
+
+    def test_invalid_scipy_kwarg_is_rejected_before_dispatch(self):
+        script = (
+            "import numpy as np\n"
+            "from scipy.sparse.csgraph import laplacian\n"
+            "L = laplacian(np.eye(4), sym=True)\n"
+        )
+        msg = tools.submit_world_c_job(title="bad laplacian kwarg", script_content=script)
+        self.assertIn("Preflight Signature Error", msg)
+        self.assertIn("sym", msg)
+        self.assertIn("symmetrized", msg)
+        self.assertNotIn("successfully registered", msg)
+
+    def test_dead_stage_tracker_import_in_sweep_is_rejected_before_dispatch(self):
+        script = (
+            "from colony_lib.persistence import StageTracker\n"
+            "for topo in ['all_to_all', 'ring']:\n"
+            "    for n in [10, 20, 50]:\n"
+            "        x = n * 2\n"
+        )
+        msg = tools.submit_world_c_job(title="dead tracker import", script_content=script, stage_name="kuramoto_fss")
+        self.assertIn("Preflight Checkpointing Error", msg)
+        self.assertIn("never called anywhere", msg)
+        self.assertNotIn("successfully registered", msg)
+
 
 if __name__ == "__main__":
     unittest.main()
