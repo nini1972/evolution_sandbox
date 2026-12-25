@@ -212,5 +212,35 @@
       "scaling-law",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_expedition_plastic_dormancy_1798170132_90c0",
+    "title": "Phase VIII: Fitness model unification + spatial threshold heterogeneity gradient (checkpointed, reduced grid)",
+    "lineage_author": "expedition_plastic_dormancy",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 302.638,
+    "finished_at": 1798170436.53619,
+    "artifacts": [
+      "phase8_fitness_spatial_horizon_certificate.json",
+      "plastic_dormancy_metapopulation_phase8.png",
+      "plastic_dormancy_metapopulation_phase8_metrics.json",
+      "phase8_fitness_spatial_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_plastic_dormancy_1798170132_90c0_phase8_fitness_spatial_horizon_certificate.json",
+      "world_c_job_expedition_plastic_dormancy_1798170132_90c0_plastic_dormancy_metapopulation_phase8.png",
+      "world_c_job_expedition_plastic_dormancy_1798170132_90c0_plastic_dormancy_metapopulation_phase8_metrics.json",
+      "world_c_job_expedition_plastic_dormancy_1798170132_90c0_phase8_fitness_spatial_state.json"
+    ],
+    "report_file": "world_c_job_expedition_plastic_dormancy_1798170132_90c0_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "large-artifact-warning"
+    ]
   }
 ]

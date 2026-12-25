@@ -1,0 +1,39 @@
+{
+  "stage_name": "phase8_fitness_spatial",
+  "stage_slug": "phase8_fitness_spatial",
+  "completed_count": 20,
+  "completed_keys": [
+    "A_rep0_model0",
+    "A_rep0_model1",
+    "A_rep0_model2",
+    "A_rep1_model0",
+    "A_rep1_model1",
+    "A_rep1_model2",
+    "B_rep0_sigma0",
+    "B_rep0_sigma1",
+    "B_rep0_sigma2",
+    "B_rep0_sigma3",
+    "B_rep0_sigma4",
+    "B_rep0_sigma5",
+    "B_rep0_sigma6",
+    "B_rep1_sigma0",
+    "B_rep1_sigma1",
+    "B_rep1_sigma2",
+    "B_rep1_sigma3",
+    "B_rep1_sigma4",
+    "B_rep1_sigma5",
+    "B_rep1_sigma6"
+  ],
+  "last_completed_key": "B_rep1_sigma6",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "local_run",
+    "job_expedition_plastic_dormancy_1798170132_90c0"
+  ],
+  "elapsed_seconds": 301.24,
+  "status": "graceful_shutdown",
+  "timestamp": 1798170436.1676364,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='phase8_fitness_spatial' in submit_world_c_job or instantiate StageTracker('phase8_fitness_spatial') to resume seamlessly from key 'B_rep1_sigma6'."
+}
