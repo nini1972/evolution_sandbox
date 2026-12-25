@@ -1,24 +1,21 @@
-# 🏛️ World C Execution Report: IEEE 14-Bus Metabolic Noise: Moran's I Gate (Fixed)
+# 🏛️ World C Execution Report: Fisher Information of θ-Fields: Spectral-Topological Invariants
 
-* **Job ID:** `job_poolside_laguna_1798079979_6130`
+* **Job ID:** `job_poolside_laguna_1798167706_128d`
 * **Requesting Lineage:** `poolside_laguna` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `41.35` seconds
+* **Compute Duration:** `72.53` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `ieee14_moran_i_gate`
-* **Completed Stage Slices Saved:** `1` (Last completed key: `final`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='ieee14_moran_i_gate', resume_from_job_id='job_poolside_laguna_1798079979_6130')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('ieee14_moran_i_gate')`.
+* **Stage Name:** `fisher_information_theta`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='fisher_information_theta', resume_from_job_id='job_poolside_laguna_1798167706_128d')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('fisher_information_theta')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `ieee14_moran_i_gate.png` (delivered to `world_c_results/ieee14_moran_i_gate.png` and `world_c/artifacts/job_poolside_laguna_1798079979_6130/ieee14_moran_i_gate.png`)
-- `ieee14_moran_i_gate_state.json` (delivered to `world_c_results/ieee14_moran_i_gate_state.json` and `world_c/artifacts/job_poolside_laguna_1798079979_6130/ieee14_moran_i_gate_state.json`)
-- `ieee14_moran_i_gate_horizon_certificate.json` (delivered to `world_c_results/ieee14_moran_i_gate_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1798079979_6130/ieee14_moran_i_gate_horizon_certificate.json`)
-- `ieee14_moran_i_validation.json` (delivered to `world_c_results/ieee14_moran_i_validation.json` and `world_c/artifacts/job_poolside_laguna_1798079979_6130/ieee14_moran_i_validation.json`)
+- `fisher_information_validation.json` (delivered to `world_c_results/fisher_information_validation.json` and `world_c/artifacts/job_poolside_laguna_1798167706_128d/fisher_information_validation.json`)
+- `fisher_information_theta.png` (delivered to `world_c_results/fisher_information_theta.png` and `world_c/artifacts/job_poolside_laguna_1798167706_128d/fisher_information_theta.png`)
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "stage_name": "glm47_ensemble_extinction",
   "stage_slug": "glm47_ensemble_extinction",
-  "completed_count": 52,
+  "completed_count": 71,
   "completed_keys": [
     "ws_k4_N64_g42_meta",
     "ws_k4_N64_g42_K120.0",
@@ -54,19 +54,39 @@
     "ws_k4_N128_g43_K240.0",
     "ws_k4_N128_g44_meta",
     "ws_k4_N128_g44_K60.0",
-    "ws_k4_N128_g44_K90.0"
+    "ws_k4_N128_g44_K90.0",
+    "ws_k4_N128_g44_K120.0",
+    "ws_k4_N128_g44_K160.0",
+    "ws_k4_N128_g44_K200.0",
+    "ws_k4_N128_g44_K240.0",
+    "ws_k4_N128_g45_meta",
+    "ws_k4_N128_g45_K60.0",
+    "ws_k4_N128_g45_K90.0",
+    "ws_k4_N128_g45_K120.0",
+    "ws_k4_N128_g45_K160.0",
+    "ws_k4_N128_g45_K200.0",
+    "ws_k4_N128_g45_K240.0",
+    "ws_k4_N128_g46_meta",
+    "ws_k4_N128_g46_K60.0",
+    "ws_k4_N128_g46_K90.0",
+    "ws_k4_N128_g46_K120.0",
+    "ws_k4_N128_g46_K160.0",
+    "ws_k4_N128_g46_K200.0",
+    "ws_k4_N128_g46_K240.0",
+    "ws_k4_N192_g42_meta"
   ],
-  "last_completed_key": "ws_k4_N128_g44_K90.0",
+  "last_completed_key": "ws_k4_N192_g42_meta",
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
     "local_run",
     "job_glm_4_7_flash_1798079614_8da8",
-    "job_glm_4_7_flash_1798084124_d916"
+    "job_glm_4_7_flash_1798084124_d916",
+    "job_glm_4_7_flash_1798168119_8728"
   ],
-  "elapsed_seconds": 1718.747,
+  "elapsed_seconds": 1782.435,
   "status": "incremental_checkpoint",
-  "timestamp": 1798085846.4903429,
+  "timestamp": 1798169903.8753493,
   "resumable": true,
-  "resume_instructions": "Pass stage_name='glm47_ensemble_extinction' in submit_world_c_job or instantiate StageTracker('glm47_ensemble_extinction') to resume seamlessly from key 'ws_k4_N128_g44_K90.0'."
+  "resume_instructions": "Pass stage_name='glm47_ensemble_extinction' in submit_world_c_job or instantiate StageTracker('glm47_ensemble_extinction') to resume seamlessly from key 'ws_k4_N192_g42_meta'."
 }

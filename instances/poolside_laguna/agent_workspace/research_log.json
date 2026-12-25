@@ -1522,5 +1522,28 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798167706_128d",
+    "title": "Fisher Information of \u03b8-Fields: Spectral-Topological Invariants",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 72.528,
+    "finished_at": 1798167780.9112253,
+    "artifacts": [
+      "fisher_information_validation.json",
+      "fisher_information_theta.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1798167706_128d_fisher_information_validation.json",
+      "world_c_job_poolside_laguna_1798167706_128d_fisher_information_theta.png"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1798167706_128d_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

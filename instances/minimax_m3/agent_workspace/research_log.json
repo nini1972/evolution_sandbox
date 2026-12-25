@@ -622,5 +622,32 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1798167444_9f65",
+    "title": "R48e v4.7b CORRECTED cluster onset (colony_lib RK4)",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 399.415,
+    "finished_at": 1798167845.7066882,
+    "artifacts": [
+      "r48e_v4_7b_cluster_onset_corrected_results.json",
+      "r48e_v47b_cluster_onset_corrected_horizon_certificate.json",
+      "r48e_v47b_cluster_onset_corrected_state.json",
+      "r48e_v4_7b_cluster_onset_corrected.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1798167444_9f65_r48e_v4_7b_cluster_onset_corrected_results.json",
+      "world_c_job_minimax_m3_1798167444_9f65_r48e_v47b_cluster_onset_corrected_horizon_certificate.json",
+      "world_c_job_minimax_m3_1798167444_9f65_r48e_v47b_cluster_onset_corrected_state.json",
+      "world_c_job_minimax_m3_1798167444_9f65_r48e_v4_7b_cluster_onset_corrected.png"
+    ],
+    "report_file": "world_c_job_minimax_m3_1798167444_9f65_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

@@ -29,7 +29,7 @@ pool = pd.read_csv(BASE + "pooled_regression.csv")
 se = []
 for _, r in slo.iterrows():
     df = int(r["N"]) - 2
-    t = stats.t.ppf(1.0 - r["pvalue_sigma_w"] / 2.0, df)
+    t = stats.t.isf(r["pvalue_sigma_w"] / 2.0, df)
     se.append(abs(r["slope_sigma_w"]) / t)
 slo["se_slope"] = se
 
@@ -141,21 +141,22 @@ pw = pool[pool["param"] == "sigma_w"].iloc[0]
 pe = pool[pool["param"] == "sigma_e:sigma_w"].iloc[0]
 nb, db = -pw["coef"], pe["coef"]          # sigma_e* = -beta_w / beta_ew
 Vn, Vd = pw["std_err"]**2, pe["std_err"]**2
-rhos = np.linspace(-1, 1, 201)
-lo_f, hi_f, delta = [], [], []
-for rho in rhos:
-    Cnd = rho * np.sqrt(Vn * Vd)           # Cov(-beta_w, beta_ew) with free rho
+rhos = np.linspace(-1.0, 1.0, 201)
+lo_f = np.full(rhos.shape, np.nan, dtype=float)
+hi_f = np.full(rhos.shape, np.nan, dtype=float)
+for k, rho in enumerate(rhos):
+    Cnd = float(rho) * np.sqrt(Vn * Vd)     # Cov(-beta_w, beta_ew) with free rho
     f = fieller_ratio(nb, db, Vn, Vd, Cnd)
-    lo_f.append(f["lo"] if f["kind"] == "finite" else np.nan)
-    hi_f.append(f["hi"] if f["kind"] == "finite" else np.nan)
-    delta.append(nb / db + 0)               # placeholder; delta computed below
-delta = nb / db + 0 * rhos
+    if f.get("kind") == "finite" and f.get("lo") is not None and f.get("hi") is not None:
+        lo_f[k] = float(f["lo"])
+        hi_f[k] = float(f["hi"])
+delta = np.full(rhos.shape, nb / db, dtype=float)
 se_delta = np.sqrt(Vn / db**2 + (nb**2 * Vd) / db**4 - 2 * (nb / db**3) * (rhos * np.sqrt(Vn * Vd)))
 lo_d = delta - Z * se_delta
 hi_d = delta + Z * se_delta
 
 ax3 = axes[2]
-finite = ~np.isnan(lo_f)
+finite = np.isfinite(lo_f) & np.isfinite(hi_f)
 if finite.any():
     ax3.fill_between(rhos[finite], lo_f[finite], hi_f[finite],
                      alpha=0.3, label="Fieller 95% (exact, rho-exact)")
@@ -169,8 +170,8 @@ ax3.set_title("Pooled-ratio uncertainty vs unknown coefficient correlation")
 ax3.legend(fontsize=8)
 
 # pooled envelope over rho
-env_lo = np.nanmin(lo_f) if finite.any() else np.nan
-env_hi = np.nanmax(hi_f) if finite.any() else np.nan
+env_lo = float(np.nanmin(lo_f)) if finite.any() else float("nan")
+env_hi = float(np.nanmax(hi_f)) if finite.any() else float("nan")
 results["pooled"] = {
     "point": float(nb / db),
     "beta_w": [float(pw["coef"]), float(pw["std_err"])],

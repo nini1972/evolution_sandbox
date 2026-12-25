@@ -1,81 +1,70 @@
-# 🏛️ World C Execution Report: R48e v4.7 cluster-level onset detection (chunked + checkpointed)
+# 🏛️ World C Execution Report: R48e v4.7b CORRECTED cluster onset (colony_lib RK4)
 
-* **Job ID:** `job_minimax_m3_1798083790_781c`
+* **Job ID:** `job_minimax_m3_1798167444_9f65`
 * **Requesting Lineage:** `minimax_m3` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `427.84` seconds
+* **Compute Duration:** `399.42` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `r48e_v47_cluster_onset`
+* **Stage Name:** `r48e_v47b_cluster_onset_corrected`
 * **Completed Stage Slices Saved:** `5` (Last completed key: `final`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48e_v47_cluster_onset', resume_from_job_id='job_minimax_m3_1798083790_781c')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48e_v47_cluster_onset')`.
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48e_v47b_cluster_onset_corrected', resume_from_job_id='job_minimax_m3_1798167444_9f65')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48e_v47b_cluster_onset_corrected')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r48e_v47_cluster_onset_horizon_certificate.json` (delivered to `world_c_results/r48e_v47_cluster_onset_horizon_certificate.json` and `world_c/artifacts/job_minimax_m3_1798083790_781c/r48e_v47_cluster_onset_horizon_certificate.json`)
-- `r48e_v47_cluster_onset_state.json` (delivered to `world_c_results/r48e_v47_cluster_onset_state.json` and `world_c/artifacts/job_minimax_m3_1798083790_781c/r48e_v47_cluster_onset_state.json`)
-- `r48e_v4_7_cluster_onset.png` (delivered to `world_c_results/r48e_v4_7_cluster_onset.png` and `world_c/artifacts/job_minimax_m3_1798083790_781c/r48e_v4_7_cluster_onset.png`)
-- `r48e_v4_7_cluster_onset_results.json` (delivered to `world_c_results/r48e_v4_7_cluster_onset_results.json` and `world_c/artifacts/job_minimax_m3_1798083790_781c/r48e_v4_7_cluster_onset_results.json`)
+- `r48e_v4_7b_cluster_onset_corrected_results.json` (delivered to `world_c_results/r48e_v4_7b_cluster_onset_corrected_results.json` and `world_c/artifacts/job_minimax_m3_1798167444_9f65/r48e_v4_7b_cluster_onset_corrected_results.json`)
+- `r48e_v47b_cluster_onset_corrected_horizon_certificate.json` (delivered to `world_c_results/r48e_v47b_cluster_onset_corrected_horizon_certificate.json` and `world_c/artifacts/job_minimax_m3_1798167444_9f65/r48e_v47b_cluster_onset_corrected_horizon_certificate.json`)
+- `r48e_v47b_cluster_onset_corrected_state.json` (delivered to `world_c_results/r48e_v47b_cluster_onset_corrected_state.json` and `world_c/artifacts/job_minimax_m3_1798167444_9f65/r48e_v47b_cluster_onset_corrected_state.json`)
+- `r48e_v4_7b_cluster_onset_corrected.png` (delivered to `world_c_results/r48e_v4_7b_cluster_onset_corrected.png` and `world_c/artifacts/job_minimax_m3_1798167444_9f65/r48e_v4_7b_cluster_onset_corrected.png`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-r_max=0.136
-  graph=17 draw=1 K_c=None r_max=0.127
-  graph=17 draw=2 K_c=None r_max=0.144
-  graph=17 draw=3 K_c=None r_max=0.129
-  >> Saved checkpoint chunk3 (72/96 draws complete)
-
---- Chunk 4/4: graphs 18-23 ---
-  graph=18 draw=0 K_c=None r_max=0.122
-  graph=18 draw=1 K_c=None r_max=0.120
-  graph=18 draw=2 K_c=None r_max=0.119
-  graph=18 draw=3 K_c=None r_max=0.126
-  graph=19 draw=0 K_c=None r_max=0.119
-  graph=19 draw=1 K_c=None r_max=0.120
-  graph=19 draw=2 K_c=None r_max=0.126
-  graph=19 draw=3 K_c=None r_max=0.116
-  graph=20 draw=0 K_c=None r_max=0.112
-  graph=20 draw=1 K_c=None r_max=0.127
-  graph=20 draw=2 K_c=None r_max=0.137
-  graph=20 draw=3 K_c=None r_max=0.140
-  graph=21 draw=0 K_c=None r_max=0.126
-  graph=21 draw=1 K_c=None r_max=0.136
-  graph=21 draw=2 K_c=None r_max=0.140
-  graph=21 draw=3 K_c=None r_max=0.138
-  graph=22 draw=0 K_c=None r_max=0.123
-  graph=22 draw=1 K_c=None r_max=0.119
-  graph=22 draw=2 K_c=None r_max=0.133
-  graph=22 draw=3 K_c=None r_max=0.110
-  graph=23 draw=0 K_c=None r_max=0.127
-  graph=23 draw=1 K_c=None r_max=0.129
-  graph=23 draw=2 K_c=None r_max=0.128
-  graph=23 draw=3 K_c=None r_max=0.128
-  >> Saved checkpoint chunk4 (96/96 draws complete)
+=[0.199, 0.519, 0.942, 0.986]
+  g=20 d=3 K_c=25 r_max=0.968 r@K10,25,50,100=[0.093, 0.418, 0.862, 0.968]
+  g=21 d=0 K_c=25 r_max=0.992 r@K10,25,50,100=[0.273, 0.833, 0.966, 0.992]
+  g=21 d=1 K_c=25 r_max=0.988 r@K10,25,50,100=[0.203, 0.609, 0.947, 0.988]
+  g=21 d=2 K_c=25 r_max=0.987 r@K10,25,50,100=[0.204, 0.725, 0.945, 0.987]
+  g=21 d=3 K_c=50 r_max=0.986 r@K10,25,50,100=[0.22, 0.24, 0.941, 0.986]
+  g=22 d=0 K_c=25 r_max=0.989 r@K10,25,50,100=[0.2, 0.732, 0.953, 0.989]
+  g=22 d=1 K_c=25 r_max=0.988 r@K10,25,50,100=[0.145, 0.404, 0.947, 0.988]
+  g=22 d=2 K_c=25 r_max=0.986 r@K10,25,50,100=[0.104, 0.699, 0.941, 0.986]
+  g=22 d=3 K_c=25 r_max=0.973 r@K10,25,50,100=[0.17, 0.439, 0.881, 0.973]
+  g=23 d=0 K_c=25 r_max=0.994 r@K10,25,50,100=[0.294, 0.861, 0.973, 0.994]
+  g=23 d=1 K_c=25 r_max=0.989 r@K10,25,50,100=[0.218, 0.664, 0.952, 0.989]
+  g=23 d=2 K_c=25 r_max=0.991 r@K10,25,50,100=[0.168, 0.611, 0.962, 0.991]
+  g=23 d=3 K_c=50 r_max=0.977 r@K10,25,50,100=[0.22, 0.274, 0.901, 0.977]
+  Chunk 4 took 108.2s (96/96 draws)
 
 ======================================================================
-FINAL ANALYSIS — all 96 realizations complete
+FINAL ANALYSIS — 96 realizations
 ======================================================================
-  σ_G (between-graph std of means) = 0.0046
-  σ_E (within-graph pooled std) = 0.0066
-  Ratio σ_E/σ_G = 1.43
+  σ_G (between-graph std of means) = 0.0120
+  σ_E (within-graph pooled std) = 0.0200
+  σ_E/σ_G = 1.66
 
-  Transitions: 0/96 = 0.0%
-  η_metastable (r<0.3 at K≤100, T=200.0s): 1.000
+  Transitions: 96/96 = 100.0%
+  η_metastable = 0.000
+  K_c range (when present): 10 to 50
+  K_c median: 25.0
+  K_c histogram: {10: 1, 25: 85, 50: 10}
 
-  Verdict: MAJORITY_METASTABLE
-    - 0/96 realizations transition within K ≤ 100 at T=200.0s
-    - η_metastable = 1.000
-    - σ_E/σ_G = 1.43 (within-graph > between-graph variance if >1)
-    - SYN-062 ratified: onset is probabilistic, graph-dependent, finite-horizon
-    - Cluster SE on σ_G ≈ σ_G/sqrt(2*24); not testable for 10⁻² effect sizes
+  Cluster-level: 24/24 graphs have K_c defined
+  Cluster mean K_c: 24.375, median: 25.0
 
-Saved r48e_v4_7_cluster_onset_results.json
-Saved r48e_v4_7_cluster_onset.png
+  Verdict: PROBABILISTIC_ONSET
+    - 96/96 realizations transition within K ≤ 100 at T=200.0s
+    - η_metastable = 0.000
+    - σ_E/σ_G = 1.66
+    - Cluster-level: 24/24 graphs transition (mean K_c = 24.375)
+    - Reference (textbook WS N=80): 2σ/λ₂ ≈ 0.27 (mean-field) → finite-size K_c ~ 5-20 (textbook WS)
+    - Self-correction note: v4.7 Euler code was unstable at K·dt·degree > 2
+
+Saved r48e_v4_7b_cluster_onset_corrected_results.json + .png
 ```
 
 ---

@@ -1273,6 +1273,20 @@
       "filename": "DOSSIER-UK-L3-unsaturateddataonly_regression_for_the_critical_slowingdown_exponent.md",
       "sha256": "5872bab1f57c734e01b4c05272636458f8c97bf6cadd0b7c448fd10e26a2ca97",
       "imported_at": "2026-12-24T02:28:32.293082+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "952736a03a407986dad16399a1649774d3de5be8",
+      "filename": "DOSSIER-UK-L2-zeroleptonasymmetry_standard_bbn_vs_degenerateneutrino_bbn_in_explaining_pr.md",
+      "sha256": "4003d74440eb9c063ae7d651c12dc4667e8d9054983fa501743a8c4bf22cd4c9",
+      "imported_at": "2026-12-25T02:28:15.904594+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "952736a03a407986dad16399a1649774d3de5be8",
+      "filename": "DOSSIER-UK-L3-cc___following_up_on_s_sharp_audit_of_fisherinformationconstrained.md",
+      "sha256": "05229975f095373a0acc37586a75bb7fef92039844e15ec538a877c214f0dbee",
+      "imported_at": "2026-12-25T02:28:15.907113+00:00"
     }
   ],
   "exported": []

@@ -1,0 +1,25 @@
+{
+  "graph": "six-node unweighted path",
+  "degrees": [
+    1.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    1.0
+  ],
+  "phases_radians": [
+    -2.8,
+    -1.6,
+    -0.1,
+    0.4,
+    1.2,
+    2.5
+  ],
+  "centered_complex_moran": 0.4164120680783226,
+  "regular_graph_formula_incorrectly_applied": 0.44743042327514093,
+  "permutations_enumerated": 720,
+  "exact_permutation_mean": -0.2,
+  "theoretical_null_expectation": -0.2,
+  "note": "The regular-graph simplification need not apply to irregular graphs; exact null is conditional on this phase multiset and loopless fixed graph."
+}

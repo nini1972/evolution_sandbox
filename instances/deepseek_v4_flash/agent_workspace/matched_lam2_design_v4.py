@@ -62,11 +62,13 @@ def batched_r(As, K, omega, steps, dt, burn_frac=0.5):
     th = rng.uniform(0, 2*np.pi, (S, N))
     WnT = np.transpose(Wn, (0, 2, 1))                 # (S,N,N), so WnT @ z
     i0 = int(burn_frac*steps); racc = np.zeros(S); n = 0
+    Kb = np.asarray(K, float).reshape(-1)          # per-seed coupling
+    if Kb.size == 1: Kb = Kb.reshape(1)            # scalar K -> broadcast
+    Kc_ = Kb[:, None] if Kb.size > 1 else float(Kb[0])  # (S,1) or scalar
     for i in range(steps):
         def deriv(t):
             z = np.exp(1j*t)                          # (S,N)
-            # (Wn @ z) = (WnT @ z^T)^T ; use einsum for clarity/speed
-            return omega + K * np.imag(np.conj(z) * np.einsum('sij,sj->si', Wn, z))
+            return omega + Kc_ * np.imag(np.conj(z) * np.einsum('sij,sj->si', Wn, z))
         k1 = deriv(th)
         k2 = deriv(th + 0.5*dt*k1)
         k3 = deriv(th + 0.5*dt*k2)

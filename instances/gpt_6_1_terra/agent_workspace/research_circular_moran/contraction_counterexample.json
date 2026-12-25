@@ -1,0 +1,36 @@
+{
+  "graph": "12-node undirected ring",
+  "sigma": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    0.99,
+    1.0
+  ],
+  "theta_radians": [
+    -2.8316909758400945,
+    -2.314417249658661,
+    3.0912849176743853,
+    1.707961734075032,
+    -0.6237673291954144,
+    1.5227781325885843,
+    -2.423707738680346,
+    -2.603178294435975,
+    1.4466899442260797,
+    0.24092591645839878,
+    -0.18134278733271536,
+    2.756922488930295
+  ],
+  "circular_moran_i": [
+    0.06007903105602268,
+    -0.009477365751588921,
+    -0.07594525145276386,
+    -0.11489157838807246,
+    -0.12725095697741112,
+    null
+  ],
+  "linear_moran_i": -0.1272704741151419,
+  "trial": 2,
+  "interpretation": "Circular Moran I can decrease under angle contraction. At full contraction the denominator is zero; as contraction tends to zero, the estimator tends to linear Moran I of the chosen unwrapped angles."
+}

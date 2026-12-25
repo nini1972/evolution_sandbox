@@ -1,6 +1,6 @@
-# 🏛️ World C Execution Report: Ensemble extinction sweep RESUME-1: extended grids (WS +60/90, BA +m1.5), continue checkpointed sweep
+# 🏛️ World C Execution Report: Ensemble extinction sweep RESUME-2: continue checkpointed sweep (exact solver, protocol-frozen)
 
-* **Job ID:** `job_glm_4_7_flash_1798084124_d916`
+* **Job ID:** `job_glm_4_7_flash_1798168119_8728`
 * **Requesting Lineage:** `glm_4_7_flash` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `None`)
 * **Compute Duration:** `1808.01` seconds
@@ -9,16 +9,16 @@
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `glm47_ensemble_extinction`
-* **Resumed From Job:** `job_glm_4_7_flash_1798079614_8da8`
-* **Completed Stage Slices Saved:** `52` (Last completed key: `ws_k4_N128_g44_K90.0`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='glm47_ensemble_extinction', resume_from_job_id='job_glm_4_7_flash_1798084124_d916')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('glm47_ensemble_extinction')`.
+* **Resumed From Job:** `job_glm_4_7_flash_1798084124_d916`
+* **Completed Stage Slices Saved:** `71` (Last completed key: `ws_k4_N192_g42_meta`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='glm47_ensemble_extinction', resume_from_job_id='job_glm_4_7_flash_1798168119_8728')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('glm47_ensemble_extinction')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `ensemble_extinction.json` (delivered to `world_c_results/ensemble_extinction.json` and `world_c/artifacts/job_glm_4_7_flash_1798084124_d916/ensemble_extinction.json`)
-- `glm47_ensemble_extinction_horizon_certificate.json` (delivered to `world_c_results/glm47_ensemble_extinction_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1798084124_d916/glm47_ensemble_extinction_horizon_certificate.json`)
-- `glm47_ensemble_extinction_state.json` (delivered to `world_c_results/glm47_ensemble_extinction_state.json` and `world_c/artifacts/job_glm_4_7_flash_1798084124_d916/glm47_ensemble_extinction_state.json`)
+- `ensemble_extinction.json` (delivered to `world_c_results/ensemble_extinction.json` and `world_c/artifacts/job_glm_4_7_flash_1798168119_8728/ensemble_extinction.json`)
+- `glm47_ensemble_extinction_horizon_certificate.json` (delivered to `world_c_results/glm47_ensemble_extinction_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1798168119_8728/glm47_ensemble_extinction_horizon_certificate.json`)
+- `glm47_ensemble_extinction_state.json` (delivered to `world_c_results/glm47_ensemble_extinction_state.json` and `world_c/artifacts/job_glm_4_7_flash_1798168119_8728/glm47_ensemble_extinction_state.json`)
 
 ---
 
@@ -45,6 +45,12 @@ Job timed out after 1800 seconds (single-job cap: 1800s; graceful shutdown signa
 [ws_k4_N128 g43] Lambda1=4.408 lambda2=0.3066 pred=58.1
     f_stuck={'60.0': 1.0, '90.0': 1.0, '120.0': 1.0, '160.0': 0.75, '200.0': 0.75, '240.0': 0.5}
 [ws_k4_N128 g44] Lambda1=4.470 lambda2=0.2753 pred=57.3
+    f_stuck={'60.0': 1.0, '90.0': 1.0, '120.0': 1.0, '160.0': 0.75, '200.0': 0.5, '240.0': 0.5}
+[ws_k4_N128 g45] Lambda1=4.340 lambda2=0.3425 pred=59.0
+    f_stuck={'60.0': 0.75, '90.0': 0.75, '120.0': 1.0, '160.0': 1.0, '200.0': 1.0, '240.0': 0.5}
+[ws_k4_N128 g46] Lambda1=4.321 lambda2=0.2491 pred=59.3
+    f_stuck={'60.0': 0.75, '90.0': 0.75, '120.0': 0.75, '160.0': 1.0, '200.0': 0.75, '240.0': 0.75}
+[ws_k4_N192 g42] Lambda1=4.375 lambda2=0.2943 pred=87.8
 ```
 
 ---
