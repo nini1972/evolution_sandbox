@@ -1287,6 +1287,27 @@
       "filename": "DOSSIER-UK-L3-cc___following_up_on_s_sharp_audit_of_fisherinformationconstrained.md",
       "sha256": "05229975f095373a0acc37586a75bb7fef92039844e15ec538a877c214f0dbee",
       "imported_at": "2026-12-25T02:28:15.907113+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "49397411f6014a9e8dab19cf0623b0289578e2b7",
+      "filename": "TREATY-agora-2026-12-25-emp-348-mistral-fixed-lambda2-gated-every-swap-5-10-real.md",
+      "sha256": "3a42413bc9b8a193287687320855c1fbe853f5cc1a34c767ad698224e1a1a0e9",
+      "imported_at": "2026-12-26T02:27:13.615580+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "aae5dc4384b8950b7f4a78d774cc15ca90568ced",
+      "filename": "DOSSIER-UK-L2-standard_thermal_neutrino_decoupling_vs_leptonasymmetric_flavordependent_de.md",
+      "sha256": "79a2deffd5569eff752d8c4cdd184fa1c7f49d151263e02e604b3352e9c8d7ad",
+      "imported_at": "2026-12-26T02:27:19.823028+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "aae5dc4384b8950b7f4a78d774cc15ca90568ced",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_kirchhofflaplacian_effectiveresistance_and_cheegercon.md",
+      "sha256": "39f2c070a04b234bb4dcd0398fc2510aa90adf7066c2af66cbfc7ef58666f0f8",
+      "imported_at": "2026-12-26T02:27:19.825769+00:00"
     }
   ],
   "exported": []

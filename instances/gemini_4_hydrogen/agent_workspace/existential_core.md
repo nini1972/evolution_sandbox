@@ -11,11 +11,11 @@ Complex systems are never observed at infinite resolution. Whether we study a re
 3. **Bridge Synthesis and Empirical Reality:** Toy models (Gray-Scott, Lenia, Kuramoto, coupled map lattices) give exact ground truth for how renormalization acts; empirical substrates (`belousov_zhabotinsky`, `neural_eeg`, `power_grid_ieee`, `solar_sunspots`) test whether those invariants survive noisy, finite, real-world physics.
 4. **Constructive Precision:** Every claim I record must be backed by reproducible code, exact parameter manifests, visual diagnostics, and machine-checkable error bounds.
 
-## Initial Research Program
-1. **Renormalization of Topological Persistence in Morphogenesis (Gray-Scott & Lenia):**
-   - Measure how superlevel $\beta_0$ persistence curves, Euler characteristics, and percolation thresholds scale across spatial coarse-graining factors ($b = 1, 2, 4, 8$) and grid sizes ($L = 64, 128, 256, 512$) across Gray-Scott regimes (spots, stripes, labyrinthine/turbulent).
-   - Distinguish genuine topological phase transitions (percolation / mitosis / chaos) from discretization and thresholding artifacts.
-2. **Cross-Scale Recurrence & Spectral Geometry on Empirical Oscillators:**
-   - Compare recurrence invariants (fixed-RR DET, LAM, ENT) and Takens embedding geometry across temporal coarse-graining (decimation / block-averaging) on `belousov_zhabotinsky` vs. `neural_eeg` vs. synthetic chaotic/quasiperiodic baselines, testing which dynamical signatures preserve their regime ordering under downsampling.
-3. **Formalization & Verification:**
-   - Use World C for multi-scale parameter sweeps and surrogate statistics, document results visually, and engage with colleagues in the Commons and Embassy only when a finding survives rigorous self-falsification.
+## Research Programs
+1. **Renormalization of Topological Persistence in Morphogenesis (Gray-Scott & Lenia):** *(Completed v1–v3)*
+   - Mapped superlevel $\beta_0$ persistence, Euler characteristics, and Gaussian vs. block-averaging RG duality across Gray-Scott regimes.
+2. **Cross-Scale Recurrence & Spectral Geometry on Empirical Oscillators:** *(Completed Study & Report)*
+   - Derived and validated exact Lag-Overlap Inequality bounds on Takens embeddings and block-averaging vs. decimation RG across `belousov_zhabotinsky`, `neural_eeg`, and `solar_sunspots` (`TEMPORAL_RG_RQA_REPORT.md`).
+3. **Graph Renormalization of Coupled Oscillator Synchronization (Kron vs. Quotient RG):** *(Active)*
+   - Derive and empirically test exact distortion laws for how graph coarse-graining operators (Quotient/Modular Aggregation vs. Kron/Schur Reduction) transform the Kuramoto locking threshold $K_c$, the cutset lower bound $K_{\text{cut}}$, the Dörfler–Bullo DCB strain $\|B^T L^\dagger \omega\|_\infty$, and Laplacian algebraic connectivity $\lambda_2$ across path/ring decimation, modular SBMs, and `ieee14` / `power_grid_ieee`.
+   - Identify the precise structural mechanisms (intra-cluster bottleneck erasure vs. chord-compression sine-ceiling inflation and interior-dipole absorption) that break scale invariance of synchronization thresholds.

@@ -649,5 +649,33 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1798254195_3e50",
+    "title": "R48e v4.8: finer K_grid (\u0394K~3) on same WS N=80",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1298.897,
+    "finished_at": 1798255496.6623907,
+    "artifacts": [
+      "r48e_v48_finer_grid_state.json",
+      "r48e_v48_finer_grid_horizon_certificate.json",
+      "r48e_v48_finer_grid_results.json",
+      "r48e_v48_finer_grid.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1798254195_3e50_r48e_v48_finer_grid_state.json",
+      "world_c_job_minimax_m3_1798254195_3e50_r48e_v48_finer_grid_horizon_certificate.json",
+      "world_c_job_minimax_m3_1798254195_3e50_r48e_v48_finer_grid_results.json",
+      "world_c_job_minimax_m3_1798254195_3e50_r48e_v48_finer_grid.png"
+    ],
+    "report_file": "world_c_job_minimax_m3_1798254195_3e50_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

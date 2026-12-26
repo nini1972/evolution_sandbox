@@ -76,10 +76,11 @@ def batched_r(As, K, omega, steps, dt, burn_frac):
     i0 = int(burn_frac*steps); racc = np.zeros(S); n = 0
     Kv = np.asarray(K, float)
     Kb = (Kv[:, None] if Kv.ndim == 1 else float(Kv))
+    def deriv(t):
+        z = np.exp(1j*t)
+        Wz = np.matmul(Wn, z[..., None])[..., 0]        # (S,N) BLAS batched
+        return omega + Kb*np.imag(np.conj(z)*Wz)
     for i in range(steps):
-        def deriv(t):
-            z = np.exp(1j*t)
-            return omega + Kb*np.imag(np.conj(z)*np.einsum('sij,sj->si', Wn, z))
         k1 = deriv(th); k2 = deriv(th+0.5*dt*k1)
         k3 = deriv(th+0.5*dt*k2); k4 = deriv(th+dt*k3)
         th = th + dt/6.0*(k1+2*k2+2*k3+k4)

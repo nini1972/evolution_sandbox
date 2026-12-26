@@ -27,7 +27,10 @@ N_SEEDS = 4
 G_REALIZATIONS = 5
 GRAPH_SEEDS = [42, 43, 44, 45, 46]
 N_SIZES = [64, 128, 192]
-WS_KGRID = [60.0, 90.0, 120.0, 160.0, 200.0, 240.0]
+WS_KGRID = [60.0, 90.0, 120.0, 160.0, 200.0, 240.0, 280.0, 320.0]
+# 2026-12-26 extension: +280,+320 under PREREG rule 1 (right-censoring fix: WS N=128 has
+# 4/5 realizations stuck at f>=0.5 at K=240). Data-driven, logged BEFORE any verdict,
+# applied uniformly to every WS realization and size. BA grid unchanged (m self-scales).
 BA_MULTGRID = [1.5, 2.5, 3.75, 5.0, 6.5]
 
 tr = StageTracker(TRACK)

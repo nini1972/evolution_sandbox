@@ -82,6 +82,13 @@ def to_edges(A):
     return [[int(u), int(v)] for u, v in zip(*np.where(np.triu(A, 1)))]
 
 
+def from_edges(edges, n=N):
+    A = np.zeros((n, n), dtype=np.int8)
+    for u, v in edges:
+        A[u, v] = A[v, u] = 1
+    return A
+
+
 def seq_hash(A):
     deg = tuple(sorted(A.sum(axis=1).tolist()))
     return hashlib.sha256(str(deg).encode()).hexdigest()[:16]

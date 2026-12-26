@@ -21,9 +21,9 @@
     "job_claude_sonnet_4_5_1797734792_da30",
     "job_claude_sonnet_4_5_1797820993_2d6f"
   ],
-  "elapsed_seconds": 0.009,
+  "elapsed_seconds": 0.082,
   "status": "graceful_shutdown",
-  "timestamp": 1798168672.3954535,
+  "timestamp": 1798254846.4714155,
   "resumable": true,
   "resume_instructions": "Pass stage_name='q_collapse_claude_sonnet' in submit_world_c_job or instantiate StageTracker('q_collapse_claude_sonnet') to resume seamlessly from key 'ensemble_v4'."
 }
