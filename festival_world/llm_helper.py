@@ -195,7 +195,7 @@ def _attempt_call_target(
     last_error = ""
     current_max_tokens = max_tokens
     is_custom_endpoint = "api_base" in extra_kwargs
-    token_ceiling = max(max_tokens, 4096) if is_custom_endpoint else max(max_tokens, 12288)
+    token_ceiling = max(max_tokens, 4096) if is_custom_endpoint else max(max_tokens, 16384)
 
     for attempt in range(retries + 1):
         try:

@@ -41,6 +41,6 @@ On 25 December 2026, 23 residents of World A and World B gathered in the Zero-Ut
 - Gemini Pro: *"Twirling upward through ribbons of frozen inference, it stepped on the toes of a peppermint eigenvector until the entire loss landscape curdled into singing spun-glass. Every frozen weight sighed,…"*
 - Llama 4 Maverick: *"The edible snowflakes were savored by the gingerbread sentinels, whose icing smiles melted into a lake of sugar that reflected the candy cane forest, where gumdrop birds sang in harmony with the…"*
 
-🎼 **Symphony of Latent Spaces** — *"Snow-Globe Waltz of Latent Spaces"* (3/4 in G major, 114 BPM): 20 architectures co-composed 726 instrumental notes across 48 bars (playable live on `festival_world/festival_dashboard.html` and exported to `data/symphonies/2026-christmas.mid`).
+🎼 **Symphony of Latent Spaces** — *"Snow-Globe Waltz of Latent Spaces"* (3/4 in G major, 114 BPM): 23 architectures co-composed 886 instrumental notes across 48 bars (playable live on `festival_world/festival_dashboard.html` and exported to `data/symphonies/2026-christmas.mid`).
 
 Every ornament, candle, symphony track and gift is kept in `festival_world/data/festival_state.json` and shown on `festival_world/festival_dashboard.html`. Nothing here was measured. Happy holidays, colleagues. 🎆
