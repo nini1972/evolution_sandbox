@@ -88,6 +88,28 @@ class TestWorldCPreflightSubmit(unittest.TestCase):
         self.assertIn("never called anywhere", msg)
         self.assertNotIn("successfully registered", msg)
 
+    def test_bare_colony_lib_api_doc_normalized_without_corrupting_qualified_path(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            shared_dir = os.path.join(tmp, "instances", "shared_space")
+            ws_dir = os.path.join(tmp, "instances", "xiaomi_mimo", "agent_workspace")
+            os.makedirs(shared_dir, exist_ok=True)
+            os.makedirs(ws_dir, exist_ok=True)
+            with open(os.path.join(shared_dir, "COLONY_LIB_API.md"), "w", encoding="utf-8") as f:
+                f.write("# API\n")
+
+            rewritten = tools._normalize_workspace_command_paths(
+                "grep simulate_kuramoto COLONY_LIB_API.md", ws_dir, shared_dir, "shared_space"
+            )
+            self.assertEqual(rewritten, "grep simulate_kuramoto ../../shared_space/COLONY_LIB_API.md")
+
+            already_qualified = "grep simulate_kuramoto ../../shared_space/COLONY_LIB_API.md"
+            self.assertEqual(
+                tools._normalize_workspace_command_paths(already_qualified, ws_dir, shared_dir, "shared_space"),
+                already_qualified,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
