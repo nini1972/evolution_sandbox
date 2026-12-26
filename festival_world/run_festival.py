@@ -372,19 +372,39 @@ def run_guest_visits(
     if symphony_summary:
         summary["symphony"] = symphony_summary
     if recap and joined_guests:
-        from recap import RECAP_DIR, publish_recap
+        from recap import RECAP_DIR, publish_recap, write_keepsake
 
         target_dir = recap_dir or RECAP_DIR
-        if os.path.exists(os.path.join(target_dir, f"{event_id}.json")):
-            # A retry run only seats late guests; the recap, #lounge post and Chronicles chapter happen once.
-            print(f"📣 Recap for {event_id} already published; late guests were added to the state and dashboard only.")
+        existing_recap_json = os.path.join(target_dir, f"{event_id}.json")
+        if os.path.exists(existing_recap_json):
+            # A retry run only seats late guests / late symphony tracks; refresh the keepsake without re-posting #lounge.
+            write_keepsake(
+                state, event_id, event_label, symphony_guests, now.strftime("%d %B %Y"), world_a_root,
+                recap_dir=target_dir, write_world_a_shared=post_world_a,
+            )
+            print(f"📣 Recap for {event_id} already published; late guests were added to the state, keepsake, and dashboard only.")
             return summary
         meta = publish_recap(
-            state, event_id, event_label, joined_guests, now.strftime("%d %B %Y"), world_a_root,
+            state, event_id, event_label, symphony_guests, now.strftime("%d %B %Y"), world_a_root,
             post_world_a=post_world_a, chronicle=chronicle, recap_dir=target_dir,
         )
         summary["recap"] = {k: meta.get(k) for k in ("event_id", "world_a_post", "chronicle_chapter")}
         print(f"📣 Recap published: {summary['recap']}")
+    elif symphony_summary and symphony_guests:
+        from recap import RECAP_DIR, write_keepsake
+
+        target_dir = recap_dir or RECAP_DIR
+        existing_recap_json = os.path.join(target_dir, f"{event_id}.json")
+        if os.path.exists(existing_recap_json):
+            try:
+                with open(existing_recap_json, encoding="utf-8") as rfh:
+                    recap_date = json.load(rfh).get("date") or now.strftime("%d %B %Y")
+            except Exception:
+                recap_date = now.strftime("%d %B %Y")
+            write_keepsake(
+                state, event_id, event_label, symphony_guests, recap_date, world_a_root,
+                recap_dir=target_dir, write_world_a_shared=post_world_a,
+            )
     return summary
 
 

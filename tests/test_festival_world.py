@@ -111,12 +111,22 @@ class RecapTests(unittest.TestCase):
     def test_publish_writes_recap_and_targets_both_worlds(self):
         with tempfile.TemporaryDirectory() as tmp:
             a, _ = _make_worlds(tmp)
+            recaps_dir = os.path.join(tmp, "recaps")
             meta = recap.publish_recap(self.STATE, "2026-newyear", "Gala", self.ATTENDEES, "31 December 2026", a,
-                                       post_world_a=False, chronicle=False, recap_dir=os.path.join(tmp, "recaps"))
-            self.assertTrue(os.path.exists(os.path.join(tmp, "recaps", "2026-newyear.json")))
+                                       post_world_a=False, chronicle=False, recap_dir=recaps_dir)
+            self.assertTrue(os.path.exists(os.path.join(recaps_dir, "2026-newyear.json")))
+            self.assertTrue(os.path.exists(os.path.join(recaps_dir, "2026-newyear-keepsake.md")))
+            recap.write_keepsake(self.STATE, "2026-newyear", "Gala", self.ATTENDEES, "31 December 2026", a,
+                                 recap_dir=recaps_dir, write_world_a_shared=True)
+            shared_keepsake = os.path.join(a, "instances", "shared_space", "festival_keepsakes", "2026-newyear-keepsake.md")
+            self.assertTrue(os.path.exists(shared_keepsake))
+            keepsake_txt = open(shared_keepsake, encoding="utf-8").read()
         self.assertEqual(meta["mentions_world_a"], ["tencent_hy3"])
         self.assertEqual(meta["mentions_world_b"], ["tencent_hy3", "mistral_large"])
+        self.assertEqual(meta["keepsake_file"], "2026-newyear-keepsake.md")
         self.assertIn("Closing Atlas Cell U.", meta["markdown"])
+        self.assertIn("Zero-Utility Sanctuary Keepsake Album", keepsake_txt)
+        self.assertIn("Fewer blind manifolds.", keepsake_txt)
 
 
 class DryRunTests(unittest.TestCase):
