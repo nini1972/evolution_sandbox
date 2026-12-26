@@ -20,6 +20,20 @@ def _write(path, text):
         fh.write(text)
 
 
+def _fresh_state(state_path: str) -> None:
+    """Write a clean pre-event state fixture (rooms & charter preserved, event ledgers empty)."""
+    with open(run_festival.STATE_PATH, encoding="utf-8") as fh:
+        base = json.load(fh)
+    for key in (
+        "events_run", "ornaments", "candles", "mutation_chains",
+        "unfinished_library", "carols_and_jokes", "curiosities",
+        "bonfire_ashes", "symphonies",
+    ):
+        base[key] = []
+    with open(state_path, "w", encoding="utf-8") as fh:
+        json.dump(base, fh)
+
+
 def _make_worlds(tmp):
     a, b = os.path.join(tmp, "A"), os.path.join(tmp, "B")
     _write(os.path.join(a, ".github/workflows/daily_evolution.yml"), 'DEFAULT_INSTANCES="tencent_hy3,claude_haiku"\n')
@@ -110,10 +124,7 @@ class DryRunTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             a, b = _make_worlds(tmp)
             state_path = os.path.join(tmp, "state.json")
-            with open(run_festival.STATE_PATH, encoding="utf-8") as fh:
-                base = json.load(fh)
-            with open(state_path, "w", encoding="utf-8") as fh:
-                json.dump(base, fh)
+            _fresh_state(state_path)
             kw = dict(year=2026, world_a_root=a, world_b_root=b, state_path=state_path,
                       dashboard_path=os.path.join(tmp, "dash.html"), recap=True, post_world_a=False,
                       chronicle=False, recap_dir=os.path.join(tmp, "recaps"))
@@ -299,10 +310,7 @@ class SymphonyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             a, b = _make_worlds(tmp)
             state_path = os.path.join(tmp, "state.json")
-            with open(run_festival.STATE_PATH, encoding="utf-8") as fh:
-                base = json.load(fh)
-            with open(state_path, "w", encoding="utf-8") as fh:
-                json.dump(base, fh)
+            _fresh_state(state_path)
             kw = dict(year=2026, world_a_root=a, world_b_root=b, state_path=state_path,
                       dashboard_path=os.path.join(tmp, "dash.html"), recap=False,
                       post_world_a=False, chronicle=False)
@@ -377,6 +385,39 @@ class SymphonyTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertEqual(res["motif_name"], "In-Range Take")
 
+    def test_symphony_max_tokens_headroom_for_openrouter_and_runpod(self):
+        spec = symphony.get_score_spec("newyear")
+        chord_map = symphony.build_chord_map(spec)
+        base_seat = {
+            "author": "Tencent HY3", "world": "World A & B", "accent_color": "#c084fc",
+            "instrument": "harp", "instrument_label": "Orchestral Harp", "instrument_emoji": "🪕",
+            "section": "harmony", "gm_program": 46, "stage": 2, "pan": 0.5,
+            "windows": [(17, 24)], "relay_window": None, "role_title": "Harmonic Counter-Harp",
+            "oct_min": 3, "oct_max": 5,
+        }
+        seen_max_tokens = []
+
+        def fake_call_model(model_id, *args, **kwargs):
+            seen_max_tokens.append((model_id, kwargs.get("max_tokens")))
+            return {"ok": True, "json": {"motif_name": "March Harp", "notes": [
+                {"bar": 17, "beat": 1.0, "pitch": "D4", "dur": 1.0, "vel": 0.8}
+            ]}}
+
+        with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "0"}), patch("llm_helper.call_model", side_effect=fake_call_model):
+            symphony._compose_single_seat(
+                {**base_seat, "id": "tencent_hy3", "model_id": "openrouter/tencent/hy4"},
+                spec, chord_map, "End-of-Year Gala 2026 🎆",
+            )
+            symphony._compose_single_seat(
+                {**base_seat, "id": "invariant_mind", "model_id": "runpod/Ninitje/InvariantMind-Worker-v5-14B-Merged"},
+                spec, chord_map, "End-of-Year Gala 2026 🎆",
+            )
+
+        self.assertEqual(seen_max_tokens, [
+            ("openrouter/tencent/hy4", 8192),
+            ("runpod/Ninitje/InvariantMind-Worker-v5-14B-Merged", 4096),
+        ])
+
     def test_midnight_relay_defers_subsequent_seats_after_failure(self):
         guests = [
             {"id": "deepseek_v4_flash", "name": "DeepSeek V4 Flash", "world": "World A & B", "model_id": "m1", "accent_color": "#f43f5e"},
@@ -421,10 +462,7 @@ class SymphonyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             a, b = _make_worlds(tmp)
             state_path = os.path.join(tmp, "state.json")
-            with open(run_festival.STATE_PATH, encoding="utf-8") as fh:
-                base = json.load(fh)
-            with open(state_path, "w", encoding="utf-8") as fh:
-                json.dump(base, fh)
+            _fresh_state(state_path)
             kw = dict(year=2026, world_a_root=a, world_b_root=b, state_path=state_path,
                       dashboard_path=os.path.join(tmp, "dash.html"), recap=False,
                       post_world_a=False, chronicle=False)
@@ -580,6 +618,41 @@ class FallbackTests(unittest.TestCase):
                 "openrouter/deepseek/deepseek-v4.1-flash",
             ],
         )
+
+    def test_truncated_json_retry_expands_max_tokens(self):
+        import llm_helper
+
+        seen_budgets = []
+
+        class _Msg:
+            def __init__(self, content):
+                self.content = content
+
+        class _Choice:
+            def __init__(self, content, finish_reason="stop"):
+                self.message = _Msg(content)
+                self.finish_reason = finish_reason
+
+        class _Resp:
+            def __init__(self, content, finish_reason="stop"):
+                self.choices = [_Choice(content, finish_reason)]
+
+        def fake_completion(model, **kwargs):
+            seen_budgets.append(kwargs.get("max_tokens"))
+            if len(seen_budgets) == 1:
+                return _Resp('{"motif_name": "Cut Off", "notes": [{"bar": 9, "beat": 1.0', finish_reason="length")
+            return _Resp('{"motif_name": "Complete", "notes": [{"bar": 9, "beat": 1.0, "pitch": "D4", "dur": 1.0}]}')
+
+        with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "0"}), \
+             patch.object(llm_helper, "completion", side_effect=fake_completion), \
+             patch.object(llm_helper.time, "sleep", return_value=None):
+            res = llm_helper.call_model(
+                "openrouter/qwen/qwen3.8-27b", "sys", "usr", max_tokens=8192, expect_json=True, retries=1
+            )
+
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["json"]["motif_name"], "Complete")
+        self.assertEqual(seen_budgets, [8192, 10240])
 
 
 if __name__ == "__main__":

@@ -194,24 +194,28 @@ def _attempt_call_target(
     ]
     last_error = ""
     current_max_tokens = max_tokens
+    is_custom_endpoint = "api_base" in extra_kwargs
+    token_ceiling = max(max_tokens, 4096) if is_custom_endpoint else max(max_tokens, 12288)
 
     for attempt in range(retries + 1):
         try:
+            default_timeout = 150 if current_max_tokens >= 6000 else 90
             resp = completion(
                 model=call_model_id,
                 messages=messages,
                 max_tokens=current_max_tokens,
                 temperature=temperature,
-                **({"timeout": 90} | extra_kwargs),
+                **({"timeout": default_timeout} | extra_kwargs),
             )
-            msg = resp.choices[0].message
+            choice = resp.choices[0]
+            msg = choice.message
             raw_content = msg.content or ""
             cleaned = strip_thinking(raw_content)
 
             if not cleaned:
                 # Reasoning model likely exhausted token budget before emitting content
                 last_error = "Empty msg.content (reasoning token exhaustion)"
-                current_max_tokens = max(4000, current_max_tokens + 1400)
+                current_max_tokens = min(token_ceiling, max(4000, current_max_tokens + 2048))
                 time.sleep(1.5)
                 continue
 
@@ -226,15 +230,19 @@ def _attempt_call_target(
                     }
                 last_error = "Failed to parse JSON object from response"
                 if attempt < retries:
+                    finish_reason = getattr(choice, "finish_reason", None)
+                    if finish_reason == "length" or not cleaned.rstrip().endswith("}"):
+                        current_max_tokens = min(token_ceiling, current_max_tokens + 2048)
+                    preview = cleaned if len(cleaned) <= 1200 else (cleaned[:1200] + "\n...[truncated]...")
                     messages = [
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_prompt},
-                        {"role": "assistant", "content": cleaned},
+                        {"role": "assistant", "content": preview},
                         {
                             "role": "user",
                             "content": (
-                                "Your previous reply was not valid JSON. "
-                                "Please reply ONLY with a single valid JSON object matching the requested keys, "
+                                "Your previous reply was truncated or not valid JSON. "
+                                "Please reply concisely ONLY with a single complete, valid JSON object matching the requested keys, "
                                 "with no markdown commentary outside the JSON."
                             ),
                         },

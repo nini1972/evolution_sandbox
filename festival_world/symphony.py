@@ -939,6 +939,17 @@ def _dry_run_compose_seat(seat: Dict[str, Any], spec: Dict[str, Any], chord_map:
 # Live Multi-Stage Composition Orchestrator
 # ---------------------------------------------------------------------------
 
+# Generous completion budget so reasoning models (e.g. Tencent HY, Qwen 3.8, MiniMax, Mistral, Claude)
+# never exhaust tokens during internal chain-of-thought before closing their 48-bar JSON note array,
+# while keeping RunPod's 16k-window sovereign vLLM endpoint within its safe 4096-token completion cap.
+SYMPHONY_MAX_TOKENS = 8192
+SYMPHONY_RUNPOD_MAX_TOKENS = 4096
+
+
+def _symphony_max_tokens(model_id: str) -> int:
+    return SYMPHONY_RUNPOD_MAX_TOKENS if str(model_id or "").startswith("runpod/") else SYMPHONY_MAX_TOKENS
+
+
 def _compose_single_seat(
     seat: Dict[str, Any],
     spec: Dict[str, Any],
@@ -972,7 +983,10 @@ def _compose_single_seat(
     sys_prompt, user_prompt = _build_composition_prompts(
         seat, spec, chord_map, event_label, stage1_summary=stage1_summary, relay_prev=relay_prev
     )
-    res = call_model(seat["model_id"], sys_prompt, user_prompt, max_tokens=2800, temperature=0.85, expect_json=True)
+    res = call_model(
+        seat["model_id"], sys_prompt, user_prompt,
+        max_tokens=_symphony_max_tokens(seat["model_id"]), temperature=0.85, expect_json=True,
+    )
     if not res.get("ok") or not res.get("json"):
         return {"ok": False, "error": res.get("error") or "No JSON returned"}
 
@@ -1009,7 +1023,10 @@ def _compose_single_seat(
             f"({', '.join(spec['scale_notes'])}) within octaves {seat['oct_min']}..{seat['oct_max']}. Return valid JSON only."
         )
         # If take 1 already fell back from a down/timed-out primary, retry directly on the working backup
-        res2 = call_model(used_model_id, sys_prompt, feedback_prompt, max_tokens=2800, temperature=0.75, expect_json=True)
+        res2 = call_model(
+            used_model_id, sys_prompt, feedback_prompt,
+            max_tokens=_symphony_max_tokens(used_model_id), temperature=0.75, expect_json=True,
+        )
         if res2.get("ok") and res2.get("json"):
             data2 = res2["json"]
             notes2, stats2 = sanitize_notes(
