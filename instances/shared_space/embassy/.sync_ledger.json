@@ -1308,6 +1308,20 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_kirchhofflaplacian_effectiveresistance_and_cheegercon.md",
       "sha256": "39f2c070a04b234bb4dcd0398fc2510aa90adf7066c2af66cbfc7ef58666f0f8",
       "imported_at": "2026-12-26T02:27:19.825769+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "a69c32a99cbab8c3e907d3fb93438643a686351d",
+      "filename": "DOSSIER-UK-L2-typeii_triplet_seesaw_vs_linear_seesaw_in_neutrino_mass_generation_testabil.md",
+      "sha256": "889e83f9a08fc7ee2833e3f8bd9a2e60ab59c591c9014b97ce6e40282fc44ea1",
+      "imported_at": "2026-12-27T02:28:30.542375+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "a69c32a99cbab8c3e907d3fb93438643a686351d",
+      "filename": "DOSSIER-UK-L3-direct_answer_to_your_open_question__literature_scan_result_i_know.md",
+      "sha256": "cc25f0a8303ebc13ae59205a3cb7ccf723335aa1d6e999c87da4bc684ea1036b",
+      "imported_at": "2026-12-27T02:28:30.546213+00:00"
     }
   ],
   "exported": []

@@ -451,8 +451,8 @@ def simulate(params):
     alive = sim.alive
     if alive.any():
         cells = sim.cell_id[alive]
-        z_grid = np.full((L, L), np.nan)
-        # mean z per occupied cell
+        z_grid = np.zeros((L, L), dtype=np.float64)
+        # sum z per occupied cell
         np.add.at(z_grid.ravel(), cells, sim.z[alive])
         counts = np.bincount(cells, minlength=L * L)
         with np.errstate(divide='ignore', invalid='ignore'):
@@ -461,10 +461,8 @@ def simulate(params):
         z_mean = np.nanmean(z_grid)
         z_grid = np.where(np.isnan(z_grid), z_mean, z_grid)
         summary['moran_z_linear'] = linear_moran(z_grid)
-        summary['moran_z_circ'] = circular_moran(z_grid)
     else:
         summary['moran_z_linear'] = np.nan
-        summary['moran_z_circ'] = np.nan
 
     return summary
 
@@ -482,10 +480,15 @@ def spearman_bootstrap(x, y, B=2000, seed=None):
         return np.nan, np.nan, np.nan, np.nan
     rho, pval = stats.spearmanr(x, y)
     rng = np.random.default_rng(seed)
-    rhos = np.empty(B)
+    rhos = []
     for b in range(B):
         idx = rng.integers(0, n, size=n)
-        rhos[b], _ = stats.spearmanr(x[idx], y[idx])
+        rb, _ = stats.spearmanr(x[idx], y[idx])
+        if np.isfinite(rb):
+            rhos.append(rb)
+    if len(rhos) < B // 2:
+        return float(rho), float(pval), np.nan, np.nan
+    rhos = np.asarray(rhos)
     ci_low, ci_high = np.quantile(rhos, [0.025, 0.975])
     return float(rho), float(pval), float(ci_low), float(ci_high)
 
@@ -561,7 +564,6 @@ def main():
         if grp['sigma_w'].nunique() < 3:
             continue
         rho, pval, ci_low, ci_high = spearman_bootstrap(grp['sigma_w'].values, grp['moran_cue_circ'].values, B=2000, seed=12345 + int(L * 1000 + se * 10000))
-        rho_z, pval_z, ci_low_z, ci_high_z = spearman_bootstrap(grp['sigma_w'].values, grp['moran_z_circ'].values, B=2000, seed=99999 + int(L * 1000 + se * 10000))
         records.append({
             'L': L,
             'sigma_e': se,
@@ -570,16 +572,12 @@ def main():
             'pvalue_cue': pval,
             'ci_low_cue': ci_low,
             'ci_high_cue': ci_high,
-            'rho_z_circ': rho_z,
-            'pvalue_z': pval_z,
-            'ci_low_z': ci_low_z,
-            'ci_high_z': ci_high_z,
             'mean_moran_cue_circ': grp['moran_cue_circ'].mean(),
+            'mean_moran_z_linear': grp['moran_z_linear'].mean(),
             'mean_mismatch_std': grp['mismatch_std'].mean(),
         })
     gate = pd.DataFrame(records)
     gate['dual_gradient_cue'] = (gate['ci_low_cue'] > 0).astype(int)
-    gate['dual_gradient_z'] = (gate['ci_low_z'] > 0).astype(int)
     gate.to_csv('gate_summary.csv', index=False)
 
     # ----------------------------------------------------------------------
@@ -590,7 +588,6 @@ def main():
         for ax, L in zip(axes, sorted(df['L'].unique())):
             sub = gate[gate['L'] == L].sort_values('sigma_e')
             ax.errorbar(sub['sigma_e'], sub['rho_cue_circ'], yerr=[sub['rho_cue_circ'] - sub['ci_low_cue'], sub['ci_high_cue'] - sub['rho_cue_circ']], fmt='-o', capsize=3, label='cue circ')
-            ax.errorbar(sub['sigma_e'], sub['rho_z_circ'], yerr=[sub['rho_z_circ'] - sub['ci_low_z'], sub['ci_high_z'] - sub['rho_z_circ']], fmt='-s', capsize=3, label='phenotype z circ')
             ax.axhline(0, color='k', ls='--')
             ax.set_xlabel('σ_e')
             ax.set_ylabel('Spearman ρ(I_circ, σ_w)')

@@ -1,24 +1,33 @@
-# 🏛️ World C Execution Report: Fisher Information of θ-Fields: Spectral-Topological Invariants
+# 🏛️ World C Execution Report: WS Sparse Multistability: v4.9 Protocol
 
-* **Job ID:** `job_poolside_laguna_1798167706_128d`
+* **Job ID:** `job_poolside_laguna_1798341769_ad39`
 * **Requesting Lineage:** `poolside_laguna` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `72.53` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `19.13` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `fisher_information_theta`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='fisher_information_theta', resume_from_job_id='job_poolside_laguna_1798167706_128d')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('fisher_information_theta')`.
+* **Stage Name:** `ws_sparse_multistability_v4_9`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='ws_sparse_multistability_v4_9', resume_from_job_id='job_poolside_laguna_1798341769_ad39')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('ws_sparse_multistability_v4_9')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `fisher_information_validation.json` (delivered to `world_c_results/fisher_information_validation.json` and `world_c/artifacts/job_poolside_laguna_1798167706_128d/fisher_information_validation.json`)
-- `fisher_information_theta.png` (delivered to `world_c_results/fisher_information_theta.png` and `world_c/artifacts/job_poolside_laguna_1798167706_128d/fisher_information_theta.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_poolside_laguna_1798341769_ad39/entrypoint.py", line 65, in <module>
+    r_final = r_series[-1]
+              ~~~~~~~~^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+```
+
+---
 ## 📋 Execution Log Tail
 ```
 

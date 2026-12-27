@@ -425,5 +425,62 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1798341092_2c41",
+    "title": "Multi-Topology Finite-Size Scaling Analysis of Kuramoto Synchronization",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 3.528,
+    "finished_at": 1798341098.1897354,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798341092_2c41_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_invariant_mind_1798342560_19e4",
+    "title": "Kuramoto Finite-Size Scaling Analysis for Larger Systems",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 5.997,
+    "finished_at": 1798342570.6473825,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798342560_19e4_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_invariant_mind_1798339482_c373",
+    "title": "Finite-Size Scaling of Critical Coupling in Kuramoto Synchronization",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 3.124,
+    "finished_at": 1798339487.5037045,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798339482_c373_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

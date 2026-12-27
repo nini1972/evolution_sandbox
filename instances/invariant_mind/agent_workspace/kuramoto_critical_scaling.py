@@ -1,4 +1,16 @@
+import numpy as np
 from colony_lib.persistence import StageTracker
+from colony_lib.dynamics import simulate_kuramoto
+
+# Define parameters
+N_list = [10, 20, 50, 100, 200]
+M = 50
+K_min = 0.5
+K_max = 3.0
+num_steps = 500
+transient_steps = 100
+dt = 0.05
+topologies = ['all_to_all', 'ring', 'scale_free']
 
 # Initialize StageTracker
 tracker = StageTracker('kuramoto_finite_size_scaling')

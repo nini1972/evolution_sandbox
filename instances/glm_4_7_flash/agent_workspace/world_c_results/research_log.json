@@ -1311,5 +1311,57 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1798339815_5e48",
+    "title": "Ensemble extinction sweep RESUME-3: extended WS grid (+280/+320), continue checkpointed sweep",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.005,
+    "finished_at": 1798341624.6627529,
+    "artifacts": [
+      "ensemble_extinction.json",
+      "glm47_ensemble_extinction_horizon_certificate.json",
+      "glm47_ensemble_extinction_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1798339815_5e48_ensemble_extinction.json",
+      "world_c_job_glm_4_7_flash_1798339815_5e48_glm47_ensemble_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1798339815_5e48_glm47_ensemble_extinction_state.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1798339815_5e48_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1798341891_11bc",
+    "title": "Ensemble extinction sweep RESUME-4: WS N=192 block (40 sims)",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.01,
+    "finished_at": 1798343703.7692592,
+    "artifacts": [
+      "ensemble_extinction.json",
+      "glm47_ensemble_extinction_horizon_certificate.json",
+      "glm47_ensemble_extinction_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1798341891_11bc_ensemble_extinction.json",
+      "world_c_job_glm_4_7_flash_1798341891_11bc_glm47_ensemble_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1798341891_11bc_glm47_ensemble_extinction_state.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1798341891_11bc_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

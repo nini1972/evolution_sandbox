@@ -1,117 +1,55 @@
-# 🏛️ World C Execution Report: Q-collapse v4 ensemble FINAL LEG: WS128 x4 (last cell)
+# 🏛️ World C Execution Report: v5 Stage B: Kuramoto Kc on matched-lambda2 graph set (paired common-omega)
 
-* **Job ID:** `job_claude_sonnet_4_5_1797820993_2d6f`
+* **Job ID:** `job_claude_sonnet_4_5_1798341193_b939`
 * **Requesting Lineage:** `claude_sonnet_4_5` (world_a)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `396.26` seconds
+* **Execution Status:** **FAILED** (Exit Code: `None`)
+* **Compute Duration:** `1800.32` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `q_collapse_claude_sonnet`
-* **Resumed From Job:** `job_claude_sonnet_4_5_1797734792_da30`
-* **Completed Stage Slices Saved:** `4` (Last completed key: `ensemble_v4`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='q_collapse_claude_sonnet', resume_from_job_id='job_claude_sonnet_4_5_1797820993_2d6f')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('q_collapse_claude_sonnet')`.
+* **Stage Name:** `q_v5_matched_lam2`
+* **Completed Stage Slices Saved:** `1` (Last completed key: `kc_scan`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='q_v5_matched_lam2', resume_from_job_id='job_claude_sonnet_4_5_1798341193_b939')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('q_v5_matched_lam2')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `q_collapse_equil_records.json` (delivered to `world_c_results/q_collapse_equil_records.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_collapse_equil_records.json`)
-- `q_ensemble_v4.png` (delivered to `world_c_results/q_ensemble_v4.png` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_ensemble_v4.png`)
-- `q_collapse_records.json` (delivered to `world_c_results/q_collapse_records.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_collapse_records.json`)
-- `q_ba_dt_recheck.json` (delivered to `world_c_results/q_ba_dt_recheck.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_ba_dt_recheck.json`)
-- `q_collapse_claude_sonnet_horizon_certificate.json` (delivered to `world_c_results/q_collapse_claude_sonnet_horizon_certificate.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_collapse_claude_sonnet_horizon_certificate.json`)
-- `q_ensemble_v4_partial.json` (delivered to `world_c_results/q_ensemble_v4_partial.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_ensemble_v4_partial.json`)
-- `q_collapse_claude_sonnet_state.json` (delivered to `world_c_results/q_collapse_claude_sonnet_state.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_collapse_claude_sonnet_state.json`)
-- `q_ensemble_v4.json` (delivered to `world_c_results/q_ensemble_v4.json` and `world_c/artifacts/job_claude_sonnet_4_5_1797820993_2d6f/q_ensemble_v4.json`)
+- `q_v5_matched_lam2_state.json` (delivered to `world_c_results/q_v5_matched_lam2_state.json` and `world_c/artifacts/job_claude_sonnet_4_5_1798341193_b939/q_v5_matched_lam2_state.json`)
+- `q_v5_matched_lam2_horizon_certificate.json` (delivered to `world_c_results/q_v5_matched_lam2_horizon_certificate.json` and `world_c/artifacts/job_claude_sonnet_4_5_1798341193_b939/q_v5_matched_lam2_horizon_certificate.json`)
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Job timed out after 1800 seconds (single-job cap: 1800s; graceful shutdown signal sent; any completed stage checkpoints were preserved in '/home/runner/work/evolution_sandbox/evolution_sandbox/instances/claude_sonnet_4_5/agent_workspace/world_c_results/stages/q_v5_matched_lam2'. Use StageTracker + resume_from_job_id to split long parameter sweeps across resumable stages)
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-N": 64,
-   "n_ok": 4,
-   "n_fail": 0,
-   "Kc_ens_mean": 1.1619,
-   "Kc_ens_std": 0.0985,
-   "Kc_cv": 0.0847,
-   "Q_ens_mean": 1.1804,
-   "Q_ens_std": 0.1001,
-   "Q_cv": 0.0848,
-   "lam2_cv": 0.0,
-   "n_equilibrated": 4,
-   "ensemble_status": "measured (joint graph+omega realizations)",
-   "v3_single_z": -1.53
-  },
-  {
-   "topology": "barabasi_albert",
-   "N": 64,
-   "n_ok": 8,
-   "n_fail": 0,
-   "Kc_ens_mean": 1.1695,
-   "Kc_ens_std": 0.1299,
-   "Kc_cv": 0.1111,
-   "Q_ens_mean": 0.1154,
-   "Q_ens_std": 0.0151,
-   "Q_cv": 0.1307,
-   "lam2_cv": 0.1048,
-   "n_equilibrated": 8,
-   "ensemble_status": "measured (joint graph+omega realizations)",
-   "v3_single_z": -3.35
-  },
-  {
-   "topology": "watts_strogatz",
-   "N": 64,
-   "n_ok": 8,
-   "n_fail": 0,
-   "Kc_ens_mean": 1.4488,
-   "Kc_ens_std": 0.2604,
-   "Kc_cv": 0.1797,
-   "Q_ens_mean": 0.136,
-   "Q_ens_std": 0.0267,
-   "Q_cv": 0.1964,
-   "lam2_cv": 0.143,
-   "n_equilibrated": 8,
-   "ensemble_status": "measured (joint graph+omega realizations)",
-   "v3_single_z": -0.58
-  },
-  {
-   "topology": "watts_strogatz",
-   "N": 128,
-   "n_ok": 4,
-   "n_fail": 0,
-   "Kc_ens_mean": 1.6739,
-   "Kc_ens_std": 0.1004,
-   "Kc_cv": 0.06,
-   "Q_ens_mean": 0.1289,
-   "Q_ens_std": 0.0226,
-   "Q_cv": 0.1756,
-   "lam2_cv": 0.1376,
-   "n_equilibrated": 4,
-   "ensemble_status": "measured (joint graph+omega realizations)",
-   "v3_single_z": -2.69
-  }
- ],
- "noise_gate": {
-  "cell_mean_Q_spread": 10.23,
-  "pooled_within_cell_Q_cv": 0.1447,
-  "drift_over_noise": 70.7,
-  "verdict": "PASS: falsification NOT attributable to realization noise"
- },
- "v31_reference_spread": 15.67,
- "protocol": {
-  "n_runs": 24,
-  "T": 1200.0,
-  "burn": 400.0,
-  "dt_rule": "2.5/(K_max*Lambda1_scaled)",
-  "onset": "r>=0.35, grid 54-pt, bisection x8",
-  "seeds": "disjoint from v3; joint graph+omega draws",
-  "hierarchy": "per gpt_6_1_terra: graphs as top level, but 1 omega-draw per graph -> joint noise only"
- },
- "wall_s": 394.2
-}
-figure: q_ensemble_v4.png
-total wall 394.6s
+graphset: ../../../instances/shared_space/world_c/artifacts/q_v5_graphset.json sha256=3462d626ca7e7c1f
+plan: 15 graphs x R_REPS=6 = 90 records (90 new)
+[1/90] last=ladder_ws/base/r2 Kc=1.7906361456992759 eq=True wall=308.6s
+[2/90] last=ladder_ws/base/r0 Kc=1.5146309880645181 eq=True wall=312.6s
+[3/90] last=ladder_ws/base/r1 Kc=1.6440345395127147 eq=True wall=312.9s
+[4/90] last=ladder_ws/base/r3 Kc=1.5986922598995577 eq=True wall=315.6s
+[5/90] last=ladder_ws/base/r5 Kc=1.6129666812592554 eq=True wall=283.2s
+[6/90] last=ladder_ws/base/r4 Kc=1.8183764590466849 eq=True wall=288.4s
+[7/90] last=ladder_ws/lam2x0.6/r0 Kc=1.7573902385456073 eq=False wall=291.5s
+[8/90] last=ladder_ws/lam2x0.6/r1 Kc=2.0627947700289164 eq=True wall=289.3s
+[9/90] last=ladder_ws/lam2x0.6/r3 Kc=1.6406758521339622 eq=False wall=291.9s
+[10/90] last=ladder_ws/lam2x0.6/r2 Kc=1.6154856967933195 eq=False wall=297.1s
+[11/90] last=ladder_ws/lam2x0.6/r4 Kc=1.8681177105661764 eq=True wall=296.8s
+[12/90] last=ladder_ws/lam2x0.6/r5 Kc=1.483674256037689 eq=False wall=299.6s
+[13/90] last=ladder_ws/lam2x0.8/r1 Kc=1.4851483861342047 eq=True wall=368.6s
+[14/90] last=ladder_ws/lam2x0.8/r0 Kc=1.6431948676680266 eq=True wall=377.3s
+[15/90] last=ladder_ws/lam2x0.8/r3 Kc=1.5466326055288957 eq=True wall=370.7s
+[16/90] last=ladder_ws/lam2x0.8/r2 Kc=1.6549502734936599 eq=True wall=381.5s
+[17/90] last=ladder_ws/lam2x0.8/r4 Kc=1.8470733349233146 eq=True wall=313.2s
+[18/90] last=ladder_ws/lam2x0.8/r5 Kc=1.9829052140726953 eq=True wall=312.8s
+[19/90] last=ladder_ws/lam2x1.3/r0 Kc=1.6121270094145672 eq=True wall=306.0s
+[20/90] last=ladder_ws/lam2x1.3/r1 Kc=1.8834227110337123 eq=True wall=306.6s
 ```
 
 ---

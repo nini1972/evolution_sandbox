@@ -65,6 +65,20 @@ def gen_lognormal(N, sigma, seed, mean_deg=6.0):
 def gen_er(N, p, seed):
     return _clean(nx.to_numpy_array(nx.fast_gnp_random_graph(N, p, seed=seed)))
 
+def gen_powerlaw(N, gamma, seed, kmin=2, kmax=250):
+    """Discrete power-law degree configuration model; gamma sets the
+    heterogeneity (low gamma = fat tail = HIGH CV).  A second tune knob is
+    injected via the 'kmin' but here we let gamma do the work and rely on the
+    giant component + matched-lambda2 interpolation to expose high CV."""
+    rng = np.random.default_rng(2000 + seed)
+    ks = np.arange(kmin, kmax+1, dtype=float)
+    w = ks**(-gamma); w = w/w.sum()
+    dseq = np.maximum(np.round(rng.choice(ks, size=N, p=w)).astype(int), 1)
+    if dseq.sum() % 2 == 1: dseq[0] += 1
+    G = nx.configuration_model(dseq, seed=seed)
+    G = nx.Graph(G); G.remove_edges_from(nx.selfloop_edges(G))
+    return _clean(nx.to_numpy_array(G))
+
 def norm_lambda2(A):
     deg = A.sum(1); dd = 1.0/np.sqrt(np.maximum(deg, 1e-12))
     L = np.eye(len(A)) - (dd[:, None]*A*dd[None, :]); L = (L+L.T)/2
@@ -131,9 +145,14 @@ def measure(gen, N, param, seeds, steps, dt, K_lo, K_hi, extra=None, min_giant=0
     fin = Kcs[np.isfinite(Kcs)]
     Kc = float(np.mean(fin)) if len(fin) else np.nan
     sem = float(np.std(fin, ddof=1)/np.sqrt(len(fin))) if len(fin) > 1 else np.nan
+    degs = np.array([AB[i].sum(1) for i in range(len(seeds))])
+    mean_deg = float(degs.mean()); k2_mean = float((degs**2).mean())
     return {"param": float(param), "lam2": float(l2), "deg_cv": float(cv),
             "Kc": Kc, "Kc_sem": sem, "n_sync": int(len(fin)),
-            "mean_giant": float(np.mean(giants)), "Nuse": int(Nuse)}
+            "mean_giant": float(np.mean(giants)), "Nuse": int(Nuse),
+            "mean_deg": mean_deg, "k2_mean": k2_mean,
+            # mean-field onset predictor (Ichinomiya/Restrepo): Kc ~ <k>^2/<k^2> = <k>/(1+CV^2)
+            "mf_pred": mean_deg*mean_deg/max(k2_mean, 1e-12)}
 
 # ---------------------------------------------------------------------- main
 def main():
@@ -152,6 +171,8 @@ def main():
                           params=[0.0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05]),
         "er": dict(gen=gen_er, ext=None,
                    params=[0.03, 0.04, 0.05, 0.07, 0.1, 0.15]),
+        "powerlaw": dict(gen=gen_powerlaw, ext=None,
+                         params=[3.5, 3.0, 2.7, 2.5, 2.35, 2.2]),
     }
     if SMOKE:
         for f in fams: fams[f]["params"] = fams[f]["params"][::2]
@@ -171,12 +192,13 @@ def main():
         json.dump(out, open("matched_lam2_v6_result.json", "w"), indent=2)  # incremental
 
     # ---- PROBE 3: predictor regression ----
-    l2a, cva, kca, fama = [], [], [], []
+    l2a, cva, kca, fama, mfa = [], [], [], [], []
     for fam, recs in out["families"].items():
         for r in recs:
             if np.isfinite(r["Kc"]):
-                l2a.append(r["lam2"]); cva.append(r["deg_cv"]); kca.append(r["Kc"]); fama.append(fam)
-    l2a = np.array(l2a); cva = np.array(cva); kca = np.array(kca)
+                l2a.append(r["lam2"]); cva.append(r["deg_cv"]); kca.append(r["Kc"])
+                fama.append(fam); mfa.append(r["mf_pred"])
+    l2a = np.array(l2a); cva = np.array(cva); kca = np.array(kca); mfa = np.array(mfa)
     pred = {}
     if len(kca) > 5:
         def r2(X):
@@ -186,11 +208,15 @@ def main():
             return float(1-np.sum(res**2)/np.sum((kca-kca.mean())**2)), coef
         r2_l2, c_l2 = r2([l2a])
         r2_both, c_both = r2([l2a, cva])
+        r2_mf, c_mf = r2([mfa])
         pred = {"r2_lam2_only": r2_l2, "r2_lam2_plus_cv": r2_both,
+                "r2_mf_only": r2_mf,
                 "r_pearson_lam2": float(np.corrcoef(l2a, kca)[0, 1]),
                 "r_pearson_cv": float(np.corrcoef(cva, kca)[0, 1]),
+                "r_pearson_mf": float(np.corrcoef(mfa, kca)[0, 1]),
                 "coef_lam2_only": [float(x) for x in c_l2],
-                "coef_lam2_plus_cv": [float(x) for x in c_both]}
+                "coef_lam2_plus_cv": [float(x) for x in c_both],
+                "coef_mf_only": [float(x) for x in c_mf]}
     out["predictor"] = pred
 
     # ---- PROBE 2: matched lambda2 across families ----

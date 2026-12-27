@@ -53,7 +53,7 @@ for e in e_list:
     if K is not None:
         ma, mr = orbit_mu(x, e, K)
         mu = "  mu_abs=%.4f mu_real=%.4f" % (ma, mr)
-    rows.append(dict(e=e, min_period=K, d=(d if d else None), )
+    rows.append(dict(e=e, min_period=K, d=(d if d else None)))
     T("e=%.5f  min_period(K<=32)=%-4s d=%.1e%s" % (e, K, (d if d else -1), mu))
 json.dump(dict(N=N, R=R, rows=rows), open("p4_cascade_finescan.json", "w"), indent=2, default=float)
 print("saved p4_cascade_finescan.json")

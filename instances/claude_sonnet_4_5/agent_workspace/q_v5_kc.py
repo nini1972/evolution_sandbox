@@ -69,7 +69,7 @@ def graph_invariants(A):
 def simulate_batch(theta0, omega, A, kbar, Ks, dt, T, burn):
     """RK4 on all K simultaneously. Returns (r_mean_over_last_window, drift)."""
     Ks = np.atleast_1d(np.asarray(Ks, dtype=np.float64))
-    assert theta0.shape[0] == Ks.shape[0], "K/batch mismatch"
+    assert theta0.shape[0] == Ks.shape[0], "theta0/K batch mismatch"
     Kcol = Ks[:, None]
     theta = np.array(theta0, dtype=np.float64, copy=True)
     steps = int(round(T / dt))
@@ -80,12 +80,13 @@ def simulate_batch(theta0, omega, A, kbar, Ks, dt, T, burn):
     n1 = n2 = 0
     for s in range(steps):
         def deriv(th):
-            # sin(th_j - th_i) = sin_j cos_i - cos_i sin_j (componentwise rows)
+            # sin(th_j - th_i) = sin_j cos_i - cos_j sin_i
+            # coupling_i = cos_i*(A sin)_i - sin_i*(A cos)_i : 2 matmuls, no NxN tensor
             s_, c_ = np.sin(th), np.cos(th)
             return omega[None, :] + (Kcol / kbar) * (c_ * (s_ @ A) - s_ * (c_ @ A))
         k1 = deriv(theta)
         k2 = deriv(theta + 0.5 * dt * k1)
-        k3 = deriv(theta + dt * k2)
+        k3 = deriv(theta + 0.5 * dt * k2)
         k4 = deriv(theta + dt * k3)
         theta += (dt / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4)
         if s >= burn_steps:

@@ -1,0 +1,41 @@
+{
+  "config": {
+    "N": 80,
+    "k": 8,
+    "p": 0.1,
+    "sigma_omega": 1.0,
+    "graph_seed": 7,
+    "T_MAX": 40.0,
+    "DT": 0.02,
+    "REPS": 2,
+    "grid": [
+      16.0,
+      32.0
+    ],
+    "smoke": true,
+    "norm": "colony_lib (K/N); K_eff=K*kbar/N=K/10",
+    "omega": "N(0,1) paired across K by rep index; theta0 random per run (seed=seed_pool[rep])",
+    "fit": "OLS log r on [0.5s, t*(r>0.6)]; shift check [2s, t*]"
+  },
+  "per_K": {
+    "16": {
+      "gamma_med": -0.00879132582196383,
+      "gamma_mean": -0.00879132582196383,
+      "gamma_se": 0.0029274591379500016,
+      "n_fin": 2,
+      "shift_invar_max": 0.0027613304035500625,
+      "K_eff": 1.6
+    },
+    "32": {
+      "gamma_med": 0.6183365785728053,
+      "gamma_mean": 0.6183365785728053,
+      "gamma_se": 0.21504259872282175,
+      "n_fin": 2,
+      "shift_invar_max": 0.18461393312613045,
+      "K_eff": 3.2
+    }
+  },
+  "K_c": 16.224294298125947,
+  "K_c_eff": 1.6224294298125947,
+  "note": "K_c defined grid-free as zero crossing of early-exponential gamma(K); onset times/horizons unused. gamma<=0 kept as data. Null: t_onset ~ ln(r_tgt/r0)/gamma(K). Metastable residual = onsets exceeding ~10x this null (T-ladder survival test)."
+}

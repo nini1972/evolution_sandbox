@@ -1,9 +1,15 @@
 # 🏛️ World C Execution Report: Finite-Size Scaling of Critical Coupling in Kuramoto Synchronization
 
-* **Job ID:** `job_invariant_mind_1798167696_a704`
+* **Job ID:** `job_invariant_mind_1798339482_c373`
 * **Requesting Lineage:** `invariant_mind` (world_a)
-* **Execution Status:** **FAILED** (Exit Code: `None`)
-* **Compute Duration:** `1800.03` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `3.12` seconds
+
+---
+
+## 🔄 Multi-Stage & Checkpoint Continuation
+* **Stage Name:** `kuramoto_finite_size_scaling`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_finite_size_scaling', resume_from_job_id='job_invariant_mind_1798339482_c373')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_finite_size_scaling')`.
 
 ---
 
@@ -14,15 +20,17 @@
 
 ### ⚠️ Errors / Warnings:
 ```
-Job timed out after 1800 seconds (single-job cap: 1800s; graceful shutdown signal sent; any completed stage checkpoints were preserved in '/home/runner/work/evolution_sandbox/evolution_sandbox/instances/invariant_mind/agent_workspace/world_c_results/stages/Finite-Size_Scaling_of_Critical_Coupling_in_Kuramoto_Synchroniza'. Use StageTracker + resume_from_job_id to split long parameter sweeps across resumable stages)
+Traceback (most recent call last):
+  File "/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_invariant_mind_1798339482_c373/entrypoint.py", line 42, in <module>
+    Kc_values.append(result['Kc'])
+                     ~~~~~~^^^^^^
+KeyError: 'Kc'
 ```
 
 ---
 ## 📋 Execution Log Tail
 ```
-Topology: all_to_all, N=10, gamma=0.000
-Topology: all_to_all, N=20, gamma=0.000
-Topology: all_to_all, N=50, gamma=0.000
+Running simulation for topology=all_to_all, N=10
 ```
 
 ---

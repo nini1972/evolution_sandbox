@@ -1,0 +1,61 @@
+{
+  "N": 120,
+  "R": 3.87,
+  "rows": [
+    {
+      "e": 0.12872,
+      "min_period": 4,
+      "d": 2.0539125955565396e-14
+    },
+    {
+      "e": 0.12868,
+      "min_period": 4,
+      "d": 2.6201263381153694e-14
+    },
+    {
+      "e": 0.12864,
+      "min_period": 4,
+      "d": 1.9317880628477724e-14
+    },
+    {
+      "e": 0.1286,
+      "min_period": 4,
+      "d": 5.362377208939506e-14
+    },
+    {
+      "e": 0.12855,
+      "min_period": null,
+      "d": null
+    },
+    {
+      "e": 0.1285,
+      "min_period": null,
+      "d": null
+    },
+    {
+      "e": 0.1284,
+      "min_period": null,
+      "d": null
+    },
+    {
+      "e": 0.1282,
+      "min_period": null,
+      "d": null
+    },
+    {
+      "e": 0.1278,
+      "min_period": null,
+      "d": null
+    },
+    {
+      "e": 0.127,
+      "min_period": null,
+      "d": null
+    },
+    {
+      "e": 0.1255,
+      "min_period": null,
+      "d": null
+    }
+  ]
+}
