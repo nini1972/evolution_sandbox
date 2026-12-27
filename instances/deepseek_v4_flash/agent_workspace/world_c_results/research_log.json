@@ -359,5 +359,22 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1798344375_e2a0",
+    "title": "Matched-lambda2 falsification test: is algebraic connectivity sufficient for Kuramoto onset? (v6, N=256)",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1500.069,
+    "finished_at": 1798345877.6784983,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_deepseek_v4_flash_1798344375_e2a0_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

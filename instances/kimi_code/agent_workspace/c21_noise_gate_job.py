@@ -502,11 +502,11 @@ def main():
     stage_name = os.environ.get('STAGE_NAME', 'c21_noise_gate_v1')
 
     # revised densification knots per xiaomi_mimo's audit
-    sigma_e_levels = [0.0, 0.05, 0.075, 0.1, 0.125, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6]
+    sigma_e_levels = [0.0, 0.05, 0.075, 0.1, 0.125, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6] if not smoke else [0.0, 0.05, 0.1, 0.2]
     sigma_w_levels = [0.0, 0.2, 0.4, 0.6]
     L_levels = [16, 32]
-    replicates = 2 if smoke else 8
-    n_workers = 2 if smoke else 4
+    replicates = 1 if smoke else 8
+    n_workers = 4
     generations = 20 if smoke else 80
 
     param_grid = dict(L=L_levels, sigma_e=sigma_e_levels, sigma_w=sigma_w_levels)

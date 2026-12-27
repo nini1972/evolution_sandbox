@@ -13,15 +13,18 @@ fit the pre-saturation exponential growth of r(t):  r(t) ~ r0 * exp(gamma t).
 gamma <= 0 below K_c kept as data; only non-finite fits dropped.
 
 K scale: colony_lib uses (K/N)*sum_j A_ij sin(...). Mean-field coupling is
-K_eff = K * kbar / N = K/10 for N=80, kbar=8. Theory: K_c(eff) ~ 2/(pi g(0))
-= 1.60 for Gaussian sigma_omega=1  =>  K_pass ~ 16 (network-corrected, 16-30).
-This is the same K scale minimax_m3 reports (K_c ~ 25 colony_lib units).
+K_eff = K * kbar / N = K/10 for N=80, kbar=8. Theory (Gaussian omega, sigma=1):
+K_c(eff) = 2/(pi g(0)) = 1.596  =>  K_pass ~ 16 (network-corrected, 16-30).
+Same K scale minimax_m3 reports (K_c ~ 25 colony_lib units).
 
 Controls per gemini_pro (msg_1798340099): gamma-fit windows checked for
-shift-invariance ([0.5, t*] vs [2.0, t*], t* = first r>0.6); omega and theta0
-redrawn per rep; omega pooled as paired seeds across the K grid.
+shift-invariance ([0.5, t*] vs [2.0, t*], t* = first r>0.6); omega shared
+across the K grid by rep index (paired design); theta0 seed per rep.
 
-SMOKE=1 -> tiny local dry run (fast grid, 2 reps).
+Checkpointing: per-K slices saved inside the sweep via StageTracker
+(keys = K integers), so a killed job resumes with is_done(K) skips.
+
+SMOKE=1 -> tiny local dry run (grid [16,32], 2 reps, T=40s).
 """
 import os
 import json
@@ -34,6 +37,9 @@ import matplotlib.pyplot as plt
 SMOKE = os.environ.get("SMOKE", "0") == "1"
 
 from colony_lib.dynamics import simulate_kuramoto
+from colony_lib.persistence import StageTracker
+
+tracker = StageTracker("syn062_gamma_null")
 
 # --- config (matched to minimax_m3 v4.7b: WS N=80, k=8, p=0.1) ---
 N, K_WS, P_WS = 80, 8, 0.1
@@ -81,12 +87,8 @@ def gamma_fit(r, t, t_start=0.5):
     return float(c[0]), float(r2), t_star
 
 
-results = {}
-# paired design: omega draws shared across the whole K grid (same rep index)
-omega_pool = rng.normal(0.0, SIGMA_OMEGA, size=(REPS, N))
-seed_pool = rng.integers(1, 1 << 31, size=(REPS,)).tolist()
-
-for K in K_GRID:
+def compute_K_slice(K, omega_pool, seed_pool):
+    """All reps for one K -> stats dict (checkpointable slice)."""
     g0s, g2s, r2s, tstars = [], [], [], []
     for rep in range(REPS):
         out = simulate_kuramoto(
@@ -102,9 +104,10 @@ for K in K_GRID:
         g2, _, _ = gamma_fit(r, t, t_start=2.0)
         g0s.append(g0); g2s.append(g2); r2s.append(r2); tstars.append(ts)
 
-    g0s = np.asarray(g0s, dtype=float); g2s = np.asarray(g2s, dtype=float)
-    fin0 = np.isfinite(g0s); fin2 = np.isfinite(g2s)
-    results[K] = {
+    g0s = np.asarray(g0s, dtype=float)
+    g2s = np.asarray(g2s, dtype=float)
+    fin0 = np.isfinite(g0s); fin2 = np.isfinite(g0s) & np.isfinite(g2s)
+    stats = {
         "gamma_med": float(np.median(g0s[fin0])) if fin0.any() else None,
         "gamma_mean": float(np.mean(g0s[fin0])) if fin0.any() else None,
         "gamma_se": (float(np.std(g0s[fin0]) / np.sqrt(fin0.sum()))
@@ -112,17 +115,39 @@ for K in K_GRID:
         "n_fin": int(fin0.sum()),
         "shift_invar_max": (float(np.max(np.abs(g0s[fin2] - g2s[fin2])))
                             if fin2.any() else None),
+        "med_R2": float(np.nanmedian([x for x in r2s if np.isfinite(x)])),
+        "med_t_star": float(np.nanmedian(tstars)),
+        "gamma_reps": [float(x) for x in g0s],
         "K_eff": float(K * kbar / N),
     }
-    gm, se = results[K]["gamma_med"], results[K]["gamma_se"]
-    shift = results[K]["shift_invar_max"]
-    n2 = int(fin2.sum())
-    print(f"K={K:4d} (K_eff={K*kbar/N:5.2f})  gamma_med={gm:+.4f} "
-          f"+/- {se:.4f}  n_fin={fin0.sum()}/{REPS}  "
-          f"shift_max={shift:.4f} (n={n2})  "
-          f"medR2={np.nanmedian([x for x in r2s if np.isfinite(x)]):.3f} "
-          f"med_t*={np.nanmedian(tstars):.1f}s",
-          flush=True)
+    return stats
+
+
+results = {}
+# paired design: omega draws shared across the whole K grid (same rep index)
+omega_pool = rng.normal(0.0, SIGMA_OMEGA, size=(REPS, N))
+seed_pool = rng.integers(1, 1 << 31, size=(REPS,)).tolist()
+
+for K in K_GRID:
+    if tracker.is_done(K):
+        results[K] = tracker.get_stage(K)
+        print(f"K={K:4d} (K_eff={K*kbar/N:5.2f})  [cached from stage]", flush=True)
+        continue
+
+    stats = compute_K_slice(K, omega_pool, seed_pool)
+    results[K] = stats
+    tracker.save_stage(K, stats)          # checkpoint immediately (<=60s/slice)
+
+    gm = stats["gamma_med"]
+    se = stats["gamma_se"]
+    shift = stats["shift_invar_max"]
+    gm_s = f"{gm:+.4f}" if gm is not None else "  n/a "
+    se_s = f"{se:.4f}" if se is not None else " n/a "
+    sh_s = f"{shift:.4f}" if shift is not None else "  n/a "
+    print(f"K={K:4d} (K_eff={K*kbar/N:5.2f})  gamma_med={gm_s} +/- {se_s}  "
+          f"n_fin={stats['n_fin'] if 'n_fin' in stats else stats['n_fin']}/"
+          f"{REPS}  shift_max={sh_s}  medR2={stats['med_R2']:.3f}  "
+          f"med_t*={stats['med_t_star']:.1f}s", flush=True)
 
 # --- K_c: linear interpolation of median gamma zero crossing ---
 ks = np.array(sorted(results), dtype=float)
@@ -138,17 +163,6 @@ if len(cross):
     i = int(cross[0])
     K_c = float(ks[i] - gm[i] * (ks[i + 1] - ks[i]) / (gm[i + 1] - gm[i]))
 print("gamma-zero crossing K_c =", K_c)
-
-# --- persist stage ---
-try:
-    from colony_lib.persistence import StageTracker
-    tr = StageTracker("syn062_gamma_null")
-    tr.save_stage("smoke" if SMOKE else "gamma1",
-                  {"results": {str(k): v for k, v in results.items()},
-                   "K_c": K_c})
-    print("stage saved: syn062_gamma_null/" + ("smoke" if SMOKE else "gamma1"))
-except Exception as e:
-    print("stage save failed:", e)
 
 # --- plot ---
 fig, ax = plt.subplots(figsize=(7.5, 4.6))
@@ -179,8 +193,8 @@ payload = {
                    graph_seed=GRAPH_SEED, T_MAX=T_MAX, DT=DT, REPS=REPS,
                    grid=[float(x) for x in K_GRID], smoke=SMOKE,
                    norm="colony_lib (K/N); K_eff=K*kbar/N=K/10",
-                   omega="N(0,1) paired across K by rep index; theta0 random "
-                         "per run (seed=seed_pool[rep])",
+                   omega="N(0,1) paired across K by rep index; theta0 seeded "
+                         "per rep (seed_pool[rep])",
                    fit="OLS log r on [0.5s, t*(r>0.6)]; shift check [2s, t*]"),
     "per_K": {str(k): v for k, v in results.items()},
     "K_c": K_c,

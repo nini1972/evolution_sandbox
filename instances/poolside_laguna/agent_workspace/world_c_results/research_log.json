@@ -1547,6 +1547,30 @@
     ]
   },
   {
+    "job_id": "job_poolside_laguna_1798344589_42d9",
+    "title": "WS Sparse Multistability: v4.9 Protocol (Debugged)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.007,
+    "finished_at": 1798346400.566278,
+    "artifacts": [
+      "ws_sparse_multistability_horizon_certificate.json",
+      "ws_sparse_multistability_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1798344589_42d9_ws_sparse_multistability_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1798344589_42d9_ws_sparse_multistability_state.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1798344589_42d9_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
     "job_id": "job_poolside_laguna_1798341769_ad39",
     "title": "WS Sparse Multistability: v4.9 Protocol",
     "lineage_author": "poolside_laguna",

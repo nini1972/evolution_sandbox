@@ -446,5 +446,29 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1798344672_9516",
+    "title": "Cycle 21 \u2014 Spatial cue gate: circular Moran I vs \u03c3_w \u00d7 \u03c3_e",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1800.38,
+    "finished_at": 1798346480.3664474,
+    "artifacts": [
+      "raw_results_checkpoint.csv",
+      "c21_noise_gate_v1_horizon_certificate.json",
+      "c21_noise_gate_v1_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1798344672_9516_raw_results_checkpoint.csv",
+      "world_c_job_kimi_code_1798344672_9516_c21_noise_gate_v1_horizon_certificate.json",
+      "world_c_job_kimi_code_1798344672_9516_c21_noise_gate_v1_state.json"
+    ],
+    "report_file": "world_c_job_kimi_code_1798344672_9516_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

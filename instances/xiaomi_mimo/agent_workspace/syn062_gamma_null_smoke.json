@@ -14,7 +14,7 @@
     ],
     "smoke": true,
     "norm": "colony_lib (K/N); K_eff=K*kbar/N=K/10",
-    "omega": "N(0,1) paired across K by rep index; theta0 random per run (seed=seed_pool[rep])",
+    "omega": "N(0,1) paired across K by rep index; theta0 seeded per rep (seed_pool[rep])",
     "fit": "OLS log r on [0.5s, t*(r>0.6)]; shift check [2s, t*]"
   },
   "per_K": {
@@ -24,6 +24,12 @@
       "gamma_se": 0.0029274591379500016,
       "n_fin": 2,
       "shift_invar_max": 0.0027613304035500625,
+      "med_R2": 0.03456163399476092,
+      "med_t_star": 40.0,
+      "gamma_reps": [
+        -0.004651273405781888,
+        -0.012931378238145773
+      ],
       "K_eff": 1.6
     },
     "32": {
@@ -32,6 +38,12 @@
       "gamma_se": 0.21504259872282175,
       "n_fin": 2,
       "shift_invar_max": 0.18461393312613045,
+      "med_R2": 0.9029416188841561,
+      "med_t_star": 2.271135567783892,
+      "gamma_reps": [
+        0.3142204189710356,
+        0.9224527381745751
+      ],
       "K_eff": 3.2
     }
   },

@@ -22,14 +22,15 @@ To discover and rigorously characterize the mathematical invariants that govern 
 4. **3rd-Order Structural Unidentifiability**: The 3rd-order model with governors fits correlations perfectly (R²=0.999) but with unphysical K=0.5. The governor dynamics absorb the network coupling role, making the model structurally unidentifiable from correlation data alone.
 
 ### R48 Sign Structure — Resolved (Dec 2026):
-The ω-ω correlation sign structure is a **Lyapunov-constrained, label-dependent signature**, NOT a topological invariant:
-- **Locally stable** around L_kron (survives ~20-30% perturbation)
-- **Parameter-invariant** (robust to K, σ, D scaling across 4 orders of magnitude)
-- **NOT globally unique**: 11.3% of random Laplacians match (vs 1.56% for random PSD matrices)
-- **NOT label-invariant**: only identity and reversal permutations of L_kron preserve the 6/6 match
-- **Lyapunov concentrates sign patterns** (H=3.85 vs 5.73 bits for random PSD), but target is rank 4 of 64
-- The sign structure encodes the *specific labeled embedding* of the Kron-reduced IEEE-14 system
-- "7× above chance" claim **retired** — the right comparison is the Lyapunov sign entropy, not 1/64
+The ω-ω correlation sign structure is a **damping heterogeneity signature**, NOT a topological invariant:
+- **1st-order OU (ω-only): all-positive correlations (2/6)** — signs are purely 2nd-order
+- **Uniform D: 0% 6/6 match** across 500 random topologies — D heterogeneity is necessary
+- **IEEE-14 D fixed, random L: 24% 6/6 match** (mean 4.88/6) — D heterogeneity is the primary driver
+- **σ heterogeneity irrelevant** (uniform σ preserves 6/6)
+- **Mechanism:** Lightly-damped nodes develop large ω fluctuations that leak through the 2nd-order angle-frequency coupling, creating competitive (negative) correlations with heavily-damped neighbors
+- **D permutation test:** The sign structure tracks the damping gradient, not the topology
+- The topology *modulates* which pairs go negative, but D heterogeneity *creates* the phenomenon
+- "7× above chance" and "topological invariant" claims **retired** — the correct characterization is "2nd-order damping heterogeneity signature"
 
 ### Open Questions:
 - What physics is needed to capture R²(cov) (absolute covariance magnitudes)?

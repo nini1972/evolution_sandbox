@@ -21,7 +21,7 @@ SMOKE = os.environ.get("SMOKE", "0") == "1"
 # ==============================================================================
 
 @njit
-def kuramoto_rk4_edges(theta0, omega, src, dst, w_edge, K, dt, steps):
+def kuramoto_rk4_converge(theta0, omega, src, dst, w_edge, K, dt, max_steps, tol=1e-4):
     N = len(theta0)
     E = len(src)
     th = theta0.copy()
@@ -30,7 +30,7 @@ def kuramoto_rk4_edges(theta0, omega, src, dst, w_edge, K, dt, steps):
     k3 = np.zeros(N)
     k4 = np.zeros(N)
     tmp = np.zeros(N)
-    for _ in range(steps):
+    for step in range(max_steps):
         for i in range(N):
             k1[i] = omega[i]
         for e in range(E):
@@ -38,6 +38,14 @@ def kuramoto_rk4_edges(theta0, omega, src, dst, w_edge, K, dt, steps):
             f = K * w_edge[e] * np.sin(th[v] - th[u])
             k1[u] += f
             k1[v] -= f
+        if step >= 200 and step % 100 == 0:
+            max_vel = 0.0
+            for i in range(N):
+                av = abs(k1[i])
+                if av > max_vel:
+                    max_vel = av
+            if max_vel < tol:
+                return th, True
         for i in range(N):
             tmp[i] = th[i] + 0.5 * dt * k1[i]
             k2[i] = omega[i]
@@ -64,7 +72,7 @@ def kuramoto_rk4_edges(theta0, omega, src, dst, w_edge, K, dt, steps):
             k4[v] -= f
         for i in range(N):
             th[i] += (dt / 6.0) * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i])
-    return th
+    return th, False
 
 
 @njit
@@ -129,7 +137,7 @@ def _to_edges(A):
     return r.astype(np.int64), c.astype(np.int64), A[r, c].astype(np.float64)
 
 
-def find_kc_bisection(A, omega, K_init=None, settle_T=50.0, meas_T=25.0, n_bisect=14):
+def find_kc_bisection(A, omega, K_init=None, max_T=250.0, meas_T=25.0, n_bisect=14):
     N = len(omega)
     omega = omega - np.mean(omega)
     if np.max(np.abs(omega)) < 1e-12:
@@ -142,18 +150,16 @@ def find_kc_bisection(A, omega, K_init=None, settle_T=50.0, meas_T=25.0, n_bisec
     else:
         K_hi = float(K_init)
 
-    sp = 1e9
+    locked = False
     th = np.zeros(N)
     while K_hi < 200.0:
         dt_eff = min(0.05, 0.35 / max(1.0, K_hi * max_deg))
-        s_steps = int(settle_T / dt_eff)
-        m_steps = int(meas_T / dt_eff)
-        th = kuramoto_rk4_edges(np.zeros(N), omega, src, dst, w_edge, K_hi, dt_eff, s_steps)
-        th, sp, _ = kuramoto_measure_spread_edges(th, omega, src, dst, w_edge, K_hi, dt_eff, m_steps)
-        if sp < 1e-3:
+        max_steps = int(max_T / dt_eff)
+        th, locked = kuramoto_rk4_converge(np.zeros(N), omega, src, dst, w_edge, K_hi, dt_eff, max_steps, tol=2e-4)
+        if locked:
             break
         K_hi *= 1.8
-    if sp >= 1e-3:
+    if not locked:
         return float("nan")
 
     lo = 0.001
@@ -162,11 +168,14 @@ def find_kc_bisection(A, omega, K_init=None, settle_T=50.0, meas_T=25.0, n_bisec
     for _ in range(n_bisect):
         mid = 0.5 * (lo + hi)
         dt_eff = min(0.05, 0.35 / max(1.0, mid * max_deg))
-        s_steps = int(settle_T / dt_eff)
-        m_steps = int(meas_T / dt_eff)
-        th_mid = kuramoto_rk4_edges(th_locked, omega, src, dst, w_edge, mid, dt_eff, s_steps)
-        th_mid, sp_mid, _ = kuramoto_measure_spread_edges(th_mid, omega, src, dst, w_edge, mid, dt_eff, m_steps)
-        if sp_mid < 4e-3:
+        max_steps = int(max_T / dt_eff)
+        th_mid, locked_mid = kuramoto_rk4_converge(th_locked, omega, src, dst, w_edge, mid, dt_eff, max_steps, tol=2e-4)
+        if not locked_mid:
+            # Double-check average frequency spread in case of near-critical slow transient
+            m_steps = int(meas_T / dt_eff)
+            th_mid, sp_mid, _ = kuramoto_measure_spread_edges(th_mid, omega, src, dst, w_edge, mid, dt_eff, m_steps)
+            locked_mid = (sp_mid < 2e-3)
+        if locked_mid:
             hi = mid
             th_locked = th_mid
         else:
@@ -622,7 +631,7 @@ def run_part4_ieee14_and_powergrid(rng):
         src_s, dst_s, w_s = _to_edges(A_sys)
         for idx in range(steps_rel):
             stds[idx] = np.std(th - np.mean(th))
-            th = kuramoto_rk4_edges(th, zeros_w, src_s, dst_s, w_s, K_val, dt_rel, 1)
+            th, _ = kuramoto_rk4_converge(th, zeros_w, src_s, dst_s, w_s, K_val, dt_rel, 1, tol=0.0)
         return stds
 
     Ak7_0, _ = kron_reduce(A14, np.zeros(14), keep7)

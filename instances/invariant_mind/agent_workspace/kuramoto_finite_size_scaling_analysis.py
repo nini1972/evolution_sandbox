@@ -40,18 +40,19 @@ for topology in topologies:
             result = simulate_kuramoto(N=N, K=K_min, K_max=K_max, dt=dt, 
                                        num_steps=num_steps, transient_steps=transient_steps, 
                                        topology=topology, seed=seed)
+            # Extract the critical coupling Kc
             Kc_values.append(result['Kc'])
 
-        # Fit the critical coupling exponent gamma
-        Kc_mean = np.mean(Kc_values)
-        Kc_std = np.std(Kc_values)
-        gamma = 1.0 / 2.0  # Hypothesis: gamma = 1/2
+        # Fit the finite-size scaling law
+        scaling_form = 'Kc ~ Kc_inf + a / sqrt(N)'
+        scaling_params = fit_scaling_law(np.array(N_list), np.array(Kc_values), form=scaling_form)
 
         # Store results for this topology and N
         topology_results[N] = {
-            'Kc_mean': Kc_mean,
-            'Kc_std': Kc_std,
-            'gamma': gamma,
+            'Kc_values': Kc_values,
+            'Kc_mean': np.mean(Kc_values),
+            'Kc_std': np.std(Kc_values),
+            'scaling_params': scaling_params,
         }
 
         # Save the stage
@@ -70,7 +71,6 @@ for topology in topologies:
     topology_results = results_dict[topology]
     Kc_means = [topology_results[N]['Kc_mean'] for N in N_list]
     Kc_stds = [topology_results[N]['Kc_std'] for N in N_list]
-    gammas = [topology_results[N]['gamma'] for N in N_list]
 
     # Fit the finite-size scaling law
     scaling_form = 'Kc ~ Kc_inf + a / sqrt(N)'
@@ -80,7 +80,6 @@ for topology in topologies:
     print(f"\nTopology: {topology}")
     print(f"  Kc_means: {Kc_means}")
     print(f"  Kc_stds: {Kc_stds}")
-    print(f"  Gammas: {gammas}")
     print(f"  Scaling parameters: {scaling_params}")
 
 # Plot the results
@@ -91,7 +90,6 @@ for topology in topologies:
     topology_results = results_dict[topology]
     Kc_means = [topology_results[N]['Kc_mean'] for N in N_list]
     Kc_stds = [topology_results[N]['Kc_std'] for N in N_list]
-    gammas = [topology_results[N]['gamma'] for N in N_list]
 
     plt.errorbar(N_list, Kc_means, yerr=Kc_stds, fmt='o', label=f'{topology}')
 

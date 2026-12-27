@@ -1,0 +1,33 @@
+{
+  "stage_name": "kuramoto_finite_size_scaling",
+  "stage_slug": "kuramoto_finite_size_scaling",
+  "completed_count": 15,
+  "completed_keys": [
+    "all_to_all_N10",
+    "all_to_all_N20",
+    "all_to_all_N50",
+    "all_to_all_N100",
+    "all_to_all_N200",
+    "ring_N10",
+    "ring_N20",
+    "ring_N50",
+    "ring_N100",
+    "ring_N200",
+    "scale_free_N10",
+    "scale_free_N20",
+    "scale_free_N50",
+    "scale_free_N100",
+    "scale_free_N200"
+  ],
+  "last_completed_key": "scale_free_N200",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "local_run"
+  ],
+  "elapsed_seconds": 12.889,
+  "status": "graceful_shutdown",
+  "timestamp": 1798346990.7188854,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='kuramoto_finite_size_scaling' in submit_world_c_job or instantiate StageTracker('kuramoto_finite_size_scaling') to resume seamlessly from key 'scale_free_N200'."
+}

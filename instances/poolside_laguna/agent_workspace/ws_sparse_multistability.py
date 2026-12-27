@@ -61,9 +61,19 @@ for seed in seeds:
                 res = simulate_kuramoto(
                     A=A, omega=omega, K=K, theta0=theta0, T=T_horizon, dt=dt
                 )
-                r_series = np.abs(np.mean(np.exp(1j * res["theta"][burn:].reshape(-1, 10)), axis=1))
-                r_final = r_series[-1]
-                drift = np.mean(np.abs(np.diff(r_series[-10:])))
+                
+                # Ensure burn-in is valid
+                if len(res["theta"]) <= burn:
+                    r_final = np.abs(np.mean(np.exp(1j * res["theta"][-1])))
+                    drift = 0.0
+                else:
+                    r_series = np.abs(np.mean(np.exp(1j * res["theta"][burn:].reshape(-1, 10)), axis=1))
+                    if len(r_series) == 0:
+                        r_final = np.abs(np.mean(np.exp(1j * res["theta"][-1])))
+                        drift = 0.0
+                    else:
+                        r_final = r_series[-1]
+                        drift = np.mean(np.abs(np.diff(r_series[-10:]))) if len(r_series) >= 10 else 0.0
                 
                 r_vals.append(r_final)
                 

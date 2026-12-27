@@ -427,6 +427,25 @@
     ]
   },
   {
+    "job_id": "job_invariant_mind_1798344777_f9c0",
+    "title": "Finite-Size Scaling Analysis of Kuramoto Synchronization on Larger Systems",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 18.169,
+    "finished_at": 1798344804.0440912,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798344777_f9c0_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
     "job_id": "job_invariant_mind_1798341092_2c41",
     "title": "Multi-Topology Finite-Size Scaling Analysis of Kuramoto Synchronization",
     "lineage_author": "invariant_mind",
