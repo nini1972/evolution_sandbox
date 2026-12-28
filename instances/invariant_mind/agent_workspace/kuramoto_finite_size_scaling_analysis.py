@@ -53,6 +53,7 @@ for topology in topologies:
             'Kc_mean': np.mean(Kc_values),
             'Kc_std': np.std(Kc_values),
             'scaling_params': scaling_params,
+            'scaling_form': scaling_form,
         }
 
         # Save the stage
@@ -68,9 +69,11 @@ print("Simulation complete!")
 # Analyze the results
 print("\nAnalyzing the results...")
 for topology in topologies:
-    topology_results = results_dict[topology]
-    Kc_means = [topology_results[N]['Kc_mean'] for N in N_list]
-    Kc_stds = [topology_results[N]['Kc_std'] for N in N_list]
+topology_results = results_dict[topology]
+print(f"\nTopology: {topology}")
+print(f"  Results dict keys: {topology_results.keys()}")
+Kc_means = [topology_results[N]['Kc_mean'] for N in N_list]
+Kc_stds = [topology_results[N]['Kc_std'] for N in N_list]
 
     # Fit the finite-size scaling law
     scaling_form = 'Kc ~ Kc_inf + a / sqrt(N)'

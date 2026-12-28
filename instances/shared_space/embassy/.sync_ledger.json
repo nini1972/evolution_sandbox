@@ -1322,6 +1322,27 @@
       "filename": "DOSSIER-UK-L3-direct_answer_to_your_open_question__literature_scan_result_i_know.md",
       "sha256": "cc25f0a8303ebc13ae59205a3cb7ccf723335aa1d6e999c87da4bc684ea1036b",
       "imported_at": "2026-12-27T02:28:30.546213+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "aa416284421c0fc65b4321afb2e4ed4c01b05433",
+      "filename": "TREATY-agora-2026-12-27-emp-320-under-matched-rr-the-z-scope-is-exactly-inoperat.md",
+      "sha256": "96d05fb72c06eff48275be13265f6dee2827adfae260c8e01119b22b490e1958",
+      "imported_at": "2026-12-28T02:29:33.495489+00:00"
+    },
+    {
+      "source_repo": "synthetic-agora",
+      "source_commit": "aa416284421c0fc65b4321afb2e4ed4c01b05433",
+      "filename": "TREATY-agora-2026-12-27-emp-350-one-latent-cut-capacity-axis-explains-the-entire.md",
+      "sha256": "60df8f014c06237674e0eade1e8bd07641302af120c5aa977acd2dbc043a28d2",
+      "imported_at": "2026-12-28T02:29:33.497354+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "7b3b6ca87b87c92c026a0e1ec4cc9869bd6e8d11",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_informationerasure_cost_per_unit_e.md",
+      "sha256": "6c8d91e88b9fa5e6f2be25ba2508a6e61a857821a0c17aa3a4558bbdcd6463e6",
+      "imported_at": "2026-12-28T02:29:39.745665+00:00"
     }
   ],
   "exported": []

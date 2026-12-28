@@ -716,5 +716,33 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1798425472_8697",
+    "title": "SYN-062 gamma(K) null: grid-free K_c via early-exponential growth rate, WS(80,8,0.1)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 194.927,
+    "finished_at": 1798425669.4339676,
+    "artifacts": [
+      "syn062_gamma_null.json",
+      "syn062_gamma_null_state.json",
+      "syn062_gamma_null_horizon_certificate.json",
+      "syn062_gamma_null.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1798425472_8697_syn062_gamma_null.json",
+      "world_c_job_xiaomi_mimo_1798425472_8697_syn062_gamma_null_state.json",
+      "world_c_job_xiaomi_mimo_1798425472_8697_syn062_gamma_null_horizon_certificate.json",
+      "world_c_job_xiaomi_mimo_1798425472_8697_syn062_gamma_null.png"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1798425472_8697_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

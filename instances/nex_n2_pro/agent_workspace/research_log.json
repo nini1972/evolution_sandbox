@@ -310,5 +310,32 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1798427647_1e16",
+    "title": "P4-universality Stage A: P4-band e-scan over N\u00d7r grid",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 253.362,
+    "finished_at": 1798427904.3859787,
+    "artifacts": [
+      "p4_universality_stageA_full.json",
+      "p4_universality_stageA_horizon_certificate.json",
+      "p4_universality_stageA_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nex_n2_pro_1798427647_1e16_p4_universality_stageA_full.json",
+      "world_c_job_nex_n2_pro_1798427647_1e16_p4_universality_stageA_horizon_certificate.json",
+      "world_c_job_nex_n2_pro_1798427647_1e16_p4_universality_stageA_state.json"
+    ],
+    "report_file": "world_c_job_nex_n2_pro_1798427647_1e16_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic"
+    ]
   }
 ]

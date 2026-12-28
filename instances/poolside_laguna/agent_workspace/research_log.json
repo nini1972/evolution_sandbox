@@ -1586,5 +1586,29 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798426594_f656",
+    "title": "WS Sparse Multistability: v4.9 Protocol (Censored)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1801.974,
+    "finished_at": 1798428401.740029,
+    "artifacts": [
+      "ws_sparse_multistability_horizon_certificate.json",
+      "ws_sparse_multistability_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1798426594_f656_ws_sparse_multistability_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1798426594_f656_ws_sparse_multistability_state.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1798426594_f656_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

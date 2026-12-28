@@ -290,7 +290,7 @@ def make_spectral_clusters(A, M):
 # 3. Experiments
 # ==============================================================================
 
-def run_part1_spectral_rg(rng):
+def run_part1_spectral_rg(rng, tracker=None):
     print("\n--- Part 1: Spectral Gap Inflation Under Kron vs Quotient RG ---")
     topos = ["ring", "watts_strogatz", "barabasi_albert", "ieee14"]
     N_default = 24 if SMOKE else 48
@@ -298,6 +298,15 @@ def run_part1_spectral_rg(rng):
     results = {}
 
     for topo in topos:
+        skey = f"part1_{topo}"
+        if not SMOKE and tracker is not None and tracker.is_done(skey):
+            topo_res = tracker.get_stage(skey)
+            results[topo] = topo_res
+            N = topo_res["N"]
+            l2_orig = topo_res["lambda2_orig"]
+            print(f"  [RESUMED] {topo} (N={N}, l2={l2_orig:.4f})")
+            continue
+
         A = generate_topology(topo, N=N_default if topo != "ieee14" else 14).astype(float)
         N = A.shape[0]
         L = np.diag(A.sum(axis=1)) - A
@@ -349,13 +358,15 @@ def run_part1_spectral_rg(rng):
                 "quot_spec_unw_l2": l2_qspec_unw,
                 "quot_spec_mw_l2": l2_qspec_mw,
             })
+        if not SMOKE and tracker is not None:
+            tracker.save_stage(skey, topo_res)
         results[topo] = topo_res
         print(f"  {topo} (N={N}, l2={l2_orig:.4f}): " +
               ", ".join(f"M={s['M']}: K={s['kron_l2_mean']:.3f}, Qmw={s['quot_mw_l2_mean']:.3f}" for s in topo_res["scales"]))
     return results
 
 
-def run_part2_path_and_counterexamples(rng):
+def run_part2_path_and_counterexamples(rng, tracker=None):
     print("\n--- Part 2: Exact Path/Ring Decimation & Kron Counterexamples ---")
     # 2A: Path P_N with end-dipole omega = (+1, 0, ..., 0, -1), N=13 -> keep stride h
     N_path = 13
@@ -368,6 +379,11 @@ def run_part2_path_and_counterexamples(rng):
 
     chord_compression_rows = []
     for h in [1, 2, 3, 4, 6]:
+        skey = f"part2a_h_{h}"
+        if not SMOKE and tracker is not None and tracker.is_done(skey):
+            row = tracker.get_stage(skey)
+            chord_compression_rows.append(row)
+            continue
         keep = list(range(0, N_path, h))
         A_k, w_k = kron_reduce(A_path, w_path, keep)
         kc_k = find_kc_bisection(A_k, w_k, K_init=max(2.0, float(h) * 1.5))
@@ -377,7 +393,7 @@ def run_part2_path_and_counterexamples(rng):
         clusters.append([N_path - 1])
         A_q, w_q, _ = quotient_reduce(A_path, w_path, clusters)
         kc_q = find_kc_bisection(A_q, w_q, K_init=2.0)
-        chord_compression_rows.append({
+        row = {
             "h": h,
             "M": len(keep),
             "kc_orig": kc_path_orig,
@@ -385,17 +401,22 @@ def run_part2_path_and_counterexamples(rng):
             "dcb_kron": dcb_k,
             "kc_kron_theory": float(h),
             "kc_quot": kc_q,
-        })
+        }
+        if not SMOKE and tracker is not None:
+            tracker.save_stage(skey, row)
+        chord_compression_rows.append(row)
         print(f"  Path P_13 chord h={h}: Kc(orig)={kc_path_orig:.4f}, Kc(Kron)={kc_k:.4f} (theory={h}.0), Kc(Quot)={kc_q:.4f}")
 
     # 2B: Interior-dipole absorption on shunted 4-cycle (P_4 + bypass edge (0,3) of weight g)
-    # omega = (0, +1, -1, 0), keep {0, 3}, eliminate interior dipole {1, 2}.
-    # Exact Kron prediction: Kc(Kron) = (1/3) / (g + 1/3) = 1 / (3g + 1) -> 0 as g -> inf,
-    # whereas Kc(orig) >= 0.5 for ALL g >= 0 (cutset bound on node 1)!
     dipole_rows = []
     g_list = [0.0, 0.5, 1.0, 2.0, 4.0, 8.0]
     w_dip = np.array([0.0, 1.0, -1.0, 0.0])
     for g in g_list:
+        skey = f"part2b_g_{g:.1f}"
+        if not SMOKE and tracker is not None and tracker.is_done(skey):
+            row = tracker.get_stage(skey)
+            dipole_rows.append(row)
+            continue
         A_shunt = np.array([
             [0.0, 1.0, 0.0, g],
             [1.0, 0.0, 1.0, 0.0],
@@ -406,7 +427,7 @@ def run_part2_path_and_counterexamples(rng):
         A_k, w_k = kron_reduce(A_shunt, w_dip, [0, 3])
         kc_k = find_kc_bisection(A_k, w_k, K_init=2.0)
         kc_k_theory = 1.0 / (3.0 * g + 1.0)
-        dipole_rows.append({
+        row = {
             "g": g,
             "kc_orig": kc_o,
             "dcb_orig": dcb_bound(A_shunt, w_dip),
@@ -414,16 +435,23 @@ def run_part2_path_and_counterexamples(rng):
             "kc_kron_theory": kc_k_theory,
             "dcb_kron": dcb_bound(A_k, w_k),
             "ratio_kron_to_orig": kc_k / kc_o,
-        })
+        }
+        if not SMOKE and tracker is not None:
+            tracker.save_stage(skey, row)
+        dipole_rows.append(row)
         print(f"  Shunted Dipole g={g:.1f}: Kc(orig)={kc_o:.4f} | Kc(Kron)={kc_k:.4f} (theory={kc_k_theory:.4f}) | ratio={kc_k/kc_o:.3f}")
 
-    # 2C: Iterative Ring Decimation C_16 -> C_8 -> C_4 -> C_2 across realizations
+    # 2C: Iterative Ring Decimation C_16 -> C_8 -> C_4 across realizations
     n_ring_draws = 5 if SMOKE else 20
     A_c16 = generate_topology("ring", N=16).astype(float)
     ring_trajectories = []
     for s in range(n_ring_draws):
         w = rng.normal(0.0, 1.0, 16)
         w -= np.mean(w)
+        skey = f"part2c_ring_{s}"
+        if not SMOKE and tracker is not None and tracker.is_done(skey):
+            ring_trajectories.append(tracker.get_stage(skey))
+            continue
         kc16 = find_kc_bisection(A_c16, w)
         dcb16 = dcb_bound(A_c16, w)
 
@@ -432,14 +460,17 @@ def run_part2_path_and_counterexamples(rng):
         Aq8, wq8, _ = quotient_reduce(A_c16, w, [[2*i, 2*i+1] for i in range(8)])
         Aq4, wq4, _ = quotient_reduce(Aq8, wq8, [[2*i, 2*i+1] for i in range(4)])
 
-        ring_trajectories.append({
+        row = {
             "draw": s,
             "kc_16": kc16, "dcb_16": dcb16,
             "kc_kron8": find_kc_bisection(Ak8, wk8), "dcb_kron8": dcb_bound(Ak8, wk8),
             "kc_kron4": find_kc_bisection(Ak4, wk4), "dcb_kron4": dcb_bound(Ak4, wk4),
             "kc_quot8": find_kc_bisection(Aq8, wq8), "dcb_quot8": dcb_bound(Aq8, wq8),
             "kc_quot4": find_kc_bisection(Aq4, wq4), "dcb_quot4": dcb_bound(Aq4, wq4),
-        })
+        }
+        if not SMOKE and tracker is not None:
+            tracker.save_stage(skey, row)
+        ring_trajectories.append(row)
 
     return {
         "chord_compression": chord_compression_rows,
@@ -448,15 +479,14 @@ def run_part2_path_and_counterexamples(rng):
     }
 
 
-def run_part3_sbm_modular_and_erasure(rng):
+def run_part3_sbm_modular_and_erasure(rng, tracker=None):
     print("\n--- Part 3: Modular SBM (Bridge Bottleneck vs Intra-Cluster Erasure) ---")
-    # 4 modules of 8 nodes = 32 nodes
     n_mod, mod_sz = 4, 8
     N = n_mod * mod_sz
     clusters = [list(range(mod_sz * k, mod_sz * (k + 1))) for k in range(n_mod)]
     n_draws = 4 if SMOKE else 12
 
-    # 3A: Sweep p_out from 0.02 to 0.30 with fixed p_in = 0.85, i.i.d. N(0,1) omega
+    # 3A: Sweep p_out with fixed p_in = 0.85, i.i.d. N(0,1) omega
     pout_list = [0.02, 0.06, 0.15, 0.30] if SMOKE else [0.02, 0.04, 0.08, 0.14, 0.22, 0.32]
     pout_sweep = []
     for pout in pout_list:
@@ -468,16 +498,25 @@ def run_part3_sbm_modular_and_erasure(rng):
         A = nx.to_numpy_array(G, dtype=float)
         deg = A.sum(axis=1)
         keep4 = [c[int(np.argmax(deg[c]))] for c in clusters]
-        # Also keep 2 hubs per cluster (8 nodes) for Kron8
         keep8 = sorted([idx for c in clusters for idx in np.array(c)[np.argsort(-deg[c])[:2]]])
-        # Modularity Q_mod of partition
         l2_orig = float(np.linalg.eigvalsh(np.diag(deg) - A)[1])
 
-        ratios_q4, ratios_k4, ratios_k8 = [], [], []
-        dcb_ratios_k4, dcb_ratios_k8 = [], []
+        w_draws = []
         for _ in range(n_draws):
             w = rng.normal(0.0, 1.0, N)
             w -= np.mean(w)
+            w_draws.append(w)
+
+        skey = f"part3a_pout_{pout:.2f}"
+        if not SMOKE and tracker is not None and tracker.is_done(skey):
+            row = tracker.get_stage(skey)
+            pout_sweep.append(row)
+            print(f"  [RESUMED] SBM p_out={pout:.2f}")
+            continue
+
+        ratios_q4, ratios_k4, ratios_k8 = [], [], []
+        dcb_ratios_k4, dcb_ratios_k8 = [], []
+        for w in w_draws:
             kc_o = find_kc_bisection(A, w)
             dcb_o = dcb_bound(A, w)
 
@@ -510,13 +549,12 @@ def run_part3_sbm_modular_and_erasure(rng):
             "k4_dcb_ratio_mean": float(np.mean(dcb_ratios_k4)),
             "k8_dcb_ratio_mean": float(np.mean(dcb_ratios_k8)),
         }
+        if not SMOKE and tracker is not None:
+            tracker.save_stage(skey, row)
         pout_sweep.append(row)
         print(f"  SBM p_out={pout:.2f} (l2={l2_orig:.3f}): Kc(Q4)/Kc={row['q4_ratio_mean']:.3f} | Kc(K4)/Kc={row['k4_ratio_mean']:.3f} | Kc(K8)/Kc={row['k8_ratio_mean']:.3f}")
 
     # 3B: Intra-Cluster Erasure Stress Test
-    # Fix inter-cluster coupling p_out=0.05, vary intra-cluster dipole amplitude sigma_intra
-    # keeping cluster sums sum_{i in C_a} omega_i FIXED!
-    # Therefore Quotient RG (A_Q4, w_Q4) is 100% INVARIANT to sigma_intra, while true Kc(G) explodes!
     probs_fix = np.full((n_mod, n_mod), 0.05)
     np.fill_diagonal(probs_fix, 0.70)
     G_fix = nx.stochastic_block_model([mod_sz] * n_mod, probs_fix.tolist(), seed=777)
@@ -524,14 +562,13 @@ def run_part3_sbm_modular_and_erasure(rng):
     deg_fix = A_fix.sum(axis=1)
     keep4_fix = [c[int(np.argmax(deg_fix[c]))] for c in clusters]
 
-    # Base cluster sums: [+0.5, -0.5, +0.3, -0.3]
     base_sums = np.array([0.5, -0.5, 0.3, -0.3])
     erasure_rows = []
     sigmas = [0.0, 1.0, 2.0, 4.0] if SMOKE else [0.0, 0.5, 1.0, 2.0, 3.5, 5.0]
     n_erasure_draws = 3 if SMOKE else 10
 
     for sig in sigmas:
-        kc_orig_list, kc_q4_list, kc_k4_list = [], [], []
+        w_list = []
         for _ in range(n_erasure_draws):
             w = np.zeros(N)
             for a, c in enumerate(clusters):
@@ -539,6 +576,17 @@ def run_part3_sbm_modular_and_erasure(rng):
                 z -= np.mean(z)
                 w[c] = (base_sums[a] / len(c)) + z
             w -= np.mean(w)
+            w_list.append(w)
+
+        skey = f"part3b_sig_{sig:.1f}"
+        if not SMOKE and tracker is not None and tracker.is_done(skey):
+            row = tracker.get_stage(skey)
+            erasure_rows.append(row)
+            print(f"  [RESUMED] Erasure sigma_intra={sig:.1f}")
+            continue
+
+        kc_orig_list, kc_q4_list, kc_k4_list = [], [], []
+        for w in w_list:
             kc_o = find_kc_bisection(A_fix, w)
             Aq4, wq4, _ = quotient_reduce(A_fix, w, clusters)
             kc_q4 = find_kc_bisection(Aq4, wq4)
@@ -547,20 +595,23 @@ def run_part3_sbm_modular_and_erasure(rng):
             kc_orig_list.append(kc_o)
             kc_q4_list.append(kc_q4)
             kc_k4_list.append(kc_k4)
-        erasure_rows.append({
+        row = {
             "sigma_intra": sig,
             "kc_orig_mean": float(np.mean(kc_orig_list)),
             "kc_orig_std": float(np.std(kc_orig_list)),
             "kc_quot4_mean": float(np.mean(kc_q4_list)),
             "kc_kron4_mean": float(np.mean(kc_k4_list)),
             "quot_underestimation_factor": float(np.mean(kc_orig_list) / np.mean(kc_q4_list)),
-        })
+        }
+        if not SMOKE and tracker is not None:
+            tracker.save_stage(skey, row)
+        erasure_rows.append(row)
         print(f"  Erasure sigma_intra={sig:.1f}: Kc(orig)={np.mean(kc_orig_list):.3f}, Kc(Quot4)={np.mean(kc_q4_list):.3f} (blind!), Kc(Kron4)={np.mean(kc_k4_list):.3f}")
 
     return {"pout_sweep": pout_sweep, "intra_erasure": erasure_rows}
 
 
-def run_part4_ieee14_and_powergrid(rng):
+def run_part4_ieee14_and_powergrid(rng, tracker=None):
     print("\n--- Part 4: IEEE 14-Bus & power_grid_ieee RG Audit ---")
     ds = load_dataset("power_grid_ieee")
     A14 = ds.adjacency_matrix.astype(float)
@@ -584,6 +635,11 @@ def run_part4_ieee14_and_powergrid(rng):
     for s in range(n_draws):
         w = rng.normal(0.0, 1.0, 14)
         w -= np.mean(w)
+        skey = f"part4_draw_{s}"
+        if not SMOKE and tracker is not None and tracker.is_done(skey):
+            draws.append(tracker.get_stage(skey))
+            continue
+
         Ak7, wk7 = kron_reduce(A14, w, keep7)
         Aq7, wq7, sizes7 = quotient_reduce(A14, w, clusters7)
 
@@ -599,7 +655,7 @@ def run_part4_ieee14_and_powergrid(rng):
         kcut_k = exact_kcut(Ak7, wk7)
         kcut_q = exact_kcut(Aq7, wq7)
 
-        draws.append({
+        row = {
             "draw": s,
             "kc_orig": kc_o, "kc_kron": kc_k, "kc_quot": kc_q,
             "dcb_orig": dcb_o, "dcb_kron": dcb_k, "dcb_quot": dcb_q,
@@ -608,7 +664,10 @@ def run_part4_ieee14_and_powergrid(rng):
             "dcb_kron_ratio": dcb_k / dcb_o,
             "kc_quot_ratio": kc_q / kc_o,
             "dcb_quot_ratio": dcb_q / dcb_o,
-        })
+        }
+        if not SMOKE and tracker is not None:
+            tracker.save_stage(skey, row)
+        draws.append(row)
 
     # Compute correlation between dcb_kron_ratio and kc_kron_ratio
     dcb_r = np.array([d["dcb_kron_ratio"] for d in draws])

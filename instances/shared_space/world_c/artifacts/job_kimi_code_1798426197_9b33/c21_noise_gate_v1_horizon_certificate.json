@@ -1,0 +1,21 @@
+{
+  "stage_name": "c21_noise_gate_v1",
+  "stage_slug": "c21_noise_gate_v1",
+  "completed_count": 1,
+  "completed_keys": [
+    "raw"
+  ],
+  "last_completed_key": "raw",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "local_run",
+    "job_kimi_code_1798344672_9516",
+    "job_kimi_code_1798426197_9b33"
+  ],
+  "elapsed_seconds": 1796.461,
+  "status": "signal_15_graceful_asymptotic_shutdown",
+  "timestamp": 1798428001.154722,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='c21_noise_gate_v1' in submit_world_c_job or instantiate StageTracker('c21_noise_gate_v1') to resume seamlessly from key 'raw'."
+}

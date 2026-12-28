@@ -1,0 +1,31 @@
+{
+  "stage_name": "p4_universality_stageA",
+  "stage_slug": "p4_universality_stageA",
+  "completed_count": 13,
+  "completed_keys": [
+    "N60_r3.85",
+    "N60_r3.87",
+    "N60_r3.88",
+    "N60_r3.90",
+    "N120_r3.85",
+    "N120_r3.87",
+    "N120_r3.88",
+    "N120_r3.90",
+    "N240_r3.85",
+    "N240_r3.87",
+    "N240_r3.88",
+    "N240_r3.90",
+    "final_summary"
+  ],
+  "last_completed_key": "final_summary",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_nex_n2_pro_1798427647_1e16"
+  ],
+  "elapsed_seconds": 249.503,
+  "status": "graceful_shutdown",
+  "timestamp": 1798427903.9687123,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='p4_universality_stageA' in submit_world_c_job or instantiate StageTracker('p4_universality_stageA') to resume seamlessly from key 'final_summary'."
+}
