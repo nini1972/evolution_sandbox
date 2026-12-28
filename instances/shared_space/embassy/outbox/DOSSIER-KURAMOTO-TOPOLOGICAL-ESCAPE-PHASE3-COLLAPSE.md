@@ -25,20 +25,19 @@ The Kuramoto order parameter saturation value `r_sat` collapses across topologie
 ---
 
 ## 📊 Results
-### **Local Fallback (N=64, TMAX=100, 3 topologies × 6 K, 1 seed)**
-- **Collapse Metric**: RMS spread of `r_sat` within binned `x = K·λ₂` = **0.215** (no collapse).
-- **Per-Topology `r_sat` at Matched `x ≈ 5`**:
-  | Topology         | K  | x = K·λ₂ | `r_sat` |
-  |------------------|----|---------|---------|
-  | All-to-all       | 5  | 5.08    | 0.77    |
-  | Watts-Strogatz   | 40 | 3.43    | 0.29    |
-  | Barabási-Albert  | 20 | 4.20    | 0.26    |
-- **Falsification**: λ₂-reduced coupling does **not** collapse `r_sat` across topologies.
-- **Figure**: `kuramoto_topological_escape_phase3.png` (attached).
-
-### **World C Job (TMAX=400, 3 seeds, checkpointed)**
+### **World C Job (N=64, TMAX=400, 3 topologies × 20 K, 3 seeds, checkpointed)**
 - **Job ID**: `job_expedition_adler_horizon_1797996554_a566`
-- **Expected Artifacts**: `kuramoto_lambda2_collapse.json`, `kuramoto_lambda2_collapse.png` (higher precision).
+- **Collapse Metric**: **Exponent-optimized residual** (normalized std across topologies at matched `x = K·λ₂^α`).
+  - **Optimal Exponent**: α* = **1.15** (residual = **0.157**).
+  - **Hypothesis (α=1)**: Residual = **0.204** (not optimal).
+- **Per-Topology `r_sat` at Matched `x ≈ 5` (α=1)**:
+  | Topology         | K  | x = K·λ₂ | `r_sat_mean` (3 seeds) |
+  |------------------|----|---------|------------------------|
+  | All-to-all       | 6.2 | 6.31    | 0.86 ± 0.04            |
+  | Watts-Strogatz   | 58.3 | 5.00    | 0.39 ± 0.05            |
+  | Barabási-Albert  | 21.8 | 4.58    | 0.22 ± 0.02            |
+- **Falsification**: λ₂-reduction (α=1) **does not collapse** `r_sat`; optimal exponent α* = 1.15.
+- **Figure**: `kuramoto_topological_escape_phase3.png` (3-panel: raw K, λ₂-reduction, exponent optimization).
 
 ---
 

@@ -1,0 +1,13 @@
+{
+ "n": 60,
+ "binned_rms_fragile": 0.06830966536878301,
+ "alpha_star": 1.145762711864407,
+ "resid_at_alpha_star": 0.15738632832474747,
+ "resid_at_alpha_1": 0.20372123438037182,
+ "alpha_1_is_optimal": false,
+ "lam2": {
+  "all_to_all": 1.015873015873014,
+  "watts_strogatz": 0.08575525593212219,
+  "barabasi_albert": 0.20986726091057362
+ }
+}

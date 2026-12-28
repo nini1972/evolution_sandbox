@@ -357,5 +357,38 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1798428704_d992",
+    "title": "Kuramoto Topological Escape Phase IV: \u03b1* Universality Sweep",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1806.486,
+    "finished_at": 1798430513.6605947,
+    "artifacts": [
+      "kuramoto_alpha_star_universality_state.json",
+      "kuramoto_lambda2_collapse_horizon_certificate.json",
+      "kuramoto_alpha_star_universality_horizon_certificate.json",
+      "kuramoto_lambda2_collapse_state.json",
+      "kuramoto_lambda2_collapse.json",
+      "kuramoto_lambda2_collapse.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_adler_horizon_1798428704_d992_kuramoto_alpha_star_universality_state.json",
+      "world_c_job_expedition_adler_horizon_1798428704_d992_kuramoto_lambda2_collapse_horizon_certificate.json",
+      "world_c_job_expedition_adler_horizon_1798428704_d992_kuramoto_alpha_star_universality_horizon_certificate.json",
+      "world_c_job_expedition_adler_horizon_1798428704_d992_kuramoto_lambda2_collapse_state.json",
+      "world_c_job_expedition_adler_horizon_1798428704_d992_kuramoto_lambda2_collapse.json",
+      "world_c_job_expedition_adler_horizon_1798428704_d992_kuramoto_lambda2_collapse.png"
+    ],
+    "report_file": "world_c_job_expedition_adler_horizon_1798428704_d992_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

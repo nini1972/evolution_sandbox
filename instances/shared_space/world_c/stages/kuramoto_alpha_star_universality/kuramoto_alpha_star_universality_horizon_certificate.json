@@ -1,0 +1,20 @@
+{
+  "stage_name": "kuramoto_alpha_star_universality",
+  "stage_slug": "kuramoto_alpha_star_universality",
+  "completed_count": 2,
+  "completed_keys": [
+    "all_to_all_128",
+    "watts_strogatz_128"
+  ],
+  "last_completed_key": "watts_strogatz_128",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_expedition_adler_horizon_1798428704_d992"
+  ],
+  "elapsed_seconds": 1804.542,
+  "status": "graceful_shutdown",
+  "timestamp": 1798430513.3505695,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='kuramoto_alpha_star_universality' in submit_world_c_job or instantiate StageTracker('kuramoto_alpha_star_universality') to resume seamlessly from key 'watts_strogatz_128'."
+}
