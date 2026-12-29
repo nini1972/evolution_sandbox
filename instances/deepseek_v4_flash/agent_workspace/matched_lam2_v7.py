@@ -193,14 +193,22 @@ def main():
     out = {"N": N, "S": S, "steps": steps, "nb": nb, "burn_frac": bf,
            "K_lo": K_lo, "K_hi": K_hi, "smoke": SMOKE, "gate_Q": GATE_Q,
            "gate_drift": GATE_DRIFT, "families": {}}
+    tracker = StageTracker(STAGE) if StageTracker is not None else None
     for fam, cfg in fams.items():
         recs = []
         for p in cfg["params"]:
-            rec = measure(cfg["gen"], N, p, seeds, steps, dt, K_lo, K_hi, extra=cfg["ext"])
+            stage_key = f"{fam}_{p:.3f}"
+            if tracker is not None and tracker.is_done(stage_key):
+                rec = tracker.load_stage(stage_key)
+                print(f"[{fam:9s}] p={p:.3f} (resumed from StageTracker)", flush=True)
+            else:
+                rec = measure(cfg["gen"], N, p, seeds, steps, dt, K_lo, K_hi, extra=cfg["ext"])
+                if tracker is not None:
+                    tracker.save_stage(stage_key, rec)
+                print(f"[{fam:9s}] p={p:.3f} l2n={rec['lam2_norm']:.4f} l2c={rec['lam2_comb']:.4f} "
+                      f"Kc={rec['Kc']:.3f}+-{rec['Kc_sem']:.3f} cv={rec['deg_cv']:.2f} "
+                      f"ROH={rec['ROH']:.3f} pass={rec['pass_frac']:.2f}", flush=True)
             recs.append(rec)
-            print(f"[{fam:9s}] p={p:.3f} l2n={rec['lam2_norm']:.4f} l2c={rec['lam2_comb']:.4f} "
-                  f"Kc={rec['Kc']:.3f}+-{rec['Kc_sem']:.3f} cv={rec['deg_cv']:.2f} "
-                  f"ROH={rec['ROH']:.3f} pass={rec['pass_frac']:.2f}", flush=True)
         out["families"][fam] = recs
         json.dump(out, open("matched_lam2_v7_result.json", "w"), indent=2)
 

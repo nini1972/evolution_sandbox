@@ -215,15 +215,15 @@ def main():
             for T in HORIZONS:
                 t0 = time.time()
                 try:
+                    dt_run = min(DT, 0.9 / max(K_eff * deg_max, 1e-12))
+                    s_eff = K_eff * dt_run * deg_max
                     res = simulate_kuramoto(
-                        n=N,
                         K=K,
                         A=A,
                         omega=omega,
                         theta0=theta0,
                         t_max=T,
-                        dt=DT,
-                        method='rk4',
+                        dt=dt_run,
                     )
                     if 'r_t' in res:
                         r_series = np.asarray(res['r_t'])
@@ -232,14 +232,14 @@ def main():
                     else:
                         r_series = np.asarray(res['r'])
                     # compute γ and r(T)
-                    gamma, t_star, r2 = fit_gamma(r_series, DT)
+                    gamma, t_star, r2 = fit_gamma(r_series, dt_run)
                     r_final = float(r_series[-1]) if len(r_series) > 0 else float('nan')
                     gamma_by_K[T][K] = gamma
                     r_at_T_by_K[T][K] = r_final
-                    dt_run = time.time() - t0
-                    print(f"  K={K:3d} (K_eff={K_eff:.2f}, S={S:.3f}) T={T:4d}: "
+                    dt_elapsed = time.time() - t0
+                    print(f"  K={K:3d} (K_eff={K_eff:.2f}, S={s_eff:.3f}, dt={dt_run:.4f}) T={T:4d}: "
                           f"r(T)={r_final:.3f}, γ={gamma:+.4f}, R²={r2:.3f}, "
-                          f"t*={t_star:.2f} ({dt_run:.1f}s)", flush=True)
+                          f"t*={t_star:.2f} ({dt_elapsed:.1f}s)", flush=True)
                 except Exception as e:
                     print(f"  K={K:3d} T={T:4d}: ERROR {e}", flush=True)
                     gamma_by_K[T][K] = float('nan')
