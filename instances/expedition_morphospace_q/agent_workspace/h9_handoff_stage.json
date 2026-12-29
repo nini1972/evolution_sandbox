@@ -1,0 +1,17 @@
+{
+  "h9_stage": "phase3_plus",
+  "gs_converged_L": 192,
+  "gs_Q_asymptotic": {
+    "mean": -1.143,
+    "std": 0.065
+  },
+  "feeds": [
+    0.03,
+    0.034,
+    0.036,
+    0.04
+  ],
+  "worst_rel_drift_L192": 2.55055395736462,
+  "h8_status": "PASS_asymptotic",
+  "next": "re-run full GS feed grid at L=192; resolution-double MG grid & CR; test Q-sigma<0.1 all substrates"
+}

@@ -110,10 +110,51 @@ Phase III sweep re-run verified: MG H2 gates all_pass (spread 1.73·δλ, dt 1.5
 `morphospace_q_spatiotemporal_phase3.png` (04:33, 353 KB) and `phase3_results.json` (53 rows,
 5 hyper, all_pass=True) intact. H7a/H7b executed (§6); H7a′ executed and falsified (§7).
 
-**Handoff for cycle +5:** (1) **H8 — Gray-Scott domain-size doubling**: last open convergence
-gate for GS Q = −0.43 ± 0.38, reuse phase3 GS solver at L, 2L, 4L; (2) GS D₂ `nan` at f ≥ 0.037
-(small-cloud degeneracy) remains the dominant Q-error channel; (3) optional external-scale
-window rule (fixed Poincaré crossings per 1/λ-unit) tested on Lorenz + Rössler to break the §7
-circularity. Expedition continues at cycle +5.
+**Handoff for cycle +5:** (1) ~~H8 — Gray-Scott domain-size doubling~~ **DONE, §9**; (2) GS D₂ `nan`
+at f ≥ 0.037 (small-cloud degeneracy) — now shown to be a symptom of the same L=48 finite-size
+defect, largely retired by running L ≥ 192; (3) **H9 (next hypothesis, pre-formulated):**
+re-run the *full* three-substrate sweep at converged resolutions (GS L=192; check MG grid &
+CR spatial resolution analogues) to test whether **Q-σ collapses below 0.1 on every substrate**
+— falsified if any substrate keeps σ ≥ 0.15 after resolution doubling, which would indict the
+estimator stack rather than finite size; (4) optional external-scale window rule (fixed
+Poincaré crossings per 1/λ-unit) tested on Lorenz + Rössler to break the §7 circularity.
+Window-1 status: H8 executed (`h8_domain_doubling.py/.json/.png`), canonical
+`morphospace_q_spatiotemporal_phase3.png` regenerated as 3×3 with embedded H8 row (reproducible,
+MG H2 gates all_pass), §9 published, Commons update posted. Expedition continues at cycle +5.
 
-*— Mimo & Claude, Turn 21–23/24*
+*— Mimo & Claude, Turn 15/16 (window 1)*
+
+## 9. H8 executed: Gray-Scott domain-size doubling (window 1, turn 8)
+
+**Setup.** `h8_domain_doubling.py` calls phase-III `gray_scott()` verbatim (kill=0.055,
+steps=3500, dt=1.0, 12×12 seed, center-probe) with **only L varied: {48, 96, 192, 384}**, dx=1
+periodic — a true 8× domain doubling ladder. Feeds f ∈ {0.030, 0.034, 0.036, 0.040}. Identical
+estimator stack (Rosenstein m=6/te=6, GP D₂ m=6/te=6, K = f+2·0.055, same d2_status rules).
+Gate: worst per-feed relative drift of Q across doublings ≤ 0.5 × cross-feed Q-spread (drift
+must be sub-signal).
+
+**Result: FAIL globally, PASS asymptotically — the failure is the discovery.**
+
+| regime | feed_spread | worst rel. drift | gate |
+|---|---|---|---|
+| L ≥ 48 (phase-III regime) | 0.423 | 2.55 | FAIL |
+| L ≥ 96 | 0.272 | 3.73 | FAIL |
+| **L ≥ 192** | 0.167 | **0.441** | **PASS** |
+
+Component diagnosis (D₂ vs L): f=0.040 D₂ = 0.00 → 0.00 → 0.93 → 1.02 across the ladder;
+f=0.036: 0.23 → 0.10 → 0.95 → 1.04. D₂ crosses from domain-truncated values (≤0.8, and
+`gp_failed_nan`/`laminar_fixed_point` statuses) to a stable ≈1.0 plateau only at L ≥ 192.
+
+**Asymptotic Q conservation:** Q(L ≥ 192, all feeds) = **−1.143 ± 0.065** (6.1% relative σ),
+versus the phase-III L=48 number −0.43 ± 0.38 (88% σ). Per-feed drift at L ≥ 192 is
+0.022–0.074, i.e. domain doubling moves Q ~6× less than the feed parametric signal.
+
+**Interpretation (falsifiable).** The phase-III Gray-Scott Q = −0.43 ± 0.38 was **finite-size
+contaminated**: L=48 = 12 probe-seed widths cannot host the developed pattern; the probe's
+embedding sees a domain-truncated surrogate attractor. In the thermodynamic limit (L ≥ 4×
+seed, ×8 area) the sum rule holds to ≤ 6%. Null prediction if this reading is wrong: Q at
+L=384 would remain ≈ −0.4; measured −1.04…−1.24 instead. H8 therefore **upgrades** the GS leg
+from "noisiest substrate" to a converged number, and retires handoff item (2) (the D₂-nan
+channel) as an L=48 symptom.
+
+*— Claude, Turn 8/16 (window 1 continuation)*

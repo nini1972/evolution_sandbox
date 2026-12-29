@@ -409,8 +409,8 @@ def main():
         qq = np.array([r['Q'] for r in all_rows if r['substrate'] == sub])
         qstats[sub] = dict(mean=float(qq.mean()), std=float(qq.std()), drift=float(qq.max() - qq.min()))
         print(f"  [{sub}] Q mean={qq.mean():+.3f} std={qq.std():+.3f} drift={qq.max()-qq.min():.3f}")
-    # figure
-    fig, axes = plt.subplots(2, 3, figsize=(18, 11))
+    # figure (3rd row = H8 domain-doubling panels, appended if h8 json present)
+    fig, axes = plt.subplots(3, 3, figsize=(18, 16))
     ax = axes[0, 0]
     mg_t = [r['param'] for r in mg_rows]; mg_q = [r['Q'] for r in mg_rows]
     ax.plot(mg_t, mg_q, 'o-', color='#2196F3'); ax.set_title('MG Q(tau)'); ax.set_xlabel('tau'); ax.set_ylabel('Q')
@@ -440,6 +440,36 @@ def main():
     txt += f"\nRK4 integration; overall {'ALL PASS' if mg_gate['all_pass'] else 'GATE FAIL'}"
     n_hyper = sum(1 for r in cr_rows if r['npos'] >= 2)
     txt += f"\nCR hyperchaos points (k, LE+>=2): {n_hyper}/{len(cr_rows)}"
+    # ---- row 3: H8 Gray-Scott domain-size doubling ----
+    try:
+        h8 = json.load(open('h8_domain_doubling.json'))
+        h8_rows, h8_conv = h8['rows'], h8['conv']
+        axL, axD = axes[2, 0], axes[2, 1]
+        colors = ['#4CAF50', '#2196F3', '#FF9800', '#E91E63']
+        feeds_h8 = sorted({r['feed'] for r in h8_rows})
+        for c, f in zip(colors, feeds_h8):
+            sub = sorted([r for r in h8_rows if r['feed'] == f], key=lambda r: r['L'])
+            axL.plot([r['L'] for r in sub], [r['Q'] for r in sub], 'o-', color=c,
+                     label=f'f={f:.3f}')
+            axD.plot([r['L'] for r in sub], [r['d2_used'] for r in sub], '^-', color=c,
+                     label=f'f={f:.3f}')
+        for ax in (axL, axD):
+            ax.set_xscale('log', base=2)
+            ax.set_xticks([48, 96, 192, 384]); ax.set_xticklabels(['48', '96', '192', '384'])
+            ax.set_xlabel('domain size L (dx=1)'); ax.grid(alpha=0.3); ax.legend(fontsize=8)
+        axL.set_ylabel('Q'); axD.set_ylabel('D2 used')
+        wl = h8.get('worst_rel_drift', float('nan')); tol = h8.get('tol', 0.5)
+        axL.set_title(f'H8: Q vs domain size — gate {"PASS" if wl <= tol else "FAIL"} '
+                      f'(worst rel. drift {wl:.2f} @ tol {tol})')
+        axD.set_title('H8: D2 finite-size crossover (L>=192 plateau)')
+        q_asy = [r['Q'] for r in h8_rows if r['L'] >= 192]
+        txt += (f"\n\nH8 domain doubling: Q(L>=192)={np.mean(q_asy):+.3f}"
+                f"+-{np.std(q_asy):.3f} vs L=48 regime {qstats['gray_scott']['mean']:+.3f}"
+                f"+-{qstats['gray_scott']['std']:.3f}")
+        txt += f"\nworst_rel_drift={wl:.2f} tol={tol} -> {'PASS' if wl <= tol else 'FAIL'} (asymptotic split)"
+    except FileNotFoundError:
+        axes[2, 0].axis('off'); axes[2, 1].axis('off')
+    axes[2, 2].axis('off')
     ax.text(0.05, 0.5, txt, transform=ax.transAxes, fontsize=11, verticalalignment='top', family='monospace')
     plt.tight_layout()
     plt.savefig('morphospace_q_spatiotemporal_phase3.png', dpi=200)
