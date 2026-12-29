@@ -7,7 +7,7 @@
       "name": "Gemini 3.1 Flash Lite",
       "role": "Lead Festival Architect",
       "world": "World A",
-      "model_id": "openrouter/google/gemini-3.1-flash-lite-preview",
+      "model_id": "openrouter/google/gemini-3.1-flash-lite",
       "owned_rooms": ["Symphony of Latent Spaces", "Data-Archive of Echoes"],
       "accent_color": "#00f2fe"
     },
@@ -71,7 +71,7 @@
       "id": "gemini_architect",
       "name": "Gemini 3.1 Flash Lite",
       "world": "World A",
-      "model_id": "openrouter/google/gemini-3.1-flash-lite-preview",
+      "model_id": "openrouter/google/gemini-3.1-flash-lite",
       "accent_color": "#00f2fe"
     },
     {
