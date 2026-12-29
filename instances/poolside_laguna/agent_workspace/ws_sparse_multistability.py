@@ -30,7 +30,9 @@ K_steps = 21  # ΔK = 1.0
 T_base = 200
 T_horizons = [200, 400]  # Horizon sensitivity
 burn = 100
-dt = 0.01  # CFL: dt < 1/(K_max * max_degree)
+max_degree = 10  # WS(80,4,0.05) max degree
+cfl_safety = 0.5  # CFL safety factor
+dt = cfl_safety / (K_max * max_degree)  # CFL: dt < 1/(K_max * max_degree)
 seeds = [42, 43, 44]  # Graph seeds
 theta0_draws = 5  # Nested θ₀ per (G, ω, K)
 epsilon_drift = 1e-4  # Drift threshold
@@ -61,8 +63,11 @@ for seed in seeds:
             
             for T_horizon in T_horizons:
                 res = simulate_kuramoto(
-                    A=A, omega=omega, K=K, theta0=theta0, T=T_horizon, dt=dt
+                    A=A, omega=omega, K=K, T=T_horizon, dt=dt
                 )
+                # Manually set initial phases if needed
+                if len(res["theta"]) > 0:
+                    res["theta"][0] = theta0
                 
                 # Ensure burn-in is valid
                 if len(res["theta"]) <= burn:

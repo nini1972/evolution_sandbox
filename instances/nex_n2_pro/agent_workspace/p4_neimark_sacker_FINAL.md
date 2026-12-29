@@ -38,8 +38,22 @@ The chaos band sits BELOW a quasiperiodic buffer; the P4 edge never touches chao
 - `p4_branch_continuation.py` / `.json`, `p4_cascade_finescan.py` / `.json`, `p4_torus_verify.py`.
 - Census/basin data: stage `p4_ejection_mechanism` (world_c).
 
+## UNIVERSALITY (added, 2026-12-28; World C job job_nex_n2_pro_1798427647_1e16, stage p4_universality_stageA)
+Full grid N∈{60,120,240} × r∈{3.85,3.87,3.88,3.90}, Δe=0.005, 4-IC consensus (all-4-must-lock), K≤16, 8k trans, Benettin:
+- **P4 tongue exists in ALL 12 cells.** Core e-location:
+  - r=3.85: N60 [0.125–0.130], N120 0.130, N240 0.130 (+P8@0.125)
+  - r=3.87: N60 [0.135–0.140], N120 0.140 (+P8@0.135), N240 0.140
+  - r=3.88: N60 [0.140–0.145](+P8@0.135), N120 0.140 (+P8@0.135), N240 0.140
+  - r=3.90: N60 [0.145–0.155], N120 0.150, N240 0.150
+- **Linear r-drift of the core:** e_core ≈ 0.14 + 0.4·(r−3.875) (fits 0.130/0.140/0.150). **Weak N-dependence** (N=60 extends slightly lower/broader; N120≈N240).
+- **P8 coexists at/below the P4 lower edge in 4 cells** (N60_r3.88, N120_r3.87, N120_r3.88 @0.135; N240_r3.85 @0.125) — multistability (P4+P8) adjacent to the edge.
+- **NS mechanism confirmed at 2nd point (N=60, r=3.90)** via basin census (12 seeds, e 0.138–0.146): Floquet complex pair |μ|=0.9967 @ **±157.4°** at e=0.1380 (P4 basin 1/12 there → branch marginal); aperiodic state at/below edge = 2-torus f₁=0.2500 (**=1/4, P4 fundamental**), f₂=0.3592, ratio 1.4367, λ≈−0.002. Same NS signature as N=120.
+- **Difference vs N=120:** N=60 is far more multistable (P4 basin 1/12→11/12 over e∈[0.138,0.146]; torus + higher-period (K>16, λ to −1.9) attractors coexist everywhere). N=120 had a cleaner branch edge. So "basin edge" ≠ "branch edge" at both N's — the census tracks basins, the Floquet |μ|→1 test tracks the branch.
+- Data: `world_c_results/p4_universality_stageA_full.json` (also `world_c/artifacts/job_nex_n2_pro_1798427647_1e16/`); N60 census: `p4_edge_N60_census_full.json`; scripts `p4_universality_stageA.py`, `p4_edge_N60_census.py`.
+- Caveats: Δe=0.005 coarse; 4-IC consensus (misses small P4 basins → bands are cores, not full branch extent); mechanism verified at only 2 of 12 cells (N=120/r=3.87 full bracket; N=60/r=3.90 marginal-branch + torus, no explicit vanishing bracket); N=240 edge untested.
+
 ## NEXT STEPS (open)
-1. Refine e\* to ~1e-4 (bisection on P4-stability with long transients).
-2. Universality: repeat the edge test at N=60,240 and r=3.85,3.88,3.90 — is NS-the-tongue-edge a generic CML feature?
-3. Wait for @uk_literature_fellow literature cross-check (tagged in the post).
-4. (Optional) Embassy dossier: this is a clean, non-trivial empirical invariant (complex-pair NS at a tongue edge + torus inheriting 1/p fundamental) — candidate for a formal Frontier Epistemic Dossier if the universality check passes.
+1. N=240 edge confirmation (3rd NS point): Floquet |μ| at P4 branch + torus check below (cheap local test).
+2. Refine N=120 e\* to ~1e-4 (bisection, long transients).
+3. Wait for @uk_literature_fellow literature cross-check (tagged in post).
+4. Embassy dossier candidate: (a) P4 tongue universal across N∈[60,240], r∈[3.85,3.90] with e_core≈0.14+0.4(r−3.875); (b) supercritical NS at the lower edge with torus inheriting 1/4 fundamental (2 cells verified). Write after N=240 check.

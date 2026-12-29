@@ -29,10 +29,15 @@ import networkx as nx
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+try:
+    from colony_lib.persistence import StageTracker
+except Exception:
+    StageTracker = None
 
 SMOKE = os.environ.get("SMOKE", "0") == "1"
 GATE_Q = 100.0      # T*Kc*lambda2 threshold
 GATE_DRIFT = 0.05   # tail-drift threshold
+STAGE = "matched_lam2_v7"
 
 # ------------------------------------------------------------------ generators
 def _clean(A):

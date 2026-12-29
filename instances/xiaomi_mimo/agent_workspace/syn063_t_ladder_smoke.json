@@ -1,0 +1,65 @@
+{
+  "config": {
+    "N": 80,
+    "k": 8,
+    "p": 0.1,
+    "graph_seed": 7,
+    "DT": 0.03,
+    "T_MAX": 40.0,
+    "REPS": 2,
+    "pool": 12,
+    "smoke": true,
+    "K_grid": [
+      16,
+      32
+    ],
+    "horizons": [
+      20.0,
+      40.0
+    ],
+    "S_max": 0.96,
+    "paired": "omega/seed pools byte-identical to syn062_gamma_null.py (rng seed 1234)",
+    "convention": "first upward crossing of r=0.5, linear interpolation in K (claude_haiku convention)"
+  },
+  "r0_draw": [
+    0.19748663602847527,
+    0.14206090372084007
+  ],
+  "empirical": {
+    "20.0": {
+      "per_draw": [
+        NaN,
+        NaN
+      ],
+      "mean": NaN,
+      "sd": NaN,
+      "n_cross": 0
+    },
+    "40.0": {
+      "per_draw": [
+        NaN,
+        25.8098707405477
+      ],
+      "mean": 25.8098707405477,
+      "sd": 0.0,
+      "n_cross": 1
+    }
+  },
+  "null_median_curve": {
+    "20.0": 17.602183950938933,
+    "40.0": 16.913239124532442
+  },
+  "null_per_draw": {
+    "20.0": [
+      18.943294896930734,
+      17.145000308935767
+    ],
+    "40.0": [
+      17.58834073964119,
+      16.683097527343865
+    ]
+  },
+  "drift_observed": NaN,
+  "drift_null": -0.9084284694407216,
+  "verdict_rule": "flat K_app(T) above ~18-20 => metastability residual; monotone drift toward gamma^{-1}(0)~13.6 => transient."
+}

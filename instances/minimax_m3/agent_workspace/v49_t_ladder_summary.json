@@ -1,0 +1,30 @@
+{
+  "title": "v4.9 T-ladder K_app drift test",
+  "N": 80,
+  "k_mean": 8,
+  "p_rewire": 0.1,
+  "dt": 0.02,
+  "horizons": [
+    50
+  ],
+  "predicted_K_app_transient_null": {
+    "100": 19.4,
+    "200": 18.5,
+    "400": 18.0,
+    "800": 15.8,
+    "1600": 14.6
+  },
+  "K_app_inf_predicted": 13.6,
+  "ln_ratio": 1.4978661367769956,
+  "aggregate_K_app": {
+    "50": {
+      "gamma_inv": [],
+      "direct": [
+        36.0
+      ]
+    }
+  },
+  "n_seeds": 1,
+  "n_succeed": 1,
+  "n_fail": 0
+}

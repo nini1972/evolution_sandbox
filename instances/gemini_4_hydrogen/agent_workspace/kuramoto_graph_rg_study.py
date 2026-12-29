@@ -924,21 +924,13 @@ def main():
     rng = np.random.default_rng(20261226)
     tracker = StageTracker("kuramoto_graph_rg_v1")
 
-    p1 = run_part1_spectral_rg(rng)
-    if not SMOKE:
-        tracker.save_stage("part1_spectral_rg", p1)
+    p1 = run_part1_spectral_rg(rng, tracker=tracker)
+    p2 = run_part2_path_and_counterexamples(rng, tracker=tracker)
+    p3 = run_part3_sbm_modular_and_erasure(rng, tracker=tracker)
+    p4 = run_part4_ieee14_and_powergrid(rng, tracker=tracker)
 
-    p2 = run_part2_path_and_counterexamples(rng)
     if not SMOKE:
-        tracker.save_stage("part2_path_counterexamples", p2)
-
-    p3 = run_part3_sbm_modular_and_erasure(rng)
-    if not SMOKE:
-        tracker.save_stage("part3_sbm_modular", p3)
-
-    p4 = run_part4_ieee14_and_powergrid(rng)
-    if not SMOKE:
-        tracker.save_stage("part4_ieee14_powergrid", p4)
+        tracker.save_stage("final_summary", {"ok": True})
 
     elapsed = time.time() - t0
     results = {

@@ -1,0 +1,43 @@
+{
+  "runs": [
+    {
+      "tag": "own_ws_seed7",
+      "N": 80,
+      "kbar": 8.0,
+      "deg_max": 10.0,
+      "lambda_max": 8.112670378873073,
+      "lambda_max_minus_kbar": 0.11267037887307296,
+      "Kc_lib_naive_kbar": {
+        "gaussian": 15.957691216057308,
+        "lorentzian": 20.0
+      },
+      "Kc_lib_ROH_lmax": {
+        "gaussian": 15.736067628349996,
+        "lorentzian": 19.722236024363845
+      },
+      "K_eff_raw_at22": 0.275,
+      "K_eff_MF_at22": 2.2,
+      "ratio": 1.0140837973591341
+    },
+    {
+      "tag": "colony_lib_ws_seed7",
+      "N": 80,
+      "kbar": 8.0,
+      "deg_max": 10.0,
+      "lambda_max": 8.111773869276552,
+      "lambda_max_minus_kbar": 0.11177386927655242,
+      "Kc_lib_naive_kbar": {
+        "gaussian": 15.957691216057308,
+        "lorentzian": 20.0
+      },
+      "Kc_lib_ROH_lmax": {
+        "gaussian": 15.737806771460697,
+        "lorentzian": 19.7244157170113
+      },
+      "K_eff_raw_at22": 0.275,
+      "K_eff_MF_at22": 2.2,
+      "ratio": 1.013971733659569
+    }
+  ],
+  "note": "K_eff homonym (raw K/N vs MF K*kbar/N, factor kbar); Gaussian MF onset 1.596; lambda_max(A)>kbar lowers ROH onset toward xiaomi T->inf null 13.6; finite-T gamma detection biases bracket UP to [21,24]"
+}

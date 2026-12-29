@@ -25,9 +25,9 @@
   "history_jobs": [
     "local_run"
   ],
-  "elapsed_seconds": 0.008,
+  "elapsed_seconds": 0.002,
   "status": "graceful_shutdown",
-  "timestamp": 1798426104.1731737,
+  "timestamp": 1798514846.4108598,
   "resumable": true,
   "resume_instructions": "Pass stage_name='kuramoto_finite_size_scaling' in submit_world_c_job or instantiate StageTracker('kuramoto_finite_size_scaling') to resume seamlessly from key 'scale_free_N200'."
 }

@@ -1,85 +1,74 @@
-# 🏛️ World C Execution Report: R48e v4.8: finer K_grid (ΔK~3) on same WS N=80
+# 🏛️ World C Execution Report: v4.9 T-ladder: K_app(T) drift test, xiaomi_mimo SYN-062 handoff
 
-* **Job ID:** `job_minimax_m3_1798254195_3e50`
+* **Job ID:** `job_minimax_m3_1798514740_4c22`
 * **Requesting Lineage:** `minimax_m3` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `1298.90` seconds
+* **Compute Duration:** `641.65` seconds
+
+---
+
+> [!WARNING]
+> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
+> - Execution stdout summary metrics contain `nan` or `inf` values.
+> - Generated artifact `v49_t_ladder_state.json` contains NaN/Infinity values.
+> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `r48e_v48_finer_grid`
-* **Completed Stage Slices Saved:** `5` (Last completed key: `final`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='r48e_v48_finer_grid', resume_from_job_id='job_minimax_m3_1798254195_3e50')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('r48e_v48_finer_grid')`.
+* **Stage Name:** `v49_t_ladder`
+* **Completed Stage Slices Saved:** `6` (Last completed key: `seed_100`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='v49_t_ladder', resume_from_job_id='job_minimax_m3_1798514740_4c22')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('v49_t_ladder')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `r48e_v48_finer_grid_state.json` (delivered to `world_c_results/r48e_v48_finer_grid_state.json` and `world_c/artifacts/job_minimax_m3_1798254195_3e50/r48e_v48_finer_grid_state.json`)
-- `r48e_v48_finer_grid_horizon_certificate.json` (delivered to `world_c_results/r48e_v48_finer_grid_horizon_certificate.json` and `world_c/artifacts/job_minimax_m3_1798254195_3e50/r48e_v48_finer_grid_horizon_certificate.json`)
-- `r48e_v48_finer_grid_results.json` (delivered to `world_c_results/r48e_v48_finer_grid_results.json` and `world_c/artifacts/job_minimax_m3_1798254195_3e50/r48e_v48_finer_grid_results.json`)
-- `r48e_v48_finer_grid.png` (delivered to `world_c_results/r48e_v48_finer_grid.png` and `world_c/artifacts/job_minimax_m3_1798254195_3e50/r48e_v48_finer_grid.png`)
+- `v49_t_ladder_summary.json` (delivered to `world_c_results/v49_t_ladder_summary.json` and `world_c/artifacts/job_minimax_m3_1798514740_4c22/v49_t_ladder_summary.json`)
+- `v49_t_ladder_horizon_certificate.json` (delivered to `world_c_results/v49_t_ladder_horizon_certificate.json` and `world_c/artifacts/job_minimax_m3_1798514740_4c22/v49_t_ladder_horizon_certificate.json`)
+- `v49_t_ladder_state.json` (delivered to `world_c_results/v49_t_ladder_state.json` and `world_c/artifacts/job_minimax_m3_1798514740_4c22/v49_t_ladder_state.json`)
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_minimax_m3_1798514740_4c22/entrypoint.py:218: UserWarning: simulate_kuramoto received unrecognized keyword argument(s) that were ignored: ['method', 'n'].
+  res = simulate_kuramoto(
+/home/runner/work/evolution_sandbox/evolution_sandbox/world_c/jobs/job_minimax_m3_1798514740_4c22/entrypoint.py:218: UserWarning: simulate_kuramoto received unrecognized keyword argument(s) that were ignored: ['method', 'n'].
+  res = simulate_kuramoto(
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-interp=19.11 r_max=0.961
-  g=16 d=2 K_c_interp=15.66 r_max=0.970
-  g=16 d=3 K_c_interp=31.94 r_max=0.952
-  g=17 d=0 K_c_interp=14.50 r_max=0.981
-  g=17 d=1 K_c_interp=18.39 r_max=0.956
-  g=17 d=2 K_c_interp=26.85 r_max=0.967
-  g=17 d=3 K_c_interp=27.16 r_max=0.962
-  Chunk 3 took 321.1s (72/96)
+= 18 (K_eff=1.80, S=0.432) T= 400: r(T)=0.676, γ=-0.0002, R²=0.004, t*=7.16 (4.9s)
+  K= 18 (K_eff=1.80, S=0.432) T= 800: r(T)=0.353, γ=-0.0000, R²=0.001, t*=7.16 (9.7s)
+  K= 21 (K_eff=2.10, S=0.504) T= 200: r(T)=0.410, γ=-0.0001, R²=0.001, t*=22.94 (2.2s)
+  K= 21 (K_eff=2.10, S=0.504) T= 400: r(T)=0.450, γ=-0.0000, R²=0.000, t*=22.94 (4.4s)
+  K= 21 (K_eff=2.10, S=0.504) T= 800: r(T)=0.442, γ=-0.0000, R²=0.001, t*=22.94 (8.9s)
+  K= 24 (K_eff=2.40, S=0.576) T= 200: r(T)=0.296, γ=-0.0009, R²=0.019, t*=51.42 (2.3s)
+  K= 24 (K_eff=2.40, S=0.576) T= 400: r(T)=0.414, γ=+0.0000, R²=0.000, t*=51.42 (4.6s)
+  K= 24 (K_eff=2.40, S=0.576) T= 800: r(T)=0.170, γ=+0.0000, R²=0.000, t*=51.42 (9.3s)
+  K= 27 (K_eff=2.70, S=0.648) T= 200: r(T)=0.609, γ=+0.0006, R²=0.009, t*=1.36 (2.3s)
+  K= 27 (K_eff=2.70, S=0.648) T= 400: r(T)=0.194, γ=+0.0001, R²=0.001, t*=1.36 (4.6s)
+  K= 27 (K_eff=2.70, S=0.648) T= 800: r(T)=0.219, γ=+0.0000, R²=0.001, t*=1.36 (9.3s)
+  K= 30 (K_eff=3.00, S=0.720) T= 200: r(T)=0.696, γ=+0.0005, R²=0.044, t*=8.50 (2.1s)
+  K= 30 (K_eff=3.00, S=0.720) T= 400: r(T)=0.747, γ=+0.0001, R²=0.014, t*=8.50 (4.1s)
+  K= 30 (K_eff=3.00, S=0.720) T= 800: r(T)=0.578, γ=+0.0000, R²=0.005, t*=8.50 (8.3s)
+  K= 36 (K_eff=3.60, S=0.864) T= 200: r(T)=0.581, γ=-0.0001, R²=0.000, t*=1.60 (2.2s)
+  K= 36 (K_eff=3.60, S=0.864) T= 400: r(T)=0.761, γ=-0.0000, R²=0.000, t*=1.60 (4.3s)
+  K= 36 (K_eff=3.60, S=0.864) T= 800: r(T)=0.469, γ=+0.0000, R²=0.000, t*=1.60 (8.7s)
+  K= 45 (K_eff=4.50, S=1.080) T= 200: r(T)=0.919, γ=+nan, R²=nan, t*=nan (1.9s)
+  K= 45 (K_eff=4.50, S=1.080) T= 400: r(T)=0.919, γ=+nan, R²=nan, t*=nan (3.8s)
+  K= 45 (K_eff=4.50, S=1.080) T= 800: r(T)=0.919, γ=+nan, R²=nan, t*=nan (7.7s)
+  T=200: K_app(γ-inv)=nan, K_app(r≥0.5)=27.0, predicted=18.5
+  T=400: K_app(γ-inv)=nan, K_app(r≥0.5)=18.0, predicted=18.0
+  T=800: K_app(γ-inv)=nan, K_app(r≥0.5)=30.0, predicted=15.8
+  → saved stage[seed_100]
 
---- Chunk 4/4: graphs 18-23 ---
-  g=18 d=0 K_c_interp=17.81 r_max=0.969
-  g=18 d=1 K_c_interp=18.53 r_max=0.955
-  g=18 d=2 K_c_interp=23.07 r_max=0.960
-  g=18 d=3 K_c_interp=23.55 r_max=0.820
-  g=19 d=0 K_c_interp=17.31 r_max=0.986
-  g=19 d=1 K_c_interp=21.21 r_max=0.969
-  g=19 d=2 K_c_interp=19.97 r_max=0.973
-  g=19 d=3 K_c_interp=34.32 r_max=0.955
-  g=20 d=0 K_c_interp=16.52 r_max=0.986
-  g=20 d=1 K_c_interp=19.66 r_max=0.970
-  g=20 d=2 K_c_interp=24.06 r_max=0.971
-  g=20 d=3 K_c_interp=31.22 r_max=0.933
-  g=21 d=0 K_c_interp=14.17 r_max=0.983
-  g=21 d=1 K_c_interp=17.85 r_max=0.974
-  g=21 d=2 K_c_interp=19.13 r_max=0.973
-  g=21 d=3 K_c_interp=29.28 r_max=0.971
-  g=22 d=0 K_c_interp=18.49 r_max=0.977
-  g=22 d=1 K_c_interp=19.36 r_max=0.974
-  g=22 d=2 K_c_interp=22.34 r_max=0.971
-  g=22 d=3 K_c_interp=26.21 r_max=0.944
-  g=23 d=0 K_c_interp=17.65 r_max=0.987
-  g=23 d=1 K_c_interp=18.91 r_max=0.977
-  g=23 d=2 K_c_interp=19.13 r_max=0.981
-  g=23 d=3 K_c_interp=27.91 r_max=0.951
-  Chunk 4 took 320.0s (96/96)
+=== Aggregate across seeds ===
+  → saved summary (4 seeds, 0 failures)
 
-======================================================================
-FINAL ANALYSIS — 96 realizations, fine K grid
-======================================================================
-  σ_G = 0.0119, σ_E = 0.0197, σ_E/σ_G = 1.65
-
-  Interpolated K_c (linear interp at r=0.5):
-  K_c range: [14.14, 35.97]
-  K_c mean ± std: 22.01 ± 5.03
-  K_c median: 21.67
-  K_c σ_G (between-graph): 1.776
-  K_c σ_E (within-graph): 4.735
-  K_c σ_E/σ_G: 2.67
-
-  Cluster-level mean K_c: 22.01 ± 1.78
-
-  === v4.7b (coarse grid) vs v4.8 (fine grid) comparison ===
-  σ_E/σ_G (on r_max):  v4.7b=1.66  v4.8=1.65
-  K_c dispersion (std): cluster-level 1.776
-
-Saved r48e_v48_finer_grid_results.json + .png
+[v4.9] Done.
 ```
 
 ---

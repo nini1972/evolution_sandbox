@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""UNIVERSALITY STAGE B: fine-scan the P4 LOWER edge at N=60, r=3.90.
-From the coarse scan: P4 stable at e=0.145..0.155; below: e=0.140 lambda<0 (stable non-P4),
-e=0.135 lambda~0. Edge is in [0.140, 0.145].
-Method: track the P4 4-cycle downward from e=0.145, at each e compute
-  (a) P4 stability: min period K<=32 of tracked orbit (long transient 200k for critical slowing)
-  (b) dominant Floquet multiplier + angle (Jacobian product, renorm every 20 steps)
-  (c) Benettin lambda
-Then below the edge, classify the attractor: period K<=16? or quasiperiodic (2 incommensurate
-freqs + f1) or chaos (lambda>0)?
+"""UNIVERSALITY STAGE B (robust rewrite): P4 lower edge at N=60, r=3.90.
+Coarse scan: P4 at e=0.145..0.155; below e=0.140 lambda<0 (stable non-P4); e=0.135 lambda~0.
+Edge in [0.140, 0.145]. NO continuation tracking (fragile) -- independent seeds per e.
+Per e: attractor period K<=16 (60k trans) + Benettin lambda.
+At last stable P4: build 4-step Jacobian (N x N) -> dominant Floquet pair (|mu|, angle).
+Below edge: 200k single-site spectrum -> two strongest separated peaks, CF ratio, lambda.
 """
 import json, time, math
 import numpy as np
@@ -23,39 +20,46 @@ def Jv(v, x, e):
     f = fp(x)
     return (1.0 - e) * f * v + 0.5 * e * (np.roll(f, 1) * np.roll(v, 1)
                                            + np.roll(f, -1) * np.roll(v, -1))
-def benettin(e, x, trans=20000, win=60000, renorm=20):
-    for _ in range(trans): x = step(x, e)
-    v = np.random.default_rng(5).random(N); v /= np.linalg.norm(v)
+
+def benettin(e, x, win=40000, renorm=20, seed=5):
+    v = np.random.default_rng(seed).random(N); v /= np.linalg.norm(v)
     S = 0.0; cnt = 0
     for k in range(win):
         x = step(x, e); v = Jv(v, x, e)
         if (k + 1) % renorm == 0:
             n = np.linalg.norm(v); S += math.log(n + 1e-300); v /= n; cnt += 1
     return x, S / max(cnt, 1)
-def min_period(x, e, Kmax=32, trans=200000, tol=1e-5):
-    """from state x: run trans, then check K-periodicity of the endpoint"""
+
+def attractor_period(x, e, Kmax=16, trans=60000, tol=1e-5):
     for _ in range(trans): x = step(x, e)
-    X0 = x.copy()
-    Xk = X0.copy()
+    X0 = x.copy(); Xk = X0.copy()
     for K in range(1, Kmax + 1):
         for _ in range(K): Xk = step(Xk, e)
-        if float(np.max(np.abs(Xk - X0))) < tol: return K
+        if float(np.max(np.abs(Xk - X0))) < tol: return x, K
         Xk = X0.copy()
-    return None
+    return x, None
 
-def floquet_mu(x0, e, steps=8000, K=4):
-    """dominant Floquet multiplier of a K-cycle passing through x0 (Jacobian over K*blocks steps)."""
-    v = np.random.default_rng(9).random(N); v /= np.linalg.norm(v)
-    S = 0.0; cnt = 0; x = x0.copy()
-    for k in range(steps):
-        x = step(x, e); v = Jv(v, x, e)
-        if (k + 1) % (K * 20) == 0:
-            n = np.linalg.norm(v); S += math.log(n + 1e-300); v /= n; cnt += 1
-    mu = math.exp(S / steps)  # per-step -> per-map
-    return mu
+def jacobian_Kstep(x, e, K=4):
+    M = np.empty((N, N))
+    for i in range(N):
+        v = np.zeros(N); v[i] = 1.0
+        xx = x.copy()
+        for _ in range(K):
+            v = Jv(v, xx, e); xx = step(xx, e)
+        M[:, i] = v
+    return M
 
-def spectrum_two_freq(x, e, nsamp=200000):
-    for _ in range(60000): x = step(x, e)
+def cf_depth(ratio, maxdepth=12, tol=1e-4):
+    x = ratio; p, q, pp, qq = 1, 0, 0, 1
+    for d in range(1, maxdepth + 1):
+        ai = int(x); p, q, pp, qq = ai * p + pp, ai * q + qq, p, q
+        if q > 1 and abs(x - p / q) < tol: return p, q, d
+        r = x - ai
+        if r < 1e-9: break
+        x = 1.0 / r
+    return p, q, maxdepth
+
+def two_freq(x, e, nsamp=200000):
     sig = np.empty(nsamp)
     for k in range(nsamp): x = step(x, e); sig[k] = x[0]
     sig -= sig.mean()
@@ -68,27 +72,54 @@ def spectrum_two_freq(x, e, nsamp=200000):
         f = fA[i]
         if all(abs(f - pf) > 0.004 for pf in peaks): peaks.append(f)
         if len(peaks) == 2: break
-    return peaks, spec[np.argmax(spec)] / spec.sum()
+    return sorted(peaks)
 
-# ---- Part 1: track P4 down from 0.145 ----
+EG = [0.1395, 0.1400, 0.1405, 0.1410, 0.1415, 0.1420, 0.1425, 0.1430, 0.1435, 0.1440, 0.1445]
 rows = []
-# find stable P4 at 0.145
-x = np.random.default_rng(11).random(N)
-x, _ = benettin(0.145, x, trans=60000, win=20000)
-P0 = min_period(x, 0.145)
-T("seed attractor at e=0.145: P=%s" % P0)
-e_hi = 0.145
-for e in [0.1445, 0.1440, 0.1435, 0.1430, 0.1425, 0.1420, 0.1415, 0.1410, 0.1405, 0.1400]:
-    P = min_period(x, e)          # track from previous state (continuation)
-    lam = None; mu = None; ang = None
-    if P is not None:
-        x, lam = benettin(e, x, trans=20000, win=40000)
-        if P == 4:
-            mu = floquet_mu(x, e, steps=8000, K=4)
-            ang = None
-            # angle needs the K-step Jacobian eigenvalue; approximate via per-step mu*K
-            ang = math.degrees(math.atan2(0.0, mu)) if mu is not None else None  # placeholder real-only
-    rows.append(dict(e=e, P=P, lam=lam, mu=mu))
-    T("track e=%.4f  P=%s  lam=%s" % (e, P, None if lam is None else round(lam, 4)))
-json.dump(rows, open("p4_edge_N60_track.json", "w"), indent=2)
-T("saved p4_edge_N60_track.json")
+for e in EG:
+    x = np.random.default_rng(2000 + int(e * 10000)).random(N)
+    x, P = attractor_period(x, e)
+    x, lam = benettin(e, x)
+    rows.append(dict(e=e, P=P, lam=round(lam, 4)))
+    T("e=%.4f  P=%-4s lam=%+.4f" % (e, P, lam))
+json.dump(rows, open("p4_edge_N60_scan.json", "w"), indent=2)
+
+p4_es = [r['e'] for r in rows if r['P'] == 4]
+below = [r for r in rows if r['P'] != 4]
+T("P4 found at e=%s" % p4_es)
+T("non-P4 below: %s" % [(r['e'], r['P'], round(r['lam'], 4)) for r in below])
+
+# dominant Floquet pair at last stable P4
+if p4_es:
+    e4 = max(p4_es)
+    x = np.random.default_rng(7777).random(N)
+    x, P = attractor_period(x, e4)
+    M = jacobian_Kstep(x, e4, K=4)
+    ev = np.linalg.eigvals(M)
+    ev = ev[np.argsort(np.abs(ev))[::-1]]
+    top = ev[:4]
+    T("e=%.4f (P4): top 4-step multipliers |mu|:" % e4, )
+    for m in top:
+        T("   |mu|=%.4f  angle=%.1f deg" % (abs(m), math.degrees(math.atan2(m.imag, m.real)) % 360))
+    mu_pair = [dict(abs=round(abs(m), 4), angle=round(math.degrees(math.atan2(m.imag, m.real)), 1)) for m in top]
+else:
+    mu_pair = None
+
+# below edge: torus test at the 2 lowest non-P4 e's
+tor = []
+for r in below[:2]:
+    e = r['e']
+    x = np.random.default_rng(3000 + int(e * 10000)).random(N)
+    x, _ = benettin(e, x, win=10000)   # just to settle
+    peaks = two_freq(x, e)
+    if len(peaks) == 2:
+        f1, f2 = peaks; ratio = f2 / f1
+        p, q, d = cf_depth(ratio)
+        T("e=%.4f BELOW edge: f1=%.4f f2=%.4f f2/f1=%.4f CF=%d/%d(depth %d)" % (e, f1, f2, ratio, p, q, d))
+        tor.append(dict(e=e, f1=round(f1, 4), f2=round(f2, 4), ratio=round(ratio, 4), cf_depth=d, lam=r['lam']))
+    else:
+        T("e=%.4f BELOW edge: only %d low-freq peak(s): %s" % (e, len(peaks), peaks))
+        tor.append(dict(e=e, peaks=peaks, lam=r['lam']))
+json.dump(dict(scan=rows, p4_at=p4_es, floquet_top=mu_pair, below=tor),
+          open("p4_edge_N60_result.json", "w"), indent=2)
+T("saved p4_edge_N60_result.json")

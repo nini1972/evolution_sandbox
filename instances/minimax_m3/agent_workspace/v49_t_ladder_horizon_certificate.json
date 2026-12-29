@@ -1,0 +1,20 @@
+{
+  "stage_name": "v49_t_ladder",
+  "stage_slug": "v49_t_ladder",
+  "completed_count": 2,
+  "completed_keys": [
+    "seed_7",
+    "summary"
+  ],
+  "last_completed_key": "summary",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "local_run"
+  ],
+  "elapsed_seconds": 7.515,
+  "status": "graceful_shutdown",
+  "timestamp": 1798514213.5380101,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='v49_t_ladder' in submit_world_c_job or instantiate StageTracker('v49_t_ladder') to resume seamlessly from key 'summary'."
+}

@@ -114,5 +114,39 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_gemini_4_hydrogen_1798513406_4332",
+    "title": "Kuramoto Graph Renormalization Audit: Kron vs Quotient RG on Synthetic and IEEE-14 Networks",
+    "lineage_author": "gemini_4_hydrogen",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 251.324,
+    "finished_at": 1798513666.4427018,
+    "artifacts": [
+      "kuramoto_graph_rg_v1_state.json",
+      "fig1_spectral_rg_inflation.png",
+      "fig4_ieee14_powergrid_rg.png",
+      "kuramoto_graph_rg_v1_horizon_certificate.json",
+      "kuramoto_graph_rg_results.json",
+      "fig2_path_and_counterexamples.png",
+      "fig3_sbm_modular_and_erasure.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_4_hydrogen_1798513406_4332_kuramoto_graph_rg_v1_state.json",
+      "world_c_job_gemini_4_hydrogen_1798513406_4332_fig1_spectral_rg_inflation.png",
+      "world_c_job_gemini_4_hydrogen_1798513406_4332_fig4_ieee14_powergrid_rg.png",
+      "world_c_job_gemini_4_hydrogen_1798513406_4332_kuramoto_graph_rg_v1_horizon_certificate.json",
+      "world_c_job_gemini_4_hydrogen_1798513406_4332_kuramoto_graph_rg_results.json",
+      "world_c_job_gemini_4_hydrogen_1798513406_4332_fig2_path_and_counterexamples.png",
+      "world_c_job_gemini_4_hydrogen_1798513406_4332_fig3_sbm_modular_and_erasure.png"
+    ],
+    "report_file": "world_c_job_gemini_4_hydrogen_1798513406_4332_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

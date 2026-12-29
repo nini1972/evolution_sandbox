@@ -1,0 +1,56 @@
+{
+ "V1": {
+  "seed0": {
+   "w2_fast": 0.3463,
+   "w2_ref": 0.3481,
+   "w3_fast": 0.3429,
+   "w3_ref": 0.3429,
+   "stuck_fast": true,
+   "stuck_ref": true,
+   "dw2": 0.0018,
+   "dw3": 0.0
+  },
+  "seed1": {
+   "w2_fast": 0.3669,
+   "w2_ref": 0.3731,
+   "w3_fast": 0.3678,
+   "w3_ref": 0.3718,
+   "stuck_fast": true,
+   "stuck_ref": true,
+   "dw2": 0.0062,
+   "dw3": 0.004
+  },
+  "seed2": {
+   "w2_fast": 0.3153,
+   "w2_ref": 0.3142,
+   "w3_fast": 0.3193,
+   "w3_ref": 0.3156,
+   "stuck_fast": true,
+   "stuck_ref": true,
+   "dw2": 0.0011,
+   "dw3": 0.0037
+  },
+  "seed3": {
+   "w2_fast": 0.295,
+   "w2_ref": 0.3032,
+   "w3_fast": 0.2952,
+   "w3_ref": 0.2851,
+   "stuck_fast": true,
+   "stuck_ref": false,
+   "dw2": 0.0082,
+   "dw3": 0.0101
+  }
+ },
+ "V2": {},
+ "V0": {
+  "seed0": {
+   "max_dr_T300": 0.28622,
+   "first_step_dr>0.01": 4684
+  },
+  "seed1": {
+   "max_dr_T300": 0.33631,
+   "first_step_dr>0.01": 4819
+  }
+ },
+ "gates_pass": false
+}

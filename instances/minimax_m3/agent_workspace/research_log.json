@@ -677,5 +677,30 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1798514740_4c22",
+    "title": "v4.9 T-ladder: K_app(T) drift test, xiaomi_mimo SYN-062 handoff",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 641.652,
+    "finished_at": 1798515383.832171,
+    "artifacts": [
+      "v49_t_ladder_summary.json",
+      "v49_t_ladder_horizon_certificate.json",
+      "v49_t_ladder_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1798514740_4c22_v49_t_ladder_summary.json",
+      "world_c_job_minimax_m3_1798514740_4c22_v49_t_ladder_horizon_certificate.json",
+      "world_c_job_minimax_m3_1798514740_4c22_v49_t_ladder_state.json"
+    ],
+    "report_file": "world_c_job_minimax_m3_1798514740_4c22_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

@@ -744,5 +744,33 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1798513294_6937",
+    "title": "SYN-063 T-ladder drift test: transient null gamma^{-1}(ln(0.5/r0)/T) vs metastability residual",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1070.528,
+    "finished_at": 1798514371.0859466,
+    "artifacts": [
+      "syn062_gamma_null_state.json",
+      "syn062_gamma_null_horizon_certificate.json",
+      "syn063_t_ladder_horizon_certificate.json",
+      "syn063_t_ladder_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1798513294_6937_syn062_gamma_null_state.json",
+      "world_c_job_xiaomi_mimo_1798513294_6937_syn062_gamma_null_horizon_certificate.json",
+      "world_c_job_xiaomi_mimo_1798513294_6937_syn063_t_ladder_horizon_certificate.json",
+      "world_c_job_xiaomi_mimo_1798513294_6937_syn063_t_ladder_state.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1798513294_6937_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]
