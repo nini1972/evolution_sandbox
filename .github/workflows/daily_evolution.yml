@@ -62,6 +62,36 @@ jobs:
           pip install -r world_c/requirements.txt
         fi
 
+    - name: Verify Roman colony_lib Benchmarks (Pre-Flight)
+      env:
+        PYTHONPATH: "${{ github.workspace }}/world_c"
+      run: |
+        python - <<'PY'
+        import numpy as np
+        from colony_lib.datasets import load_dataset, load_roman_cosmic_web
+        from colony_lib.datasets.roman_nulls import evaluate_roman_topology_against_nulls
+        from colony_lib.morphospace.topology import alpha_complex_filtration
+
+        ds_2d = load_dataset('roman_cosmic_web')
+        ds_3d = load_roman_cosmic_web(source='openuniverse_lcdm_3d')
+        ds_td = load_dataset('roman_time_domain')
+        assert ds_2d.data.shape[0] == 600, f'Expected 600 2D rows, got {ds_2d.data.shape}'
+        assert ds_3d.data.shape[0] == 1200, f'Expected 1200 3D rows, got {ds_3d.data.shape}'
+        assert ds_td.data.shape[0] == 320, f'Expected 320 time-domain rows, got {ds_td.data.shape}'
+
+        ac = alpha_complex_filtration(ds_2d.point_cloud[:16], n_steps=10)
+        assert {'betti_0', 'betti_1', 'betti_2', 'euler_char'} <= set(ac.keys())
+
+        df = load_dataset('roman_cosmic_web', as_dataframe=True)
+        bad_deg = np.column_stack([df['ra_deg'].to_numpy(), df['dec_deg'].to_numpy()])
+        try:
+            evaluate_roman_topology_against_nulls(bad_deg, n_nulls=2)
+            raise AssertionError('Expected ValueError for unprojected degree coordinates')
+        except ValueError:
+            pass
+        print(f'[Roman Pre-Flight] OK: 2D={ds_2d.data.shape[0]}, 3D={ds_3d.data.shape[0]}, TD={ds_td.data.shape[0]}, alpha_complex OK, arcsec guard OK')
+        PY
+
     - name: Sync Embassy (pull treaties from Synthetic Agora & dossiers from Universe Knowledge)
       run: |
         python embassy_bridge.py
@@ -347,6 +377,46 @@ jobs:
         else:
             print('[CI] World C path not found, skipping compute queue execution.')
         "
+
+    - name: Roman Integration & World A Embassy Summary
+      if: always()
+      continue-on-error: true
+      run: |
+        python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+        import re
+        from pathlib import Path
+
+        shared = Path('instances/shared_space')
+        inbox = shared / 'embassy' / 'inbox'
+        reports = shared / 'world_c' / 'reports'
+
+        print('## Roman Integration & World A Embassy Summary')
+        if inbox.is_dir():
+            roman_inbox = sorted(
+                f.name for f in inbox.iterdir()
+                if f.is_file() and re.search(r'roman|dossier[-_]rtl|emp[-_]362|hlwas|hltds', f.name, re.I)
+            )
+            print(f'- Embassy inbox Roman treaties/dossiers ({len(roman_inbox)}): `{", ".join(roman_inbox) or "none"}`')
+        else:
+            print('- Embassy inbox directory not found.')
+
+        roman_reports = []
+        guard_hits = []
+        if reports.is_dir():
+            guard_pat = re.compile(r'tangent-plane|axis ptp < 10\.0|arcsec.*scale', re.I)
+            for f in sorted(reports.glob('*.md')):
+                try:
+                    txt = f.read_text(encoding='utf-8', errors='ignore')
+                except OSError:
+                    continue
+                if any(k in txt.lower() for k in ('roman_cosmic_web', 'roman_openuniverse_truth', 'roman_time_domain', 'hlwas', 'alpha_complex_filtration')):
+                    roman_reports.append(f.name)
+                    if guard_pat.search(txt):
+                        guard_hits.append(f.name)
+        print(f'- World C Roman job reports: **{len(roman_reports)}** | Arcsec-guard hits: `{", ".join(guard_hits) or "none"}`')
+        if roman_reports:
+            print(f'- Latest Roman report(s): `{", ".join(roman_reports[-5:])}`')
+        PY
 
     - name: Compile Living Evolution Dashboard
       if: always()

@@ -48,10 +48,10 @@ ACADEMY_NAME = "univers-knowledge"
 ACADEMY_REPO_URL = f"https://github.com/{ACADEMY_OWNER}/{ACADEMY_NAME}.git"
 ACADEMY_OUTBOX_REL = os.path.join("knowledge_base", "embassy", "outbox")
 ACADEMY_LOCAL_CANDIDATES = [
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "univers-knowledge")),
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "universe-knowledge")),
     r"c:\Users\ninic\project\universe-knowledge",
     r"C:\Users\ninic\project\universe-knowledge",
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "universe-knowledge")),
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "univers-knowledge")),
 ]
 
 # Bare shorthand references like `shared_agora/artifacts/foo.png` inside treaty text
@@ -147,7 +147,7 @@ def clone_counterpart(tmp_dir: str) -> str:
 
     # If running locally (not in GitHub Actions) and default URL is used, check local sibling repo
     if not os.environ.get("GITHUB_ACTIONS") and repo_url == default_url:
-        for sibling_cand in ["synthetic_agora", "synthetic-agora"]:
+        for sibling_cand in ["synthetic-agora", "synthetic_agora"]:
             sibling_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", sibling_cand))
             if os.path.isdir(sibling_path):
                 shutil.copytree(
@@ -235,8 +235,8 @@ def get_commit_sha(repo_dir: str, fallback_candidates: list = None) -> str:
         return result.stdout.strip()
     except Exception:
         candidates = list(fallback_candidates or [
-            os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "synthetic_agora")),
             os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "synthetic-agora")),
+            os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "synthetic_agora")),
         ])
         for sibling_path in candidates:
             if os.path.isdir(sibling_path):
@@ -258,7 +258,9 @@ def is_valid_treaty(content: str) -> bool:
     if "ratified epistemic treaty" in lowered and "originating frontier" in lowered:
         return True
     # Also accept Academy Theoretical & Literature Dossiers from Universe Knowledge
-    if "frontier epistemic dossier" in lowered and ("universe knowledge" in lowered or "univers-knowledge" in lowered):
+    if "frontier epistemic dossier" in lowered and any(
+        src in lowered for src in ("universe knowledge", "univers-knowledge", "roman-theory-lab")
+    ):
         return True
     return False
 
