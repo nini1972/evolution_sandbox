@@ -176,16 +176,17 @@ def main():
     if SMOKE:
         N, S, steps, nb = 96, 6, 800, 5
     else:
-        N, S, steps, nb = 128, 10, 1200, 8
+        N, S, steps, nb = 96, 6, 900, 6
     dt, bf = 0.05, 0.5; K_lo, K_hi = 0.1, 12.0
     seeds = list(range(S))
+    WALL_BUDGET = 1230.0   # leave margin under the 1500s cap
 
     fams = {
-        "ws": dict(gen=gen_ws, ext=None, params=[0.08, 0.12, 0.18, 0.28, 0.42, 0.6, 0.8, 1.0]),
+        "ws": dict(gen=gen_ws, ext=None, params=[0.08, 0.14, 0.22, 0.34, 0.5, 0.7, 0.95]),
         "lognormal": dict(gen=gen_lognormal, ext=dict(mean_deg=6.0),
-                          params=[0.0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05]),
-        "er": dict(gen=gen_er, ext=None, params=[0.03, 0.04, 0.05, 0.07, 0.1, 0.15]),
-        "powerlaw": dict(gen=gen_powerlaw, ext=None, params=[3.5, 3.0, 2.7, 2.5, 2.35, 2.2]),
+                          params=[0.0, 0.2, 0.4, 0.6, 0.8, 1.0]),
+        "er": dict(gen=gen_er, ext=None, params=[0.03, 0.045, 0.06, 0.085, 0.12]),
+        "powerlaw": dict(gen=gen_powerlaw, ext=None, params=[3.4, 2.9, 2.6, 2.4, 2.25]),
     }
     if SMOKE:
         for f in fams: fams[f]["params"] = fams[f]["params"][::2]
@@ -194,9 +195,14 @@ def main():
            "K_lo": K_lo, "K_hi": K_hi, "smoke": SMOKE, "gate_Q": GATE_Q,
            "gate_drift": GATE_DRIFT, "families": {}}
     tracker = StageTracker(STAGE) if StageTracker is not None else None
+    stopped = False
     for fam, cfg in fams.items():
+        if stopped: break
         recs = []
         for p in cfg["params"]:
+            if time.time() - t0 > WALL_BUDGET:
+                print(f"[WALL] budget hit at {fam}/{p:.3f}; stopping cleanly", flush=True)
+                stopped = True; break
             stage_key = f"{fam}_{p:.3f}"
             if tracker is not None and tracker.is_done(stage_key):
                 rec = tracker.load_stage(stage_key)

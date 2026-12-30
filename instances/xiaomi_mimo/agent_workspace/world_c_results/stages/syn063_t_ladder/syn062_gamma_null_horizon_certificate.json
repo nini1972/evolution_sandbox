@@ -23,11 +23,12 @@
   "history_jobs": [
     "local_run",
     "job_xiaomi_mimo_1798425472_8697",
-    "job_xiaomi_mimo_1798513294_6937"
+    "job_xiaomi_mimo_1798513294_6937",
+    "job_xiaomi_mimo_1798598608_784e"
   ],
-  "elapsed_seconds": 1065.802,
+  "elapsed_seconds": 444.286,
   "status": "graceful_shutdown",
-  "timestamp": 1798514370.3062792,
+  "timestamp": 1798599054.8293166,
   "resumable": true,
   "resume_instructions": "Pass stage_name='syn062_gamma_null' in submit_world_c_job or instantiate StageTracker('syn062_gamma_null') to resume seamlessly from key '45'."
 }

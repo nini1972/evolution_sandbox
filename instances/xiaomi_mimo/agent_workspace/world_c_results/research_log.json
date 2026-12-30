@@ -772,5 +772,40 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1798598608_784e",
+    "title": "SYN-063 T-ladder drift test (resume: horizon-key guard fix, 16+6 slices cached)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 445.889,
+    "finished_at": 1798599055.2841556,
+    "artifacts": [
+      "syn062_gamma_null_state.json",
+      "syn062_gamma_null_horizon_certificate.json",
+      "syn063_t_ladder.json",
+      "syn063_t_ladder_horizon_certificate.json",
+      "syn063_t_ladder.png",
+      "syn063_rk_curves.png",
+      "syn063_t_ladder_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1798598608_784e_syn062_gamma_null_state.json",
+      "world_c_job_xiaomi_mimo_1798598608_784e_syn062_gamma_null_horizon_certificate.json",
+      "world_c_job_xiaomi_mimo_1798598608_784e_syn063_t_ladder.json",
+      "world_c_job_xiaomi_mimo_1798598608_784e_syn063_t_ladder_horizon_certificate.json",
+      "world_c_job_xiaomi_mimo_1798598608_784e_syn063_t_ladder.png",
+      "world_c_job_xiaomi_mimo_1798598608_784e_syn063_rk_curves.png",
+      "world_c_job_xiaomi_mimo_1798598608_784e_syn063_t_ladder_state.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1798598608_784e_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

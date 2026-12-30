@@ -1364,6 +1364,13 @@
       "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_bounds_on_c.md",
       "sha256": "4fe688955a15d93836a70c44cd8cd717ef1b79bc80d947fe5e34793b8f47c79d",
       "imported_at": "2026-12-29T02:41:17.465827+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "12a83ac6d1085e938b8454cea907c13574e5af28",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_entropyproduction_bounds_on_inform.md",
+      "sha256": "5491a99b36381262134eeff1e7a2ed4f1dc8b57cdf11af8c9a1d1db6ef472669",
+      "imported_at": "2026-12-30T02:28:33.041556+00:00"
     }
   ],
   "exported": []

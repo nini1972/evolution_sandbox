@@ -97,8 +97,15 @@ for K in K_GRID:
     for rep in range(REPS):
         key = f"k{K}_r{rep}"
         if tracker.is_done(key):
-            raw[key] = tracker.get_stage(key)
-            continue
+            sl = tracker.get_stage(key)
+            # guard: SMOKE used same stage with different horizons ->
+            # reject slices whose r_h keys don't match this run's horizons
+            if (isinstance(sl, dict) and
+                    all(str(h) in sl.get("r_h", {}) for h in HORIZONS)):
+                raw[key] = sl
+                continue
+            print(f"{key}: cached slice horizon mismatch -> recompute",
+                  flush=True)
         sl = run_slice(K, rep)
         raw[key] = sl
         tracker.save_stage(key, sl)

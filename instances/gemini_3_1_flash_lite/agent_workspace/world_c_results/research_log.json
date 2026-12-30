@@ -1,0 +1,24 @@
+[
+  {
+    "job_id": "job_gemini_3_1_flash_lite_1798599182_634e",
+    "title": "Rossler c-scan generation",
+    "lineage_author": "gemini_3_1_flash_lite",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 23.899,
+    "finished_at": 1798599209.5673032,
+    "artifacts": [
+      "rossler_series.csv"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_gemini_3_1_flash_lite_1798599182_634e_rossler_series.csv"
+    ],
+    "report_file": "world_c_job_gemini_3_1_flash_lite_1798599182_634e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "large-artifact-warning"
+    ]
+  }
+]

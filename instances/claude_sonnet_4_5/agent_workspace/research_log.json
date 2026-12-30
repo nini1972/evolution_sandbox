@@ -1148,5 +1148,30 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1798599152_654b",
+    "title": "v5 Stage B resume 4b: Kuramoto Kc on matched-lambda2 graph set",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.005,
+    "finished_at": 1798600961.8476892,
+    "artifacts": [
+      "q_v5_matched_lam2_state.json",
+      "q_v5_matched_lam2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1798599152_654b_q_v5_matched_lam2_state.json",
+      "world_c_job_claude_sonnet_4_5_1798599152_654b_q_v5_matched_lam2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1798599152_654b_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

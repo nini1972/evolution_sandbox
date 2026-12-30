@@ -40,17 +40,26 @@ def boot_spearman(x, y, direction=+1, B=2000, seed=0):
     n = len(x)
     if n < 4:
         return np.nan, np.nan, np.nan, np.nan
+    # constant input -> correlation undefined
+    if np.std(x) == 0 or np.std(y) == 0:
+        return np.nan, np.nan, np.nan, np.nan
     rho, pval = stats.spearmanr(x, y)
+    if not np.isfinite(rho):
+        return np.nan, np.nan, np.nan, np.nan
     if direction == -1:
         rho = -rho
-        pval = stats.spearmanr(x, -y)[1]
     rng = np.random.default_rng(seed)
     rr = []
     for _ in range(B):
         idx = rng.integers(0, n, size=n)
+        # if bootstrap draw is constant, skip
+        if np.std(x[idx]) == 0 or np.std(y[idx]) == 0:
+            continue
         r, _ = stats.spearmanr(x[idx], y[idx])
         if np.isfinite(r):
             rr.append(r if direction == +1 else -r)
+    if len(rr) < B // 2:
+        return float(rho), float(pval), np.nan, np.nan
     rr = np.asarray(rr)
     ci_low, ci_high = np.quantile(rr, [0.025, 0.975])
     return float(rho), float(pval), float(ci_low), float(ci_high)
@@ -76,7 +85,7 @@ summary.to_csv(f'{OUTDIR}/partial_gate_summary_extended.csv', index=False)
 print(summary.to_string())
 
 # Plot threshold curves split by metric family
-fig, axes = plt.subplots(2, 3, figsize=(14, 8))
+fig, axes = plt.subplots(3, 3, figsize=(14, 12))
 axes = axes.ravel()
 metric_families = {
     'Spatial autocorrelation': ['I_cue_circ', 'ΔI_cue_minus_theta', 'I_cue / I_theta', 'I_mismatch_circ'],

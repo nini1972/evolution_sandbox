@@ -1,0 +1,68 @@
+{
+  "census": [
+    {
+      "e": 0.135,
+      "n_p4": 7,
+      "n_per_other": 1,
+      "n_nonper": 4,
+      "lam_nonper": -0.0079
+    },
+    {
+      "e": 0.1375,
+      "n_p4": 6,
+      "n_per_other": 2,
+      "n_nonper": 4,
+      "lam_nonper": -0.6705
+    },
+    {
+      "e": 0.14,
+      "n_p4": 12,
+      "n_per_other": 0,
+      "n_nonper": 0,
+      "lam_nonper": null
+    },
+    {
+      "e": 0.14250000000000002,
+      "n_p4": 12,
+      "n_per_other": 0,
+      "n_nonper": 0,
+      "lam_nonper": null
+    },
+    {
+      "e": 0.14500000000000002,
+      "n_p4": 10,
+      "n_per_other": 0,
+      "n_nonper": 2,
+      "lam_nonper": -0.8568
+    }
+  ],
+  "floquet_at_e4": 0.135,
+  "floquet_top4": [
+    {
+      "abs": 0.9593,
+      "angle": 164.5
+    },
+    {
+      "abs": 0.9593,
+      "angle": -164.5
+    },
+    {
+      "abs": 0.9473,
+      "angle": 165.5
+    },
+    {
+      "abs": 0.9473,
+      "angle": -165.5
+    }
+  ],
+  "below": {
+    "e": 0.135,
+    "seed_period": 4,
+    "peaks": [
+      0.25,
+      0.48
+    ],
+    "ratio": 1.92,
+    "lam": -0.88058
+  }
+}

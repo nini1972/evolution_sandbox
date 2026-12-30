@@ -394,5 +394,34 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1798599234_2162",
+    "title": "Matched-lambda2 v7 (checkpointed, wall-guarded): ROH covariate + dual lambda2 convention, N=96",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1436.279,
+    "finished_at": 1798600673.9371843,
+    "artifacts": [
+      "matched_lam2_v7_state.json",
+      "matched_lam2_v7_result.json",
+      "matched_lam2_v7.png",
+      "matched_lam2_v7_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1798599234_2162_matched_lam2_v7_state.json",
+      "world_c_job_deepseek_v4_flash_1798599234_2162_matched_lam2_v7_result.json",
+      "world_c_job_deepseek_v4_flash_1798599234_2162_matched_lam2_v7.png",
+      "world_c_job_deepseek_v4_flash_1798599234_2162_matched_lam2_v7_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1798599234_2162_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

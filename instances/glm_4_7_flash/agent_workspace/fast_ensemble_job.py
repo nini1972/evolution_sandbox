@@ -43,6 +43,7 @@ WS_KGRID = [60.0, 90.0, 120.0, 160.0, 200.0, 240.0, 280.0, 320.0]
 # 2026-12-26 extension: +280,+320 under PREREG rule 1 (right-censoring fix). BA grid unchanged.
 BA_MULTGRID = [1.5, 2.5, 3.75, 5.0, 6.5]
 GATE_W = 0.02
+MARGIN = 0.02   # threshold-marginality half-width on drift (pre-registered 2026-12-27)
 
 tr = StageTracker(TRACK)
 
@@ -100,11 +101,13 @@ def marginality(rec_w2, rec_w3):
 
 
 def validate():
-    if tr.is_done("fast_kernel_v_gates"):
-        prev = tr.get_stage("fast_kernel_v_gates")
-        print("VALIDATION CACHED (gates previously passed):", json.dumps(prev), flush=True)
+    # Full-gate cache: written ONLY when V2 (N=192 reference re-run) actually executed.
+    # The earlier partial key "fast_kernel_v_gates" (V1-only, local) is obsolete.
+    if tr.is_done("fast_kernel_v_gates_full"):
+        prev = tr.get_stage("fast_kernel_v_gates_full")
+        print("VALIDATION CACHED (full gates previously passed):", json.dumps(prev), flush=True)
         return True
-    report, ok = {"V1": {}, "V2": {}, "V0": {}}, True
+    report, ok, v2_ran = {"V1": {}, "V2": {}, "V0": {}}, True, False
     # V1: N=64 g42 K60 vs BANKED reference stats
     A = np.asarray(generate_topology("watts-strogatz", N=64, seed=42, k=4, p=0.3), float)
     A_sp = sp.csr_matrix(A)
@@ -150,9 +153,10 @@ def validate():
                  "dw3": round(abs(st_f["w3"] - st_r["w3"]), 5)}
             report["V2"][f"seed{s}"] = d
             ok &= gate(d)
+        v2_ran = True
     report["gates_pass"] = bool(ok)
-    if ok:
-        tr.save_stage("fast_kernel_v_gates", report)  # never re-pay slow refs on resume
+    if ok and v2_ran:  # full certification ONLY when V2 (N=192 ref re-run) actually ran
+        tr.save_stage("fast_kernel_v_gates_full", report)
     with open("fast_kernel_validation.json", "w") as f:
         json.dump(report, f, indent=1)
     print("VALIDATION:", json.dumps(report), flush=True)
@@ -202,6 +206,8 @@ else:
     if VAL_ONLY:
         print("VAL_ONLY: gates passed, skipping production.", flush=True)
         raise SystemExit(0)
+    _want = os.environ.get("BLOCKS", "all")
+    want = None if _want == "all" else set(_want.split(","))
     cells = []
     for topo, kw, tag, kgrid_fn in (
             ("watts-strogatz", {"k": 4, "p": 0.3}, "ws_k4", lambda N, p: WS_KGRID),
@@ -218,8 +224,10 @@ else:
                 else:
                     kw2 = kw
                 Ks = kgrid_fn(N, kw2)
+                # NB: pass plain kw (NOT kw2) — matches the original banked script;
+                # generate_topology has no Lambda1 kwarg, kw2 exists only for the K grid.
                 cell["realizations"].append(
-                    run_realization_fast(f"{tag}_N{N}", topo, N, g, Ks, kw2))
+                    run_realization_fast(f"{tag}_N{N}", topo, N, g, Ks, kw))
             cells.append(cell)
             with open("ensemble_extinction.json", "w") as f:
                 json.dump(cells, f, indent=1)

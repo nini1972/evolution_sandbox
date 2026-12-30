@@ -67,7 +67,7 @@ for seed in seeds:
                 )
                 # Manually set initial phases if needed
                 if len(res["theta"]) > 0:
-                    res["theta"][0] = theta0
+                    res["theta"][0] = np.array(theta0)
                 
                 # Ensure burn-in is valid
                 if len(res["theta"]) <= burn:

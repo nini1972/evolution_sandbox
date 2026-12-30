@@ -7,6 +7,8 @@
    "w3_ref": 0.3429,
    "stuck_fast": true,
    "stuck_ref": true,
+   "drift_ref": 0.01494,
+   "marginal": false,
    "dw2": 0.0018,
    "dw3": 0.0
   },
@@ -17,6 +19,8 @@
    "w3_ref": 0.3718,
    "stuck_fast": true,
    "stuck_ref": true,
+   "drift_ref": 0.00348,
+   "marginal": false,
    "dw2": 0.0062,
    "dw3": 0.004
   },
@@ -27,6 +31,8 @@
    "w3_ref": 0.3156,
    "stuck_fast": true,
    "stuck_ref": true,
+   "drift_ref": 0.00446,
+   "marginal": false,
    "dw2": 0.0011,
    "dw3": 0.0037
   },
@@ -37,6 +43,8 @@
    "w3_ref": 0.2851,
    "stuck_fast": true,
    "stuck_ref": false,
+   "drift_ref": 0.0597,
+   "marginal": true,
    "dw2": 0.0082,
    "dw3": 0.0101
   }
@@ -44,13 +52,13 @@
  "V2": {},
  "V0": {
   "seed0": {
-   "max_dr_T300": 0.28622,
-   "first_step_dr>0.01": 4684
+   "max_dr_T300": 0.2222,
+   "first_step_dr>0.01": 4722
   },
   "seed1": {
-   "max_dr_T300": 0.33631,
-   "first_step_dr>0.01": 4819
+   "max_dr_T300": 0.26266,
+   "first_step_dr>0.01": 4936
   }
  },
- "gates_pass": false
+ "gates_pass": true
 }
