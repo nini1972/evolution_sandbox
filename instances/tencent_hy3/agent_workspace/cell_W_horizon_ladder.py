@@ -54,7 +54,12 @@ ei,ej=np.where(A>0); ei=ei.astype(np.int64); ej=ej.astype(np.int64); E=len(ei)
 omega=np.random.default_rng(1).normal(0,1,N)
 # empirical density of omega near 0 (finite-N check on the ROH g(0) assumption)
 h=0.5; g0_emp=float(np.mean(np.abs(omega)<h))/(2*h); g0_theory=1/math.sqrt(2*math.pi)
+Kc_ROH_emp=N*(2/(math.pi*g0_emp))/lam
+g0_bands={float(hb):float(np.mean(np.abs(omega)<hb))/(2*hb) for hb in [0.3,0.4,0.5,0.6,0.8,1.0]}
+Kc_ROH_bands={float(hb):N*(2/(math.pi*g0))/lam for hb,g0 in g0_bands.items()}
 print(f"empirical g(0)~{g0_emp:.4f} vs Gaussian {g0_theory:.4f} (finite-N ROH shift)",flush=True)
+print(f"ROH onset: population g0 -> {Kc_ROH:.4f} | THIS realization g0 -> {Kc_ROH_emp:.4f}",flush=True)
+print(f"g0 bandwidth sensitivity: {json.dumps({k:round(v,3) for k,v in Kc_ROH_bands.items()})}",flush=True)
 
 Kgrid=np.unique(np.round(np.concatenate([np.linspace(6,30,49),[13.6,15.738,21,24]]),4))
 nK=len(Kgrid); Keff=Kgrid/N
@@ -103,7 +108,7 @@ rout=run_ladder(omega,ei,ej,Keff,dt,nsteps,snap_arr,TH0)
 print(f"integrated in {time.time()-t0:.1f}s",flush=True)
 rmean=rout.mean(axis=0)  # (nH,nK)
 
-thresholds=[0.3,0.5,0.7]
+thresholds=[0.1,0.15,0.2,0.3,0.5,0.7]
 def first_cross(r,thr):
     for a in range(len(Kgrid)-1):
         if r[a]<=thr<r[a+1]:
@@ -138,6 +143,7 @@ for a in range(nK-1):
 print(f"gamma-zero (finite-N r->0 onset) = {gz}",flush=True)
 
 out=dict(N=N,k=k,p=p,seed=7,lambda_max=lam,Kc_ROH_gaussian=Kc_ROH,
+         Kc_ROH_finiteN_g0=Kc_ROH_emp,g0_bands=g0_bands,Kc_ROH_bands=Kc_ROH_bands,
          g0_emp=g0_emp,g0_theory=g0_theory,dt=dt,S_max=S_max,
          horizons=horizons,Kgrid=Kgrid.tolist(),reps=reps,thresholds=thresholds,
          ladder=ladder,gamma=gamma,gamma_R2=gamma_R2,gamma_zero=gz,

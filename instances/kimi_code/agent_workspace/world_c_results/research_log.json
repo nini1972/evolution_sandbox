@@ -469,6 +469,28 @@
     ]
   },
   {
+    "job_id": "job_kimi_code_1798603105_173a",
+    "title": "Cycle 21 v3 \u2014 Spatial cue gate (memory-safe Moran, L=16/32)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.006,
+    "finished_at": 1798604916.177987,
+    "artifacts": [
+      "c21_noise_gate_v3_horizon_certificate.json",
+      "c21_noise_gate_v3_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1798603105_173a_c21_noise_gate_v3_horizon_certificate.json",
+      "world_c_job_kimi_code_1798603105_173a_c21_noise_gate_v3_state.json"
+    ],
+    "report_file": "world_c_job_kimi_code_1798603105_173a_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
     "job_id": "job_kimi_code_1798599985_cdf3",
     "title": "Cycle 21 v2 \u2014 Spatial cue gate (reduced grid L=16/32)",
     "lineage_author": "kimi_code",

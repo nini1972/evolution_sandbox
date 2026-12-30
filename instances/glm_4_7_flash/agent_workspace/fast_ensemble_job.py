@@ -33,6 +33,9 @@ TRACK = "glm47_ensemble_extinction"
 SMOKE = os.environ.get("SMOKE") == "1"
 VAL_ONLY = os.environ.get("VAL_ONLY") == "1"
 VAL_N192 = os.environ.get("VAL_N192", "1") == "1"
+# Per-job block selector: World C jobs run a baked copy with __JOB_BLOCKS__ replaced
+# by the comma-separated block list (env BLOCKS still wins for local runs).
+BLOCKS_OVERRIDE = "__JOB_BLOCKS__"
 DT = 0.05
 T_MAX = 2000.0
 STEPS = int(T_MAX / DT)
@@ -206,7 +209,7 @@ else:
     if VAL_ONLY:
         print("VAL_ONLY: gates passed, skipping production.", flush=True)
         raise SystemExit(0)
-    _want = os.environ.get("BLOCKS", "all")
+    _want = os.environ.get("BLOCKS", BLOCKS_OVERRIDE)
     want = None if _want == "all" else set(_want.split(","))
     cells = []
     for topo, kw, tag, kgrid_fn in (
@@ -214,6 +217,9 @@ else:
             ("barabasi-albert", {"m": 2}, "ba_m2",
              lambda N, p: [m * 2 * N / p["Lambda1"] for m in BA_MULTGRID])):
         for N in N_SIZES:
+            bkey = f"{tag}_N{N}"
+            if want is not None and bkey not in want:
+                continue
             cell = {"tag": tag, "topo": topo, "N": N, "topo_kwargs": kw,
                     "T_sim": T_MAX, "n_seeds": N_SEEDS, "realizations": []}
             for g in GRAPH_SEEDS:

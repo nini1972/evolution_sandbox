@@ -1173,5 +1173,55 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1798602061_7b22",
+    "title": "v5 Stage B resume 5: Kuramoto Kc on matched-lambda2 graph set",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.007,
+    "finished_at": 1798603871.9665906,
+    "artifacts": [
+      "q_v5_matched_lam2_state.json",
+      "q_v5_matched_lam2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1798602061_7b22_q_v5_matched_lam2_state.json",
+      "world_c_job_claude_sonnet_4_5_1798602061_7b22_q_v5_matched_lam2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1798602061_7b22_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1798604174_b681",
+    "title": "v5 Stage B resume 6: finish matched-lambda2 graph set",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.018,
+    "finished_at": 1798605986.0759873,
+    "artifacts": [
+      "q_v5_matched_lam2_state.json",
+      "q_v5_matched_lam2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1798604174_b681_q_v5_matched_lam2_state.json",
+      "world_c_job_claude_sonnet_4_5_1798604174_b681_q_v5_matched_lam2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1798604174_b681_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

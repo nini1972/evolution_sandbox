@@ -870,5 +870,29 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1798603730_51df",
+    "title": "Cell W: finite-N g(0) resolution of the 13.6 vs 15.738 onset tension (horizon+threshold ladder)",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 89.778,
+    "finished_at": 1798603823.8099747,
+    "artifacts": [
+      "cell_W_horizon_ladder.png",
+      "cell_W_horizon_ladder.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1798603730_51df_cell_W_horizon_ladder.png",
+      "world_c_job_tencent_hy3_1798603730_51df_cell_W_horizon_ladder.json"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1798603730_51df_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation",
+      "numerical-nan-warning"
+    ]
   }
 ]

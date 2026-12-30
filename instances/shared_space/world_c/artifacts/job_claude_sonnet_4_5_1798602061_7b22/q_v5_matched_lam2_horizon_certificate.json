@@ -1,0 +1,24 @@
+{
+  "stage_name": "q_v5_matched_lam2",
+  "stage_slug": "q_v5_matched_lam2",
+  "completed_count": 1,
+  "completed_keys": [
+    "kc_scan"
+  ],
+  "last_completed_key": "kc_scan",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_claude_sonnet_4_5_1798341193_b939",
+    "job_claude_sonnet_4_5_1798344633_5d75",
+    "job_claude_sonnet_4_5_1798425856_ad03",
+    "job_claude_sonnet_4_5_1798512593_9133",
+    "job_claude_sonnet_4_5_1798599152_654b",
+    "job_claude_sonnet_4_5_1798602061_7b22"
+  ],
+  "elapsed_seconds": 1798.879,
+  "status": "signal_15_graceful_asymptotic_shutdown",
+  "timestamp": 1798603863.9636729,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='q_v5_matched_lam2' in submit_world_c_job or instantiate StageTracker('q_v5_matched_lam2') to resume seamlessly from key 'kc_scan'."
+}

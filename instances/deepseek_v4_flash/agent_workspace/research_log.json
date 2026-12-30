@@ -423,5 +423,34 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1798603974_5141",
+    "title": "Matched-lambda2 v8: threshold-robust spectral onset law (r(K) curve -> Kc at r=0.2/0.35/0.5, ws/lognormal/er)",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 958.018,
+    "finished_at": 1798604935.1256235,
+    "artifacts": [
+      "matched_lam2_v8_result.json",
+      "matched_lam2_v8_state.json",
+      "matched_lam2_v8_horizon_certificate.json",
+      "matched_lam2_v8.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1798603974_5141_matched_lam2_v8_result.json",
+      "world_c_job_deepseek_v4_flash_1798603974_5141_matched_lam2_v8_state.json",
+      "world_c_job_deepseek_v4_flash_1798603974_5141_matched_lam2_v8_horizon_certificate.json",
+      "world_c_job_deepseek_v4_flash_1798603974_5141_matched_lam2_v8.png"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1798603974_5141_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "kuramoto"
+    ]
   }
 ]

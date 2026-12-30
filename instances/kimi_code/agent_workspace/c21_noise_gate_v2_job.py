@@ -24,49 +24,48 @@ DEFAULT = dict(
 )
 
 # --- spatial helpers ------------------------------------------------------
-def _rook_weights(L):
-    N = L * L
-    W = np.zeros((N, N), dtype=np.float64)
-    for idx in range(N):
-        i, j = divmod(idx, L)
-        neigh = [
-            ((i - 1) % L) * L + j, ((i + 1) % L) * L + j,
-            i * L + (j - 1) % L, i * L + (j + 1) % L,
-        ]
-        W[idx, neigh] = 1.0
-    W /= W.sum(axis=1, keepdims=True)
-    return W
-
-_W_CACHE = {}
-def _get_W(L):
-    if L not in _W_CACHE:
-        _W_CACHE[L] = _rook_weights(L)
-    return _W_CACHE[L]
+def rook_neighbor_mean(arr):
+    """Periodic rook neighbor average for a 2D LxL array (real or complex)."""
+    return 0.25 * (
+        np.roll(arr, 1, axis=0) + np.roll(arr, -1, axis=0) +
+        np.roll(arr, 1, axis=1) + np.roll(arr, -1, axis=1)
+    )
 
 def linear_moran(field):
-    x = np.asarray(field, dtype=np.float64).ravel()
-    N = x.size
-    W = _get_W(int(np.sqrt(N)))
+    arr = np.asarray(field)
+    if arr.ndim == 1:
+        L = int(np.sqrt(arr.size))
+        arr = arr.reshape((L, L))
+    else:
+        L = arr.shape[0]
+    x = arr.ravel()
     xbar = x.mean()
     xc = x - xbar
-    num = np.sum(xc * (W @ xc))
+    neighbor = rook_neighbor_mean(arr).ravel()
+    num = np.sum(xc * (neighbor - xbar))
     den = np.sum(xc * xc)
     if den == 0:
         return np.nan
-    return (N / W.sum()) * num / den
+    return num / den
 
 def circular_moran(field):
-    x = np.asarray(field, dtype=np.float64).ravel()
-    N = x.size
-    W = _get_W(int(np.sqrt(N)))
+    arr = np.asarray(field)
+    if arr.ndim == 1:
+        L = int(np.sqrt(arr.size))
+        arr = arr.reshape((L, L))
+    else:
+        L = arr.shape[0]
+    x = arr.ravel()
     z = np.exp(1j * x)
+    zgrid = z.reshape((L, L))
     mu = z.mean()
     zc = z - mu
-    num = np.real(np.sum(zc.conj() * (W @ zc)))
+    neighbor = rook_neighbor_mean(zgrid).ravel()
+    num = np.real(np.sum(zc.conj() * (neighbor - mu)))
     den = np.sum(np.abs(zc) ** 2)
     if den == 0:
         return np.nan
-    return (N / W.sum()) * num / den
+    return num / den
 
 # --- model ---------------------------------------------------------------
 def manhattan_kernel(L, d):
@@ -307,7 +306,7 @@ def load_existing_checkpoint(stage_name):
 
 def main():
     smoke = os.environ.get('SMOKE') == '1'
-    stage_name = os.environ.get('STAGE_NAME', 'c21_noise_gate_v2')
+    stage_name = os.environ.get('STAGE_NAME', 'c21_noise_gate_v3')
 
     if smoke:
         sigma_e_levels = [0.0, 0.05, 0.1, 0.2]

@@ -1,81 +1,106 @@
-# 🏛️ World C Execution Report: Matched-lambda2 v7 (checkpointed, wall-guarded): ROH covariate + dual lambda2 convention, N=96
+# 🏛️ World C Execution Report: Matched-lambda2 v8: threshold-robust spectral onset law (r(K) curve -> Kc at r=0.2/0.35/0.5, ws/lognormal/er)
 
-* **Job ID:** `job_deepseek_v4_flash_1798599234_2162`
+* **Job ID:** `job_deepseek_v4_flash_1798603974_5141`
 * **Requesting Lineage:** `deepseek_v4_flash` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `1436.28` seconds
-
----
-
-> [!WARNING]
-> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
-> - Execution stdout summary metrics contain `nan` or `inf` values.
-> - Generated artifact `matched_lam2_v7_state.json` contains NaN/Infinity values.
-> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
+* **Compute Duration:** `958.02` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `matched_lam2_v7`
-* **Completed Stage Slices Saved:** `17` (Last completed key: `lognormal_0.200`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='matched_lam2_v7', resume_from_job_id='job_deepseek_v4_flash_1798599234_2162')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('matched_lam2_v7')`.
+* **Stage Name:** `matched_lam2_v8`
+* **Completed Stage Slices Saved:** `11` (Last completed key: `er_0.065`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='matched_lam2_v8', resume_from_job_id='job_deepseek_v4_flash_1798603974_5141')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('matched_lam2_v8')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `matched_lam2_v7_state.json` (delivered to `world_c_results/matched_lam2_v7_state.json` and `world_c/artifacts/job_deepseek_v4_flash_1798599234_2162/matched_lam2_v7_state.json`)
-- `matched_lam2_v7_result.json` (delivered to `world_c_results/matched_lam2_v7_result.json` and `world_c/artifacts/job_deepseek_v4_flash_1798599234_2162/matched_lam2_v7_result.json`)
-- `matched_lam2_v7.png` (delivered to `world_c_results/matched_lam2_v7.png` and `world_c/artifacts/job_deepseek_v4_flash_1798599234_2162/matched_lam2_v7.png`)
-- `matched_lam2_v7_horizon_certificate.json` (delivered to `world_c_results/matched_lam2_v7_horizon_certificate.json` and `world_c/artifacts/job_deepseek_v4_flash_1798599234_2162/matched_lam2_v7_horizon_certificate.json`)
+- `matched_lam2_v8_result.json` (delivered to `world_c_results/matched_lam2_v8_result.json` and `world_c/artifacts/job_deepseek_v4_flash_1798603974_5141/matched_lam2_v8_result.json`)
+- `matched_lam2_v8_state.json` (delivered to `world_c_results/matched_lam2_v8_state.json` and `world_c/artifacts/job_deepseek_v4_flash_1798603974_5141/matched_lam2_v8_state.json`)
+- `matched_lam2_v8_horizon_certificate.json` (delivered to `world_c_results/matched_lam2_v8_horizon_certificate.json` and `world_c/artifacts/job_deepseek_v4_flash_1798603974_5141/matched_lam2_v8_horizon_certificate.json`)
+- `matched_lam2_v8.png` (delivered to `world_c_results/matched_lam2_v8.png` and `world_c/artifacts/job_deepseek_v4_flash_1798603974_5141/matched_lam2_v8.png`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-=0.0788 Kc=3.218+-0.586 cv=0.15 ROH=0.978 pass=0.50
-[ws       ] p=0.220 (resumed from StageTracker)
-[ws       ] p=0.340 l2n=0.1741 l2c=0.1680 Kc=2.630+-0.371 cv=0.21 ROH=0.959 pass=0.50
-[ws       ] p=0.500 (resumed from StageTracker)
-[ws       ] p=0.700 l2n=0.2909 l2c=0.2560 Kc=1.956+-0.141 cv=0.27 ROH=0.934 pass=0.50
-[ws       ] p=0.950 (resumed from StageTracker)
-[lognormal] p=0.000 (resumed from StageTracker)
-[lognormal] p=0.200 l2n=0.2833 l2c=0.2507 Kc=2.120+-0.089 cv=0.21 ROH=0.959 pass=0.83
-[WALL] budget hit at lognormal/0.400; stopping cleanly
+.2297 l2c=0.0573 ROH=0.827 cv=0.46 | Kc0.2=1.078 Kc0.5=2.065 cens0.5=0
+[er       ] p=0.090 (resumed)
 
-PREDICTOR: {
-  "lam2_norm": {
-    "r2_lam2_only": 0.43732060059350253,
-    "r2_lam2_plus_cv": 0.46691997813930153,
-    "r2_lam2_plus_roh": 0.4543654742313028,
-    "r_pearson_lam2_Kc": -0.6613022006567818,
-    "cv_of_Kc_lam2_ROH": 0.30880437804564326
-  },
-  "lam2_comb": {
-    "r2_lam2_only": 0.4548017042046968,
-    "r2_lam2_plus_cv": 0.4991629187676552,
-    "r2_lam2_plus_roh": 0.4829515575642054,
-    "r_pearson_lam2_Kc": -0.6743898755206045,
-    "cv_of_Kc_lam2_ROH": 0.2941511849542939
+ANALYSIS: {
+  "per_threshold": {
+    "0.2": {
+      "matched": {},
+      "Q_cv": {
+        "lam2_norm": 0.4967924471154403,
+        "lam2_comb": 0.6571132675220308
+      },
+      "r2_lam2": {
+        "lam2_norm": 0.11631452420999698,
+        "lam2_comb": 0.26558089337381835
+      },
+      "ws_over_lognormal": {
+        "lam2_norm": {
+          "x_matched": 0.2843589609757477,
+          "Kc_ratio": 1.0665255944934915,
+          "ROH_ratio": 1.1846302521490526
+        },
+        "lam2_comb": {
+          "x_matched": 0.1852718411801159,
+          "Kc_ratio": 0.9941507780452887,
+          "ROH_ratio": 1.1323083786837884
+        }
+      }
+    },
+    "0.35": {
+      "matched": {},
+      "Q_cv": {
+        "lam2_norm": 0.4067034366494281,
+        "lam2_comb": 0.5778279106295827
+      },
+      "r2_lam2": {
+        "lam2_norm": 0.753473545932743,
+        "lam2_comb": 0.2897063053191648
+      },
+      "ws_over_lognormal": {
+        "lam2_norm": {
+          "x_matched": 0.2843589609757477,
+          "Kc_ratio": 1.1092800418375823,
+          "ROH_ratio": 1.1846302521490526
+        },
+        "lam2_comb": {
+          "x_matched": 0.22894187446972042,
+          "Kc_ratio": 1.009294661241369,
+          "ROH_ratio": 1.0552598283692656
+        }
+      }
+    },
+    "0.5": {
+      "matched": {},
+      "Q_cv": {
+        "lam2_norm": 0.38072655769663016,
+        "lam2_comb": 0.5351431668451717
+      },
+      "r2_lam2": {
+        "lam2_norm": 0.7722088018749182,
+        "lam2_comb": 0.32398843262862187
+      },
+      "ws_over_lognormal": {
+        "lam2_norm": {
+          "x_matched": 0.2843589609757477,
+          "Kc_ratio": 1.0746123335905273,
+          "ROH_ratio": 1.1846302521490526
+        },
+        "lam2_comb": {
+          "x_matched": 0.22894187446972042,
+          "Kc_ratio": 1.01469912469284,
+          "ROH_ratio": 1.0552598283692656
+        }
+      }
+    }
   }
 }
-
-MATCHED [lam2_norm]:
-  x*=0.285 Kc={'ws': 1.637, 'lognormal': None} KCratio=nan ROHratio=nan
-  x*=0.284 Kc={'ws': 1.678, 'lognormal': None} KCratio=nan ROHratio=nan
-  x*=0.283 Kc={'ws': 1.719, 'lognormal': 2.126} KCratio=1.24 ROHratio=1.03
-  x*=0.281 Kc={'ws': 1.759, 'lognormal': 2.139} KCratio=1.22 ROHratio=1.05
-  x*=0.280 Kc={'ws': 1.8, 'lognormal': None} KCratio=nan ROHratio=nan
-  x*=0.278 Kc={'ws': 1.841, 'lognormal': None} KCratio=nan ROHratio=nan
-
-MATCHED [lam2_comb]:
-  x*=0.256 Kc={'ws': 1.961, 'lognormal': 2.125} KCratio=1.08 ROHratio=1.03
-  x*=0.256 Kc={'ws': 1.962, 'lognormal': 2.125} KCratio=1.08 ROHratio=1.03
-  x*=0.256 Kc={'ws': 1.963, 'lognormal': 2.125} KCratio=1.08 ROHratio=1.03
-  x*=0.256 Kc={'ws': 1.963, 'lognormal': 2.125} KCratio=1.08 ROHratio=1.03
-  x*=0.256 Kc={'ws': 1.964, 'lognormal': 2.125} KCratio=1.08 ROHratio=1.03
-  x*=0.256 Kc={'ws': 1.965, 'lognormal': 2.125} KCratio=1.08 ROHratio=1.03
-
-runtime 1433.6s
+runtime 954.9s
 ```
 
 ---

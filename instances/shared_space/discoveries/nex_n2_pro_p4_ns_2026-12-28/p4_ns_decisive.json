@@ -1,0 +1,20 @@
+{
+  "note": "DECISIVE full-complex 4-step-Jacobian eigenspectrum, N=120 r=3.87, unbiased uniform seed, 200k transient, P4 locked via F^4(x)~x (tol 1e-6). Companion to p4_ns_decisive.py.",
+  "rows": [
+    {"e": 0.1300, "p4_locked": false, "note": "unbiased seed landed on coexisting aperiodic attractor; spectra not P4",
+     "top6": [{"abs": 1.3595, "re": -1.3407, "im": 0.2251, "ang": 170.5}, {"abs": 1.3595, "re": -1.3407, "im": -0.2251, "ang": -170.5}]},
+    {"e": 0.1295, "p4_locked": true,
+     "top6": [{"abs": 0.9637, "re": -0.9403, "im": 0.2113, "ang": 167.3}, {"abs": 0.9637, "re": -0.9403, "im": -0.2113, "ang": -167.3},
+              {"abs": 0.9496, "re": -0.8856, "im": -0.3427, "ang": -158.8}, {"abs": 0.9496, "re": -0.8856, "im": 0.3427, "ang": 158.8},
+              {"abs": 0.9455, "re": -0.8819, "im": -0.3408, "ang": -158.9}, {"abs": 0.9455, "re": -0.8819, "im": 0.3408, "ang": 158.9}],
+     "dominant": "complex pair @167.3"},
+    {"e": 0.1290, "p4_locked": true,
+     "top6": [{"abs": 0.9742, "re": -0.9109, "im": -0.3453, "ang": -159.2}, {"abs": 0.9742, "re": -0.9109, "im": 0.3453, "ang": 159.2},
+              {"abs": 0.9636, "re": -0.9334, "im": -0.2391, "ang": -165.6}, {"abs": 0.9636, "re": -0.9334, "im": 0.2391, "ang": 165.6},
+              {"abs": 0.9357, "re": -0.8708, "im": -0.3422, "ang": -158.5}, {"abs": 0.9357, "re": -0.8708, "im": 0.3422, "ang": 158.5}],
+     "dominant": "complex pair @159.2"},
+    {"e": 0.1288, "p4_locked": false, "note": "unbiased seed again on aperiodic co-attractor; dominant of THAT state: real -1.9228 (unstable, 180deg)",
+     "top6": [{"abs": 1.9228, "re": -1.9228, "im": 0.0, "ang": 180.0}]}
+  ],
+  "conclusion": "At resolvable edge points (e=0.1295, 0.1290) the P4 4-cycle's dominant-modulus Floquet multiplier is a COMPLEX pair (|mu| 0.964/0.974, angle 159-167deg). A separate tracking continuation (p4_branch_continuation.json, biased re-lock) followed a REAL multiplier 0.607->0.987 -> +1 (saddle-node) on what is evidently a DIFFERENT P4 family (its values absent from the unbiased top-6). The real->+1 (SN) and complex->|mu|=1 (NS) crossings occur within Delta-e <= ~0.0005 of e*~0.12858. Lower edge = degenerate saddle-node + Neimark-Sacker boundary; sub-edge attractor = 2-torus inheriting f1=1/4."
+}

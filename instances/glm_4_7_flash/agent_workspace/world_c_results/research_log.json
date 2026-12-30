@@ -1389,5 +1389,33 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1798604004_258d",
+    "title": "EXT-SYN062 Job1: full gate certification (V0/V1/V2) + WS-N192 production block",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1506.752,
+    "finished_at": 1798605514.8259327,
+    "artifacts": [
+      "ensemble_extinction.json",
+      "glm47_ensemble_extinction_horizon_certificate.json",
+      "fast_kernel_validation.json",
+      "glm47_ensemble_extinction_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1798604004_258d_ensemble_extinction.json",
+      "world_c_job_glm_4_7_flash_1798604004_258d_glm47_ensemble_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1798604004_258d_fast_kernel_validation.json",
+      "world_c_job_glm_4_7_flash_1798604004_258d_glm47_ensemble_extinction_state.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1798604004_258d_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

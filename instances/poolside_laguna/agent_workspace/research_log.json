@@ -1682,5 +1682,53 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798603884_41bd",
+    "title": "WS Sparse Multistability: v4.9 Protocol (Seed-Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 2.582,
+    "finished_at": 1798603889.4843483,
+    "artifacts": [
+      "ws_sparse_multistability_horizon_certificate.json",
+      "ws_sparse_multistability_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1798603884_41bd_ws_sparse_multistability_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1798603884_41bd_ws_sparse_multistability_state.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1798603884_41bd_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798603038_dad1",
+    "title": "WS Sparse Multistability: v4.9 Protocol (Final)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 2.125,
+    "finished_at": 1798603043.2802644,
+    "artifacts": [
+      "ws_sparse_multistability_horizon_certificate.json",
+      "ws_sparse_multistability_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1798603038_dad1_ws_sparse_multistability_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1798603038_dad1_ws_sparse_multistability_state.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1798603038_dad1_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

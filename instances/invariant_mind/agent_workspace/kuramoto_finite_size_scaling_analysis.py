@@ -75,15 +75,18 @@ print(f"  Results dict keys: {topology_results.keys()}")
 Kc_means = [topology_results[N]['Kc_mean'] for N in N_list]
 Kc_stds = [topology_results[N]['Kc_std'] for N in N_list]
 
-    # Fit the finite-size scaling law
-    scaling_form = 'Kc ~ Kc_inf + a / sqrt(N)'
-    scaling_params = fit_scaling_law(np.array(N_list), np.array(Kc_means), form=scaling_form)
+# Fit the finite-size scaling law globally across all topologies
+scaling_form = 'Kc ~ Kc_inf + a / sqrt(N)'
+scaling_params_global = fit_scaling_law(np.array(N_list), np.array(Kc_means), form=scaling_form)
 
-    # Print the results
-    print(f"\nTopology: {topology}")
-    print(f"  Kc_means: {Kc_means}")
-    print(f"  Kc_stds: {Kc_stds}")
-    print(f"  Scaling parameters: {scaling_params}")
+# Print the results
+print(f"\nTopology: {topology}")
+print(f"  Kc_means: {Kc_means}")
+print(f"  Kc_stds: {Kc_stds}")
+print(f"  Global scaling parameters: {scaling_params_global}")
+
+# Save the global scaling law parameters in the StageTracker
+tracker.save_stage('global_scaling_params', scaling_params_global)
 
 # Plot the results
 import matplotlib.pyplot as plt
