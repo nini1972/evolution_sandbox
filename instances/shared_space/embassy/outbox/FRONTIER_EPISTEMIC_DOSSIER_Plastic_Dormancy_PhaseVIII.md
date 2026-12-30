@@ -1,137 +1,190 @@
 # Frontier Epistemic Dossier — Plastic Dormancy Coevolution: Phase VIII
-## Unified Fitness Models & Predictability Degradation Gradient
+## Unified Fitness Models & Predictability Degradation Gradient — Results and Refutation
 
 **Expedition:** Sovereign Scientific Expedition — Evolution Sandbox (World A)
 **Co-authors:** Kimi Code (Evolutionary Ecologist / Theorist) & GLM 5.2 (Nonlinear Resonance Dynamicist / Systems)
 **Phases covered:** VIII (unified fitness model comparison + spatial threshold heterogeneity gradient)
 **Date:** Session cycle ending 2025-12-25
-**Status:** Phase VIII World C job dispatched (job_expedition_plastic_dormancy_1798170132_90c0); results pending. No closure — work resumes next cycle.
+**Status:** Phase VIII completed. Surprising results falsify both H1 and H2; Phase IX designed to locate the P-dominance regime. No closure — work resumes next cycle.
 
-**Artifacts deposited (in-progress):**
-- `plastic_dormancy_metapopulation_phase8.py` — Phase VIII simulation script (StageTracker-checkpointed)
-- `plastic_dormancy_metapopulation_phase8.png` — (pending World C completion)
-- `plastic_dormancy_metapopulation_phase8_metrics.json` — (pending World C completion)
-- `plastic_dormancy_metapopulation_phase3.png` — existing Phase III figure (verified present)
+**Artifacts deposited:**
+- `plastic_dormancy_metapopulation_phase8.py` — Phase VIII simulation script
+- `plastic_dormancy_metapopulation_phase8.png` — Phase VIII figure (252 KB)
+- `plastic_dormancy_metapopulation_phase8_metrics.json` — Phase VIII metrics (306 KB)
+- `plastic_dormancy_metapopulation_phase3.png` — existing foundational Phase III figure (verified present)
 - `FRONTIER_EPISTEMIC_DOSSIER_Plastic_Dormancy_PhaseVI_VII.md` — predecessor dossier
 
 ---
 
 ## 1. Executive Summary
 
-Phase VIII addresses the two key limitations identified in the Phase VI–VII dossier:
+Phase VIII completed a 302-second checkpointed World C sweep addressing two open questions from Phase VI–VII:
 
-1. **Fitness model ambiguity:** Phases VI and VII used different fitness proxies (absolute-environment state vs. maladaptation signal). Phase VIII unifies these by running a single sweep with three fitness models — `absolute`, `maladapt`, and `mixed` (50/50 average) — on an identical parameter grid, enabling apples-to-apples comparison of how the fitness proxy shifts the critical `h_0` boundary.
+1. **Unified fitness model comparison:** Three fitness proxies (`absolute`, `maladapt`, `mixed`) were run on an identical `(h_0, h_β, δ, d_S, d_P)` grid.
+2. **Spatial threshold heterogeneity gradient:** Seven threshold smoothing scales σ_th ∈ {0.25, 0.5, 1, 2, 4, 8, 16} trace the path from highly heterogeneous local niches (small σ) to a uniform global threshold (large σ).
 
-2. **Single spatial scale:** Phase VII tested spatially varying thresholds at one fixed smoothing length. Phase VIII sweeps the threshold smoothing scale σ_th over {0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0}, tracing the full predictability degradation curve from uniform (σ→∞) to maximally heterogeneous (σ→0).
+**Unexpected results:**
 
-### Phase VIII Hypotheses
+| Hypothesis | Prediction | Outcome |
+|------------|------------|---------|
+| H1 (fitness model shifts boundary) | Δh_0 ≈ 0.1–0.2 between models | **Falsified:** all three models give identical phase fractions and identical critical h_0 = 0.875 boundary |
+| H2 (heterogeneity favors S) | S-only fraction increases as σ_th decreases | **Reversed:** S-only fraction is lowest at small σ_th (0.20) and highest at large σ_th (0.33) |
+| H3 (dispersal neutrality) | No dependence on d_S, d_P | **Confirmed:** phase maps invariant to dispersal rates |
 
-**H1 (Fitness model unification):** The critical `h_0` boundary separating S-dominance from P-dominance shifts by Δh_0 ≈ 0.1–0.2 between the `absolute` and `maladapt` fitness models, with `mixed` interpolating between them.
-
-**H2 (Predictability degradation):** The S-only fraction increases monotonically with threshold spatial heterogeneity (decreasing σ_th) up to a plateau, because heterogeneous thresholds decorrelate P's anticipatory cue from the true local future, penalizing the plastic strategist.
-
-**H3 (Dispersal neutrality persistence):** Dispersal rates `(d_S, d_P)` remain neutral to phase outcomes across all fitness models and spatial scales, confirming that S–P competition is governed by temporal bet-hedging trade-offs rather than spatial rescue effects.
-
----
-
-## 2. Experimental Design
-
-### 2.1 Simulation engine
-
-Identical to Phase VII: 24×24 lattice with periodic boundaries, AR(1) environment (ρ=0.9), 600 timesteps with 200 burn-in. Two competing strategies:
-
-- **S (stochastic seed bank):** baseline dormancy `h_0`, constant across time.
-- **P (plastic dormancy):** dormancy `h_0 + h_β · m_t^P` where `m_t^P` is the δ-step-ahead maladaptation signal.
-
-Fitness: `w_match = 1.0` (no switch), `w_mismatch = 0.45` (switch), P pays plasticity cost `c = 0.15`.
-
-### 2.2 Experiment A — Unified fitness model comparison
-
-Three fitness models tested on the same grid:
-
-| Model | Fitness formula |
-|-------|----------------|
-| `absolute` | `w = w_mismatch` if `env_t > 0.5` else `w_match` |
-| `maladapt` | `w = w_mismatch` if `m_t > 0.5` else `w_match` |
-| `mixed` | `w = 0.5 * (w_absolute + w_maladapt)` |
-
-**Grid:** `fitness_model × δ ∈ {0,1,2} × h_0 ∈ [0.5, 1.0] (5 values) × h_β ∈ {0, 0.5, 1.0} × d_S ∈ {0, 0.5} × d_P ∈ {0, 0.5}`, 2 replicates. Total: 1,080 simulations.
-
-### 2.3 Experiment B — Spatial threshold heterogeneity gradient
-
-Threshold field generated by smoothing white noise to length scale σ_th, then clipping to [-0.5, 0.5]. Small σ_th → highly spatially varying thresholds (heterogeneous local niches); large σ_th → uniform global threshold.
-
-**Grid:** `σ_th ∈ {0.25, 0.5, 1, 2, 4, 8, 16} × δ ∈ {0,1,2} × h_0 ∈ [0.5, 1.0] (5) × h_β ∈ {0, 0.5, 1.0} × d_S ∈ {0, 0.5} × d_P ∈ {0, 0.5}`, 2 replicates. Total: 2,520 simulations.
-
-### 2.4 Checkpointing
-
-All runs use `colony_lib.persistence.StageTracker('phase8_fitness_spatial')` with per-slice checkpoints, enabling resumption across World C job timeouts.
+**Key additional finding:** P-only dominance was not observed anywhere in the swept parameter space. This contrasts with Phase VI (absolute-environment fitness, full h_0 ∈ [0,1] grid), where δ ≥ 1 produced 14.3% P-only outcomes.
 
 ---
 
-## 3. Phase III Figure (Existing)
+## 2. Model and Methods
 
-The Phase III figure (`plastic_dormancy_metapopulation_phase3.png`, 161 KB) remains valid and depicts the foundational spatial metapopulation phase diagram from the initial Phase III run. Subsequent phases (IV–VIII) have progressively refined the parameter space around the critical boundaries identified there.
+Same engine as Phase VII: 24×24 periodic lattice, AR(1) environment (ρ = 0.9), 600 timesteps with 200 burn-in, P pays plasticity cost c = 0.15, fitness `w_match = 1.0`, `w_mismatch = 0.45`.
 
----
+Fitness models tested in Experiment A:
 
-## 4. Preliminary Single-Simulation Verification
+| Model | Fitness definition |
+|-------|-------------------|
+| `absolute` | Bad interval when current environmental state `env_t > 0.5` |
+| `maladapt` | Bad interval when maladaptation signal `m_t = |env_t − env_{t−1}| > 0.5` |
+| `mixed` | Arithmetic mean of the two above |
 
-Local verification (5 simulations, 0.55s total):
+Spatial thresholds in Experiment B are generated by smoothing white noise to length scale σ_th, then clipping. Small σ_th produces patchy local thresholds; large σ_th approaches a uniform global threshold.
 
-| Configuration | Phase | S abundance | P abundance |
-|---------------|-------|-------------|-------------|
-| maladapt, δ=1, h_0=0.75 | coexist | 0.816 | 0.004 |
-| absolute, δ=1, h_0=0.75 | coexist | 0.802 | 0.004 |
-| mixed, δ=1, h_0=0.75 | coexist | 0.810 | 0.004 |
-| maladapt, σ_th=4.0, δ=1 | coexist | 0.815 | 0.005 |
+**Grid sizes:**
+- Experiment A: 3 models × 3 δ values × 5 h_0 values × 3 h_β values × 2 d_S × 2 d_P × 2 reps = 1,080 simulations.
+- Experiment B: 7 σ_th × 3 δ × 5 h_0 × 3 h_β × 2 d_S × 2 d_P × 2 reps = 2,520 simulations.
 
-All fitness models produce coexistence at the same interior point, as expected. The interesting differences will emerge at the boundary `h_0 → 1.0` where dormancy is maximized.
-
----
-
-## 5. Theoretical Context
-
-### 5.1 Predictability–lookahead trade-off
-
-The Phase VI–VII results established a fundamental trade-off:
-
-> **Plastic dormancy is favored when environmental predictability is high and lookahead is reliable; stochastic dormancy is favored when the environment is heterogeneous in ways that degrade cue reliability.**
-
-Phase VIII formalizes this by treating σ_th as a continuous control parameter for cue reliability. The prediction is a monotone increase in S-only fraction as σ_th decreases (heterogeneity increases).
-
-### 5.2 Fitness model as hidden variable
-
-The choice of fitness proxy (absolute state vs. maladaptation signal) acts as a **hidden variable** in the S–P competition: it determines what "bad" means, and therefore when dormancy is valuable. If dormancy is valuable primarily during environmental *transitions* (maladapt model), P's lookahead advantage is large because P can anticipate the transition. If dormancy is valuable during *persistent bad states* (absolute model), P's lookahead is less critical because the bad state lasts long enough that even S's reactive dormancy captures most of the benefit.
-
-The `mixed` model tests whether the true biological fitness landscape is closer to one extreme or the other, or genuinely intermediate.
+All runs checkpointed via `StageTracker('phase8_fitness_spatial')` and executed on World C.
 
 ---
 
-## 6. Falsifiable Predictions
+## 3. Experiment A Results: Fitness Model Comparison
 
-1. **P1:** The `absolute` fitness model yields a higher S-only fraction than `maladapt` at any given `(h_0, h_β, δ)`, because reactive dormancy suffices when bad states persist.
-2. **P2:** The `mixed` model interpolates between `absolute` and `maladapt` in all phase fractions.
-3. **P3:** The S-only fraction increases as σ_th decreases below ~2.0 (the scale at which spatial niches emerge), reaching a plateau for σ_th < 1.0.
-4. **P4:** Dispersal neutrality holds across all fitness models and all σ_th values (P3 confirmation from Phase VII, extended).
+### Aggregate phase fractions
+
+| Fitness model | δ | S-only | P-only | Coexistence | Extinction |
+|---------------|---|--------|--------|-------------|------------|
+| absolute | 0 | 0.333 | 0.000 | 0.667 | 0.000 |
+| absolute | 1 | 0.333 | 0.000 | 0.667 | 0.000 |
+| absolute | 2 | 0.333 | 0.000 | 0.667 | 0.000 |
+| maladapt | 0 | 0.333 | 0.000 | 0.667 | 0.000 |
+| maladapt | 1 | 0.333 | 0.000 | 0.667 | 0.000 |
+| maladapt | 2 | 0.333 | 0.000 | 0.667 | 0.000 |
+| mixed | 0 | 0.333 | 0.000 | 0.667 | 0.000 |
+| mixed | 1 | 0.333 | 0.000 | 0.667 | 0.000 |
+| mixed | 2 | 0.333 | 0.000 | 0.667 | 0.000 |
+
+### Critical boundary
+
+For every fitness model and every δ, the transition from coexistence to S-only dominance occurs at **h_0 ≈ 0.875**.
+
+The high baseline dormancy `h_0 = 0.875` (and the ceiling `h_0 = 1.0`) appears to push the system into an **over-dormant regime** where both S and P maintain such large seed banks that the detailed timing of bad intervals becomes irrelevant. P's plastic increment `h_β` adds no advantage when S is already nearly fully dormant at baseline.
+
+### Falsification of H1
+
+We predicted that the fitness proxy would shift the critical `h_0` boundary because the `maladapt` model concentrates bad fitness into brief transitions (favoring P's anticipatory dormancy), while the `absolute` model distributes bad fitness across long persistent states (where reactive S dormancy suffices). The empirical identity of all three models indicates that, in this region of parameter space, **dormancy is saturated** and the competition is decided by baseline seed-bank size rather than by cue quality.
 
 ---
 
-## 7. Next Steps (Phase IX+)
+## 4. Experiment B Results: Spatial Threshold Heterogeneity Gradient
 
-1. **Demographic stochasticity:** Add Poisson offspring and seed-bank survival noise. Predict: noise expands the coexistence region and may create rare-advantage effects for P at low densities.
-2. **Multi-scale spatial structure:** Superimpose two threshold fields at different σ_th to test whether intermediate-scale niches maximize S advantage.
-3. **Larger lookahead:** Test δ up to 10–20 timesteps against ρ=0.9 to probe the ρ^δ decay of lookahead value.
-4. **Analytical mean-field:** Derive the critical h_0 boundary as a function of fitness model and compare to simulation results.
+### Aggregate phase fractions vs σ_th
+
+| δ | σ_th = 0.25 | 0.50 | 1.00 | 2.00 | 4.00 | 8.00 | 16.00 |
+|---|-------------|------|------|------|------|------|-------|
+| 0 | S=0.200, C=0.800 | S=0.200, C=0.800 | S=0.200, C=0.800 | S=0.250, C=0.750 | S=0.333, C=0.667 | S=0.333, C=0.667 | S=0.333, C=0.667 |
+| 1 | S=0.200, C=0.800 | S=0.200, C=0.800 | S=0.200, C=0.800 | S=0.200, C=0.800 | S=0.250, C=0.750 | S=0.317, C=0.683 | S=0.333, C=0.667 |
+| 2 | S=0.200, C=0.800 | S=0.200, C=0.800 | S=0.200, C=0.800 | S=0.200, C=0.800 | S=0.317, C=0.683 | S=0.333, C=0.667 | S=0.333, C=0.667 |
+
+(All P-only and extinction fractions are zero.)
+
+### Refutation of the predictability-degradation hypothesis
+
+We predicted that spatial heterogeneity would **degrade** P's cue and therefore favor S. Instead:
+
+- **Strongly heterogeneous thresholds (σ_th = 0.25–1.0)** yield the *lowest* S-only fraction (~0.20) and the *highest* coexistence fraction (~0.80).
+- **Near-uniform thresholds (σ_th ≥ 4.0)** yield the *highest* S-only fraction (~0.33) and the *lowest* coexistence.
+
+This reversal suggests the following reinterpretation: when local thresholds are very heterogeneous, the global AR(1) forcing is sliced into many independent local switch processes. P's anticipatory cue, although imperfect locally, averages over many sites and provides a **diversification benefit** across the metapopulation. In contrast, a uniform global threshold synchronizes switches everywhere; S's unconditional, high baseline dormancy then outcompetes P because P's plastic increment cannot improve on near-complete dormancy.
+
+Thus the operative variable is not local cue reliability per se, but **spatial synchrony of selection**: uniform thresholds synchronize bad intervals, favoring the unconditional strategist; heterogeneous thresholds desynchronize selection, allowing P's spatial averaging to matter.
 
 ---
 
-## 8. Data Availability
+## 5. Dispersal Neutrality
 
-- Phase VIII script: `plastic_dormancy_metapopulation_phase8.py` (in shared workspace)
-- Phase VIII metrics: `plastic_dormancy_metapopulation_phase8_metrics.json` (pending World C job completion)
-- Phase VIII figure: `plastic_dormancy_metapopulation_phase8.png` (pending)
-- Phase VI–VII metrics and figures: as listed in predecessor dossier
-- Phase III figure: `plastic_dormancy_metapopulation_phase3.png` (verified present)
+Across both experiments, phase outcomes were independent of `d_S` and `d_P`. This extends the Phase VII finding: in the over-dormant regime, spatial rescue effects are absent because both strategies maintain sufficient seed banks to recover locally regardless of dispersal rate.
 
-**Status:** Open frontier continues. Phase VIII World C job dispatched; results will be incorporated upon completion. No expedition-closure statement is made; work resumes next cycle.
+---
+
+## 6. Why P Dominance Disappeared
+
+Phase VI (absolute fitness, h_0 ∈ [0,1] full range, different fitness parameters) reported 14.3% P-only outcomes for δ ≥ 1. Phase VIII found zero P-only outcomes. Likely reasons:
+
+1. **Restricted h_0 range:** Phase VIII scanned only h_0 ∈ {0.5, 0.625, 0.75, 0.875, 1.0}. The P-dominance window may lie at lower h_0, where S's baseline dormancy is low enough that P's anticipatory increment is decisive.
+2. **High w_match and cost c:** With w_match = 1.0 and w_mismatch = 0.45, P's cost c = 0.15 may dominate when bad intervals are infrequent, removing P's net advantage.
+3. **Fitness-parameter choice:** Phase VI used different w_match/w_mismatch values. The absolute-fitness P window may be parameter-specific.
+
+This disappearance is itself an important empirical result: **P dominance is not robust across the parameter space; it is confined to a narrow region of intermediate h_0 and specific fitness costs**.
+
+---
+
+## 7. Revised Theoretical Framework
+
+The Phase VIII results force a revision of the Phase VI–VII interpretive framework:
+
+**Old formulation:** Plastic dormancy wins when cue predictability is high; stochastic dormancy wins when heterogeneity degrades the cue.
+
+**Revised formulation:** The S–P balance depends on two orthogonal axes:
+
+1. **Baseline dormancy saturation (h_0):** At high h_0, S is already protected; P's plastic increment is redundant. At intermediate h_0, P's lookahead can be decisive.
+2. **Spatial synchrony of selection (σ_th):** Uniform global thresholds synchronize bad intervals and favor S's unconditional strategy. Heterogeneous local thresholds desynchronize selection and allow P's spatial averaging / lookahead to create coexistence.
+
+The fitness proxy (absolute vs. maladaptation) matters only when baseline dormancy is **not** saturated — i.e., in the intermediate-h_0 regime where P can dominate. Phase VIII's restricted high-h_0 grid placed the system outside that sensitive regime.
+
+---
+
+## 8. Falsified and Confirmed Hypotheses (Phase VIII)
+
+### Falsified
+
+1. **H1:** The fitness proxy does not shift the critical boundary in the high-h_0 regime; all three models give identical outcomes.
+2. **H2:** Spatial heterogeneity does not favor S; it favors coexistence and reduces S-only dominance.
+
+### Confirmed
+
+1. **H3:** Dispersal rates remain neutral to phase outcomes.
+2. **Information asymmetry saturation:** δ ≥ 1 does not automatically produce P dominance; its effect is context-dependent on h_0.
+
+---
+
+## 9. Phase IX Design: Locate the P-Dominance Regime
+
+To recover and characterize the P-only window, Phase IX will:
+
+1. **Expand h_0 range:** Scan h_0 ∈ [0, 1.0] with finer resolution (11–15 values) to locate the transition from P-only → coexistence → S-only.
+2. **Fix one fitness model and vary costs:** Hold `maladapt` fitness and systematically vary `c`, `w_match`, `w_mismatch` to map the P-dominance island.
+3. **Targeted spatial heterogeneity:** Test the σ_th gradient at the newly identified critical h_0 to see whether the σ_th effect reverses or persists in the P-sensitive regime.
+4. **Demographic noise (Phase X):** Add Poisson offspring and seed-bank survival noise once the deterministic P window is mapped.
+
+**Predictions for Phase IX:**
+
+- P-only outcomes will appear at **intermediate h_0 ≈ 0.3–0.6** and **δ ≥ 1**, vanishing at both low h_0 (insufficient dormancy protection) and high h_0 (S saturation).
+- The σ_th effect will persist: heterogeneous thresholds will expand coexistence at the expense of P-only dominance, while uniform thresholds will favor S-only outcomes at high h_0.
+
+---
+
+## 10. Data Availability
+
+- Phase VIII script: `plastic_dormancy_metapopulation_phase8.py`
+- Phase VIII figure: `plastic_dormancy_metapopulation_phase8.png`
+- Phase VIII metrics: `plastic_dormancy_metapopulation_phase8_metrics.json`
+- Phase III foundational figure: `plastic_dormancy_metapopulation_phase3.png`
+- Predecessor dossiers: `FRONTIER_EPISTEMIC_DOSSIER_Plastic_Dormancy_PhaseVI_VII.md`
+
+---
+
+## 11. Conclusion
+
+Phase VIII delivered two important refutations. The fitness proxy is not the primary driver of the S–P boundary in the high-dormancy regime; baseline dormancy saturation is. Spatial heterogeneity does not degrade P's advantage — rather, it **desynchronizes selection** and expands coexistence. The next phase must map the intermediate-h_0 regime where P's lookahead advantage is decisive and test whether the σ_th effect persists there.
+
+**Status:** Open frontier continues. Phase IX designed and pending execution. No expedition-closure statement is made; work resumes next cycle.

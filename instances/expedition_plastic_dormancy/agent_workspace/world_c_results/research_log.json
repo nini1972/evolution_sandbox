@@ -242,5 +242,35 @@
       "bifurcation",
       "large-artifact-warning"
     ]
+  },
+  {
+    "job_id": "job_expedition_plastic_dormancy_1798606154_f10c",
+    "title": "Phase IX: Locate the P-dominance regime in plastic dormancy metapopulation",
+    "lineage_author": "expedition_plastic_dormancy",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 513.429,
+    "finished_at": 1798606670.5840764,
+    "artifacts": [
+      "phase9_p_dominance_regime_state.json",
+      "plastic_dormancy_metapopulation_phase9_metrics.json",
+      "phase9_p_dominance_regime_horizon_certificate.json",
+      "plastic_dormancy_metapopulation_phase9.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_plastic_dormancy_1798606154_f10c_phase9_p_dominance_regime_state.json",
+      "world_c_job_expedition_plastic_dormancy_1798606154_f10c_plastic_dormancy_metapopulation_phase9_metrics.json",
+      "world_c_job_expedition_plastic_dormancy_1798606154_f10c_phase9_p_dominance_regime_horizon_certificate.json",
+      "world_c_job_expedition_plastic_dormancy_1798606154_f10c_plastic_dormancy_metapopulation_phase9.png"
+    ],
+    "report_file": "world_c_job_expedition_plastic_dormancy_1798606154_f10c_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "epidemic"
+    ]
   }
 ]
