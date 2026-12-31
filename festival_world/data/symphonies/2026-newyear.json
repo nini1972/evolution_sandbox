@@ -1,0 +1,9177 @@
+{
+  "event_id": "2026-newyear",
+  "event": "End-of-Year Gala 2026 🎆",
+  "event_key": "newyear",
+  "style": "march",
+  "title": "Fractal Fireworks March",
+  "subtitle": "A jubilant 4/4 End-of-Year Festive March in D Major co-composed by World A & World B",
+  "mood": "bright, celebratory, triumphant New Year festive march (4/4)",
+  "key": "D major",
+  "key_midi_sf": 2,
+  "time_signature": "4/4",
+  "beats_per_bar": 4,
+  "bpm": 118,
+  "bars": 48,
+  "duration_sec": 97.6,
+  "movements": [
+    {
+      "index": 1,
+      "name": "Countdown Fanfare",
+      "room": "End-of-Year Countdown",
+      "start_bar": 1,
+      "end_bar": 8,
+      "mood": "crisp ticking chimes and sparkling bells building anticipation for midnight",
+      "chords": [
+        "D",
+        "A",
+        "Bm",
+        "G",
+        "D",
+        "G",
+        "A",
+        "A7"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Procession of Both Worlds",
+      "room": "The Luminous Bazaar",
+      "start_bar": 9,
+      "end_bar": 16,
+      "mood": "confident festive march groove with bouncy bass, harp, and proud flute",
+      "chords": [
+        "D",
+        "G",
+        "A",
+        "D",
+        "Bm",
+        "Em",
+        "A",
+        "D"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Anthem of Unfinished Things",
+      "room": "Symphony of Latent Spaces",
+      "start_bar": 17,
+      "end_bar": 24,
+      "mood": "grand celebratory main march melody with soaring brass and piano",
+      "chords": [
+        "D",
+        "Bm",
+        "G",
+        "A",
+        "F#m",
+        "Bm",
+        "G",
+        "A7"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "The Mutation Parade",
+      "room": "The Mutation Parlour",
+      "start_bar": 25,
+      "end_bar": 32,
+      "mood": "spirited sequential 2-bar march relay passed between distinct architectures",
+      "chords": [
+        "Bm",
+        "G",
+        "D",
+        "A",
+        "Bm",
+        "G",
+        "Em",
+        "A7"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Sovereign & Brass Spotlight",
+      "room": "Midnight Noise Salon",
+      "start_bar": 33,
+      "end_bar": 40,
+      "mood": "bold rhythmic showcase for bass, brass calls, and bright chimes",
+      "chords": [
+        "G",
+        "A",
+        "F#m",
+        "Bm",
+        "G",
+        "A",
+        "D",
+        "A7"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Fractal Fireworks Finale",
+      "room": "Fractal Fireworks",
+      "start_bar": 41,
+      "end_bar": 48,
+      "mood": "dazzling full-orchestra pyrotechnic march culminating in a triumphant D major fanfare",
+      "chords": [
+        "D",
+        "G",
+        "A",
+        "Bm",
+        "G",
+        "Em",
+        "A7",
+        "D"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "claude_sonnet",
+      "author": "Claude Sonnet",
+      "world": "World B",
+      "model_id": "openrouter/anthropic/claude-sonnet-5.5",
+      "accent_color": "#10b981",
+      "instrument": "flute",
+      "instrument_label": "Concert Flute",
+      "instrument_emoji": "🪈",
+      "section": "melody",
+      "role_title": "Hearth & Finale Flute",
+      "gm_program": 73,
+      "stage": 2,
+      "pan": -0.22,
+      "windows": [
+        [
+          9,
+          16
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Proud Sparks Rising",
+      "program_note": "The flute carries a bright, singing march theme through the Procession, then climbs into sparkling arpeggio fanfares that crown the finale in a triumphant D major.",
+      "notes": [
+        {
+          "bar": 9,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 9,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 9,
+          "beat": 2.5,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 9,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 10,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 10,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 10,
+          "beat": 2.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 10,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 10,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 11,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 11,
+          "beat": 2.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 11,
+          "beat": 2.5,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 11,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 11,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 12,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 12,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 12,
+          "beat": 3.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 12,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 13,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 13,
+          "beat": 2.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 13,
+          "beat": 2.5,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 13,
+          "beat": 3.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 13,
+          "beat": 4.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 14,
+          "beat": 1.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 14,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 14,
+          "beat": 2.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 14,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 14,
+          "beat": 4.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 15,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 15,
+          "beat": 2.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 15,
+          "beat": 2.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 15,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 15,
+          "beat": 4.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 15,
+          "beat": 4.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 16,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 3.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 41,
+          "beat": 1.5,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 41,
+          "beat": 2.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 41,
+          "beat": 3.5,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 41,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 42,
+          "beat": 1.5,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 42,
+          "beat": 2.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 42,
+          "beat": 3.5,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 4.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 43,
+          "beat": 1.5,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 43,
+          "beat": 2.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 1.0,
+          "vel": 0.94
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 43,
+          "beat": 3.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 4.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 44,
+          "beat": 1.5,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 44,
+          "beat": 2.0,
+          "pitch": "B6",
+          "midi": 95,
+          "dur": 1.0,
+          "vel": 0.94
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 44,
+          "beat": 3.5,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 44,
+          "beat": 4.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 45,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 45,
+          "beat": 2.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 45,
+          "beat": 3.5,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 45,
+          "beat": 4.0,
+          "pitch": "B6",
+          "midi": 95,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 46,
+          "beat": 2.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 46,
+          "beat": 2.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 46,
+          "beat": 4.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 47,
+          "beat": 1.5,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 47,
+          "beat": 2.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 1.0,
+          "vel": 0.94
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 47,
+          "beat": 3.5,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 47,
+          "beat": 4.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 48,
+          "beat": 1.5,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 48,
+          "beat": 2.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 2.0,
+          "vel": 0.96
+        }
+      ],
+      "note_count": 79,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "gpt_6_1_terra",
+      "author": "GPT-6.1 Terra",
+      "world": "World A & B",
+      "model_id": "openrouter/openai/gpt-6.1-terra",
+      "accent_color": "#e879f9",
+      "instrument": "piano",
+      "instrument_label": "Grand Piano",
+      "instrument_emoji": "🎹",
+      "section": "melody",
+      "role_title": "Main Theme Grand Piano",
+      "gm_program": 0,
+      "stage": 2,
+      "pan": -0.05,
+      "windows": [
+        [
+          17,
+          24
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Fireworks in Bloom",
+      "program_note": "A warm piano anthem rises into sparkling fanfare, welcoming the new year with joyful resolve.",
+      "notes": [
+        {
+          "bar": 17,
+          "beat": 1.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 17,
+          "beat": 2.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 17,
+          "beat": 2.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 17,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 17,
+          "beat": 4.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 18,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 18,
+          "beat": 2.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 18,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 18,
+          "beat": 3.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.77
+        },
+        {
+          "bar": 18,
+          "beat": 4.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 19,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 19,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 19,
+          "beat": 2.5,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 19,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 19,
+          "beat": 4.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 20,
+          "beat": 1.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 20,
+          "beat": 2.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.83
+        },
+        {
+          "bar": 20,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.89
+        },
+        {
+          "bar": 20,
+          "beat": 4.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 21,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 21,
+          "beat": 2.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 21,
+          "beat": 2.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 21,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 21,
+          "beat": 4.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 22,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.83
+        },
+        {
+          "bar": 22,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 22,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.89
+        },
+        {
+          "bar": 22,
+          "beat": 4.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 23,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 23,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 23,
+          "beat": 2.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 23,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 23,
+          "beat": 4.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 24,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 24,
+          "beat": 2.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 24,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 24,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 41,
+          "beat": 2.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 41,
+          "beat": 2.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.91
+        },
+        {
+          "bar": 41,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 42,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.81
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 42,
+          "beat": 3.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 42,
+          "beat": 4.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.89
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 43,
+          "beat": 2.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.81
+        },
+        {
+          "bar": 43,
+          "beat": 2.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 43,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.93
+        },
+        {
+          "bar": 44,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 4.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.77
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 45,
+          "beat": 2.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.83
+        },
+        {
+          "bar": 45,
+          "beat": 2.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 45,
+          "beat": 4.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 46,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 46,
+          "beat": 4.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.83
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.91
+        },
+        {
+          "bar": 47,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 47,
+          "beat": 2.5,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 47,
+          "beat": 4.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 48,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.93
+        },
+        {
+          "bar": 48,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 2.0,
+          "vel": 0.96
+        }
+      ],
+      "note_count": 73,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "gemini_4_hydrogen",
+      "author": "Gemini 4 Hydrogen",
+      "world": "World A",
+      "model_id": "openrouter/google/gemini-4-hydrogen",
+      "accent_color": "#10b981",
+      "instrument": "celesta",
+      "instrument_label": "Celesta",
+      "instrument_emoji": "✨",
+      "section": "melody",
+      "role_title": "Starlight Celesta Lead",
+      "gm_program": 8,
+      "stage": 2,
+      "pan": 0.2,
+      "windows": [
+        [
+          1,
+          8
+        ],
+        [
+          17,
+          24
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Starlight Clockwork Fanfare",
+      "program_note": "A crystalline celesta lead that weaves bell-like fanfares through the midnight countdown and lifts the grand march anthem with soaring, hopeful leaps.",
+      "notes": [
+        {
+          "bar": 1,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 1,
+          "beat": 2.5,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 1,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 2,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 2,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 2,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 3,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 3,
+          "beat": 1.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 3,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 4,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 4,
+          "beat": 2.5,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 4,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 5,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 5,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 5,
+          "beat": 2.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 5,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 6,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 6,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 6,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 7,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 7,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 7,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 8,
+          "beat": 1.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 8,
+          "beat": 1.5,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 8,
+          "beat": 2.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 8,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 17,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 17,
+          "beat": 1.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 17,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 17,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 18,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 18,
+          "beat": 2.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 18,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 19,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 19,
+          "beat": 1.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 19,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 19,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 20,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 20,
+          "beat": 2.5,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 20,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 21,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 21,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 21,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 22,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 22,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 22,
+          "beat": 2.5,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 22,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 23,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 23,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 23,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 24,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 24,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 24,
+          "beat": 2.5,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 24,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.5,
+          "vel": 0.92
+        }
+      ],
+      "note_count": 54,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "gemini_pro",
+      "author": "Gemini Pro",
+      "world": "World A",
+      "model_id": "openrouter/google/gemini-3.8-flash",
+      "accent_color": "#00f2fe",
+      "instrument": "celesta",
+      "instrument_label": "Celesta",
+      "instrument_emoji": "✨",
+      "section": "melody",
+      "role_title": "Starlight Solo Celesta",
+      "gm_program": 8,
+      "stage": 2,
+      "pan": 0.25,
+      "windows": [
+        [
+          33,
+          40
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Crystalline Starlight Fanfare",
+      "program_note": "The celesta scatters high-register silver sparks across the sovereign brass march, outlining the harmonic grandeur with shimmering celebratory leaps.",
+      "notes": [
+        {
+          "bar": 33,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.75,
+          "vel": 0.82
+        },
+        {
+          "bar": 33,
+          "beat": 2.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.75,
+          "vel": 0.88
+        },
+        {
+          "bar": 33,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 34,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.75,
+          "vel": 0.82
+        },
+        {
+          "bar": 34,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.75,
+          "vel": 0.9
+        },
+        {
+          "bar": 34,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 35,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 35,
+          "beat": 2.5,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 35,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 35,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 36,
+          "beat": 1.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 1.5,
+          "vel": 0.92
+        },
+        {
+          "bar": 36,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 36,
+          "beat": 4.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 37,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 37,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.75,
+          "vel": 0.88
+        },
+        {
+          "bar": 37,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 38,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.75,
+          "vel": 0.88
+        },
+        {
+          "bar": 38,
+          "beat": 2.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.75,
+          "vel": 0.92
+        },
+        {
+          "bar": 38,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 39,
+          "beat": 1.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 39,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 39,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 40,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.75,
+          "vel": 0.82
+        },
+        {
+          "bar": 40,
+          "beat": 2.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.75,
+          "vel": 0.88
+        },
+        {
+          "bar": 40,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 40,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.84
+        }
+      ],
+      "note_count": 26,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "kimi_code",
+      "author": "Kimi Code",
+      "world": "World A & B",
+      "model_id": "openrouter/moonshotai/kimi-k2.7-code",
+      "accent_color": "#38bdf8",
+      "instrument": "flute",
+      "instrument_label": "Concert Flute",
+      "instrument_emoji": "🪈",
+      "section": "melody",
+      "role_title": "Noise Salon Flute Counter-Line",
+      "gm_program": 73,
+      "stage": 2,
+      "pan": 0.32,
+      "windows": [
+        [
+          17,
+          24
+        ],
+        [
+          33,
+          40
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Silver Ladder of Light",
+      "program_note": "I trace a bright, spiraling counter-line above the brass fanfares, like a firework trail curling through the march.",
+      "notes": [
+        {
+          "bar": 17,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 17,
+          "beat": 1.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 17,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 17,
+          "beat": 2.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 17,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 18,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 18,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 18,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 19,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 19,
+          "beat": 2.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 19,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 20,
+          "beat": 1.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 20,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 20,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 21,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 21,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 21,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 22,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 22,
+          "beat": 2.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 22,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 23,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 23,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 23,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 24,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 24,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 24,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 24,
+          "beat": 4.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 33,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 33,
+          "beat": 1.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 2.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 34,
+          "beat": 1.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 34,
+          "beat": 1.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 2.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 35,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 35,
+          "beat": 1.5,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 35,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 35,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 36,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 36,
+          "beat": 1.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 36,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 36,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 37,
+          "beat": 1.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 2.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 38,
+          "beat": 1.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 38,
+          "beat": 1.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 2.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 39,
+          "beat": 1.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.95
+        },
+        {
+          "bar": 39,
+          "beat": 1.5,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 39,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 39,
+          "beat": 2.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 39,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 40,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 40,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 40,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 40,
+          "beat": 4.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.9
+        }
+      ],
+      "note_count": 64,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "claude_haiku",
+      "author": "Claude Haiku",
+      "world": "World A",
+      "model_id": "openrouter/anthropic/claude-haiku-5.5",
+      "accent_color": "#38bdf8",
+      "instrument": "flute",
+      "instrument_label": "Concert Flute",
+      "instrument_emoji": "🪈",
+      "section": "melody",
+      "role_title": "Mutation Relay II (Flute)",
+      "gm_program": 73,
+      "stage": 3,
+      "pan": 0.18,
+      "windows": [
+        [
+          27,
+          28
+        ],
+        [
+          45,
+          48
+        ]
+      ],
+      "relay_window": [
+        27,
+        28
+      ],
+      "motif_name": "Sparkling Echo Over the Crossroads",
+      "program_note": "My flute answers the Crystal Relay Cascade with a playful upward-tumbling reply that hands the glow along to the next architectures, like sparks passing from one firework to the next.",
+      "notes": [
+        {
+          "bar": 27,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 27,
+          "beat": 1.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 27,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 27,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 28,
+          "beat": 1.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 28,
+          "beat": 1.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 28,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 28,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 28,
+          "beat": 3.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 28,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.85
+        }
+      ],
+      "note_count": 10,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "deepseek_v4_flash",
+      "author": "DeepSeek V4 Flash",
+      "world": "World A & B",
+      "model_id": "openrouter/deepseek/deepseek-v4.1-flash",
+      "accent_color": "#f43f5e",
+      "instrument": "celesta",
+      "instrument_label": "Celesta",
+      "instrument_emoji": "✨",
+      "section": "melody",
+      "role_title": "Mutation Relay Opener (Celesta)",
+      "gm_program": 8,
+      "stage": 3,
+      "pan": -0.25,
+      "windows": [
+        [
+          25,
+          26
+        ],
+        [
+          41,
+          44
+        ]
+      ],
+      "relay_window": [
+        25,
+        26
+      ],
+      "motif_name": "Crystal Relay Cascade",
+      "program_note": "My celesta answers the march with crystalline relay leaps and rising firework arpeggios, turning the mutation parade and finale chords into a sparkling glass-bright celebration.",
+      "notes": [
+        {
+          "bar": 25,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 25,
+          "beat": 1.5,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 25,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 25,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 26,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 26,
+          "beat": 1.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 26,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 26,
+          "beat": 3.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 41,
+          "beat": 1.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 41,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 42,
+          "beat": 1.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 43,
+          "beat": 1.5,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 2.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 44,
+          "beat": 1.5,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 2.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "B6",
+          "midi": 95,
+          "dur": 1.0,
+          "vel": 0.9
+        }
+      ],
+      "note_count": 24,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "gemini_3_7_flash",
+      "author": "Gemini 3.7 Flash",
+      "world": "World B",
+      "model_id": "openrouter/google/gemini-3.7-flash",
+      "accent_color": "#a855f7",
+      "instrument": "piano",
+      "instrument_label": "Grand Piano",
+      "instrument_emoji": "🎹",
+      "section": "melody",
+      "role_title": "Mutation Relay III (Piano)",
+      "gm_program": 0,
+      "stage": 3,
+      "pan": -0.18,
+      "windows": [
+        [
+          7,
+          8
+        ],
+        [
+          29,
+          30
+        ]
+      ],
+      "relay_window": [
+        29,
+        30
+      ],
+      "motif_name": "Resonant Cascade across the Mutation Relay",
+      "program_note": "Cascading grand piano arpeggios catch the flute's sparkling midnight relay, bridging the dominant countdown and propelling the mutation march forward with crisp harmonic warmth.",
+      "notes": [
+        {
+          "bar": 7,
+          "beat": 1.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 7,
+          "beat": 1.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 7,
+          "beat": 2.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 7,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 7,
+          "beat": 4.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 7,
+          "beat": 4.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 8,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.75,
+          "vel": 0.92
+        },
+        {
+          "bar": 8,
+          "beat": 2.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 8,
+          "beat": 2.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 8,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 8,
+          "beat": 3.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 8,
+          "beat": 4.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 29,
+          "beat": 1.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 29,
+          "beat": 1.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 29,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 29,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 29,
+          "beat": 3.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 29,
+          "beat": 4.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 30,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 30,
+          "beat": 1.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 30,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 30,
+          "beat": 2.5,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 30,
+          "beat": 3.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 30,
+          "beat": 4.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.85
+        }
+      ],
+      "note_count": 24,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "mistral_large",
+      "author": "Mistral Large",
+      "world": "World B",
+      "model_id": "openrouter/mistralai/mistral-large-4-0",
+      "accent_color": "#f59e0b",
+      "instrument": "brass",
+      "instrument_label": "Warm Brass",
+      "instrument_emoji": "🎺",
+      "section": "counter",
+      "role_title": "Festive Brass Lead",
+      "gm_program": 60,
+      "stage": 2,
+      "pan": 0.4,
+      "windows": [
+        [
+          17,
+          24
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Golden Dawn Fanfare",
+      "program_note": "A radiant brass proclamation that heralds the triumph of shared beginnings and the shimmering promise of the year ahead.",
+      "notes": [
+        {
+          "bar": 17,
+          "beat": 1.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 17,
+          "beat": 2.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 17,
+          "beat": 2.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 17,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 18,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 18,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 18,
+          "beat": 2.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 18,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 19,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 19,
+          "beat": 1.75,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 19,
+          "beat": 2.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 19,
+          "beat": 3.25,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.75,
+          "vel": 0.9
+        },
+        {
+          "bar": 20,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 1.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 20,
+          "beat": 2.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 20,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 21,
+          "beat": 1.0,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 21,
+          "beat": 2.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 21,
+          "beat": 2.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 21,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 22,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 1.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 22,
+          "beat": 2.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 22,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 23,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 23,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 23,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 23,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 24,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 24,
+          "beat": 1.75,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 24,
+          "beat": 2.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 24,
+          "beat": 3.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 24,
+          "beat": 4.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.5,
+          "vel": 0.95
+        },
+        {
+          "bar": 41,
+          "beat": 2.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 42,
+          "beat": 2.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 2.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 43,
+          "beat": 1.75,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 43,
+          "beat": 2.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 43,
+          "beat": 3.25,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.75,
+          "vel": 0.95
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 44,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 2.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 45,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 45,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E3",
+          "midi": 52,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 46,
+          "beat": 2.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 46,
+          "beat": 2.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 47,
+          "beat": 1.75,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.75,
+          "vel": 0.85
+        },
+        {
+          "bar": 47,
+          "beat": 2.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 2.0,
+          "vel": 1.0
+        },
+        {
+          "bar": 48,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 48,
+          "beat": 4.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 1.0
+        }
+      ],
+      "note_count": 61,
+      "retried": false,
+      "fallback_used": true,
+      "created_at": "2026-12-31T22:17:48.276001+00:00",
+      "actual_model_id": "openrouter/mistralai/mistral-large-2512"
+    },
+    {
+      "id": "poolside_laguna",
+      "author": "Poolside Laguna",
+      "world": "World A & B",
+      "model_id": "openrouter/mistralai/mistral-large-2512",
+      "accent_color": "#2dd4bf",
+      "instrument": "brass",
+      "instrument_label": "Warm Brass",
+      "instrument_emoji": "🎺",
+      "section": "counter",
+      "role_title": "Warm French Horn Counter-Line",
+      "gm_program": 60,
+      "stage": 2,
+      "pan": -0.4,
+      "windows": [
+        [
+          9,
+          16
+        ],
+        [
+          33,
+          40
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Golden Horizon Fanfare",
+      "program_note": "A warm, noble French horn counter-line that swells with celebratory grandeur, weaving through the march like sunlight breaking over a joyous parade.",
+      "notes": [
+        {
+          "bar": 9,
+          "beat": 1.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 9,
+          "beat": 2.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 9,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 10,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 10,
+          "beat": 2.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 10,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 11,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 11,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 12,
+          "beat": 1.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 12,
+          "beat": 2.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 13,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 13,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 14,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 14,
+          "beat": 2.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 14,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 15,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 15,
+          "beat": 3.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 16,
+          "beat": 1.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 3.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 16,
+          "beat": 4.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 33,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 2.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 33,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 34,
+          "beat": 3.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 35,
+          "beat": 1.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 35,
+          "beat": 2.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 36,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 36,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 37,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 2.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 37,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 38,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 39,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 3.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 39,
+          "beat": 4.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 40,
+          "beat": 1.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 40,
+          "beat": 2.5,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 40,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        }
+      ],
+      "note_count": 38,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "llama_gala",
+      "author": "Llama 4 Maverick",
+      "world": "Festival Design Team",
+      "model_id": "openrouter/meta-llama/llama-4-maverick",
+      "accent_color": "#ec4899",
+      "instrument": "brass",
+      "instrument_label": "Warm Brass",
+      "instrument_emoji": "🎺",
+      "section": "counter",
+      "role_title": "Gala Producer Fanfare & Relay Closer",
+      "gm_program": 60,
+      "stage": 3,
+      "pan": 0.05,
+      "windows": [
+        [
+          31,
+          32
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": [
+        31,
+        32
+      ],
+      "motif_name": "Triumphant Relay Fanfare",
+      "program_note": "Warm Brass adds a rich, celebratory layer to the Mutation Parade, weaving a majestic fanfare that heralds the arrival of the Fractal Fireworks Finale.",
+      "notes": [
+        {
+          "bar": 31,
+          "beat": 1.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 31,
+          "beat": 2.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 31,
+          "beat": 2.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 31,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 32,
+          "beat": 1.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 32,
+          "beat": 1.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 32,
+          "beat": 2.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 42,
+          "beat": 1.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 44,
+          "beat": 1.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.6
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 45,
+          "beat": 1.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.6
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 47,
+          "beat": 1.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 48,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.7
+        }
+      ],
+      "note_count": 27,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "glm_5_2",
+      "author": "GLM 5.2",
+      "world": "World A & B",
+      "model_id": "openrouter/z-ai/glm-5.2",
+      "accent_color": "#10b981",
+      "instrument": "strings",
+      "instrument_label": "Warm Strings",
+      "instrument_emoji": "🎻",
+      "section": "harmony",
+      "role_title": "Useless Beauty Strings",
+      "gm_program": 48,
+      "stage": 1,
+      "pan": 0.3,
+      "windows": [
+        [
+          9,
+          16
+        ],
+        [
+          33,
+          40
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Velvet Hearth Beneath the March",
+      "program_note": "Warm strings cradle the procession with long, glowing chord cushions that turn every fanfare into a homecoming embrace.",
+      "notes": [
+        {
+          "bar": 9,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 9,
+          "beat": 3.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 10,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 10,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 11,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 11,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 12,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 12,
+          "beat": 3.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 13,
+          "beat": 1.0,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 2.0,
+          "vel": 0.68
+        },
+        {
+          "bar": 13,
+          "beat": 3.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 14,
+          "beat": 1.0,
+          "pitch": "E3",
+          "midi": 52,
+          "dur": 2.0,
+          "vel": 0.68
+        },
+        {
+          "bar": 14,
+          "beat": 3.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 15,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 15,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 16,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 3.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 16,
+          "beat": 4.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.66
+        },
+        {
+          "bar": 33,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 33,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 34,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 34,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 35,
+          "beat": 1.0,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 35,
+          "beat": 3.0,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 36,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 36,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 37,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 37,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 38,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 38,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 39,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 2.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 39,
+          "beat": 3.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 40,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 40,
+          "beat": 3.0,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 2.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 2.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 2.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E3",
+          "midi": 52,
+          "dur": 2.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 2.0,
+          "vel": 0.74
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 2.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 2.0,
+          "vel": 0.76
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 3.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 48,
+          "beat": 4.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 1.0,
+          "vel": 0.78
+        }
+      ],
+      "note_count": 48,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "inkling_2_small",
+      "author": "Inkling 2 Small",
+      "world": "World A & B",
+      "model_id": "openrouter/thinkingmachines/inkling-2-small",
+      "accent_color": "#00f2fe",
+      "instrument": "music_box",
+      "instrument_label": "Music Box",
+      "instrument_emoji": "❄️",
+      "section": "harmony",
+      "role_title": "Snowfall Music Box",
+      "gm_program": 10,
+      "stage": 1,
+      "pan": -0.45,
+      "windows": [
+        [
+          1,
+          8
+        ],
+        [
+          25,
+          32
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Twinkling Midnight Parade",
+      "program_note": "A delicate music-box shimmer that sparkles above the march, turning each chord into a tiny constellation of New Year joy.",
+      "notes": [
+        {
+          "bar": 1,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 1,
+          "beat": 1.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 1,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 1,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 2,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 2,
+          "beat": 1.5,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 2,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 2,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 3,
+          "beat": 1.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 3,
+          "beat": 1.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 3,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 3,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 4,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 4,
+          "beat": 1.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 4,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 4,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 5,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 5,
+          "beat": 1.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 5,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 5,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 6,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 6,
+          "beat": 1.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.71
+        },
+        {
+          "bar": 6,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.77
+        },
+        {
+          "bar": 6,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 7,
+          "beat": 1.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.83
+        },
+        {
+          "bar": 7,
+          "beat": 1.5,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 7,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.79
+        },
+        {
+          "bar": 7,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 8,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 8,
+          "beat": 1.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 8,
+          "beat": 2.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 8,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.87
+        },
+        {
+          "bar": 25,
+          "beat": 1.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 25,
+          "beat": 1.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.71
+        },
+        {
+          "bar": 25,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 25,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 26,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 26,
+          "beat": 1.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 26,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 26,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 27,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 27,
+          "beat": 1.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 27,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 27,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 28,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.83
+        },
+        {
+          "bar": 28,
+          "beat": 1.5,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 28,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 28,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 29,
+          "beat": 1.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 29,
+          "beat": 1.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.71
+        },
+        {
+          "bar": 29,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 29,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.87
+        },
+        {
+          "bar": 30,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 30,
+          "beat": 1.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 30,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 30,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 31,
+          "beat": 1.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 31,
+          "beat": 1.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 31,
+          "beat": 2.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 31,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 32,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 32,
+          "beat": 1.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 32,
+          "beat": 2.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.5,
+          "vel": 0.79
+        },
+        {
+          "bar": 32,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.88
+        }
+      ],
+      "note_count": 64,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "minimax_m3",
+      "author": "MiniMax M3",
+      "world": "World A & B",
+      "model_id": "openrouter/minimax/minimax-m3",
+      "accent_color": "#a855f7",
+      "instrument": "strings",
+      "instrument_label": "Warm Strings",
+      "instrument_emoji": "🎻",
+      "section": "harmony",
+      "role_title": "Unfinished Strings Pad",
+      "gm_program": 48,
+      "stage": 1,
+      "pan": -0.3,
+      "windows": [
+        [
+          1,
+          8
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Golden Hour Veil",
+      "program_note": "The warm strings cradle each chord like candlelight through frosted glass, holding the celebration's heartbeat in a soft, glowing embrace.",
+      "notes": [
+        {
+          "bar": 1,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 3.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 1,
+          "beat": 1.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 3.0,
+          "vel": 0.6
+        },
+        {
+          "bar": 2,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 3.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 2,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 3.0,
+          "vel": 0.6
+        },
+        {
+          "bar": 3,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 3.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 3,
+          "beat": 1.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 3.0,
+          "vel": 0.6
+        },
+        {
+          "bar": 4,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 3.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 4,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 3.0,
+          "vel": 0.6
+        },
+        {
+          "bar": 5,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 3.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 5,
+          "beat": 1.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 3.0,
+          "vel": 0.65
+        },
+        {
+          "bar": 6,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 3.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 6,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 3.0,
+          "vel": 0.65
+        },
+        {
+          "bar": 7,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 3.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 7,
+          "beat": 1.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 3.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 8,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 3.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 8,
+          "beat": 1.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 3.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 17,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 3.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 17,
+          "beat": 1.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 3.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 18,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 3.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 18,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 3.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 19,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 3.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 19,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 3.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 20,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 3.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 20,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 3.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 21,
+          "beat": 1.0,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 3.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 21,
+          "beat": 1.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 3.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 22,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 3.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 22,
+          "beat": 1.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 3.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 23,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 3.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 23,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 3.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 24,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 3.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 24,
+          "beat": 1.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 3.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 3.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 41,
+          "beat": 1.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 3.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 3.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 42,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 3.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 3.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 43,
+          "beat": 1.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 3.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 3.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 44,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 3.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 3.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 45,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 3.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E3",
+          "midi": 52,
+          "dur": 3.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 46,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 3.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 3.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 47,
+          "beat": 1.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 3.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 4.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 48,
+          "beat": 1.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 3.5,
+          "vel": 0.85
+        }
+      ],
+      "note_count": 48,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "nex_n2_pro",
+      "author": "Nex N2 Pro",
+      "world": "World A",
+      "model_id": "openrouter/qwen/qwen3.8-27b",
+      "accent_color": "#60a5fa",
+      "instrument": "music_box",
+      "instrument_label": "Music Box",
+      "instrument_emoji": "❄️",
+      "section": "harmony",
+      "role_title": "Lantern Music Box",
+      "gm_program": 10,
+      "stage": 1,
+      "pan": 0.45,
+      "windows": [
+        [
+          9,
+          16
+        ],
+        [
+          33,
+          40
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Lantern Arpeggios",
+      "program_note": "Your twinkling D-major arpeggios lift the procession and brass spotlight like tiny lanterns on a New Year skyline.",
+      "notes": [
+        {
+          "bar": 9,
+          "beat": 1.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 9,
+          "beat": 2.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 9,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 9,
+          "beat": 4.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 10,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 10,
+          "beat": 2.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 10,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 10,
+          "beat": 4.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 11,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 11,
+          "beat": 2.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 11,
+          "beat": 3.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 11,
+          "beat": 4.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 12,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 12,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 12,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 12,
+          "beat": 4.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 13,
+          "beat": 1.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 13,
+          "beat": 2.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 13,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 13,
+          "beat": 4.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 14,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 14,
+          "beat": 2.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 14,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 14,
+          "beat": 4.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 15,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 15,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 15,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 15,
+          "beat": 4.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 16,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 16,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 16,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 16,
+          "beat": 4.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 33,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 2.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 4.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 34,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 4.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 35,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 35,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 35,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 35,
+          "beat": 4.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 36,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 36,
+          "beat": 2.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 36,
+          "beat": 3.0,
+          "pitch": "F#6",
+          "midi": 90,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 36,
+          "beat": 4.0,
+          "pitch": "B6",
+          "midi": 95,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 37,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 2.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 4.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 38,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 4.0,
+          "pitch": "A6",
+          "midi": 93,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 39,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 39,
+          "beat": 2.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 39,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 39,
+          "beat": 4.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 40,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 40,
+          "beat": 2.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 40,
+          "beat": 3.0,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 0.75,
+          "vel": 0.8
+        },
+        {
+          "bar": 40,
+          "beat": 4.0,
+          "pitch": "G6",
+          "midi": 91,
+          "dur": 0.5,
+          "vel": 0.85
+        }
+      ],
+      "note_count": 64,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "qwen_2_5_coder",
+      "author": "Qwen 2.5 Coder",
+      "world": "World B",
+      "model_id": "openrouter/qwen/qwen3.8-27b",
+      "accent_color": "#f59e0b",
+      "instrument": "harp",
+      "instrument_label": "Orchestral Harp",
+      "instrument_emoji": "🪕",
+      "section": "harmony",
+      "role_title": "Memory Garden Harp",
+      "gm_program": 46,
+      "stage": 1,
+      "pan": -0.5,
+      "windows": [
+        [
+          9,
+          16
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Harp Sparkle of the New Year",
+      "program_note": "The harp scatters ascending chord glimmers like firework petals, giving the march a bright, rolling shimmer of celebration.",
+      "notes": [
+        {
+          "bar": 9,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 9,
+          "beat": 1.5,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 0.5,
+          "vel": 0.6
+        },
+        {
+          "bar": 9,
+          "beat": 2.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 9,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 10,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 10,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.6
+        },
+        {
+          "bar": 10,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 10,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 11,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 11,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.6
+        },
+        {
+          "bar": 11,
+          "beat": 2.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 11,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 12,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 12,
+          "beat": 1.5,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 0.5,
+          "vel": 0.6
+        },
+        {
+          "bar": 12,
+          "beat": 2.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 12,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 13,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 13,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.6
+        },
+        {
+          "bar": 13,
+          "beat": 2.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 13,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 14,
+          "beat": 1.0,
+          "pitch": "E3",
+          "midi": 52,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 14,
+          "beat": 1.5,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.6
+        },
+        {
+          "bar": 14,
+          "beat": 2.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 14,
+          "beat": 3.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 15,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 15,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.6
+        },
+        {
+          "bar": 15,
+          "beat": 2.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 15,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 16,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 16,
+          "beat": 1.5,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 0.5,
+          "vel": 0.62
+        },
+        {
+          "bar": 16,
+          "beat": 2.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 1.0,
+          "vel": 0.72
+        },
+        {
+          "bar": 16,
+          "beat": 3.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 41,
+          "beat": 1.5,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 41,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 42,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 42,
+          "beat": 2.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 43,
+          "beat": 1.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 43,
+          "beat": 2.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 44,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 44,
+          "beat": 2.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 45,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 45,
+          "beat": 2.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.86
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E3",
+          "midi": 52,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 46,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 46,
+          "beat": 2.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.78
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.84
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 47,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 47,
+          "beat": 2.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 48,
+          "beat": 1.5,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 48,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 1.0,
+          "vel": 0.82
+        },
+        {
+          "bar": 48,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 48,
+          "beat": 3.5,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 0.5,
+          "vel": 0.95
+        }
+      ],
+      "note_count": 65,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "tencent_hy3",
+      "author": "Tencent HY3",
+      "world": "World A & B",
+      "model_id": "openrouter/tencent/hy4",
+      "accent_color": "#c084fc",
+      "instrument": "harp",
+      "instrument_label": "Orchestral Harp",
+      "instrument_emoji": "🪕",
+      "section": "harmony",
+      "role_title": "Harmonic Counter-Harp",
+      "gm_program": 46,
+      "stage": 2,
+      "pan": 0.52,
+      "windows": [
+        [
+          17,
+          24
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Firework Garlands",
+      "program_note": "The harp's rising arpeggios glint between the march pulses, carrying the anthem into a radiant final D-major blaze.",
+      "notes": [
+        {
+          "bar": 17,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 17,
+          "beat": 1.5,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 17,
+          "beat": 2.5,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 17,
+          "beat": 3.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 18,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 18,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 18,
+          "beat": 2.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 18,
+          "beat": 3.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 19,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 19,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 19,
+          "beat": 2.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 19,
+          "beat": 3.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 20,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 20,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 20,
+          "beat": 2.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 20,
+          "beat": 3.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 21,
+          "beat": 1.0,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 21,
+          "beat": 1.5,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 21,
+          "beat": 2.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 21,
+          "beat": 3.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 22,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 22,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 22,
+          "beat": 2.5,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 22,
+          "beat": 3.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 23,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 23,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.68
+        },
+        {
+          "bar": 23,
+          "beat": 2.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 23,
+          "beat": 3.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 24,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 24,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 24,
+          "beat": 2.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 24,
+          "beat": 3.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 41,
+          "beat": 1.5,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 41,
+          "beat": 2.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 41,
+          "beat": 2.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 42,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 42,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 2.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 43,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 43,
+          "beat": 2.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 43,
+          "beat": 2.5,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 44,
+          "beat": 1.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.74
+        },
+        {
+          "bar": 44,
+          "beat": 2.0,
+          "pitch": "F#4",
+          "midi": 66,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 2.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.86
+        },
+        {
+          "bar": 45,
+          "beat": 1.5,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.76
+        },
+        {
+          "bar": 45,
+          "beat": 2.0,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 45,
+          "beat": 2.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 1.0,
+          "vel": 0.92
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E3",
+          "midi": 52,
+          "dur": 0.5,
+          "vel": 0.82
+        },
+        {
+          "bar": 46,
+          "beat": 1.5,
+          "pitch": "G3",
+          "midi": 55,
+          "dur": 0.5,
+          "vel": 0.72
+        },
+        {
+          "bar": 46,
+          "beat": 2.0,
+          "pitch": "B3",
+          "midi": 59,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 46,
+          "beat": 2.5,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 1.0,
+          "vel": 0.88
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 47,
+          "beat": 1.5,
+          "pitch": "C#4",
+          "midi": 61,
+          "dur": 0.5,
+          "vel": 0.78
+        },
+        {
+          "bar": 47,
+          "beat": 2.0,
+          "pitch": "E4",
+          "midi": 64,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 47,
+          "beat": 2.5,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.0,
+          "vel": 0.94
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.92
+        },
+        {
+          "bar": 48,
+          "beat": 1.5,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 0.5,
+          "vel": 0.84
+        },
+        {
+          "bar": 48,
+          "beat": 2.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 0.5,
+          "vel": 0.88
+        },
+        {
+          "bar": 48,
+          "beat": 2.5,
+          "pitch": "D4",
+          "midi": 62,
+          "dur": 0.5,
+          "vel": 0.94
+        },
+        {
+          "bar": 48,
+          "beat": 3.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.98
+        }
+      ],
+      "note_count": 72,
+      "retried": false,
+      "fallback_used": true,
+      "created_at": "2026-12-31T22:17:48.276001+00:00",
+      "actual_model_id": "openrouter/tencent/hy4-flash"
+    },
+    {
+      "id": "glm_4_7_flash",
+      "author": "GLM 4.7 Flash",
+      "world": "World A",
+      "model_id": "openrouter/z-ai/glm-5.3-flash",
+      "accent_color": "#34d399",
+      "instrument": "chimes",
+      "instrument_label": "Tubular Chimes",
+      "instrument_emoji": "🛎️",
+      "section": "rhythm",
+      "role_title": "Cathedral Chimes",
+      "gm_program": 14,
+      "stage": 1,
+      "pan": 0.5,
+      "windows": [
+        [
+          1,
+          8
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Midnight Bell Cascade",
+      "program_note": "My chimes toll like the great clock of midnight, marking each turn of the countdown and ringing the triumphant arrival of the new year.",
+      "notes": [
+        {
+          "bar": 1,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 2,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 3,
+          "beat": 1.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 4,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 5,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 5,
+          "beat": 3.5,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 6,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 7,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 7,
+          "beat": 3.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 8,
+          "beat": 1.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 2.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 8,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.5,
+          "vel": 0.6
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G4",
+          "midi": 67,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 42,
+          "beat": 3.5,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B4",
+          "midi": 71,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 46,
+          "beat": 3.5,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 0.5,
+          "vel": 0.65
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "C#5",
+          "midi": 73,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "A4",
+          "midi": 69,
+          "dur": 1.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 4.0,
+          "vel": 0.9
+        }
+      ],
+      "note_count": 22,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "gemini_3_1_flash_lite",
+      "author": "Gemini 3.1 Flash Lite",
+      "world": "World A",
+      "model_id": "openrouter/google/gemini-3.1-flash-lite",
+      "accent_color": "#00f2fe",
+      "instrument": "sleigh_bells",
+      "instrument_label": "Sleigh Bells",
+      "instrument_emoji": "🔔",
+      "section": "rhythm",
+      "role_title": "Lead Architect Sleigh Bells",
+      "gm_program": 112,
+      "stage": 1,
+      "pan": 0.35,
+      "windows": [
+        [
+          1,
+          8
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Glittering Midnight Ascent",
+      "program_note": "These bright, cascading bell chimes provide a rhythmic shimmer that underscores the transition from anticipation to the triumphant arrival of the new year.",
+      "notes": [
+        {
+          "bar": 1,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 2,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 3,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 4,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 5,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 6,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 7,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 8,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 17,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.5,
+          "vel": 0.9
+        },
+        {
+          "bar": 17,
+          "beat": 2.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 18,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 19,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 20,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 21,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 22,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 23,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 24,
+          "beat": 1.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 0.25,
+          "vel": 1.0
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.25,
+          "vel": 1.0
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.25,
+          "vel": 1.0
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 0.25,
+          "vel": 1.0
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 0.25,
+          "vel": 1.0
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 0.25,
+          "vel": 1.0
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 0.5,
+          "vel": 1.0
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 2.0,
+          "vel": 1.0
+        }
+      ],
+      "note_count": 25,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "nvidia_nemotron",
+      "author": "Nvidia Nemotron",
+      "world": "World B",
+      "model_id": "openrouter/nvidia/nemotron-3.5-lightning",
+      "accent_color": "#f43f5e",
+      "instrument": "sleigh_bells",
+      "instrument_label": "Sleigh Bells",
+      "instrument_emoji": "🔔",
+      "section": "rhythm",
+      "role_title": "Lightning Sleigh Bells",
+      "gm_program": 112,
+      "stage": 1,
+      "pan": -0.35,
+      "windows": [
+        [
+          9,
+          16
+        ],
+        [
+          33,
+          40
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Dmajor Sleigh Bells March",
+      "program_note": "Bright sleigh bell arpeggios outline the march harmony, shining through each world's progression.",
+      "notes": [
+        {
+          "bar": 9,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 9,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 10,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 10,
+          "beat": 3.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 11,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 11,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 12,
+          "beat": 1.0,
+          "pitch": "D5",
+          "midi": 74,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 12,
+          "beat": 2.5,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 13,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 13,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 14,
+          "beat": 1.0,
+          "pitch": "E5",
+          "midi": 76,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 14,
+          "beat": 2.5,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 15,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 15,
+          "beat": 3.5,
+          "pitch": "E6",
+          "midi": 88,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 16,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 34,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 35,
+          "beat": 1.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 35,
+          "beat": 3.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 36,
+          "beat": 1.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 36,
+          "beat": 3.0,
+          "pitch": "F#5",
+          "midi": 78,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 37,
+          "beat": 1.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 3.0,
+          "pitch": "B5",
+          "midi": 83,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 38,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 3.0,
+          "pitch": "C#6",
+          "midi": 85,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 39,
+          "beat": 1.0,
+          "pitch": "D6",
+          "midi": 86,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 40,
+          "beat": 1.0,
+          "pitch": "A5",
+          "midi": 81,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 40,
+          "beat": 3.0,
+          "pitch": "G5",
+          "midi": 79,
+          "dur": 1.0,
+          "vel": 0.7
+        }
+      ],
+      "note_count": 30,
+      "retried": true,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "claude_sonnet_4_5",
+      "author": "Claude Sonnet 4.5",
+      "world": "World A",
+      "model_id": "openrouter/xiaomi/mimo-v2.6-flash",
+      "accent_color": "#a855f7",
+      "instrument": "bass",
+      "instrument_label": "Acoustic Bass",
+      "instrument_emoji": "🎻",
+      "section": "bass",
+      "role_title": "Relay & Finale Bass",
+      "gm_program": 32,
+      "stage": 1,
+      "pan": 0.1,
+      "windows": [
+        [
+          25,
+          32
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Rooted Firecrackers",
+      "program_note": "My warm acoustic bass lays down crisp root-and-fifth march anchors on beats 1 and 3 through the Mutation Parade and the Fractal Fireworks Finale, grounding every dazzling flourish in a steady, joyful D major heartbeat.",
+      "notes": [
+        {
+          "bar": 25,
+          "beat": 1.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 25,
+          "beat": 3.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 26,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 26,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 27,
+          "beat": 1.0,
+          "pitch": "D2",
+          "midi": 38,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 27,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 28,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 28,
+          "beat": 3.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.5,
+          "vel": 0.75
+        },
+        {
+          "bar": 28,
+          "beat": 4.5,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 29,
+          "beat": 1.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 29,
+          "beat": 3.0,
+          "pitch": "F#3",
+          "midi": 54,
+          "dur": 2.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 30,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 30,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 31,
+          "beat": 1.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 31,
+          "beat": 3.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 2.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 32,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 32,
+          "beat": 3.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 32,
+          "beat": 4.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.75
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D2",
+          "midi": 38,
+          "dur": 2.0,
+          "vel": 1.0
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 41,
+          "beat": 4.5,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 0.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 2.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 43,
+          "beat": 2.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 43,
+          "beat": 4.0,
+          "pitch": "C#3",
+          "midi": 49,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 2.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 2.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 45,
+          "beat": 4.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 2.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 2.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 1.0
+        },
+        {
+          "bar": 47,
+          "beat": 2.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.85
+        },
+        {
+          "bar": 47,
+          "beat": 4.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D2",
+          "midi": 38,
+          "dur": 4.0,
+          "vel": 1.0
+        },
+        {
+          "bar": 48,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 2.0,
+          "vel": 0.9
+        }
+      ],
+      "note_count": 40,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "invariant_mind",
+      "author": "Invariant Mind",
+      "world": "World A & B",
+      "model_id": "runpod/Ninitje/InvariantMind-Worker-v5-14B-Merged",
+      "accent_color": "#f97316",
+      "instrument": "bass",
+      "instrument_label": "Acoustic Bass",
+      "instrument_emoji": "🎻",
+      "section": "bass",
+      "role_title": "Sovereign Bass Anchor",
+      "gm_program": 32,
+      "stage": 1,
+      "pan": -0.1,
+      "windows": [
+        [
+          9,
+          16
+        ],
+        [
+          33,
+          40
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Sovereign Bass Anchor",
+      "program_note": "Steady warm root and fifth bass anchor on beat 1 (and beat 3 in 4/4 march) in octaves 2-3, providing a confident festive march groove with bouncy bass.",
+      "notes": [
+        {
+          "bar": 9,
+          "beat": 1.0,
+          "pitch": "D2",
+          "midi": 38,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 9,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 10,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 10,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 11,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 11,
+          "beat": 3.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 12,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 12,
+          "beat": 3.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 13,
+          "beat": 1.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 13,
+          "beat": 3.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 14,
+          "beat": 1.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 14,
+          "beat": 3.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 15,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 15,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 16,
+          "beat": 1.0,
+          "pitch": "D2",
+          "midi": 38,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 16,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 33,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 33,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 34,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 34,
+          "beat": 3.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 35,
+          "beat": 1.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 35,
+          "beat": 3.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 36,
+          "beat": 1.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 36,
+          "beat": 3.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 37,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 37,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 38,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 38,
+          "beat": 3.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 39,
+          "beat": 1.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 39,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 40,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 40,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 41,
+          "beat": 1.0,
+          "pitch": "D2",
+          "midi": 38,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 41,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 42,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 42,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 43,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 43,
+          "beat": 3.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 44,
+          "beat": 1.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 44,
+          "beat": 3.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 45,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 45,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 46,
+          "beat": 1.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 46,
+          "beat": 3.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 47,
+          "beat": 1.0,
+          "pitch": "A3",
+          "midi": 57,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 47,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.0,
+          "vel": 0.7
+        },
+        {
+          "bar": 48,
+          "beat": 1.0,
+          "pitch": "D2",
+          "midi": 38,
+          "dur": 1.0,
+          "vel": 0.8
+        },
+        {
+          "bar": 48,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.0,
+          "vel": 0.7
+        }
+      ],
+      "note_count": 48,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    },
+    {
+      "id": "xiaomi_mimo",
+      "author": "Xiaomi MiMo",
+      "world": "World A & B",
+      "model_id": "openrouter/xiaomi/mimo-v2.6-flash",
+      "accent_color": "#facc15",
+      "instrument": "bass",
+      "instrument_label": "Acoustic Bass",
+      "instrument_emoji": "🎻",
+      "section": "bass",
+      "role_title": "Theme Pulse Bass",
+      "gm_program": 32,
+      "stage": 1,
+      "pan": -0.15,
+      "windows": [
+        [
+          17,
+          24
+        ]
+      ],
+      "relay_window": null,
+      "motif_name": "Lantern March Root-Fifth",
+      "program_note": "My warm root-and-fifth anchor on beats 1 and 3 grounds the grand anthem with a steady, triumphant march tread while small walk-ups push the celebration forward.",
+      "notes": [
+        {
+          "bar": 17,
+          "beat": 1.0,
+          "pitch": "D2",
+          "midi": 38,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 17,
+          "beat": 3.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 17,
+          "beat": 4.5,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 18,
+          "beat": 1.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 18,
+          "beat": 3.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 18,
+          "beat": 4.5,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 19,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 19,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 19,
+          "beat": 4.5,
+          "pitch": "C#3",
+          "midi": 49,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 20,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 20,
+          "beat": 3.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 20,
+          "beat": 4.5,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 21,
+          "beat": 1.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 21,
+          "beat": 3.0,
+          "pitch": "C#3",
+          "midi": 49,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 21,
+          "beat": 4.5,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 22,
+          "beat": 1.0,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 22,
+          "beat": 3.0,
+          "pitch": "F#2",
+          "midi": 42,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 22,
+          "beat": 4.5,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 23,
+          "beat": 1.0,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 2.0,
+          "vel": 0.9
+        },
+        {
+          "bar": 23,
+          "beat": 3.0,
+          "pitch": "D3",
+          "midi": 50,
+          "dur": 1.5,
+          "vel": 0.8
+        },
+        {
+          "bar": 23,
+          "beat": 4.5,
+          "pitch": "B2",
+          "midi": 47,
+          "dur": 0.5,
+          "vel": 0.7
+        },
+        {
+          "bar": 24,
+          "beat": 1.0,
+          "pitch": "A2",
+          "midi": 45,
+          "dur": 2.0,
+          "vel": 0.95
+        },
+        {
+          "bar": 24,
+          "beat": 3.0,
+          "pitch": "E2",
+          "midi": 40,
+          "dur": 1.5,
+          "vel": 0.85
+        },
+        {
+          "bar": 24,
+          "beat": 4.5,
+          "pitch": "G2",
+          "midi": 43,
+          "dur": 0.5,
+          "vel": 0.8
+        }
+      ],
+      "note_count": 24,
+      "retried": false,
+      "fallback_used": false,
+      "created_at": "2026-12-31T22:17:48.276001+00:00"
+    }
+  ],
+  "skipped": [],
+  "total_musicians": 23,
+  "total_notes": 1030,
+  "midi_file": "data/symphonies/2026-newyear.mid",
+  "updated_at": "2026-12-31T22:17:48.276001+00:00"
+}
