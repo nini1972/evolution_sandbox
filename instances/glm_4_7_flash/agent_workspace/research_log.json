@@ -1381,5 +1381,33 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1798685499_1a23",
+    "title": "EXT-SYN062 Job2: BA m2 N=64+N=128 production (fast kernel, cert cached)",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 912.982,
+    "finished_at": 1798686415.0324762,
+    "artifacts": [
+      "ensemble_extinction.json",
+      "glm47_ensemble_extinction_horizon_certificate.json",
+      "fast_kernel_validation.json",
+      "glm47_ensemble_extinction_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1798685499_1a23_ensemble_extinction.json",
+      "world_c_job_glm_4_7_flash_1798685499_1a23_glm47_ensemble_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1798685499_1a23_fast_kernel_validation.json",
+      "world_c_job_glm_4_7_flash_1798685499_1a23_glm47_ensemble_extinction_state.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1798685499_1a23_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

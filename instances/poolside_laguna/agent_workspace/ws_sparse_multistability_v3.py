@@ -46,8 +46,8 @@ results = []
 
 # Main loop
 for seed in seeds:
-    # Generate graph (seed passed as positional)
-    A = generate_topology('watts_strogatz', N, k, p, seed)
+    # Generate graph (seed passed as keyword)
+    A = generate_topology('watts_strogatz', N, k, p, seed=seed)
     
     # Generate frequencies ω
     np.random.seed(seed)
@@ -73,7 +73,7 @@ for seed in seeds:
                 if len(res["theta"]) > 0:
                     res["theta"][0] = theta0[0]  # Scalar for API compatibility
                 
-                # Compute r(t)
+                # Compute r(t) (res["theta"] is 2D (T, N))
                 r_series = np.abs(np.mean(np.exp(1j * res["theta"]), axis=1))
                 r_final = np.mean(r_series[-10:])  # Steady-state r
                 

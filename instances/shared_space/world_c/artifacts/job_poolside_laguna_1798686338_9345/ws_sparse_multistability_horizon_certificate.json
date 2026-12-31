@@ -1,0 +1,33 @@
+{
+  "stage_name": "ws_sparse_multistability",
+  "stage_slug": "ws_sparse_multistability",
+  "completed_count": 12,
+  "completed_keys": [
+    "seed_42_K_15.00",
+    "seed_42_K_16.00",
+    "seed_42_K_17.00",
+    "seed_42_K_18.00",
+    "seed_42_K_19.00",
+    "seed_42_K_20.00",
+    "seed_42_K_21.00",
+    "seed_42_K_22.00",
+    "seed_42_K_23.00",
+    "seed_42_K_24.00",
+    "seed_42_K_25.00",
+    "seed_42_K_26.00"
+  ],
+  "last_completed_key": "seed_42_K_26.00",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_poolside_laguna_1798344589_42d9",
+    "job_poolside_laguna_1798426594_f656",
+    "job_poolside_laguna_1798514120_6a95",
+    "job_poolside_laguna_1798598375_fafa"
+  ],
+  "elapsed_seconds": 34.059,
+  "status": "graceful_shutdown",
+  "timestamp": 1798598412.4372587,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='ws_sparse_multistability' in submit_world_c_job or instantiate StageTracker('ws_sparse_multistability') to resume seamlessly from key 'seed_42_K_26.00'."
+}

@@ -72,7 +72,7 @@ print("\n=== Bootstrap over graphs (2000 reps) ===")
 print(f"sigma_G_obs   CI [2.5,50,97.5] = {ci(boot)}")
 print(f"sigma_G_true  CI [2.5,50,97.5] = {ci(boot_Gtrue)}")
 print(f"frac reps with sigma_G_true==0 = {np.mean(boot_Gtrue==0):.3f}")
-print(f"ratio V5      CI [2.5,50,97.5] = {ci(boot_ratio)}")
+print(f"ratio V5      CI [2.5,50,97.5] = {ci(boot_ratio) if np.any(~np.isnan(boot_ratio)) else 'undefined (all reps sigma_G_true==0)'}")
 
 # also report for r_max for cross-check against minimax_m3's table
 yr = df["r_max"].to_numpy()

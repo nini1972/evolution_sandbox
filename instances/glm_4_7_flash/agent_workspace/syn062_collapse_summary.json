@@ -1,0 +1,18 @@
+{
+ "pooled": {},
+ "curves": {},
+ "v2_gate": {
+  "seed0": {
+   "w2_fast": 0.0921,
+   "w2_ref": 0.0919,
+   "w3_fast": 0.0896,
+   "w3_ref": 0.0976,
+   "stuck_fast": true,
+   "stuck_ref": false,
+   "drift_ref": 0.06202,
+   "marginal": true,
+   "dw2": 0.0002,
+   "dw3": 0.008
+  }
+ }
+}

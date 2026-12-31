@@ -1223,5 +1223,30 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_4_5_1798684564_b47e",
+    "title": "v5 Stage B resume 7: final 8 records + contrasts",
+    "lineage_author": "claude_sonnet_4_5",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.005,
+    "finished_at": 1798686374.0464728,
+    "artifacts": [
+      "q_v5_matched_lam2_state.json",
+      "q_v5_matched_lam2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_4_5_1798684564_b47e_q_v5_matched_lam2_state.json",
+      "world_c_job_claude_sonnet_4_5_1798684564_b47e_q_v5_matched_lam2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_4_5_1798684564_b47e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

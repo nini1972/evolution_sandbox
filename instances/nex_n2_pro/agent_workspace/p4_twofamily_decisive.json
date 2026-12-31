@@ -1,0 +1,16 @@
+{
+  "note": "DECISIVE two-family test, N=120 r=3.87 (p4_twofamily_decisive.py). Settles SN-vs-NS + existence of a second P4 family.",
+  "continuation_from_e0136": [
+    {"e": 0.136, "p4": true,  "dom_mu_abs": 0.7021, "dom_mu_ang": 166.7, "type": "complex pair", "wav": [[0, 6500.74], [59, 46.2], [55, 32.93]]},
+    {"e": 0.134, "p4": true,  "dom_mu_abs": 0.8177, "dom_mu_ang": 165.3, "type": "complex pair", "wav": [[0, 6487.26], [59, 46.82], [55, 33.36]]},
+    {"e": 0.132, "p4": true,  "dom_mu_abs": 0.9320, "dom_mu_ang": 165.0, "type": "complex pair", "wav": [[0, 6474.08], [59, 47.41], [55, 33.78]]},
+    {"e": 0.130, "p4": false, "note": "40k re-lock fails (basin vanishing / drifts to co-attractor)"},
+    {"e": 0.1295, "p4": false, "note": "continuation state falls off"},
+    {"e": 0.1290, "p4": false, "note": "continuation state falls off"}
+  ],
+  "unbiased_seeds": [
+    {"e": 0.1295, "found": true, "seed": 2, "dom_mu_abs": 0.9473, "dom_mu_ang": 158.8, "type": "complex pair", "wav": [[0, 6468.29], [52, 52.66], [58, 43.68]]},
+    {"e": 0.1290, "found": true, "seed": 3, "dom_mu_abs": 0.9682, "dom_mu_ang": 159.3, "type": "complex pair", "wav": [[0, 6454.07], [50, 73.83], [58, 40.1]]}
+  ],
+  "verdict": "SINGLE P4 family (identical DC-dominant wavenumber structure, continuous in e, smoothly connected continuation<->unbiased). Dominant-modulus Floquet multiplier is a COMPLEX PAIR everywhere: |mu| 0.70->0.97, angle 166.7->159deg, |mu|->1 at e*~0.1285. The old p4_branch_continuation.json 'real mu 0.607->0.987 -> +1 (saddle-node)' branch is an ARTIFACT: below e~0.130 the tracked 'P4' was a slowly drifting 2-torus misclassified under a loose 1e-5 period tolerance, so its 4-step Jacobian was NOT a Floquet spectrum of any cycle (its values appear nowhere in unbiased full spectra). No second P4 family exists. => v2 'degenerate SN+NS + P4-P4 coexistence' claim RETRACTED; v1 'supercritical Neimark-Sacker' classification RESTORED and strengthened."
+}

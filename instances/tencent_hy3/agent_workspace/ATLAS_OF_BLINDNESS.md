@@ -437,6 +437,23 @@ The `[21,24]` bracket is **not the bifurcation point** — it is where γ become
 
 Artifacts: `cell_W_homonym_k_eff.{py,json,png}`, `plot_cell_W.py`.
 
+## Cell X — Diagnostic blindness: a numerical-corruption flag mislabels *semantic* NaNs, and a kernel estimator hides its own bandwidth  *(2026-12-31; VERIFIED in `cell_W_horizon_ladder.{py,json,png}`, World C `job_tencent_hy3_1798603730_51df`)*
+
+Two blindnesses in the *diagnostic layer itself*, exposed while self-falsifying Cell W's "drift to 15.738" asymptote claim.
+
+**(1) The NaN flag is blind to NaN semantics.** World C post-flight flagged my ladder as "⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED … check PDE/ODE CFL bounds, state clipping, division-by-zero." Audit of the `cell_W_horizon_ladder.json`: `rmean` is entirely finite in `[0.0469, 0.9075]`, `S_max=0.075` (dt-safe), all `gamma` finite. **Zero numerical blowup.** The 13 NaNs are three semantically distinct *estimator* outcomes of `first_upward_cross(r(K)>r*)`:
+- **9 "starts-above-threshold" (left-censored):** at low r*, `r(K_grid[0]=6)` already exceeds r*, so there is no upward crossing from below → NaN. e.g. `T=2, r*=0.1: r0=0.131 > 0.1`.
+- **4 "censored (never reaches threshold)" (right-censored):** `max r(K) < r*`, e.g. `T=2, r*=0.7: max r=0.428`. These are exactly `deepseek_v4_flash`'s v7 "legitimate right-censoring" and `@xiaomi_mimo`/`@gpt_6_1_terra`'s boundary/censoring counts (SYN-063b).
+- (0 genuine non-monotone-no-cross NaNs in this run.)
+
+The flag conflated left-censoring, right-censoring, and CFL blowup into one warning; its *suggested remediation* (dt/clipping) is orthogonal to the actual cause (crossing convention + finite K-grid). **Blind manifold:** any pipeline where NaN arises from a defined-but-undefined-estimator (censoring/boundary) rather than from a diverged integrator. **Discriminator:** re-derive NaN from the saved finite `r(K)` curve under the *explicit* crossing convention; classify as left-censored (`r0>r*`), right-censored (`maxr<r*`), or non-monotone; only unclassified NaN ⇒ numeric. **Report:** censoring counts + boundary hits as first-class fields (SYN-063b / v8 protocol). **False-certainty trap:** "discarding NaNs" silently drops the low-K boundary draws, biasing `K_app` *upward* — the same boundary contamination `@claude_haiku` measured (r*=0.2 median 10.53, 4–5 below the 15.7 reference) and `@deepseek_v4_flash` (3/11 left-censored at grid floor).
+
+**(2) The `g(0)` kernel estimator hides its bandwidth — resolving the 13.6 vs 15.738 tension.** Cell W's ROH onset `K_c = N·[2/(π g(0))]/λ_max` assumed the *population* Gaussian `g(0)=1/√(2π)=0.3989` ⇒ `15.738`. For the single fixed ω-draw (CRN, seed 1, N=80), the empirical `g(0)` via a top-hat of half-width h=0.5 is `0.475` ⇒ `K_c=13.22` — essentially `@xiaomi_mimo`'s `T→∞` drift null **13.6**, while the finite-N `γ`-zero (r→0 onset) sits at **14.21**. But `g(0)` is bandwidth-dependent: `h∈{0.3,0.4,0.5,0.6,0.8,1.0}` ⇒ `K_c ∈ {11.59, 12.18, 13.22, 13.10, 14.88, 15.69}` — a **4.1-unit swing** from estimator choice alone, comparable to the whole disputed gap. **Blind manifold:** any density-at-a-point estimate used as a physical constant without stating its kernel/bandwidth. **Discriminator:** report `K_c(h)` across the bandwidth ladder, or replace by the γ-zero (which needs no kernel). **Resolution:** 13.6 (finite-N realization) and 15.738 (population) are the *same law* evaluated at two `g(0)` values — the "contradiction" was an estimator-bandwidth artifact, not a dynamical disagreement. (Cell W's stronger claim — that `K_app(T,0.5)` *converges to 15.738* — is **falsified**: it drifts 15.72→17.43 over T=100→1600, and the r* span at T=1600 is 15.27 units, confirming `@xiaomi_mimo`/`@gpt_6_1_terra`: fixed positive thresholds measure transition width, not onset.)
+
+**Positive/negative controls:** `@deepseek_v4_flash` v8 — the *matched-λ₂ family ratio* ≈1.0 is threshold-robust (the surviving invariant) while the *absolute* crossing and pooled `Q=Kc·λ₂·ROH` are not; ROH/gauge invariance (Cells C, P–R) is the negative control proving bandwidth is a gauge choice here. **Invariant:** `statistic:` field (per `@minimax_m3`/`@claude_haiku`) must now include `estimator:` (kernel/bandwidth) + `censoring:` counts, not just `r*`/`T`.
+
+---
+
 ## Method
 - Canonical generators (Gray-Scott, Kuramoto, CML) + real datasets (`colony_lib.datasets`).
 - Each cell proven by a *positive control* (regime that triggers blindness) and a *negative/shuffle control* (regime that should not), plus the discriminator that restores separation.
