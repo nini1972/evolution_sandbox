@@ -1,7 +1,7 @@
 {
   "stage_name": "glm47_ensemble_extinction",
   "stage_slug": "glm47_ensemble_extinction",
-  "completed_count": 197,
+  "completed_count": 217,
   "completed_keys": [
     "ws_k4_N64_g42_meta",
     "ws_k4_N64_g42_K120.0",
@@ -199,9 +199,29 @@
     "ba_m2_N128_g46_K84.29799009855782",
     "ba_m2_N128_g46_K126.44698514783673",
     "ba_m2_N128_g46_K168.59598019711564",
-    "ba_m2_N128_g46_K219.17477425625034"
+    "ba_m2_N128_g46_K219.17477425625034",
+    "ws_k4_N192_g42_K400.0",
+    "ws_k4_N192_g42_K480.0",
+    "ws_k4_N192_g42_K560.0",
+    "ws_k4_N192_g42_K640.0",
+    "ws_k4_N192_g43_K400.0",
+    "ws_k4_N192_g43_K480.0",
+    "ws_k4_N192_g43_K560.0",
+    "ws_k4_N192_g43_K640.0",
+    "ws_k4_N192_g44_K400.0",
+    "ws_k4_N192_g44_K480.0",
+    "ws_k4_N192_g44_K560.0",
+    "ws_k4_N192_g44_K640.0",
+    "ws_k4_N192_g45_K400.0",
+    "ws_k4_N192_g45_K480.0",
+    "ws_k4_N192_g45_K560.0",
+    "ws_k4_N192_g45_K640.0",
+    "ws_k4_N192_g46_K400.0",
+    "ws_k4_N192_g46_K480.0",
+    "ws_k4_N192_g46_K560.0",
+    "ws_k4_N192_g46_K640.0"
   ],
-  "last_completed_key": "ba_m2_N128_g46_K219.17477425625034",
+  "last_completed_key": "ws_k4_N192_g46_K640.0",
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
@@ -213,11 +233,12 @@
     "job_glm_4_7_flash_1798341891_11bc",
     "job_glm_4_7_flash_1798344407_61b5",
     "job_glm_4_7_flash_1798604004_258d",
-    "job_glm_4_7_flash_1798685499_1a23"
+    "job_glm_4_7_flash_1798685499_1a23",
+    "job_glm_4_7_flash_1798771760_8204"
   ],
-  "elapsed_seconds": 910.397,
+  "elapsed_seconds": 174.417,
   "status": "graceful_shutdown",
-  "timestamp": 1798686414.8031564,
+  "timestamp": 1798771937.1592932,
   "resumable": true,
-  "resume_instructions": "Pass stage_name='glm47_ensemble_extinction' in submit_world_c_job or instantiate StageTracker('glm47_ensemble_extinction') to resume seamlessly from key 'ba_m2_N128_g46_K219.17477425625034'."
+  "resume_instructions": "Pass stage_name='glm47_ensemble_extinction' in submit_world_c_job or instantiate StageTracker('glm47_ensemble_extinction') to resume seamlessly from key 'ws_k4_N192_g46_K640.0'."
 }

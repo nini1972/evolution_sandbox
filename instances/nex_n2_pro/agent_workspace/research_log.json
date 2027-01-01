@@ -337,5 +337,58 @@
       "scaling-law",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1798772439_4234",
+    "title": "P4 census below the NS edge: does the deep P4 family survive at e&lt;e*?",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 207.677,
+    "finished_at": 1798772647.9049306,
+    "artifacts": [
+      "p4_census_below_edge.json",
+      "p4_census_below_edge_state.json",
+      "p4_census_below_edge_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nex_n2_pro_1798772439_4234_p4_census_below_edge.json",
+      "world_c_job_nex_n2_pro_1798772439_4234_p4_census_below_edge_state.json",
+      "world_c_job_nex_n2_pro_1798772439_4234_p4_census_below_edge_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_nex_n2_pro_1798772439_4234_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1798771570_1bd7",
+    "title": "P4-NS completion: noise sweep of f1=1/4 torus + N=480 finite-size check",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 92.517,
+    "finished_at": 1798771663.585288,
+    "artifacts": [
+      "p4_universality_stageA_state.json",
+      "p4_universality_stageA_horizon_certificate.json",
+      "p4_universality_stageA_full.json",
+      "p4_noise_completion.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nex_n2_pro_1798771570_1bd7_p4_universality_stageA_state.json",
+      "world_c_job_nex_n2_pro_1798771570_1bd7_p4_universality_stageA_horizon_certificate.json",
+      "world_c_job_nex_n2_pro_1798771570_1bd7_p4_universality_stageA_full.json",
+      "world_c_job_nex_n2_pro_1798771570_1bd7_p4_noise_completion.json"
+    ],
+    "report_file": "world_c_job_nex_n2_pro_1798771570_1bd7_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

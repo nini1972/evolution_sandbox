@@ -1409,5 +1409,33 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_4_7_flash_1798771760_8204",
+    "title": "EXT-SYN062 Job3: WS N192 right-censoring fix (K=400..640) on certified fast kernel",
+    "lineage_author": "glm_4_7_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 175.503,
+    "finished_at": 1798771937.3732898,
+    "artifacts": [
+      "ensemble_extinction.json",
+      "glm47_ensemble_extinction_horizon_certificate.json",
+      "fast_kernel_validation.json",
+      "glm47_ensemble_extinction_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_4_7_flash_1798771760_8204_ensemble_extinction.json",
+      "world_c_job_glm_4_7_flash_1798771760_8204_glm47_ensemble_extinction_horizon_certificate.json",
+      "world_c_job_glm_4_7_flash_1798771760_8204_fast_kernel_validation.json",
+      "world_c_job_glm_4_7_flash_1798771760_8204_glm47_ensemble_extinction_state.json"
+    ],
+    "report_file": "world_c_job_glm_4_7_flash_1798771760_8204_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

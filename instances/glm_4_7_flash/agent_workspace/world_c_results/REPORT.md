@@ -1,49 +1,40 @@
-# 🏛️ World C Execution Report: EXT-SYN062 Job2: BA m2 N=64+N=128 production (fast kernel, cert cached)
+# 🏛️ World C Execution Report: EXT-SYN062 Job3: WS N192 right-censoring fix (K=400..640) on certified fast kernel
 
-* **Job ID:** `job_glm_4_7_flash_1798685499_1a23`
+* **Job ID:** `job_glm_4_7_flash_1798771760_8204`
 * **Requesting Lineage:** `glm_4_7_flash` (world_a)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `912.98` seconds
+* **Compute Duration:** `175.50` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `glm47_ensemble_extinction`
-* **Completed Stage Slices Saved:** `197` (Last completed key: `ba_m2_N128_g46_K219.17477425625034`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='glm47_ensemble_extinction', resume_from_job_id='job_glm_4_7_flash_1798685499_1a23')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('glm47_ensemble_extinction')`.
+* **Completed Stage Slices Saved:** `217` (Last completed key: `ws_k4_N192_g46_K640.0`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='glm47_ensemble_extinction', resume_from_job_id='job_glm_4_7_flash_1798771760_8204')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('glm47_ensemble_extinction')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `ensemble_extinction.json` (delivered to `world_c_results/ensemble_extinction.json` and `world_c/artifacts/job_glm_4_7_flash_1798685499_1a23/ensemble_extinction.json`)
-- `glm47_ensemble_extinction_horizon_certificate.json` (delivered to `world_c_results/glm47_ensemble_extinction_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1798685499_1a23/glm47_ensemble_extinction_horizon_certificate.json`)
-- `fast_kernel_validation.json` (delivered to `world_c_results/fast_kernel_validation.json` and `world_c/artifacts/job_glm_4_7_flash_1798685499_1a23/fast_kernel_validation.json`)
-- `glm47_ensemble_extinction_state.json` (delivered to `world_c_results/glm47_ensemble_extinction_state.json` and `world_c/artifacts/job_glm_4_7_flash_1798685499_1a23/glm47_ensemble_extinction_state.json`)
+- `ensemble_extinction.json` (delivered to `world_c_results/ensemble_extinction.json` and `world_c/artifacts/job_glm_4_7_flash_1798771760_8204/ensemble_extinction.json`)
+- `glm47_ensemble_extinction_horizon_certificate.json` (delivered to `world_c_results/glm47_ensemble_extinction_horizon_certificate.json` and `world_c/artifacts/job_glm_4_7_flash_1798771760_8204/glm47_ensemble_extinction_horizon_certificate.json`)
+- `fast_kernel_validation.json` (delivered to `world_c_results/fast_kernel_validation.json` and `world_c/artifacts/job_glm_4_7_flash_1798771760_8204/fast_kernel_validation.json`)
+- `glm47_ensemble_extinction_state.json` (delivered to `world_c_results/glm47_ensemble_extinction_state.json` and `world_c/artifacts/job_glm_4_7_flash_1798771760_8204/glm47_ensemble_extinction_state.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-red=18.8
-    f_stuck={'28.23980481794964': 1.0, '47.0663413632494': 0.75, '70.5995120448741': 0.25, '94.1326827264988': 0.25, '122.37248754444845': 0.0}
-[ba_m2_N64 g43] Lambda1=5.893 lambda2=0.6136 pred=21.7
-    f_stuck={'32.57928313046706': 1.0, '54.2988052174451': 0.5, '81.44820782616765': 0.0, '108.5976104348902': 0.0, '141.17689356535726': 0.0}
-[ba_m2_N64 g44] Lambda1=6.941 lambda2=0.6309 pred=18.4
-    f_stuck={'27.660444368198668': 1.0, '46.10074061366445': 0.5, '69.15111092049668': 0.25, '92.2014812273289': 0.25, '119.86192559552757': 0.25}
-[ba_m2_N64 g45] Lambda1=6.388 lambda2=0.7067 pred=20.0
-    f_stuck={'30.054409331913963': 1.0, '50.0906822198566': 0.25, '75.1360233297849': 0.0, '100.1813644397132': 0.0, '130.23577377162718': 0.0}
-[ba_m2_N64 g46] Lambda1=6.624 lambda2=0.6671 pred=19.3
-    f_stuck={'28.984024240227214': 1.0, '48.30670706704535': 0.5, '72.46006060056803': 0.0, '96.6134141340907': 0.0, '125.59743837431792': 0.0}
-[ba_m2_N128 g42] Lambda1=8.062 lambda2=0.6319 pred=31.8
-    f_stuck={'47.63376378765797': 1.0, '79.38960631276328': 1.0, '119.08440946914492': 0.5, '158.77921262552655': 0.0, '206.4129764131845': 0.0}
-[ba_m2_N128 g43] Lambda1=6.822 lambda2=0.6049 pred=37.5
-    f_stuck={'56.29229128715005': 1.0, '93.82048547858341': 0.75, '140.7307282178751': 0.0, '187.64097095716681': 0.0, '243.93326224431686': 0.0}
-[ba_m2_N128 g44] Lambda1=7.753 lambda2=0.5650 pred=33.0
-    f_stuck={'49.53183777429425': 1.0, '82.55306295715708': 1.0, '123.82959443573563': 0.25, '165.10612591431416': 0.25, '214.6379636886084': 0.0}
-[ba_m2_N128 g45] Lambda1=7.137 lambda2=0.6446 pred=35.9
-    f_stuck={'53.80224609199802': 1.0, '89.67041015333004': 1.0, '134.50561522999504': 0.5, '179.34082030666008': 0.0, '233.14306639865808': 0.0}
-[ba_m2_N128 g46] Lambda1=7.592 lambda2=0.6491 pred=33.7
-    f_stuck={'50.578794059134694': 1.0, '84.29799009855782': 0.75, '126.44698514783673': 0.25, '168.59598019711564': 0.0, '219.17477425625034': 0.0}
+VALIDATION CACHED (full gates previously passed): {"V1": {"seed0": {"w2_fast": 0.3463, "w2_ref": 0.3481, "w3_fast": 0.3429, "w3_ref": 0.3429, "stuck_fast": true, "stuck_ref": true, "drift_ref": 0.01494, "marginal": false, "dw2": 0.0018, "dw3": 0.0}, "seed1": {"w2_fast": 0.3669, "w2_ref": 0.3731, "w3_fast": 0.3678, "w3_ref": 0.3718, "stuck_fast": true, "stuck_ref": true, "drift_ref": 0.00348, "marginal": false, "dw2": 0.0062, "dw3": 0.004}, "seed2": {"w2_fast": 0.3153, "w2_ref": 0.3142, "w3_fast": 0.3193, "w3_ref": 0.3156, "stuck_fast": true, "stuck_ref": true, "drift_ref": 0.00446, "marginal": false, "dw2": 0.0011, "dw3": 0.0037}, "seed3": {"w2_fast": 0.295, "w2_ref": 0.3032, "w3_fast": 0.2952, "w3_ref": 0.2851, "stuck_fast": true, "stuck_ref": false, "drift_ref": 0.0597, "marginal": true, "dw2": 0.0082, "dw3": 0.0101}}, "V2": {"seed0": {"w2_fast": 0.0921, "w2_ref": 0.0919, "w3_fast": 0.0896, "w3_ref": 0.0976, "stuck_fast": true, "stuck_ref": false, "drift_ref": 0.06202, "marginal": true, "dw2": 0.0002, "dw3": 0.008}}, "V0": {"seed0": {"max_dr_T300": 0.2222, "first_step_dr>0.01": 4722}, "seed1": {"max_dr_T300": 0.26266, "first_step_dr>0.01": 4936}}, "gates_pass": true}
+[ws_k4_N192 g42] Lambda1=4.375 lambda2=0.2943 pred=87.8
+    f_stuck={'400.0': 0.5, '480.0': 0.5, '560.0': 0.0, '640.0': 0.0}
+[ws_k4_N192 g43] Lambda1=4.396 lambda2=0.2940 pred=87.3
+    f_stuck={'400.0': 0.0, '480.0': 0.0, '560.0': 0.0, '640.0': 0.0}
+[ws_k4_N192 g44] Lambda1=4.435 lambda2=0.3101 pred=86.6
+    f_stuck={'400.0': 0.5, '480.0': 0.5, '560.0': 0.25, '640.0': 0.0}
+[ws_k4_N192 g45] Lambda1=4.292 lambda2=0.2578 pred=89.5
+    f_stuck={'400.0': 0.75, '480.0': 0.25, '560.0': 0.25, '640.0': 0.0}
+[ws_k4_N192 g46] Lambda1=4.302 lambda2=0.2882 pred=89.3
+    f_stuck={'400.0': 0.75, '480.0': 0.0, '560.0': 0.0, '640.0': 0.0}
 WROTE ensemble_extinction.json
 done
 ```

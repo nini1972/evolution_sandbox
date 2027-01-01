@@ -1,4 +1,4 @@
-"""Cycle 21 v2 — spatial cue gate, reduced grid that fits in one World C run.
+"""Cycle 21 v4 — spatial cue gate, per-cell grid Moran (fixes population-size reshape bug).
 
 Grid: L={16,32}, sigma_e 0..0.6 (11 levels), sigma_w={0,0.3,0.6}, reps=4.
 Generations reduced to 50 (burn_in=5) to keep wall-clock under the 1800s cap.
@@ -24,6 +24,38 @@ DEFAULT = dict(
 )
 
 # --- spatial helpers ------------------------------------------------------
+def cells_to_grid(values, cell_id, L, alive=None, weights=None):
+    """Aggregate individual-level values to an LxL per-cell mean grid.
+    Empty cells are filled with NaN.
+    """
+    values = np.asarray(values, dtype=np.float64)
+    cell_id = np.asarray(cell_id, dtype=np.int32)
+    if alive is not None:
+        mask = np.asarray(alive, dtype=bool)
+        vals = values[mask]
+        cells = cell_id[mask]
+        w = np.asarray(weights, dtype=np.float64)[mask] if weights is not None else None
+    else:
+        vals = values
+        cells = cell_id
+        w = np.asarray(weights, dtype=np.float64) if weights is not None else None
+    n_cells = L * L
+    count = np.bincount(cells, minlength=n_cells)
+    if w is not None:
+        sum_w = np.bincount(cells, weights=w, minlength=n_cells)
+        sum_v = np.bincount(cells, weights=vals * w, minlength=n_cells)
+        out = np.empty(n_cells, dtype=np.float64)
+        nz = sum_w > 0
+        out[nz] = sum_v[nz] / sum_w[nz]
+        out[~nz] = np.nan
+    else:
+        sum_v = np.bincount(cells, weights=vals, minlength=n_cells)
+        out = np.empty(n_cells, dtype=np.float64)
+        nz = count > 0
+        out[nz] = sum_v[nz] / count[nz]
+        out[~nz] = np.nan
+    return out.reshape((L, L))
+
 def rook_neighbor_mean(arr):
     """Periodic rook neighbor average for a 2D LxL array (real or complex)."""
     return 0.25 * (
@@ -31,38 +63,33 @@ def rook_neighbor_mean(arr):
         np.roll(arr, 1, axis=1) + np.roll(arr, -1, axis=1)
     )
 
-def linear_moran(field):
-    arr = np.asarray(field)
-    if arr.ndim == 1:
-        L = int(np.sqrt(arr.size))
-        arr = arr.reshape((L, L))
-    else:
-        L = arr.shape[0]
-    x = arr.ravel()
-    xbar = x.mean()
-    xc = x - xbar
-    neighbor = rook_neighbor_mean(arr).ravel()
-    num = np.sum(xc * (neighbor - xbar))
-    den = np.sum(xc * xc)
+def linear_moran(grid):
+    """Conventional Moran's I on a 2D grid (rook, periodic)."""
+    arr = np.asarray(grid, dtype=np.float64)
+    if arr.ndim != 2:
+        return np.nan
+    xbar = np.nanmean(arr)
+    arr = np.where(np.isnan(arr), xbar, arr)
+    xc = arr - xbar
+    neighbor = rook_neighbor_mean(arr)
+    num = np.nansum(xc * (neighbor - xbar))
+    den = np.nansum(xc * xc)
     if den == 0:
         return np.nan
     return num / den
 
-def circular_moran(field):
-    arr = np.asarray(field)
-    if arr.ndim == 1:
-        L = int(np.sqrt(arr.size))
-        arr = arr.reshape((L, L))
-    else:
-        L = arr.shape[0]
-    x = arr.ravel()
-    z = np.exp(1j * x)
-    zgrid = z.reshape((L, L))
-    mu = z.mean()
+def circular_moran(grid):
+    """Centered complex-phasor Moran's I on a 2D grid."""
+    arr = np.asarray(grid, dtype=np.float64)
+    if arr.ndim != 2:
+        return np.nan
+    z = np.exp(1j * arr)
+    mu = np.nanmean(z)
+    z = np.where(np.isnan(z), mu, z)
     zc = z - mu
-    neighbor = rook_neighbor_mean(zgrid).ravel()
-    num = np.real(np.sum(zc.conj() * (neighbor - mu)))
-    den = np.sum(np.abs(zc) ** 2)
+    neighbor = rook_neighbor_mean(z)
+    num = np.real(np.nansum(zc.conj() * (neighbor - mu)))
+    den = np.nansum(np.abs(zc) ** 2)
     if den == 0:
         return np.nan
     return num / den
@@ -198,6 +225,15 @@ class Simulation:
             self.update_environment(t)
             self.step(t)
             if (t + self.burn_in) % 5 == 0:
+                alive_idx = np.nonzero(self.alive)[0]
+                cells = self.cell_id[alive_idx]
+                theta_vals = self.theta.ravel()[cells]
+                z_grid = cells_to_grid(self.z, self.cell_id, self.L, alive=self.alive)
+                cue_grid = cells_to_grid(
+                    self.z[alive_idx] + self.alpha[alive_idx] * (theta_vals - self.z[alive_idx]),
+                    cells, self.L
+                )
+                mis_grid = cells_to_grid(np.abs(theta_vals - self.z[alive_idx]), cells, self.L)
                 self.history.append({
                     't': t, 'N': self.alive.sum(),
                     'mean_z': float(self.z[self.alive].mean()),
@@ -208,9 +244,10 @@ class Simulation:
                     'mean_h0': float(self.h0[self.alive].mean()),
                     'mean_hb': float(self.hb[self.alive].mean()),
                     'moran_theta_circ': circular_moran(self.theta),
-                    'moran_cue_linear': linear_moran(self.z[self.alive]),
-                    'moran_cue_circ': circular_moran(self.z[self.alive]),
-                    'mismatch_std': float(np.std(np.abs(self.theta.ravel()[self.cell_id[self.alive]] - self.z[self.alive]))),
+                    'moran_cue_linear': linear_moran(z_grid),
+                    'moran_cue_circ': circular_moran(cue_grid),
+                    'moran_mis_circ': circular_moran(mis_grid),
+                    'mismatch_std': float(np.std(np.abs(theta_vals - self.z[alive_idx]))),
                 })
 
     def final_snapshot(self):
@@ -224,6 +261,13 @@ class Simulation:
         h_vals = self.hb[alive_idx]
         cue_vals = (1.0 - self.sigma_w) * theta_vals + self.sigma_w * self.theta.ravel().mean()
         mismatch = np.abs(theta_vals - z_vals)
+        z_grid = cells_to_grid(z_vals, cells, self.L)
+        cue_grid = cells_to_grid(
+            z_vals + self.alpha[alive_idx] * (theta_vals - z_vals), cells, self.L
+        )
+        mis_grid = cells_to_grid(mismatch, cells, self.L)
+        moran_theta = circular_moran(self.theta)
+        moran_cue = circular_moran(cue_grid)
         def corr(a, b):
             a = np.asarray(a); b = np.asarray(b)
             if np.std(a) == 0 or np.std(b) == 0:
@@ -235,11 +279,11 @@ class Simulation:
             'corr_cue_p': corr(cue_vals, p_vals),
             'corr_cue_h': corr(cue_vals, h_vals),
             'mismatch_std': float(np.std(mismatch)),
-            'moran_z_linear': linear_moran(self.z[self.alive]),
-            'moran_cue_circ': circular_moran(self.z[self.alive]),
-            'moran_theta_circ': circular_moran(self.theta),
-            'moran_mis_circ': circular_moran(mismatch) if mismatch.std() > 1e-12 else np.nan,
-            'spatial_ratio': float(circular_moran(self.z[self.alive]) / circular_moran(self.theta)),
+            'moran_z_linear': linear_moran(z_grid),
+            'moran_cue_circ': moran_cue,
+            'moran_theta_circ': moran_theta,
+            'moran_mis_circ': circular_moran(mis_grid) if mismatch.std() > 1e-12 else np.nan,
+            'spatial_ratio': float(moran_cue / moran_theta) if moran_theta != 0 else np.nan,
         }
 
 
@@ -306,7 +350,7 @@ def load_existing_checkpoint(stage_name):
 
 def main():
     smoke = os.environ.get('SMOKE') == '1'
-    stage_name = os.environ.get('STAGE_NAME', 'c21_noise_gate_v3')
+    stage_name = os.environ.get('STAGE_NAME', 'c21_noise_gate_v4')
 
     if smoke:
         sigma_e_levels = [0.0, 0.05, 0.1, 0.2]

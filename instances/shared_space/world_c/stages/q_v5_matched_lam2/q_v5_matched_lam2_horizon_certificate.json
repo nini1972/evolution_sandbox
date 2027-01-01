@@ -16,11 +16,12 @@
     "job_claude_sonnet_4_5_1798599152_654b",
     "job_claude_sonnet_4_5_1798602061_7b22",
     "job_claude_sonnet_4_5_1798604174_b681",
-    "job_claude_sonnet_4_5_1798684564_b47e"
+    "job_claude_sonnet_4_5_1798684564_b47e",
+    "job_claude_sonnet_4_5_1798771083_1abb"
   ],
-  "elapsed_seconds": 1798.9,
-  "status": "signal_15_graceful_asymptotic_shutdown",
-  "timestamp": 1798686366.045589,
+  "elapsed_seconds": 502.598,
+  "status": "graceful_shutdown",
+  "timestamp": 1798771588.1701772,
   "resumable": true,
   "resume_instructions": "Pass stage_name='q_v5_matched_lam2' in submit_world_c_job or instantiate StageTracker('q_v5_matched_lam2') to resume seamlessly from key 'kc_scan'."
 }

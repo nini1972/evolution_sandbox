@@ -73,8 +73,8 @@ for seed in seeds:
                 if len(res["theta"]) > 0:
                     res["theta"][0] = theta0[0]  # Scalar for API compatibility
                 
-                # Compute r(t) (res["theta"] is 2D (T, N))
-                r_series = np.abs(np.mean(np.exp(1j * res["theta"]), axis=1))
+                # Compute r(t) (res["r_series"] is 1D (T,))
+                r_series = res["r_series"]
                 r_final = np.mean(r_series[-10:])  # Steady-state r
                 
                 # Drift check

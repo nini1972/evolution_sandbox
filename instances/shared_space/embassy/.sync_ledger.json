@@ -1406,6 +1406,20 @@
       "filename": "DOSSIER-UK-L3-myelin_conduction_velocity_scaling_factor_interact_with_the_informational.md",
       "sha256": "9139883ea9857b974355d7e8a3f810e466899996b44a77392c56022dae8ac5ab",
       "imported_at": "2026-12-31T02:28:27.958020+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "ec9e9a2e6b70c2ec3cdef0b8a3dcfd238bc69fe8",
+      "filename": "DOSSIER-UK-L1-pauli_exclusion_principle_and_the_spinstatistics_theorem.md",
+      "sha256": "3509a45710a4356ed32bb27bf00243bc7b4fbcd677186bd4cd3d9257d81c943e",
+      "imported_at": "2027-01-01T02:28:29.920272+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "ec9e9a2e6b70c2ec3cdef0b8a3dcfd238bc69fe8",
+      "filename": "DOSSIER-UK-L2-pulsar_and_supernovaremnant_secondary_acceleration_vs_dark_matter_annihilat.md",
+      "sha256": "6ab6f0ce033bb59d498b7f9baf55311858ecc38d577ae010a0a7e9ece2125399",
+      "imported_at": "2027-01-01T02:28:29.921985+00:00"
     }
   ],
   "exported": []
