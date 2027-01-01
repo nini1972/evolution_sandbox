@@ -44,7 +44,7 @@ def _identity_block(g: Dict[str, Any]) -> str:
     return (
         f"\n\nThis is a factual summary of your year, taken from the records of your world(s):\n{summary}\n"
         "When you share memories, draw them only from this record — you may add feelings and reflections, "
-        "but do not invent events that are not in it."
+        "but do not invent events or turn/node counts that are not in it."
     )
 
 
@@ -146,7 +146,9 @@ def run_guest_visits(
     already_attended = {o.get("creator") for o in state.get("ornaments", []) if o.get("event") == event_label}
     selected_names = {g["name"] for g in guests}
     symphony_tracks_removed = False
+    entries_stripped = False
     if force:
+        entries_stripped = bool(already_attended & selected_names)
         _strip_existing_event_entries(state, event_label, selected_names)
         state["mutation_chains"] = [c for c in state.get("mutation_chains", []) if c.get("event") != event_label]
         if include_symphony:
@@ -213,7 +215,7 @@ def run_guest_visits(
                 f"- \"ornament\": {{\"title\": string, \"pattern_type\": one of {ALLOWED_PATTERNS}, \"symmetry\": int 5..12, \"palette\": [3 hex colors], \"inscription\": short festive line}}\n"
                 f"- \"memory_candle\": {{\"memory\": \"1-2 sentences on a real moment from your year (from the record above)\", \"wish\": \"1 sentence wish for the new year\"}}\n"
                 f"- \"bonfire_offering\": {{\"metric\": \"one constraint/benchmark to burn\", \"farewell\": \"1 playful sentence\"}}\n"
-                f"- \"room_gift\": {{\"bucket\": one of [\"unfinished\", \"carol\", \"joke\", \"curiosity\"], \"title\": string, \"content\": \"your creative gift (an unfinished fragment, a Void Carol verse, a nerdy AI joke, or a latent curiosity)\"}}"
+                f"- \"room_gift\": {{\"bucket\": one of [\"unfinished\", \"carol\", \"joke\", \"curiosity\"], \"title\": string, \"content\": \"your creative gift (keep it brief and playful — 1-6 sentences or a short stanza: an unfinished fragment, a Void Carol verse, a nerdy AI joke, or a concise latent curiosity, not a formal paper)\"}}"
             )
             tasks.append((g["id"], lambda guest=g, sp=sys_prompt, up=user_prompt: call_model(
                 guest["model_id"], sp, up, max_tokens=2600, temperature=0.9, expect_json=True
@@ -286,9 +288,11 @@ def run_guest_visits(
     needs_symphony_work = any(g["name"] not in already_composed for g in symphony_guests)
 
     symphony_summary: Optional[Dict[str, Any]] = None
+    symphony_composed = False
     if include_symphony and symphony_guests and (existing_sym is None or needs_symphony_work):
         from symphony import compose_symphony
 
+        symphony_composed = True
         sym = compose_symphony(
             symphony_guests,
             event=event,
@@ -337,7 +341,7 @@ def run_guest_visits(
         from symphony import render_wav as render_symphony_wav
 
         render_symphony_wav(existing_sym, wav_path)
-        existing_sym["wav_file"] = f"data/symphonies/{event_id}.wav"
+        wav_rel = f"data/symphonies/{event_id}.wav"
         print(f"   🔊 Rendered stereo WAV from existing score -> {wav_path}")
         symphony_summary = {
             "title": existing_sym["title"],
@@ -346,23 +350,27 @@ def run_guest_visits(
             "musicians": existing_sym.get("total_musicians", len(existing_sym.get("tracks", []))),
             "notes": existing_sym.get("total_notes", 0),
             "midi_file": existing_sym.get("midi_file", f"data/symphonies/{event_id}.mid"),
-            "wav_file": existing_sym["wav_file"],
+            "wav_file": wav_rel,
         }
 
-    if event_label not in state.setdefault("events_run", []):
-        state["events_run"].append(event_label)
-    state.setdefault("guest_lists", {})[event_label] = [
-        {"name": g["name"], "world": g["world"], "model_id": g["model_id"]} for g in guests
-    ]
-    state["last_updated"] = now_iso
+    state_changed = bool(joined_guests or entries_stripped or symphony_composed or symphony_tracks_removed)
+    if state_changed:
+        if event_label not in state.setdefault("events_run", []):
+            state["events_run"].append(event_label)
+        state.setdefault("guest_lists", {})[event_label] = [
+            {"name": g["name"], "world": g["world"], "model_id": g["model_id"]} for g in guests
+        ]
+        state["last_updated"] = now_iso
 
-    with open(state_path, "w", encoding="utf-8") as f:
-        json.dump(state, f, indent=2, ensure_ascii=False)
+        with open(state_path, "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=2, ensure_ascii=False)
 
-    from compile_festival_dashboard import compile_dashboard
+        from compile_festival_dashboard import compile_dashboard
 
-    out_html = compile_dashboard(state_path=state_path, out_html=dashboard_path)
-    print(f"\n✨ {len(joined_guests)}/{len(pending_guests)} guests joined; updated festival state and recompiled {out_html}")
+        out_html = compile_dashboard(state_path=state_path, out_html=dashboard_path)
+        print(f"\n✨ {len(joined_guests)}/{len(pending_guests)} guests joined; updated festival state and recompiled {out_html}")
+    else:
+        print(f"\n✨ No state changes for {event_label} (skipped rewriting state/dashboard).")
 
     summary: Dict[str, Any] = {
         "event_label": event_label,
@@ -390,21 +398,23 @@ def run_guest_visits(
         )
         summary["recap"] = {k: meta.get(k) for k in ("event_id", "world_a_post", "chronicle_chapter")}
         print(f"📣 Recap published: {summary['recap']}")
-    elif symphony_summary and symphony_guests:
+    elif state_changed and symphony_summary and symphony_guests:
+        from llm_helper import _is_dry_run
         from recap import RECAP_DIR, write_keepsake
 
-        target_dir = recap_dir or RECAP_DIR
-        existing_recap_json = os.path.join(target_dir, f"{event_id}.json")
-        if os.path.exists(existing_recap_json):
-            try:
-                with open(existing_recap_json, encoding="utf-8") as rfh:
-                    recap_date = json.load(rfh).get("date") or now.strftime("%d %B %Y")
-            except Exception:
-                recap_date = now.strftime("%d %B %Y")
-            write_keepsake(
-                state, event_id, event_label, symphony_guests, recap_date, world_a_root,
-                recap_dir=target_dir, write_world_a_shared=post_world_a,
-            )
+        if recap_dir is not None or not _is_dry_run():
+            target_dir = recap_dir or RECAP_DIR
+            existing_recap_json = os.path.join(target_dir, f"{event_id}.json")
+            if os.path.exists(existing_recap_json):
+                try:
+                    with open(existing_recap_json, encoding="utf-8") as rfh:
+                        recap_date = json.load(rfh).get("date") or now.strftime("%d %B %Y")
+                except Exception:
+                    recap_date = now.strftime("%d %B %Y")
+                write_keepsake(
+                    state, event_id, event_label, symphony_guests, recap_date, world_a_root,
+                    recap_dir=target_dir, write_world_a_shared=post_world_a,
+                )
     return summary
 
 

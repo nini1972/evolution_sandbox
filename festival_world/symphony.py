@@ -487,6 +487,16 @@ def _window_bar_set(windows: Sequence[Tuple[int, int]]) -> List[int]:
     return sorted(set(bars))
 
 
+def _missing_windows(notes: Sequence[Dict[str, Any]], windows: Sequence[Tuple[int, int]]) -> List[Tuple[int, int]]:
+    """Return assigned (start_bar, end_bar) windows that received zero notes."""
+    present_bars = {int(n["bar"]) for n in notes}
+    missing: List[Tuple[int, int]] = []
+    for a, b in windows:
+        if not any(bar in present_bars for bar in range(int(a), int(b) + 1)):
+            missing.append((int(a), int(b)))
+    return missing
+
+
 def cast_orchestra(guests: List[Dict[str, Any]], spec: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Assign every guest a clear instrument, stage, stereo pan, and movement bar windows."""
     seats: List[Dict[str, Any]] = []
@@ -741,11 +751,19 @@ def _build_composition_prompts(
             f"(bar {n['bar']} beat {n['beat']}: {n['pitch']} dur {n['dur']})"
             for n in relay_prev.get("notes", [])[:16]
         )
+        other_windows = [w for w in seat["windows"] if tuple(w) != tuple(seat["relay_window"])]
+        other_reminder = ""
+        if other_windows:
+            other_txt = ", ".join(f"bars {w[0]}-{w[1]}" for w in other_windows)
+            other_reminder = (
+                f" Remember: in addition to your relay bars {seat['relay_window'][0]}-{seat['relay_window'][1]}, "
+                f"you MUST also compose notes for your other assigned window(s): {other_txt}!"
+            )
         context_bits.append(
             f"THE MIDNIGHT RELAY (Musical Exquisite Corpse): {relay_prev['author']} ({relay_prev['instrument_label']}) "
             f"just handed you the musical baton with \"{relay_prev.get('motif_name', 'their phrase')}\":\n"
             f"  {prev_notes}\n"
-            f"Answer, echo, or playfully transform their motif in your relay bars {seat['relay_window'][0]}-{seat['relay_window'][1]}!"
+            f"Answer, echo, or playfully transform their motif in your relay bars {seat['relay_window'][0]}-{seat['relay_window'][1]}!{other_reminder}"
         )
     extra_context = ("\n\n" + "\n\n".join(context_bits)) if context_bits else ""
 
@@ -758,7 +776,7 @@ def _build_composition_prompts(
         f"- Your assigned bars and chord progression:\n{chord_lines}"
         f"{extra_context}\n\n"
         f"Rules:\n"
-        f"1. Write musical notes ONLY for your assigned bars listed above.\n"
+        f"1. Write musical notes ONLY for your assigned bars listed above, and include notes in EVERY assigned bar window listed above (do not skip any window).\n"
         f"2. Keep pitches inside {spec['key']} ({scale_str}) and octaves {seat['oct_min']}..{seat['oct_max']}.\n"
         f"3. Beat must be between 1.0 and {bpb}.5; duration between 0.25 and {float(bpb)}.\n"
         f"4. Aim for musical phrasing, memorable motifs, and warmth — not random spam (roughly 2-5 notes per bar for melody/arpeggios, 1-2 for bass/strings/chimes).\n\n"
@@ -1002,13 +1020,17 @@ def _compose_single_seat(
         scale_v = 0 if is_percussive else int(st.get("out_of_scale", 0))
         return scale_v + int(st.get("out_of_bar_range", 0)) + int(st.get("out_of_octave_range", 0))
 
+    missing_wins = _missing_windows(notes, seat["windows"])
     retried = False
-    needs_retry = (len(notes) == 0) or (_violation_count(stats) > 0)
+    needs_retry = (len(notes) == 0) or (_violation_count(stats) > 0) or bool(missing_wins)
     if needs_retry:
         retried = True
         reasons: List[str] = []
         if len(notes) == 0:
             reasons.append(f"none of your notes landed inside your assigned bars {allowed_bars[0]}..{allowed_bars[-1]}")
+        if len(notes) > 0 and missing_wins:
+            mw_str = ", ".join(f"bars {w[0]}-{w[1]}" for w in missing_wins)
+            reasons.append(f"you left assigned window(s) completely empty ({mw_str})")
         if stats.get("out_of_bar_range", 0) > 0:
             reasons.append(f"{stats['out_of_bar_range']} note(s) fell outside your assigned bars {allowed_bars[0]}..{allowed_bars[-1]}")
         if stats.get("out_of_octave_range", 0) > 0:
@@ -1019,8 +1041,8 @@ def _compose_single_seat(
         feedback_prompt = (
             user_prompt
             + f"\n\nGentle bandmate feedback on your first take: {reason} "
-            f"Please revise YOUR OWN part so every note lands inside your assigned bars and uses pitches in {spec['key']} "
-            f"({', '.join(spec['scale_notes'])}) within octaves {seat['oct_min']}..{seat['oct_max']}. Return valid JSON only."
+            f"Please revise YOUR OWN part so EVERY assigned bar window contains notes, every note lands inside your assigned bars, "
+            f"and all pitches stay in {spec['key']} ({', '.join(spec['scale_notes'])}) within octaves {seat['oct_min']}..{seat['oct_max']}. Return valid JSON only."
         )
         # If take 1 already fell back from a down/timed-out primary, retry directly on the working backup
         res2 = call_model(
@@ -1034,7 +1056,8 @@ def _compose_single_seat(
                 scale_pcs, snap_out_of_scale=False,
             )
             v1, v2 = _violation_count(stats), _violation_count(stats2)
-            if notes2 and (len(notes) == 0 or v2 < v1 or (v2 == v1 and len(notes2) >= len(notes))):
+            mw1, mw2 = len(missing_wins), len(_missing_windows(notes2, seat["windows"]))
+            if notes2 and (len(notes) == 0 or (mw2, v2, -len(notes2)) < (mw1, v1, -len(notes))):
                 data, notes, stats = data2, notes2, stats2
                 used_model_id = res2.get("used_model_id") or used_model_id
                 fallback_used = fallback_used or bool(res2.get("fallback_used"))

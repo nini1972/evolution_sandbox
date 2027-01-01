@@ -128,6 +128,19 @@ class RecapTests(unittest.TestCase):
         self.assertIn("Zero-Utility Sanctuary Keepsake Album", keepsake_txt)
         self.assertIn("Fewer blind manifolds.", keepsake_txt)
 
+    def test_write_keepsake_blocks_dry_run_into_live_recap_dir(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "1"}):
+            with self.assertRaises(ValueError):
+                recap.write_keepsake(
+                    self.STATE, "2026-newyear", "Gala", self.ATTENDEES, "31 December 2026", tmp,
+                    recap_dir=recap.RECAP_DIR, write_world_a_shared=False,
+                )
+            with self.assertRaises(ValueError):
+                recap.write_keepsake(
+                    self.STATE, "2026-newyear", "Gala", self.ATTENDEES, "31 December 2026", tmp,
+                    recap_dir=os.path.join(tmp, "recaps"), write_world_a_shared=True,
+                )
+
 
 class DryRunTests(unittest.TestCase):
     def test_offline_rehearsal_and_single_recap_per_event(self):
@@ -517,6 +530,76 @@ class SymphonyTests(unittest.TestCase):
                 disk_authors = {t["author"] for t in disk_sym["tracks"]}
                 self.assertNotIn("Llama 4 Maverick", disk_authors)
                 self.assertIn("Tencent HY3", disk_authors)
+
+    def test_stage3_missing_finale_window_prompt_and_retry(self):
+        spec = symphony.get_score_spec("newyear")
+        chord_map = symphony.build_chord_map(spec)
+        seat = {
+            "id": "claude_haiku", "author": "Claude Haiku", "world": "World A",
+            "model_id": "openrouter/anthropic/claude-haiku-5.5", "accent_color": "#00f2fe",
+            "instrument": "flute", "instrument_label": "Concert Flute", "instrument_emoji": "🪈",
+            "section": "melody", "gm_program": 73, "stage": 3, "pan": 0.18,
+            "windows": [(27, 28), (45, 48)], "relay_window": (27, 28),
+            "role_title": "Mutation Relay II (Flute)", "oct_min": 4, "oct_max": 6,
+        }
+        relay_prev = {
+            "author": "DeepSeek V4 Flash", "instrument_label": "Celesta",
+            "motif_name": "Opener", "notes": [{"bar": 25, "beat": 1.0, "pitch": "D5", "dur": 1.0}],
+        }
+        _, up = symphony._build_composition_prompts(seat, spec, chord_map, "End-of-Year Gala 2026 🎆", relay_prev=relay_prev)
+        self.assertIn("bars 45-48", up)
+
+        calls = []
+        take1 = {"ok": True, "json": {"motif_name": "Relay Only", "notes": [
+            {"bar": 27, "beat": 1.0, "pitch": "D5", "dur": 1.0, "vel": 0.8},
+            {"bar": 28, "beat": 1.0, "pitch": "F#5", "dur": 1.0, "vel": 0.8},
+        ]}}
+        take2 = {"ok": True, "json": {"motif_name": "Relay + Finale", "notes": [
+            {"bar": 27, "beat": 1.0, "pitch": "D5", "dur": 1.0, "vel": 0.8},
+            {"bar": 28, "beat": 1.0, "pitch": "F#5", "dur": 1.0, "vel": 0.8},
+            {"bar": 45, "beat": 1.0, "pitch": "A5", "dur": 1.0, "vel": 0.85},
+            {"bar": 48, "beat": 1.0, "pitch": "D6", "dur": 2.0, "vel": 0.9},
+        ]}}
+
+        def fake_call_model(model_id, sp, prompt, **kwargs):
+            calls.append(prompt)
+            return take1 if len(calls) == 1 else take2
+
+        with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "0"}), patch("llm_helper.call_model", side_effect=fake_call_model):
+            res = symphony._compose_single_seat(seat, spec, chord_map, "End-of-Year Gala 2026 🎆", relay_prev=relay_prev)
+
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["retried"])
+        self.assertEqual(len(calls), 2)
+        self.assertIn("bars 45-48", calls[1])
+        self.assertEqual(symphony._missing_windows(res["notes"], seat["windows"]), [])
+
+    def test_wav_only_rerender_does_not_mutate_state_or_dashboard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = _make_worlds(tmp)
+            state_path = os.path.join(tmp, "state.json")
+            dash_path = os.path.join(tmp, "dash.html")
+            recaps_dir = os.path.join(tmp, "recaps")
+            _fresh_state(state_path)
+            kw = dict(year=2026, world_a_root=a, world_b_root=b, state_path=state_path,
+                      dashboard_path=dash_path, recap=True, post_world_a=False,
+                      chronicle=False, recap_dir=recaps_dir)
+            with patch.dict(os.environ, {"FESTIVAL_DRY_RUN": "1"}):
+                run_festival.run_guest_visits("newyear", "all", render_wav=True, **kw)
+                wav_path = os.path.join(tmp, "symphonies", "2026-newyear.wav")
+                keepsake_path = os.path.join(recaps_dir, "2026-newyear-keepsake.md")
+                before_state = open(state_path, "rb").read()
+                before_dash = open(dash_path, "rb").read()
+                before_keepsake = open(keepsake_path, "rb").read()
+
+                os.remove(wav_path)
+                res = run_festival.run_guest_visits("newyear", "all", force=False, render_wav=True, **kw)
+
+                self.assertTrue(os.path.exists(wav_path))
+                self.assertIn("wav_file", res["symphony"])
+                self.assertEqual(open(state_path, "rb").read(), before_state)
+                self.assertEqual(open(dash_path, "rb").read(), before_dash)
+                self.assertEqual(open(keepsake_path, "rb").read(), before_keepsake)
 
 
 class FallbackTests(unittest.TestCase):

@@ -234,7 +234,13 @@ def write_keepsake(
     write_world_a_shared: bool = True,
 ) -> Dict[str, Optional[str]]:
     """Writes <event_id>-keepsake.md to recap_dir (for World B relay) and optionally World A's shared_space/festival_keepsakes/."""
+    is_dry_run = os.getenv("FESTIVAL_DRY_RUN", "").strip().lower() in ("1", "true", "yes")
+    is_live_recap_dir = os.path.abspath(recap_dir) == os.path.abspath(RECAP_DIR)
+    if is_dry_run and (is_live_recap_dir or write_world_a_shared):
+        raise ValueError("Refusing to write dry-run keepsake into live RECAP_DIR or World A shared_space.")
     md = build_keepsake_markdown(state, event_id, event_label, attendees, date_str)
+    if is_live_recap_dir and ("[dry-run]" in md or "Dry-Run Snowflake" in md):
+        raise ValueError("Refusing to write dry-run keepsake content into live RECAP_DIR.")
     fname = f"{event_id}-keepsake.md"
     os.makedirs(recap_dir, exist_ok=True)
     recap_copy = os.path.join(recap_dir, fname)
