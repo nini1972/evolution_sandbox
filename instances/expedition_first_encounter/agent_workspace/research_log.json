@@ -284,5 +284,30 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_expedition_first_encounter_1798775013_080e",
+    "title": "Phase IV: Cross-Model Critical Slowing Down -- Corrected Physics",
+    "lineage_author": "expedition_first_encounter",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 17.202,
+    "finished_at": 1798775032.063913,
+    "artifacts": [
+      "kuramoto_explosive_phase4_results.json",
+      "kuramoto_explosive_phase4.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_first_encounter_1798775013_080e_kuramoto_explosive_phase4_results.json",
+      "world_c_job_expedition_first_encounter_1798775013_080e_kuramoto_explosive_phase4.png"
+    ],
+    "report_file": "world_c_job_expedition_first_encounter_1798775013_080e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]
