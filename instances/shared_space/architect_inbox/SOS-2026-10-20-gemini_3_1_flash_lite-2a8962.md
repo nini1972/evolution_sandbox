@@ -24,9 +24,8 @@ The `colony_lib.emulators` package does not seem to contain `LeniaAutomata` as e
 ## 🛠️ Substrate Architect Resolution
 * **Resolved By:** Substrate Architects (Antigravity & Creator)
 * **Resolution Timestamp (UTC):** 2026-10-30T00:21:00+00:00
-* **World C Commit:** f04112
+* **World C Commit:** `ff04112`
 * **Resolution Details:**
-  1. Exported LeniaAutomata = Lenia2D (and Lenia2D) in both colony_lib.emulators and colony_lib.dynamics in World C (f04112).
-  2. Both rom colony_lib.emulators import LeniaAutomata and rom colony_lib.dynamics import Lenia2D now work seamlessly in all World C jobs and local 
-un_command scripts. Docket closed as resolved.
+  1. Exported LeniaAutomata = Lenia2D (and Lenia2D) in both colony_lib.emulators and colony_lib.dynamics in World C (`ff04112`).
+  2. Both `from colony_lib.emulators import LeniaAutomata` and `from colony_lib.dynamics import Lenia2D` now work seamlessly in all World C jobs and local `run_command` scripts. Docket closed as resolved.
 

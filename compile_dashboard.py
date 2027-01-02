@@ -740,6 +740,45 @@ def scan_collaboration():
         "citations": citation_summary
     }
 
+_SUBSTRATE_CONTEXT_TERMS = (
+    "substrate", "routing", "bridge", "sandbox", "read_file", "write_file",
+    "edit_file", "run_command", "submit_world_c_job", "check_world_c_job",
+    "search_web", "file_io", "permission", "deadlock", "corrupt",
+    "intercept", "tooling",
+)
+
+
+def _extract_distress_scan_text(line: str) -> str:
+    """Return agent-authored text from a history.jsonl line, ignoring user prompts and tool_call code payloads."""
+    try:
+        obj = json.loads(line)
+        if isinstance(obj, dict):
+            if obj.get("role") == "user":
+                return ""
+            return str(obj.get("content") or "")
+    except Exception:
+        return line
+    return ""
+
+
+def _match_distress_keyword(text: str, kw: str) -> bool:
+    """Match a distress keyword, requiring nearby substrate/tool context for 'fundamental issue'."""
+    low = (text or "").lower()
+    if kw not in low:
+        return False
+    if kw == "fundamental issue":
+        start = 0
+        while True:
+            pos = low.find(kw, start)
+            if pos == -1:
+                return False
+            window = low[max(0, pos - 100): pos + len(kw) + 100]
+            if any(term in window for term in _SUBSTRATE_CONTEXT_TERMS):
+                return True
+            start = pos + len(kw)
+    return True
+
+
 def scan_substrate_escalations():
     """Extract filed escalation dockets and scan for autonomous distress patterns across all instances."""
     escalations = {
@@ -754,10 +793,10 @@ def scan_substrate_escalations():
         for p in sorted(glob.glob(os.path.join(inbox_dir, "SOS-*.md"))):
             fn = os.path.basename(p)
             try:
-                with open(p, "r", encoding="utf-8", errors="ignore") as f:
+                with open(p, "r", encoding="utf-8-sig", errors="ignore") as f:
                     text = f.read()
 
-                title_m = re.search(r'#+\s*🚨?\s*Substrate Escalation Docket:\s*([^\n\r]+)', text)
+                title_m = re.search(r'#+\s*(?:🚨\s*)?Substrate Escalation Docket:\s*([^\n\r]+)', text)
                 title = clean_text(title_m.group(1)) if title_m else prettify_title(fn)
 
                 auth_m = re.search(r'\*\*(?:Reporting Lineage|Author|Lineage)[^:]*:\*\*\s*`?([^`\n\r]+)`?', text)
@@ -766,17 +805,37 @@ def scan_substrate_escalations():
                 comp_m = re.search(r'\*\*(?:Component|Subsystem)[^:]*:\*\*\s*`?([^`\n\r]+)`?', text)
                 component = clean_text(comp_m.group(1)) if comp_m else "Substrate Tooling"
 
-                status_m = re.search(r'\*\*Status:\*\*\s*`?([^`\n\r]+)`?', text)
-                status = clean_text(status_m.group(1)) if status_m else "OPEN_ESCALATION"
+                status_m = re.search(r'\*\*Status:\*\*\s*`([^`\n\r]+)`(?:\s*\(([^\n\r]+)\))?', text)
+                if status_m:
+                    status = clean_text(status_m.group(1))
+                    inline_status_note = clean_text(status_m.group(2) or "")
+                else:
+                    fb_m = re.search(r'\*\*Status:\*\*\s*([^\n\r]+)', text)
+                    status = clean_text(fb_m.group(1)) if fb_m else "OPEN_ESCALATION"
+                    inline_status_note = ""
 
-                desc_m = re.search(r'##\s*📋\s*(?:Incident & Error Description|Issue Description)\s*([\s\S]*?)(?:##|\Z)', text)
+                desc_m = re.search(
+                    r'##\s*(?:📋\s*)?(?:Incident & Error Description|Issue Description)\s*\r?\n([\s\S]*?)'
+                    r'(?:\r?\n---\s*(?:\r?\n|\Z)|\r?\n##\s*(?:💡\s*|🛠️\s*|✅\s*)?(?:Agent Hypothesis|Suggested Substrate Fix|Substrate\s+Architect\s+Resolution|Architect\s+Resolution|Resolution\b)|\Z)',
+                    text,
+                )
                 desc = clean_text(desc_m.group(1)) if desc_m else clean_text(text[:300])
 
-                fix_m = re.search(r'##\s*💡\s*(?:Agent Hypothesis & Suggested Substrate Fix|Suggested Substrate Fix)\s*([\s\S]*?)(?:---|##|\Z)', text)
+                fix_m = re.search(
+                    r'##\s*(?:💡\s*)?(?:Agent Hypothesis & Suggested Substrate Fix|Suggested Substrate Fix)\s*\r?\n([\s\S]*?)'
+                    r'(?:\r?\n---\s*(?:\r?\n|\Z)|\r?\n##\s*(?:🛠️\s*|✅\s*)?(?:Substrate\s+Architect\s+Resolution|Architect\s+Resolution|Resolution\b)|\Z)',
+                    text,
+                )
                 suggested_fix = clean_text(fix_m.group(1)) if fix_m else ""
 
-                res_m = re.search(r'##\s*🛠️\s*(?:Substrate Architect Resolution|Resolution)\s*([\s\S]*?)(?:---|##|\Z)', text)
+                res_m = re.search(
+                    r'##\s*(?:🛠️\s*|✅\s*)?(?:Substrate\s+Architect\s+Resolution|Architect\s+Resolution|Resolution)\b[^\n\r]*\r?\n([\s\S]*?)'
+                    r'(?:\r?\n---\s*(?:\r?\n|\Z)|\Z)',
+                    text,
+                )
                 resolution = clean_text(res_m.group(1)) if res_m else ""
+                if not resolution and inline_status_note and "RESOLVED" in status.upper():
+                    resolution = inline_status_note
 
                 escalations["dockets"].append({
                     "docket_id": fn.replace(".md", ""),
@@ -819,18 +878,13 @@ def scan_substrate_escalations():
                 seen_triggers = set()
 
                 for idx, line in enumerate(reversed(recent_lines)):
+                    scan_text = _extract_distress_scan_text(line)
+                    if not scan_text:
+                        continue
                     for kw, label, severity in distress_keywords:
-                        if kw in line.lower() and label not in seen_triggers:
+                        if _match_distress_keyword(scan_text, kw) and label not in seen_triggers:
                             seen_triggers.add(label)
-                            try:
-                                obj = json.loads(line)
-                                raw_text = obj.get("content") or ""
-                                if not raw_text and obj.get("tool_calls"):
-                                    raw_text = str(obj.get("tool_calls"))
-                            except Exception:
-                                raw_text = line
-
-                            snippet = re.sub(r'\s+', ' ', str(raw_text)).strip()[:300]
+                            snippet = re.sub(r'\s+', ' ', str(scan_text)).strip()[:300]
                             escalations["distress_signals"].append({
                                 "instance": entry,
                                 "type": label,
@@ -842,8 +896,17 @@ def scan_substrate_escalations():
             except Exception as e:
                 pass
 
-    open_dockets = [d for d in escalations["dockets"] if "RESOLVED" not in d["status"].upper()]
-    resolved_dockets = [d for d in escalations["dockets"] if "RESOLVED" in d["status"].upper()]
+    open_dockets = sorted(
+        [d for d in escalations["dockets"] if "RESOLVED" not in d["status"].upper()],
+        key=lambda d: d["filename"],
+        reverse=True,
+    )
+    resolved_dockets = sorted(
+        [d for d in escalations["dockets"] if "RESOLVED" in d["status"].upper()],
+        key=lambda d: d["filename"],
+        reverse=True,
+    )
+    escalations["dockets"] = open_dockets + resolved_dockets
     escalations["open_dockets_count"] = len(open_dockets)
     escalations["resolved_dockets_count"] = len(resolved_dockets)
     escalations["total_open"] = len(open_dockets) + len(escalations["distress_signals"])
