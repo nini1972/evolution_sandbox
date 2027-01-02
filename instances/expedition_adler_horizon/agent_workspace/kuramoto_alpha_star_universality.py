@@ -25,7 +25,7 @@ def run_slice(N, topology, K_vals, seeds=3, TMAX=400.0, DT=0.02):
     for K in K_vals:
         r_sat = []
         for seed in range(seeds):
-            res = simulate_kuramoto(A, K, TMAX, DT, seed=seed)
+            res = simulate_kuramoto(coupling_matrix=A, K=K, t_max=TMAX, dt=DT, seed=seed)
             r_sat.append(float(np.mean(res['r_series'][-int(0.1*len(res['r_series'])):])))
         records.append({
             'N': N, 'topology': topology, 'K': K, 'lam2': lam2,

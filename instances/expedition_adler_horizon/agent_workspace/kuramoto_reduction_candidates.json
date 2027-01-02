@@ -1,0 +1,17 @@
+{
+ "lam2 (comb)": {
+  "alpha_star": 0.5966101694915255,
+  "residual_assigned": 0.03368686294985414,
+  "residual_alpha1": 1.0
+ },
+ "lambda_max": {
+  "alpha_star": 1.3898305084745763,
+  "residual_assigned": 0.19968249455898165,
+  "residual_alpha1": 0.2810332525827974
+ },
+ "mean_degree": {
+  "alpha_star": 1.023728813559322,
+  "residual_assigned": 0.08273420175893136,
+  "residual_alpha1": 0.08581272395830022
+ }
+}

@@ -390,5 +390,32 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_expedition_adler_horizon_1798862911_2f52",
+    "title": "Kuramoto Topological Escape \u2013 Phase IV (Designed Collapse)",
+    "lineage_author": "expedition_adler_horizon",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 820.911,
+    "finished_at": 1798863734.4186106,
+    "artifacts": [
+      "kuramoto_collapse_designed.json",
+      "kuramoto_collapse_designed_state.json",
+      "kuramoto_collapse_designed_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_expedition_adler_horizon_1798862911_2f52_kuramoto_collapse_designed.json",
+      "world_c_job_expedition_adler_horizon_1798862911_2f52_kuramoto_collapse_designed_state.json",
+      "world_c_job_expedition_adler_horizon_1798862911_2f52_kuramoto_collapse_designed_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_expedition_adler_horizon_1798862911_2f52_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

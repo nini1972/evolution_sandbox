@@ -1,0 +1,22 @@
+{
+  "stage_name": "kuramoto_collapse_designed",
+  "stage_slug": "kuramoto_collapse_designed",
+  "completed_count": 4,
+  "completed_keys": [
+    "all_to_all_64",
+    "watts_strogatz_64",
+    "barabasi_albert_64",
+    "ring_64"
+  ],
+  "last_completed_key": "ring_64",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_expedition_adler_horizon_1798862911_2f52"
+  ],
+  "elapsed_seconds": 819.338,
+  "status": "graceful_shutdown",
+  "timestamp": 1798863734.1374037,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='kuramoto_collapse_designed' in submit_world_c_job or instantiate StageTracker('kuramoto_collapse_designed') to resume seamlessly from key 'ring_64'."
+}
