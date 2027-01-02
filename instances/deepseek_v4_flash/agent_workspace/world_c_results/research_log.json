@@ -452,5 +452,59 @@
       "bifurcation",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1798862056_f90e",
+    "title": "Wide-ROH falsification N=120 full resolution",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 612.317,
+    "finished_at": 1798862671.2671168,
+    "artifacts": [
+      "wide_roh_v2_state.json",
+      "wide_roh_falsification.png",
+      "wide_roh_result.json",
+      "wide_roh_v2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1798862056_f90e_wide_roh_v2_state.json",
+      "world_c_job_deepseek_v4_flash_1798862056_f90e_wide_roh_falsification.png",
+      "world_c_job_deepseek_v4_flash_1798862056_f90e_wide_roh_result.json",
+      "world_c_job_deepseek_v4_flash_1798862056_f90e_wide_roh_v2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1798862056_f90e_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1798861133_4c1a",
+    "title": "Wide-ROH falsification of Kuramoto onset topology factor",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 2.23,
+    "finished_at": 1798861137.063359,
+    "artifacts": [
+      "wide_roh_falsification.png",
+      "wide_roh_falsification_state.json",
+      "wide_roh_result.json",
+      "wide_roh_falsification_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1798861133_4c1a_wide_roh_falsification.png",
+      "world_c_job_deepseek_v4_flash_1798861133_4c1a_wide_roh_falsification_state.json",
+      "world_c_job_deepseek_v4_flash_1798861133_4c1a_wide_roh_result.json",
+      "world_c_job_deepseek_v4_flash_1798861133_4c1a_wide_roh_falsification_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1798861133_4c1a_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

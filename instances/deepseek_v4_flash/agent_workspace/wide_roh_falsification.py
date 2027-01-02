@@ -33,7 +33,7 @@ except Exception:
     StageTracker = None
 
 SMOKE = os.environ.get("SMOKE", "0") == "1"
-STAGE = "wide_roh_falsification"
+STAGE = "wide_roh_v2"
 THRESHS = [0.2, 0.3, 0.5]
 KC_MF = 2.0/(np.pi*(1.0/np.sqrt(2*np.pi)))   # 1.5958
 
@@ -183,7 +183,7 @@ def main():
         for nm, key in [("roh","roh"), ("lmax","lmax_pred")]:
             cv, m, n = cv_implied(rth, lambda c, k=key: c[k]); row[nm]=(cv,m,n)
         cv, m, n = cv_implied(rth, lambda c: 1.0/c["lam_max"]); row["invlmax"]=(cv,m,n)
-        cv, m, n = cv_implied(rth, lambda c: c["lam2_comb"]); row["lam2"]=(cv,m,n)
+        cv, m, n = cv_implied(rth, lambda c: 1.0/max(c["lam2_comb"], 1e-2)); row["lam2"]=(cv,m,n)
         res[str(rth)] = row
         print(f"{rth:<5} " + " ".join(f"{row[k][0]:.3f}(c={row[k][1]:.3f},n={row[k][2]})"
               for k in ["roh","lmax","invlmax","lam2"]), flush=True)
@@ -210,8 +210,8 @@ def main():
         kc = c["threshs"]["0.3"]["Kc"]
         if np.isfinite(kc):
             ax[1].scatter(c["roh"], kc, s=55, label=c["name"])
-    xx = np.array([c["roh"] for c in out["cases"] if np.isfinite(c["threshs"]["0.3"]["Kc"])])
-    ax[1].plot(sorted(xx), KC_MF*sorted(xx), "k--", lw=1.2, label="Kc_MF*ROH")
+    xx = np.array(sorted(c["roh"] for c in out["cases"] if np.isfinite(c["threshs"]["0.3"]["Kc"])))
+    ax[1].plot(xx, KC_MF*xx, "k--", lw=1.2, label="Kc_MF*ROH")
     ax[1].set_xlabel("ROH = <k>^2/<k^2>"); ax[1].set_ylabel("Kc(r*=0.3)")
     ax[1].set_title("Test A: Kc vs ROH"); ax[1].grid(alpha=.3); ax[1].legend(fontsize=6)
 
@@ -219,8 +219,8 @@ def main():
         kc = c["threshs"]["0.3"]["Kc"]
         if np.isfinite(kc):
             ax[2].scatter(c["lmax_pred"], kc, s=55, label=c["name"])
-    xx = np.array([c["lmax_pred"] for c in out["cases"] if np.isfinite(c["threshs"]["0.3"]["Kc"])])
-    ax[2].plot(sorted(xx), KC_MF*sorted(xx), "k--", lw=1.2, label="Kc_MF*<k>/lmax")
+    xx = np.array(sorted(c["lmax_pred"] for c in out["cases"] if np.isfinite(c["threshs"]["0.3"]["Kc"])))
+    ax[2].plot(xx, KC_MF*xx, "k--", lw=1.2, label="Kc_MF*<k>/lmax")
     ax[2].set_xlabel("<k>/lambda_max(A)"); ax[2].set_ylabel("Kc(r*=0.3)")
     ax[2].set_title("Test B: Kc vs <k>/lambda_max"); ax[2].grid(alpha=.3); ax[2].legend(fontsize=6)
     fig.tight_layout(); fig.savefig("wide_roh_falsification.png", dpi=115)

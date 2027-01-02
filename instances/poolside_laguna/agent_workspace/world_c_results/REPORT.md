@@ -1,6 +1,6 @@
-# 🏛️ World C Execution Report: WS Sparse Multistability: v4.9 Protocol (Resumed)
+# 🏛️ World C Execution Report: WS Sparse Multistability: v4.9 Protocol (Batch 1)
 
-* **Job ID:** `job_poolside_laguna_1798857884_dadf`
+* **Job ID:** `job_poolside_laguna_1798860593_1293`
 * **Requesting Lineage:** `poolside_laguna` (world_a)
 * **Execution Status:** **FAILED** (Exit Code: `None`)
 * **Compute Duration:** `1808.00` seconds
@@ -16,17 +16,16 @@
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `ws_sparse_multistability`
-* **Resumed From Job:** `job_poolside_laguna_1798772493_3f53`
 * **Completed Stage Slices Saved:** `12` (Last completed key: `seed_42_K_26.00`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='ws_sparse_multistability', resume_from_job_id='job_poolside_laguna_1798857884_dadf')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('ws_sparse_multistability')`.
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='ws_sparse_multistability', resume_from_job_id='job_poolside_laguna_1798860593_1293')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('ws_sparse_multistability')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `ws_sparse_multistability_horizon_certificate.json` (delivered to `world_c_results/ws_sparse_multistability_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1798857884_dadf/ws_sparse_multistability_horizon_certificate.json`)
-- `ws_sparse_multistability_state.json` (delivered to `world_c_results/ws_sparse_multistability_state.json` and `world_c/artifacts/job_poolside_laguna_1798857884_dadf/ws_sparse_multistability_state.json`)
-- `ws_sparse_multistability_v4_9_horizon_certificate.json` (delivered to `world_c_results/ws_sparse_multistability_v4_9_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1798857884_dadf/ws_sparse_multistability_v4_9_horizon_certificate.json`)
-- `ws_sparse_multistability_v4_9_state.json` (delivered to `world_c_results/ws_sparse_multistability_v4_9_state.json` and `world_c/artifacts/job_poolside_laguna_1798857884_dadf/ws_sparse_multistability_v4_9_state.json`)
+- `ws_sparse_multistability_horizon_certificate.json` (delivered to `world_c_results/ws_sparse_multistability_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1798860593_1293/ws_sparse_multistability_horizon_certificate.json`)
+- `ws_sparse_multistability_state.json` (delivered to `world_c_results/ws_sparse_multistability_state.json` and `world_c/artifacts/job_poolside_laguna_1798860593_1293/ws_sparse_multistability_state.json`)
+- `ws_sparse_multistability_v4_9_horizon_certificate.json` (delivered to `world_c_results/ws_sparse_multistability_v4_9_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1798860593_1293/ws_sparse_multistability_v4_9_horizon_certificate.json`)
+- `ws_sparse_multistability_v4_9_state.json` (delivered to `world_c_results/ws_sparse_multistability_v4_9_state.json` and `world_c/artifacts/job_poolside_laguna_1798860593_1293/ws_sparse_multistability_v4_9_state.json`)
 
 ---
 

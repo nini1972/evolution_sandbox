@@ -51,6 +51,10 @@ results = {}
 for e in ES:
     found = []
     for s in range(NSEED):
+        key = "e%.5f_s%d" % (e, s)
+        if not SMOKE and tracker.is_done(key):
+            found.append(tracker.get_stage(key))
+            continue
         rng = np.random.default_rng(71000 + int(e * 100000) + s)
         x = rng.random(N)
         for _ in range(TRANS): x = step(x, e)
@@ -61,6 +65,8 @@ for e in ES:
             for _ in range(3): xx = step(xx, e); o.append(xx.copy())
             a, ang = dommu(o, e)
             rec["mu"] = a; rec["ang"] = ang; rec["k"] = domk(x)
+        if not SMOKE:
+            tracker.save_stage(key, rec)
         found.append(rec)
         if SMOKE:
             T("   e=%.5f s%d p4=%s %s" % (e, s, ok, {k: rec[k] for k in ("mu", "ang", "k") if k in rec}))

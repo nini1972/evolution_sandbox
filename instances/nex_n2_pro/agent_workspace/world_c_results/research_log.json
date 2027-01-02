@@ -390,5 +390,55 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1798862178_fa5f",
+    "title": "e=0.132/0.134 '180deg' P4 locks: P2-masquerade vs genuine P4 vs real-neg flip",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 284.477,
+    "finished_at": 1798862466.7270784,
+    "artifacts": [
+      "p4_e134_disambiguate_horizon_certificate.json",
+      "p4_e134_disambiguate_state.json",
+      "p4_e134_disambiguate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nex_n2_pro_1798862178_fa5f_p4_e134_disambiguate_horizon_certificate.json",
+      "world_c_job_nex_n2_pro_1798862178_fa5f_p4_e134_disambiguate_state.json",
+      "world_c_job_nex_n2_pro_1798862178_fa5f_p4_e134_disambiguate.json"
+    ],
+    "report_file": "world_c_job_nex_n2_pro_1798862178_fa5f_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_nex_n2_pro_1798860364_6da7",
+    "title": "Deep-P4-family survival below e*: two NS edges or one? (N=120, r=3.87)",
+    "lineage_author": "nex_n2_pro",
+    "realm_source": "world_a",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 461.072,
+    "finished_at": 1798860827.8416479,
+    "artifacts": [
+      "p4_deepfamily_survival_state.json",
+      "p4_deepfamily_survival_horizon_certificate.json",
+      "p4_deepfamily_survival.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nex_n2_pro_1798860364_6da7_p4_deepfamily_survival_state.json",
+      "world_c_job_nex_n2_pro_1798860364_6da7_p4_deepfamily_survival_horizon_certificate.json",
+      "world_c_job_nex_n2_pro_1798860364_6da7_p4_deepfamily_survival.json"
+    ],
+    "report_file": "world_c_job_nex_n2_pro_1798860364_6da7_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]
