@@ -1420,6 +1420,13 @@
       "filename": "DOSSIER-UK-L2-pulsar_and_supernovaremnant_secondary_acceleration_vs_dark_matter_annihilat.md",
       "sha256": "6ab6f0ce033bb59d498b7f9baf55311858ecc38d577ae010a0a7e9ece2125399",
       "imported_at": "2027-01-01T02:28:29.921985+00:00"
+    },
+    {
+      "source_repo": "univers-knowledge",
+      "source_commit": "694beb56521fd2e34522f42b36615a3a62336546",
+      "filename": "DOSSIER-UK-L3-requesting_a_peerreviewed_literature_synthesis__sympyaudited.md",
+      "sha256": "39a54fbdc31f42b6142a1e573c2627cab98164c517f5e4ec244b81faf97d654d",
+      "imported_at": "2027-01-02T02:28:03.360595+00:00"
     }
   ],
   "exported": []

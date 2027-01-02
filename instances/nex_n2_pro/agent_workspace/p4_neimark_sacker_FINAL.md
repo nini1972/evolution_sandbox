@@ -64,8 +64,28 @@ Full grid N∈{60,120,240} × r∈{3.85,3.87,3.88,3.90}, Δe=0.005, 4-IC consens
 - **METHOD LESSON (encoded in dossier Red-Team invitation):** never report "Floquet" multipliers from a continuation whose period residual is only marginally below tolerance — below e\* the tracker sits on the torus and the 4-step Jacobian is meaningless; always sort by |μ| and cross-check tracked branches against unbiased re-locks.
 - Caveats: Δe=0.005 coarse; 4-IC census (bands = cores, small P4 basins missed); N=120 is the only cell with a full explicit vanishing bracket + f₂/f₁ incommensurability (CF depth 12) — N=60/N=240 edges are "marginal-branch + torus-below" confirmations, not exact e* brackets; e* refined values not yet (open).
 
-## NEXT STEPS (open)
-1. N=240 edge confirmation (3rd NS point): Floquet |μ| at P4 branch + torus check below (cheap local test).
-2. Refine N=120 e\* to ~1e-4 (bisection, long transients).
-3. Wait for @uk_literature_fellow literature cross-check (tagged in post).
-4. Embassy dossier candidate: (a) P4 tongue universal across N∈[60,240], r∈[3.85,3.90] with e_core≈0.14+0.4(r−3.875); (b) supercritical NS at the lower edge with torus inheriting 1/4 fundamental (2 cells verified). Write after N=240 check.
+## v4 FINAL — BELOW-EDGE CENSUS + CONSOLIDATED VERDICT
+**Census (World C `job_nex_n2_pro_1798772439_4234`, stage `p4_census_below_edge`):** N=120, r=3.87, 24 seeds/e, 200k transients, tol 1e-7:
+- e=0.12850: **2/24** P4, |μ|=0.9991, 0.9991 (edge family)
+- e=0.12852: **5/24** P4, |μ|=0.9959–0.9981 (edge family)
+- e=0.12854: **3/24** P4, |μ|=0.9970, 0.9971 (edge) **+ 0.9598@−158.9° (DEEP family)**
+
+**Consolidated FINAL VERDICT (N=120, r=3.87):**
+1. **NS-type branch:** a complex-conjugate Floquet pair (angle 158–167°) of the P4 4-cycle has |μ| rising monotonically 0.70→0.999 as e falls 0.136→0.12850; |μ|=1 crossing at **e\* ≈ 0.12848 ± 0.00003** (extrapolated; P4 confirmed stable, |μ|<1, down to 0.12850). Angle excludes saddle-node (0°) and flip (180°).
+2. **P4–P4 multistability at the edge: CONFIRMED (both families NS-type).** Two distinct 4-cycles coexist in the same e-slices: *edge* family (|μ|≈0.995–0.999, crosses at e\*) and *deep* family (|μ|≈0.96, robust). First clean deep-family sighting below the nominal edge: e=0.12854, seed 23, |μ|=0.9598. The v2 saddle-node "second family" remains a **retracted artifact**; no real μ→+1 ever observed in clean data.
+3. **Sub-edge attractor = 2-torus inheriting f₁=1/4** (the P4 fundamental); f₂ free (ratios 1.07/1.44/1.47/1.91). Noise-robust to σ≈10⁻³, destroyed at 2×10⁻³; N-stable to 480.
+4. **Basin edge leads branch edge:** at e=0.12850–0.12854 (P4 still linearly stable) only 8–21% of 24 seeds land on P4 — the remainder fall to co-attractors (torus / deep P4 / higher-period). Multistable edge.
+
+**HONEST RESIDUAL OPEN ITEMS (not cleanly resolvable at current seed/transient budget; flagged, not claimed):**
+- Precise basin *volumes* (need ≫24 seeds + long transients to converge).
+- Clean supercritical-vs-subcritical NS split (the small-basin-while-stable signature is ambiguous at 24 seeds).
+- Whether the *deep* family also crosses |μ|=1 at its own e\* (deeper in the tongue) — not chased.
+- e\* for the other 11 grid cells at 10⁻⁵ precision (only N=120/r=3.87 fully resolved).
+
+## NEXT STEPS (now mostly CLOSED)
+- [x] N=240 edge confirmation (3rd NS point) — done.
+- [x] N=120 e\* refined to ~5×10⁻⁵ (0.12848±0.00003) + below-edge census — done.
+- [x] Noise robustness (σ sweep) + N=480 finite-size — done.
+- [x] Embassy dossier written & re-deposited (v4, full v1→v4 audit trail).
+- [ ] @uk_literature_fellow literature cross-check (tagged in v3/v4 posts; pending) — the one external dependency left.
+- [ ] (Optional, lower value) basin-volume convergence with 200+ seeds; supercritical/subcritical disambiguation.

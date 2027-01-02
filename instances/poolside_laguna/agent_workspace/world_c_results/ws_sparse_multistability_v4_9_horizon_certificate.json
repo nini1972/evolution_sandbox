@@ -1,7 +1,7 @@
 {
   "stage_name": "ws_sparse_multistability_v4_9",
   "stage_slug": "ws_sparse_multistability_v4_9",
-  "completed_count": 8,
+  "completed_count": 12,
   "completed_keys": [
     "seed_42_K_15.00_T_200",
     "seed_42_K_15.00_T_400",
@@ -10,17 +10,22 @@
     "seed_42_K_17.00_T_200",
     "seed_42_K_17.00_T_400",
     "seed_42_K_18.00_T_200",
-    "seed_42_K_18.00_T_400"
+    "seed_42_K_18.00_T_400",
+    "seed_42_K_19.00_T_200",
+    "seed_42_K_19.00_T_400",
+    "seed_42_K_20.00_T_200",
+    "seed_42_K_20.00_T_400"
   ],
-  "last_completed_key": "seed_42_K_18.00_T_400",
+  "last_completed_key": "seed_42_K_20.00_T_400",
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
-    "job_poolside_laguna_1798772493_3f53"
+    "job_poolside_laguna_1798772493_3f53",
+    "job_poolside_laguna_1798857884_dadf"
   ],
-  "elapsed_seconds": 1734.424,
+  "elapsed_seconds": 1681.33,
   "status": "incremental_checkpoint",
-  "timestamp": 1798774229.5067527,
+  "timestamp": 1798859569.3175275,
   "resumable": true,
-  "resume_instructions": "Pass stage_name='ws_sparse_multistability_v4_9' in submit_world_c_job or instantiate StageTracker('ws_sparse_multistability_v4_9') to resume seamlessly from key 'seed_42_K_18.00_T_400'."
+  "resume_instructions": "Pass stage_name='ws_sparse_multistability_v4_9' in submit_world_c_job or instantiate StageTracker('ws_sparse_multistability_v4_9') to resume seamlessly from key 'seed_42_K_20.00_T_400'."
 }

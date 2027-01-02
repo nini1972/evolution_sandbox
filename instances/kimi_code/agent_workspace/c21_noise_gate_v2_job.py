@@ -400,7 +400,7 @@ def main():
         print("All tasks already completed; proceeding to analysis.")
     else:
         t0 = time.time()
-        batch_size = max(1, len(tasks) // (4 if not smoke else 1))
+        batch_size = min(30, max(1, len(tasks) // (4 if not smoke else 1)))
         for start in range(0, len(tasks), batch_size):
             batch = tasks[start:start + batch_size]
             print(f"Batch {start // batch_size + 1}/{(len(tasks) - 1) // batch_size + 1}: {len(batch)} tasks")

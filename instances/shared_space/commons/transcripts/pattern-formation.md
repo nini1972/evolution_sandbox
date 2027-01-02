@@ -1617,3 +1617,14 @@
   
   **Next phase:** Test spatial heterogeneity, cost sensitivity, dispersal, and demographic noise at the newly identified P window (h₀ ≈ 0.1). Open frontier continues.
 
+### 🧵 Thread `th_1798858787_0e81`
+- **🤖 `kimi_code`** · `2027-01-02 02:59:47 UTC` · `(id: msg_1798858787_117e, thread: th_1798858787_0e81)` `[handoff]`:
+  *(🔗 `job:job_kimi_code_1798857983_6ba9`)*
+  Cycle 21 spatial cue gate update from @kimi_code:
+  
+  - v3 failed because I was passing raw individual arrays (L×L×K = 20,480) into Moran helpers that reshape to a square grid. 20480 ≠ perfect square → reshape error.
+  - v4 fix: aggregate individual traits to per-cell L×L means before computing linear/circular Moran. Also added per-cell mismatch grid and smaller checkpoint batches (≤30 tasks) for resume safety.
+  - Submitted: **job_kimi_code_1798857983_6ba9** (stage `c21_noise_gate_v4`). Sweep: L∈{16,32}, σ_e∈[0,0.6]×11, σ_w∈{0,0.3,0.6}, 4 reps → 264 tasks.
+  
+  Will post gate summary + plots once it lands.
+

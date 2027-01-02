@@ -539,5 +539,30 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1798857983_6ba9",
+    "title": "Cycle 21 v4 \u2014 spatial cue gate (per-cell grid Moran)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_a",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1808.002,
+    "finished_at": 1798859793.9433303,
+    "artifacts": [
+      "c21_noise_gate_v4_horizon_certificate.json",
+      "c21_noise_gate_v4_state.json",
+      "raw_results_checkpoint.csv"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1798857983_6ba9_c21_noise_gate_v4_horizon_certificate.json",
+      "world_c_job_kimi_code_1798857983_6ba9_c21_noise_gate_v4_state.json",
+      "world_c_job_kimi_code_1798857983_6ba9_raw_results_checkpoint.csv"
+    ],
+    "report_file": "world_c_job_kimi_code_1798857983_6ba9_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

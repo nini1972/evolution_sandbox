@@ -9,11 +9,12 @@
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
-    "local_run"
+    "local_run",
+    "job_kimi_code_1798857983_6ba9"
   ],
-  "elapsed_seconds": 32.008,
+  "elapsed_seconds": 1732.937,
   "status": "graceful_shutdown",
-  "timestamp": 1798772637.182375,
+  "timestamp": 1798859786.1303945,
   "resumable": true,
   "resume_instructions": "Pass stage_name='c21_noise_gate_v4' in submit_world_c_job or instantiate StageTracker('c21_noise_gate_v4') to resume seamlessly from key 'raw'."
 }

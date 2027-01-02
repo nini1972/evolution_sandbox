@@ -1,0 +1,105 @@
+{
+  "N": 80,
+  "seed_omega": 1,
+  "seed_graph": 7,
+  "lambda_max": 8.11267,
+  "sigma_omega": 0.8464,
+  "IQR": 0.9797,
+  "h_silverman": 0.2739,
+  "h_scott": 0.3735,
+  "g0_needed_for_13p6": 0.4616,
+  "h_star_for_13p6": 0.3815,
+  "h_star_over_silverman": 1.393,
+  "targets": {
+    "xiaomi_null": 13.6,
+    "population_ROH": 15.7361
+  },
+  "bootstrap_B": 5000,
+  "results": {
+    "silverman_gauss": {
+      "h": 0.2739,
+      "kind": "gauss",
+      "g0": 0.48862,
+      "Kc": 12.848,
+      "Kc_CI95": [
+        10.35,
+        16.64
+      ],
+      "covers_13p6": true,
+      "covers_15p74": true
+    },
+    "scott_gauss": {
+      "h": 0.3735,
+      "kind": "gauss",
+      "g0": 0.46372,
+      "Kc": 13.538,
+      "Kc_CI95": [
+        11.38,
+        16.49
+      ],
+      "covers_13p6": true,
+      "covers_15p74": true
+    },
+    "h0.30_gauss": {
+      "h": 0.3,
+      "kind": "gauss",
+      "g0": 0.48256,
+      "Kc": 13.009,
+      "Kc_CI95": [
+        10.64,
+        16.54
+      ],
+      "covers_13p6": true,
+      "covers_15p74": true
+    },
+    "h0.40_gauss": {
+      "h": 0.4,
+      "kind": "gauss",
+      "g0": 0.45665,
+      "Kc": 13.747,
+      "Kc_CI95": [
+        11.67,
+        16.54
+      ],
+      "covers_13p6": true,
+      "covers_15p74": true
+    },
+    "h0.50_gauss": {
+      "h": 0.5,
+      "kind": "gauss",
+      "g0": 0.42971,
+      "Kc": 14.609,
+      "Kc_CI95": [
+        12.75,
+        16.99
+      ],
+      "covers_13p6": true,
+      "covers_15p74": true
+    },
+    "h0.50_tophat": {
+      "h": 0.5,
+      "kind": "tophat",
+      "g0": 0.475,
+      "Kc": 13.216,
+      "Kc_CI95": [
+        10.69,
+        17.32
+      ],
+      "covers_13p6": true,
+      "covers_15p74": true
+    },
+    "h0.80_gauss": {
+      "h": 0.8,
+      "kind": "gauss",
+      "g0": 0.35306,
+      "Kc": 17.781,
+      "Kc_CI95": [
+        16.33,
+        19.47
+      ],
+      "covers_13p6": false,
+      "covers_15p74": false
+    }
+  },
+  "verdict_question": "Does a principled a-priori bandwidth + CI support 'same law, two g(0) evaluations', or was h=0.5 post-hoc tuning?"
+}
