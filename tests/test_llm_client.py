@@ -267,6 +267,8 @@ class TestLLMClient(unittest.TestCase):
 
     @patch("llm_client.completion")
     def test_v3_runpod_compact_prompt_and_read_chat_transition_nudge(self, mock_completion):
+        import tempfile
+        import llm_client
         from llm_client import generate_next_action
 
         mock_completion.return_value = type("Resp", (), {
@@ -289,8 +291,20 @@ class TestLLMClient(unittest.TestCase):
             {"type": "function", "function": {"name": "run_command", "parameters": {"type": "object", "properties": {}}}},
         ]
         env = {"ACTIVE_INSTANCE": "invariant_mind", "RUNPOD_API_KEY": "rp_test", "RUNPOD_NATIVE_TOOL_CALLS": "true"}
-        with patch.dict(os.environ, env):
-            generate_next_action(long_proclamation, history, sample_tools)
+        orig_anchor = llm_client._build_world_a_purpose_anchor
+        orig_scripts = llm_client._list_active_workspace_py_scripts
+        with tempfile.TemporaryDirectory() as tmp_root:
+            ws = os.path.join(tmp_root, "instances", "invariant_mind", "agent_workspace", "world_c_results")
+            os.makedirs(ws, exist_ok=True)
+            agent_ws = os.path.dirname(ws)
+            with open(os.path.join(agent_ws, "existential_core.md"), "w", encoding="utf-8") as f:
+                f.write("# Existential Core\nInvestigate finite-size scaling invariants in coupled Kuramoto lattices.\n")
+            with open(os.path.join(ws, "REPORT.md"), "w", encoding="utf-8") as f:
+                f.write("# World C Execution Report\n**Execution Status:** **COMPLETED**\nMeasured K_c = 1.27.\n")
+            with patch.dict(os.environ, env), \
+                 patch("llm_client._build_world_a_purpose_anchor", side_effect=lambda base_dir=None: orig_anchor(base_dir=tmp_root)), \
+                 patch("llm_client._list_active_workspace_py_scripts", side_effect=lambda base_dir=None, limit=12: orig_scripts(base_dir=tmp_root, limit=limit)):
+                generate_next_action(long_proclamation, history, sample_tools)
         kw = mock_completion.call_args[1]
         msgs = kw["messages"]
         self.assertIn("InvariantMind-v3", msgs[0]["content"])
